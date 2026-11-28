@@ -6,6 +6,7 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 
 ### Changed
 
+- **Main menu: the save's card on the upper screen (test)**: with a save, the upper screen no longer repeats the CONTINUE / NEW GAME rows (they are the lower screen's pills); it shows one card with the player's name, play time, Pokedex count, badges and the six team icons (recipe 0360). Not played yet: checked by reading the code and the source audit only.
 - **Safari Zone RETIRE on the lower screen (test)**: inside the Safari Zone the Trainer Card key of HOME reads RETIRE and gives the same prompt as START's RETIRE entry, with its YES/NO on the lower screen (recipe 0350).
 - **Cable Club and Union Room receptionist on the lower screen (test)**: what the receptionist says, and the save she asks for before a link-up, is the white note of the lower screen in the Poke Ball look, like the Union Room's messages (recipe 0351).
 - **Link trades on the lower screen (test)**: from the moment a trade starts (Trade Center, Wireless Club or the Union Room) the upper screen keeps the room with both players, and the whole trade is on the lower screen in the Poke Ball look: the choice of a Pokemon (as before), the Summary of your Pokemon or the partner's, the trade's animation over the whole lower screen, and the evolution a trade can bring. The upper screen no longer shows the game's own trade screens (recipe 0287). Not played yet: checked by reading the code and the source audit only.

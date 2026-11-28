@@ -2620,7 +2620,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "1d4f4701f25428800f746770237ab9e0034f90ddf3068abd5acb9fec15c42321",
+   "sha256": "563323dc7440fd4ffef3af184ba761ecc7c506353650f466dd6fe360e4b81d72",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8203,6 +8203,14 @@
   {
    "path": "patches/pokefirered/0351-receptionist-messages-on-the-lower-screen.json",
    "sha256": "628dad05761fef072b9fb5bf5700e626125578c92eb109ea0bb1f20adb20bc1d",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0360-main-menu-save-card-on-the-upper-screen.json",
+   "sha256": "e0e43705ea42d7684ef4eaba5a571961ebe7d35a1bdb11f47ffd1954ae72f535",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
