@@ -2711,7 +2711,7 @@
   },
   {
    "path": "README.md",
-   "sha256": "815f10ac997fe6bd4272e358367129f6bf8a4dc269031d6b75b2f480f359c325",
+   "sha256": "88341e6207e45ab713e5a35d683b9b944a8b7297c1e3d800ff36235ae8073967",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -3784,11 +3784,11 @@
   },
   {
    "path": "docs/media/01-title.png",
-   "sha256": "1be55579ef2ddb72e5eac81149faa69505a6f20de76250b7da57a6604a4dd200",
+   "sha256": "a1d3a8e4ef0e461d8bb967165ae7b83436a6c20ca73c4deabf6831ced5d172b1",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers running in Azahar or on a New 3DS-family console, made by alex61194 for the README (previously the media release asset of the same SHA-256). Reviewed 2026-10-18: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/02-night-cerulean.png",
@@ -3832,27 +3832,27 @@
   },
   {
    "path": "docs/media/07-battle-action.png",
-   "sha256": "fcbe75c4c7674ac6d4683af8803e1a3f40740e6e856de7dc62390947730d8ef3",
+   "sha256": "56acc3419043bcfca5d37d523f2dafdcdec8a2ea79482d9f9b681a5316600ba1",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers (main after v0.3.0, with the optional HeartGold sprites in the pack) running in AzaharPlus, made by alex61194 on 2026-10-29 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout). Reviewed 2026-10-29: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/08-battle-moves.png",
-   "sha256": "7f70823e4b502fd59fd98b409346fed75e3632c57a18de337318d667c25c9d2d",
+   "sha256": "d33e3b2bc8e930f7a9625ecd26accf2bb9f887a43fdcc8095e86306884ecd7a8",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers (main after v0.3.0, with the optional HeartGold sprites in the pack) running in AzaharPlus, made by alex61194 on 2026-10-29 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout). Reviewed 2026-10-29: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/09-battle-bag.png",
-   "sha256": "ffe100fbf264517c4d1fb47d460eb4a6dd2d5486ee925e16d81ddffe75b7b673",
+   "sha256": "889bc2c7cc5c3b3321106e84eea04386328d3cf9317a7f094c0b57549f26a69e",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers (main after v0.3.0, with the optional HeartGold sprites in the pack) running in AzaharPlus, made by alex61194 on 2026-10-29 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout). Reviewed 2026-10-29: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/11-battle-party.png",
@@ -3864,59 +3864,59 @@
   },
   {
    "path": "docs/media/12-party.png",
-   "sha256": "844fa03e6a772a250fe792e00d8748a1c56e84fdf8ba9cd1e790e1fca9eaf8c5",
+   "sha256": "d71f93c255ee74584d49f45cd7d884a85555a106d8b95c91f925b68a9bea5579",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers (main after v0.3.0, with the optional HeartGold sprites in the pack) running in AzaharPlus, made by alex61194 on 2026-10-29 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout). Reviewed 2026-10-29: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/13-bag.png",
-   "sha256": "ed38d1e1018055b54e3aa9d905a4c53114ff0e117809f6c43f55382f389075e7",
+   "sha256": "42f92c3931ae4ef38c6c62e8008b95e3608538cad3b54fe4ffa03040750e12c4",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers v0.6.0 running in AzaharPlus, made by alex61194 for the README (emulator screenshot reduced to the native 400x480 two-screen layout), retaken on 2026-11-14 to show the new START column icons. Reviewed 2026-11-14: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/14-pokedex.png",
-   "sha256": "c129ed01763056f342a85f5c6247316db4f979b84f94b2eda97d70f2256c09ff",
+   "sha256": "18aff45d11df2fc248c2590e12c2ba50155fb0a64095f6a49119393621be0a0f",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers v0.6.0 running in AzaharPlus, made by alex61194 for the README (emulator screenshot reduced to the native 400x480 two-screen layout), retaken on 2026-11-14 to show the new START column icons. Reviewed 2026-11-14: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/15-trainer-card.png",
-   "sha256": "3392552f91ab7ba6e76f7b32e33a1b383a48256c96071ee5670087d8fbe18a18",
+   "sha256": "f6e3c5c37e53fffd1d5f2021989e661f0cdb9f031dc8163f6d84a5e65e019952",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers (main after v0.3.0, with the optional HeartGold sprites in the pack) running in AzaharPlus, made by alex61194 on 2026-10-29 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout). Reviewed 2026-10-29: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/16-save.png",
-   "sha256": "e79f4ed67e4e2502f3352dd2ae115060720747e59f7c6bffc6f473e8f273521b",
+   "sha256": "4cbc5ee811d087d269843f7ba79b7638a78366671b6e38f8e2b591d944740a44",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers (main after v0.3.0, with the optional HeartGold sprites in the pack) running in AzaharPlus, made by alex61194 on 2026-10-29 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout). Reviewed 2026-10-29: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/17-options-1.png",
-   "sha256": "bde7a74c5c69c72c6c2e11664aaa1c8c1ae8376d080cae581fec4f8a465cd8df",
+   "sha256": "8ebaa83ae616707d47f5ef092e0f8279c42109e2d38455eb3d080f6d84f16879",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers v0.6.0 running in AzaharPlus, made by alex61194 for the README (emulator screenshot reduced to the native 400x480 two-screen layout), retaken on 2026-11-14 to show the new START column icons. Reviewed 2026-11-14: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/18-options-2.png",
-   "sha256": "4791cedb78b2755d8fa647ed4e4036d4095e07b3565ab31aeb334b7a81bde1ba",
+   "sha256": "d4ecf1aafe6c2fe77c5c2a07e833ca88b2b48a3fe27a5d3d4c19c51730d27bbb",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers v0.6.0 running in AzaharPlus, made by alex61194 for the README (emulator screenshot reduced to the native 400x480 two-screen layout), retaken on 2026-11-14 to show the new START column icons. Reviewed 2026-11-14: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/19-battle-summary.png",
@@ -3968,35 +3968,35 @@
   },
   {
    "path": "docs/media/25-options-looks.png",
-   "sha256": "df6d885b550b44224d2a147d23fa26cca9d23f44bcb8bd29918e8e12598d7912",
+   "sha256": "a6b13538ca942df8afcbb93797e23741faeb9d70d6239e04e087e038444555c2",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers v0.6.0 running in AzaharPlus, made by alex61194 for the README (emulator screenshot reduced to the native 400x480 two-screen layout), retaken on 2026-11-14 to show the new START column icons. Reviewed 2026-11-14: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/26-options-wilds.png",
-   "sha256": "2b8eada23bb23e3da2c0186c00233840609e83f68683e69d5f1dc06c22789410",
+   "sha256": "32a751049007d16013addab0dde894ad1e04c4c85ae80701f6e87c27d331f146",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers v0.6.0 running in AzaharPlus, made by alex61194 for the README (emulator screenshot reduced to the native 400x480 two-screen layout), retaken on 2026-11-14 to show the new START column icons. Reviewed 2026-11-14: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/27-options-qol.png",
-   "sha256": "4bf2cf6ac17881fd7c8d6f090e2c8dfbbcf922d9a7c62deadb7ec740e67fe5ce",
+   "sha256": "5cb1efeec0fc9cd282e3db3055f89ce86307d5d6cb2293aa3d0f90e5bf15dfd0",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers v0.6.0 running in AzaharPlus, made by alex61194 for the README (emulator screenshot reduced to the native 400x480 two-screen layout), retaken on 2026-11-14 to show the new START column icons. Reviewed 2026-11-14: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/28-options-nuzlocke.png",
-   "sha256": "ed121d631f14d8ddeb72a457cc8ad5ba94bf0bf9d9fbc85fa35b5b4bd9b42dbd",
+   "sha256": "cdfb8bfb883170cbe63e445b5f7530de45173456db7c73dba3d1a76b03794666",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers v0.6.0 running in AzaharPlus, made by alex61194 for the README (emulator screenshot reduced to the native 400x480 two-screen layout), retaken on 2026-11-14 to show the new START column icons. Reviewed 2026-11-14: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/29-summary.png",
@@ -4040,11 +4040,11 @@
   },
   {
    "path": "docs/media/34-home-map.png",
-   "sha256": "a2a234e082f64efb02a1098e7ca58fdc97694a60a26c9e604d49dfa24a6f60dc",
+   "sha256": "f045de481003730f094dc40624546c20c8b3f42a44d719c27849095fcffd51e9",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers v0.6.0 running in AzaharPlus, made by alex61194 for the README (emulator screenshot reduced to the native 400x480 two-screen layout), retaken on 2026-11-14 to show the new START column icons. Reviewed 2026-11-14: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/35-home-map-zoom.png",
@@ -4064,11 +4064,11 @@
   },
   {
    "path": "docs/media/37-battle-bag-berries.png",
-   "sha256": "150dcbb419d37d6b6b5c4dca2767456c6f67dad8b503a7f971da3d168840b4c8",
+   "sha256": "8d7ca536c5b97a29420abddf8643f39b1c5d978fe71c1ab66af3fbd489f4dd71",
    "review_status": "reviewed",
    "credit": "alex61194 (capture); game artwork belongs to Nintendo, Game Freak, Creatures and The Pokémon Company",
    "license": "Screenshot for documentation only; not covered by the port MIT licence; game artwork rights excluded",
-   "basis": "Real capture of Twin Embers v0.6.0 running in AzaharPlus, made by alex61194 for the README (emulator screenshot reduced to the native 400x480 two-screen layout), added on 2026-11-14. Reviewed 2026-11-14: owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
+   "basis": "Real capture of Twin Embers v0.7.0 with the Poké Ball interface (main after PR 105) running in AzaharPlus, made by alex61194 on 2026-11-26/28 for the README and the web page (emulator screenshot reduced from 9x to the native 400x480 two-screen layout; the emulator's FPS overlay painted out of the top-right corner). Reviewed 2026-11-28: replaces the earlier capture of the same screen; owner decision to keep the README images in the repository (docs/media only, well-formed PNG/JPEG/WebP, 1 MiB cap, binary attribute, byte-exact hashes); no ROM, pack or game binary."
   },
   {
    "path": "docs/media/38-pc-pokemon-menu.png",
@@ -8202,7 +8202,7 @@
   },
   {
    "path": "web/de.html",
-   "sha256": "c5d74330f49b706d9fb82a1ebe94c351ee8832ebae4ffbaf9faeda2fbaf0a740",
+   "sha256": "350836fd186b61aced8b4f3b3a5b277fb4ebcea5ef747a3722bca9bb8fc1d56e",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8210,7 +8210,7 @@
   },
   {
    "path": "web/es.html",
-   "sha256": "6737f2ee12f6bcbc45973f1e75309965cff8dc0ad58f97ce9bd9ddce83fd9921",
+   "sha256": "77a0b654be483903d38842e263496308a1e1fa567faa16aa746ea90bfee14e06",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8218,7 +8218,7 @@
   },
   {
    "path": "web/index.html",
-   "sha256": "4612cb0bb4da1d0cb17515825764d36d0045c5c3e7e45d177e292a8a63d2298b",
+   "sha256": "e4a188c2283807bdbcc2c31e0519ce06877fa94ce7131abf0d5ce0190b649522",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",

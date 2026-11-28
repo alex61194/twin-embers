@@ -117,7 +117,7 @@ The lower screen is **PokéTouch**, a home screen with a touch Town Map and a co
 
 Battle commands move to the touch screen: a large FIGHT button with BAG, POKéMON and RUN below it, and the party's Poké Balls along the top. Picking FIGHT shows the moves as a 2 × 2 grid of cards with their type, power, accuracy and remaining PP, and a note describing the selected move, so you can choose without remembering the numbers. In a single battle each damaging move also shows how it hits the foe's types (NOT VERY, SUPER and so on). A tap also continues a battle message that waits for A.
 
-<img src="docs/media/06-battle-intro.png" width="300" alt="A shiny Charizard in its HeartGold sprite, with FIGHT, BAG, POKéMON and RUN below"> <img src="docs/media/07-battle-action.png" width="300" alt="Groudon against a wild Raticate: FIGHT with the lead Pokémon, BAG, POKéMON and RUN below">
+<img src="docs/media/06-battle-intro.png" width="300" alt="A shiny Charizard in its HeartGold sprite, with FIGHT, BAG, POKéMON and RUN below"> <img src="docs/media/07-battle-action.png" width="300" alt="Latios against a wild Spearow: FIGHT with the lead Pokémon, BAG, Poké Ball, POKéMON and RUN cards below">
 
 <img src="docs/media/08-battle-moves.png" width="300" alt="Move cards with type, power, accuracy and PP"> <img src="docs/media/11-battle-party.png" width="300" alt="Switching Pokémon in battle">
 
@@ -157,11 +157,11 @@ The party list, Pokémon Summary and Trainer Card each get a full lower-screen p
 
 OPTIONS is split into sections (Settings, Graphics, Quality of life, Nuzlocke and Cheats), each with its own pages. Settings holds FireRed's own options plus an on-screen FPS counter; the others hold the port's own: type matchups and move details on the battle cards, the time of day, the optional looks, the visible wild Pokémon, the Nuzlocke rules and the cheats (off until chosen).
 
-<img src="docs/media/17-options-1.png" width="300" alt="Options, Settings: FireRed's own options"> <img src="docs/media/18-options-2.png" width="300" alt="Options, Graphics: frame, FPS counter, day and night, hour, embers and companion">
+<img src="docs/media/17-options-1.png" width="300" alt="Options, Settings: FireRed's own options"> <img src="docs/media/18-options-2.png" width="300" alt="Options, Graphics: frame, FPS counter, day and night, hour and companion">
 
 <img src="docs/media/25-options-looks.png" width="300" alt="Options, Looks: the player's and the rival's look, with a preview and its artist"> <img src="docs/media/26-options-wilds.png" width="300" alt="Options, Wilds: visible wild Pokémon, how they are shown and how many chase you">
 
-<img src="docs/media/27-options-qol.png" width="300" alt="Options, Quality of life: type matchups, move data, REPEL AGAIN, EXP share, reusable TMs and free HMs"> <img src="docs/media/28-options-nuzlocke.png" width="300" alt="Options, Nuzlocke: Nuzlocke, Randomlocke, duplicates and shiny clauses, level cap">
+<img src="docs/media/27-options-qol.png" width="300" alt="Options, Quality of life: type matchups, move data, REPEL AGAIN, EXP share, reusable TMs and free HMs"> <img src="docs/media/28-options-nuzlocke.png" width="300" alt="Options, Nuzlocke: Nuzlocke, duplicates and shiny clauses, level cap">
 
 <sub>The captures are from v0.6.0 (AzaharPlus, Spanish game, 2026-11-13 and 2026-11-14); the Trainer Card and Save ones were taken before the new START-column icons and only have those icons replaced by the current ones. All images are real captures from Azahar (AzaharPlus) and a New 3DS-family console; the battle, menu and PC screens come from AzaharPlus with the HeartGold sprites in the pack. Native resolutions are 400 × 240 on top and 320 × 240 below. Game artwork belongs to its rightsholders.</sub>
 
