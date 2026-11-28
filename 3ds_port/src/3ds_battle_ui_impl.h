@@ -964,10 +964,14 @@ static void BRowLabel(const char *s, const CtrPokeTouchRect *r, int fy, const Em
 }
 
 /* The caption under a row button's name (the mockup's .sub): a sunk pill that darkens the card, the caption in white in the middle of it. */
+static int sBActChosen;                             /* the action card being drawn is the cursor's, in the Poke Ball style (BActFace) */
+
 static void BSubPill(const CtrPokeTouchRect *r, int fy, const char *text, const EmPal *p)
 {
     char fit[32];
 
+    if (sBActChosen)                                    /* Poke Ball: on the pink of the chosen card the pill is the dark one of the others, so its words read */
+        UiRoundFill(r->x + 7, fy + BL_SUB_Y, r->w - 14, 15, 4, UI_RGB(176, 30, 34));
     LlSubPill(r->x + 7, fy + BL_SUB_Y, r->w - 14, 15);
     Em2Fit(text, r->w - 14 - 6, fit, sizeof(fit));
     UiText(fit, r->x + (r->w - UiTextWidth(fit, 1)) / 2, fy + BL_SUB_Y + 3, EM_WHITE, p->inkSh, 1, r->x + r->w - 8);
@@ -1060,6 +1064,7 @@ static const EmPal kEmBallOff = EM_PAL(UI_RGB(216, 212, 222), UI_RGB(200, 196, 2
 static void BActFace(int i, int focused, int off, const EmPal *p, EmPal *q)
 {
     *q = *p;
+    sBActChosen = sStyleBall && focused;
     if (!sStyleBall)
         return;
     if (focused) {
