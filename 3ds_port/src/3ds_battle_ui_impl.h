@@ -317,7 +317,10 @@ static int BPartyBounce(const CtrBattleParty *p, int i)
 static int BLCard(const CtrPokeTouchRect *r, int h, const EmPal *p, int focused, int pressed, int shadow)
 {
     TsBgRect(r->x - 2, r->y - 2, r->w + 4, r->h + 4);
-    if (focused)
+    if (focused && sStyleBall) {                        /* Poke Ball: LlSelectRing draws nothing there, so the chosen card gets a white line with a dark red one inside */
+        UiRoundFill(r->x - 2, r->y - 2, r->w + 4, h + 4, 5, EM_WHITE);
+        UiRoundFill(r->x - 1, r->y - 1, r->w + 2, h + 2, 5, UI_RGB(150, 22, 26));
+    } else if (focused)
         LlSelectRing(r->x, r->y, r->w, h);
     else if (shadow && !pressed)
         Em2CardShadow(r->x, r->y, r->w, h);
