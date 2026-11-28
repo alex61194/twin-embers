@@ -31,6 +31,7 @@
 #include "3ds_fast_forward.h"
 #include "3ds_settings.h"
 #include "3ds_poketouch_options.h"
+#include "3ds_save_card.h"
 #include "3ds_day_night_lights.h"
 #include "3ds_palette_fade.h"
 
@@ -650,6 +651,28 @@ static LightEvent sWatchdogStop;
 static CtrFastForward sFastForward;
 static unsigned sTurboRequest = 0xFFFFu;    /* a speed asked for by HOME's status panel (0, 2-4), taken at the next frame */
 
+/* The save's card on the upper screen while the title's main menu is up (3ds_save_card.h): painted again only when what it shows changes. */
+static void SaveCardFrame(void)
+{
+    static CtrSaveCard shown;
+    static uint16_t picture[CTR_SAVE_CARD_W * CTR_SAVE_CARD_H];
+    static unsigned generation;
+    CtrSaveCard card;
+
+    if (!CtrMainMenu_SaveCard(&card))
+    {
+        CtrVideo_SetSaveCard(NULL, 0);
+        return;
+    }
+    if (generation == 0 || memcmp(&card, &shown, sizeof(card)) != 0)
+    {
+        shown = card;
+        ++generation;
+        CtrPokeTouch_DrawSaveCard(picture, &card);
+    }
+    CtrVideo_SetSaveCard(picture, generation);
+}
+
 void CtrGameBridge_SetTurbo(unsigned turbo)
 {
     sTurboRequest = turbo;
@@ -866,6 +889,7 @@ void VBlankIntrWait(void)
      * keys: touch drives the real Party state machine via injected D-pad/A.
      * Physical controls cancel any running Plan inside CtrBottom_Frame. */
     CtrBottom_Frame();
+    SaveCardFrame();
     u64 phaseField = svcGetSystemTick();
     CtrVideo_SetMapNamePopup(IsMapNamePopupTaskActive() != 0);   /* the map-name popup's own lifetime, for the compositor */
     CtrVideo_SetForestPreview(ForestMapPreviewScreenIsRunning() == FALSE);
