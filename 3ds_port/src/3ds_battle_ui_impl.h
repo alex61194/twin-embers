@@ -1056,7 +1056,7 @@ static const EmPal kEmBallOff = EM_PAL(UI_RGB(216, 212, 222), UI_RGB(200, 196, 2
                                      LL_EDGE, UI_RGB(232, 230, 238), UI_RGB(120, 116, 134), EM_WHITE, UI_RGB(60, 58, 72));
 
 /* Poke Ball: an action card is dark red, the one the cursor is on pink (Fight stays white while the cursor is elsewhere); its words follow. `q` is the
- * palette the labels use. Call BActFaceEnd after the card is drawn. */
+ * palette the labels use. */
 static void BActFace(int i, int focused, int off, const EmPal *p, EmPal *q)
 {
     *q = *p;
@@ -1065,7 +1065,7 @@ static void BActFace(int i, int focused, int off, const EmPal *p, EmPal *q)
     if (focused) {
         sBallFace = BL_PINK;
         sBallEdge = UI_RGB(150, 22, 26);
-        q->ink = BL_REDTXT;
+        q->ink = UI_RGB(0, 0, 0);
         q->inkSh = BL_PINK;
     } else if (!off) {
         sBallFace = i == 0 ? BL_WHITE : UI_RGB(176, 30, 34);
@@ -1096,7 +1096,7 @@ static void BActCard(int i, const CtrBattleView *v)
     sBallFaceOn = 0;
 
     if (i == 0) {
-        BFightFace(r, fy, v, p);
+        BFightFace(r, fy, v, &q);
         return;
     }
     if (i == 2 && v->nextIcon && BPartyIcon(v->nextSlot, v->nextIcon)) {
