@@ -1759,7 +1759,7 @@
   },
   {
    "path": "3ds_port/src/3ds_save_card_impl.h",
-   "sha256": "951db60df058ce031a40033f808297577cd37b8f7380b807a35f60505b83f46a",
+   "sha256": "c1319129d4595ddc36045d026c1ef33250a57c0c87e150354d1094f90724542e",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",

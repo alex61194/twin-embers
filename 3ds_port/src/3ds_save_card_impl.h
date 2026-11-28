@@ -77,8 +77,8 @@ void CtrPokeTouch_DrawSaveCard(uint16_t *canvas, const CtrSaveCard *c)
     int y = 36;
 
     sCanvas = canvas;
-    for (int row = 0; row < H; ++row)          /* the Poke Ball look's ground (TsBgPrepare): a plain red, a little darker towards the bottom */
-        Fill(0, row, W, 1, UI_RGB(228 - row * 46 / H, 54 - row * 26 / H, 46 - row * 14 / H));
+    /* One plain red: the lower screen's ground at its top row (TsBgPrepare's red at row 0), so the two screens meet in the same colour. */
+    Fill(0, 0, W, H, UI_RGB(228, 54, 46));
     BmCard(8, 8, 304, 224);
     BmStrip(10, 10, 300, c->name);
     snprintf(text, sizeof(text), "%u:%02u", (unsigned)c->hours, (unsigned)c->minutes);
