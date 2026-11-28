@@ -1065,7 +1065,7 @@ static void BActFace(int i, int focused, int off, const EmPal *p, EmPal *q)
     if (focused) {
         sBallFace = BL_PINK;
         sBallEdge = UI_RGB(150, 22, 26);
-        q->ink = UI_RGB(0, 0, 0);
+        q->ink = UI_RGB(150, 22, 26);
         q->inkSh = BL_PINK;
     } else if (!off) {
         sBallFace = i == 0 ? BL_WHITE : UI_RGB(176, 30, 34);
