@@ -325,7 +325,10 @@ static int BPartyBounce(const CtrBattleParty *p, int i)
 static int BLCard(const CtrPokeTouchRect *r, int h, const EmPal *p, int focused, int pressed, int shadow)
 {
     TsBgRect(r->x - 2, r->y - 2, r->w + 4, r->h + 4);
-    if (focused)
+    if (focused && sStyleBall && !sBallFaceOn) {                        /* Poke Ball: LlSelectRing draws nothing there, so the chosen card gets a white line with a dark red one inside */
+        UiRoundFill(r->x - 2, r->y - 2, r->w + 4, h + 4, 5, EM_WHITE);
+        UiRoundFill(r->x - 1, r->y - 1, r->w + 2, h + 2, 5, UI_RGB(150, 22, 26));
+    } else if (focused)
         LlSelectRing(r->x, r->y, r->w, h);
     else if (shadow && !pressed)
         Em2CardShadow(r->x, r->y, r->w, h);
@@ -1068,6 +1071,30 @@ static void BFightFace(const CtrPokeTouchRect *r, int fy, const CtrBattleView *v
 static const EmPal kEmBallOff = EM_PAL(UI_RGB(216, 212, 222), UI_RGB(200, 196, 206), UI_RGB(176, 172, 184), UI_RGB(150, 146, 160), UI_RGB(104, 100, 116),
                                      LL_EDGE, UI_RGB(232, 230, 238), UI_RGB(120, 116, 134), EM_WHITE, UI_RGB(60, 58, 72));
 
+/* Poke Ball: an action card is dark red, the one the cursor is on pink (Fight stays white while the cursor is elsewhere); its words follow. `q` is the
+ * palette the labels use. */
+static void BActFace(int i, int focused, int off, const EmPal *p, EmPal *q)
+{
+    *q = *p;
+    if (!sStyleBall)
+        return;
+    if (focused) {
+        sBallFace = BL_PINK;
+        sBallEdge = UI_RGB(150, 22, 26);
+        q->ink = UI_RGB(150, 22, 26);
+        q->inkSh = BL_PINK;
+    } else if (!off) {
+        sBallFace = i == 0 ? BL_WHITE : UI_RGB(176, 30, 34);
+        sBallEdge = i == 0 ? UI_RGB(150, 22, 26) : UI_RGB(120, 16, 20);
+        if (i != 0) {
+            q->ink = EM_WHITE;
+            q->inkSh = UI_RGB(120, 16, 20);
+        }
+    } else
+        return;
+    sBallFaceOn = 1;
+}
+
 static void BActCard(int i, const CtrBattleView *v)
 {
     static const EmPal *const pal[4] = {&kEmFlame, &kEmBlue, &kEmGreen, &kEmPurple};
@@ -1077,10 +1104,15 @@ static void BActCard(int i, const CtrBattleView *v)
     const CtrPokeTouchRect *r = BActRect(v, i);
     int off = i == BUI_ACT_RUN && v->runBlocked;
     const EmPal *p = off ? &kEmBallOff : pal[i];
-    int fy = BLCard(r, i == 0 ? BL_FIGHT_H : BL_ROW_H, p, v->showCursor && v->cursor == i, v->pressed == i && !off, 1);
+    EmPal q;
+    int fy;
+
+    BActFace(i, v->showCursor && v->cursor == i, off, p, &q);
+    fy = BLCard(r, i == 0 ? BL_FIGHT_H : BL_ROW_H, p, v->showCursor && v->cursor == i, v->pressed == i && !off, 1);
+    sBallFaceOn = 0;
 
     if (i == 0) {
-        BFightFace(r, fy, v, p);
+        BFightFace(r, fy, v, &q);
         return;
     }
     if (i == 2 && v->nextIcon && BPartyIcon(v->nextSlot, v->nextIcon)) {
@@ -1112,7 +1144,7 @@ static void BActCard(int i, const CtrBattleView *v)
     } else {
         BDiscIcon(icon[i], r->x + r->w / 2, fy + BACT_DISC_Y, BACT_DISC_R, p);
     }
-    BRowLabel(label[i], r, fy, p);
+    BRowLabel(label[i], r, fy, &q);
     if (i == 2) {    /* POKEMON: how many are still able, not the word the card already says */
         char able[16];
         unsigned here = 0, left = 0;
@@ -1151,16 +1183,20 @@ static void BBallCard(const CtrBattleView *v)
     const CtrPokeTouchRect *r = BActRect(v, CTR_ACTION_BALL);
     int ready = v->ball == CTR_QUICK_BALL_READY;
     const EmPal *p = ready ? &kEmGold : &kEmBallOff;
-    int fy = BLCard(r, BL_ROW_H, p, v->showCursor && v->cursor == CTR_ACTION_BALL, ready && v->pressed == BUI_ACT_BALL, 1);
+    EmPal q;
+    int fy;
     int cx = r->x + r->w / 2;
     char qty[8];
 
+    BActFace(CTR_ACTION_BALL, v->showCursor && v->cursor == CTR_ACTION_BALL, !ready, p, &q);
+    fy = BLCard(r, BL_ROW_H, p, v->showCursor && v->cursor == CTR_ACTION_BALL, ready && v->pressed == BUI_ACT_BALL, 1);
+    sBallFaceOn = 0;
     if (!ready) {
         const char *why = v->ball == CTR_QUICK_BALL_FULL ? CTR_TR("Box full", "Caja llena", "Box voll")
                         : v->ball == CTR_QUICK_BALL_AREA ? CTR_TR("Area used", "Zona usada", "Gebiet belegt") : CTR_TR("No balls", "Sin balls", "Kein Ball");
 
         BDiscIcon(BX_BALL, cx, fy + BACT_DISC_Y, BACT_DISC_R, p);
-        BRowLabel(why, r, fy, p);
+        BRowLabel(why, r, fy, &q);
         /* The pill on the row's line as on the others: none left, or how many of the ball there would be. */
         snprintf(qty, sizeof(qty), "x%u", v->ball == CTR_QUICK_BALL_FULL || v->ball == CTR_QUICK_BALL_AREA ? (unsigned)v->ballQty : 0u);
         BSubPill(r, fy, qty, p);
@@ -1178,7 +1214,7 @@ static void BBallCard(const CtrBattleView *v)
         /* "BALL" left off too when it is joined to the name, as in German (MEISTERBALL). */
         if (UiTextWidth(name, 1) > r->w - 8 && n > 6 && CtrTextCase_Eq(name + n - 4, "BALL"))
             name[n - (name[n - 5] == ' ' ? 5 : 4)] = 0;
-        BRowLabel(name, r, fy, p);
+        BRowLabel(name, r, fy, &q);
     }
     if (v->ballCount > 1) {
         int count = v->ballCount, gap = (r->w - 16) / count > 8 ? 8 : (r->w - 16) / count;
