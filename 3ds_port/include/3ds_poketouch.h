@@ -349,9 +349,17 @@ typedef struct {
 /* The Union Room chat's keyboard (3ds_field_chat_impl.h), drawn instead of the choice's rows while the chat waits for input. FireRed's keys are
  * 5 columns by 10 rows a page; here they are laid on their side (10 across, 5 down). A key's hit code is PT_CHOICE_HIT_ROW + row * 5 + column
  * of FireRed's grid (0-49; on the registered page, row * 5), then the page tabs, Delete, Send and Quit. Texts are FireRed's codes, 0xff ended. */
-enum { PT_CHAT_TAB = 50, PT_CHAT_DELETE = 54, PT_CHAT_SEND = 55, PT_CHAT_QUIT = 56, PT_CHAT_PAGES = 4 };
+enum { PT_CHAT_TAB = 50, PT_CHAT_DELETE = 54, PT_CHAT_SEND = 55, PT_CHAT_QUIT = 56, PT_CHAT_PAGES = 4, PT_CHAT_LOG_TAB = 57, PT_CHAT_LOG = 6 };
+/* The room's messages (what everybody said, the last PT_CHAT_LOG, the oldest first): kind 0 a message, 1 someone joined, 2 someone left; the name and
+ * the text are FireRed's codes, 0xff ended. They are the note under the keyboard (the last three), and the CHAT tab opens all of them in place of the keys. */
+enum { PT_CHAT_SAID, PT_CHAT_JOINED, PT_CHAT_LEFT };
 typedef struct {
     uint8_t on, page;               /* page 3: the registered phrases */
+    uint8_t logOpen;                /* the CHAT tab is on: the messages take the place of the keys */
+    uint8_t logCount;
+    uint8_t logKind[PT_CHAT_LOG];
+    uint8_t logName[PT_CHAT_LOG][8];
+    uint8_t logText[PT_CHAT_LOG][32];
     uint8_t length;                 /* characters typed */
     uint8_t msg[32];
     uint8_t key[10][5][3];          /* [row][column]: 1 or 2 codes, then 0xff; 0xff first: no key */
@@ -392,12 +400,14 @@ typedef struct {
 
 /* The player's Trainer Card drawn by the port (3ds_field_card_impl.h), a remote for FireRed's own card: its front
  * (name, ID, money, Pokedex, time, the trainer's picture, stars and badges) or its back (FireRed's records). A touch
- * on it turns it over with the card's own key. A link card stays FireRed's picture. */
+ * on it turns it over with the card's own key. A link card (another player's) is drawn the same; a Ruby/Sapphire/Emerald type card stays FireRed's picture. */
 #define PT_CARD_ROWS 5
 typedef struct {
     uint8_t on;                     /* the viewport shows this card (no GBA picture) */
     uint8_t back;                   /* its back is up */
     uint8_t pressed;                /* the card is held */
+    uint8_t link;                   /* another player's card (or the own one in a link): its back closes it */
+    char note[56];                  /* FireRed's "waiting for the trainer to finish reading" (empty: the hint) */
     char name[16];
     char label[6][16];              /* FireRed's NAME, IDNo., MONEY, yen sign, POKeDEX, TIME */
     uint32_t id, money;
@@ -464,6 +474,9 @@ typedef struct {
     uint8_t zoneFlags[PT_ZONE_MAX];     /* what the Pokedex knows: seen (1), caught (2); none: a question mark */
     uint8_t homeStage;          /* HOME's note where no wild Pokemon live: the postgame's step (1-4; 0 none) */
     uint16_t homeDex;           /* and the national Pokedex's caught count for the last */
+    uint8_t homeSafari;         /* in the Safari Zone: HOME's note shows the steps left and the balls */
+    uint16_t homeSafariSteps;
+    uint8_t homeSafariBalls;
     uint8_t homePanel;          /* HOME's status panel is open over the map: the turbo, the Repels and the money */
     uint16_t homeRepelSteps;    /* a Repel in force: its steps left (0: none) */
     uint16_t homeRepelTotal;    /* and the length it began with */
@@ -683,8 +696,9 @@ typedef struct {
     uint16_t berries;               /* the Berry Pouch when the Bag has it (BERRIES opens it), else 0 */
 } CtrBattleBag;
 enum { BUI_PTY_SLOT = 700, BUI_PTY_CANCEL = 710, BUI_PTY_CONFIRM = 711, BUI_PTY_MENU = 720, BUI_PTY_MESSAGE = 730 };
-/* BUI_PTY_MULTI: the picks of several Pokemon (a link battle, the Union Room), with CONFIRM over CANCEL. */
-enum { BUI_PTY_SWITCH = 0, BUI_PTY_TARGET, BUI_PTY_FORCED, BUI_PTY_MULTI };
+/* BUI_PTY_MULTI: the picks of several Pokemon (a link battle, the Union Room), with CONFIRM over CANCEL. BUI_PTY_SHOWCASE: a multi battle's two
+ * teams side by side before it starts (the player's three on the left, the partner's on the right), with nothing to touch. */
+enum { BUI_PTY_SWITCH = 0, BUI_PTY_TARGET, BUI_PTY_FORCED, BUI_PTY_MULTI, BUI_PTY_SHOWCASE };
 enum { BUI_PTY_NOT_ABLE = 0, BUI_PTY_ABLE, BUI_PTY_FIRST };
 /* What a card says about teaching or using the item picked (FireRed's own box text): the pill on the card. */
 enum { BUI_PTY_TAG_NONE = 0, BUI_PTY_TAG_ABLE, BUI_PTY_TAG_NOT_ABLE, BUI_PTY_TAG_LEARNED, BUI_PTY_TAG_NO_USE };
@@ -711,6 +725,7 @@ typedef struct {
     uint8_t lead;                   /* the slots in the left column, as FireRed lays them out (1, or 2 in a double) */
     uint8_t entry[6];               /* BUI_PTY_MULTI: BUI_PTY_NOT_ABLE, BUI_PTY_ABLE, or BUI_PTY_FIRST + its place in the order */
     int8_t button;                  /* BUI_PTY_MULTI: the Party's cursor on CONFIRM (0) or CANCEL (1), else -1 */
+    uint8_t entryCount, entryLimit; /* BUI_PTY_MULTI: how many are picked, and how many the battle takes */
     uint8_t tag[6];                 /* BUI_PTY_TAG_*: ABLE / NOT ABLE / LEARNED (a TM, HM or tutor move), NO USE (a stone) */
     uint8_t lvSlot, lvLevel;        /* BUI_PTY_LEVELUP: the Pokemon's slot and its new level */
     uint16_t lvStat[6];             /* its new stats, in the Summary's order (HP, ATTACK, DEFENSE, SP. ATK, SP. DEF, SPEED) */

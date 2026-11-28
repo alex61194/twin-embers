@@ -22,6 +22,7 @@
 #include <stdlib.h>
 
 #include "3ds_poketouch.h"
+#include "3ds_save_card.h"
 #include "3ds_bottom.h"
 #include "3ds_data.h"
 #include "poketouch_assets.h"
@@ -1655,6 +1656,13 @@ static void Button(int id, const CtrPokeTouchView *v)
             }
             name[n] = 0;
         }
+        if (sLayoutHome && id == PT_CARD && v->homeSafari) {
+            /* In the Safari Zone the card's key is RETIRE (the START menu's entry): its word, centred, in place of the icon. */
+            const char *retire = CTR_TR("Retire", "Salir", "Ende");
+
+            SmallText(retire, r->x + (r->w - SmallWidth(retire)) / 2, fy + (fh - 8) / 2, pal->ink, pal->inkSh, r->x + r->w - 1);
+            break;
+        }
         if (sLayoutHome) {
             /* No label: the icon alone, centred on the key's face. */
             EmIcon(ColumnIcon(id), r->x + (r->w - EMBER_ICON) / 2, fy + (fh - EMBER_ICON) / 2, on);
@@ -2043,6 +2051,12 @@ static void HomeNote(const CtrPokeTouchView *v)
         titleRight = left - 4;
         line = v->zoneWater ? CTR_TR("In the water", "En el agua", "Im Wasser") : CTR_TR("Pokémon seen here", "Pokémon vistos aquí", "Hier gesehene Pokémon");
     }
+    char safari[72];
+
+    if (v->homeSafari) {
+        snprintf(safari, sizeof(safari), CTR_TR("Steps left %u   Balls %u", "Pasos %u   Bolas %u", "Schritte %u   B\xC3\xA4" "lle %u"), (unsigned)v->homeSafariSteps, (unsigned)v->homeSafariBalls);
+        line = safari;
+    }
     if (!zones && !v->flyOk && v->homeStage && v->bar[1][0]) {
         /* Nothing wild here: after the League, the next step of the Sevii postgame, and once the gems are restored the national Pokedex. */
         static const char *const kHint[3] = {
@@ -2237,7 +2251,8 @@ static void HomeUpdate(const CtrPokeTouchView *old, const CtrPokeTouchView *v, C
         HomeOverlay(v);
     }
     if (memcmp(old->bar, v->bar, sizeof(v->bar)) || old->flyOk != v->flyOk || old->zoneN != v->zoneN || old->zoneWater != v->zoneWater
-        || old->homeStage != v->homeStage || old->homeDex != v->homeDex
+        || old->homeStage != v->homeStage || old->homeDex != v->homeDex || old->homeSafari != v->homeSafari
+        || old->homeSafariSteps != v->homeSafariSteps || old->homeSafariBalls != v->homeSafariBalls
         || memcmp(old->zoneSpecies, v->zoneSpecies, sizeof(v->zoneSpecies)) || memcmp(old->zoneFlags, v->zoneFlags, sizeof(v->zoneFlags))) {
         HomeNote(v);
         Mark(dirty, &sHomeNote);
@@ -3036,3 +3051,4 @@ void CtrPokeTouch_Embers(uint16_t *canvas, int on, int low, int pictureShown, Ct
 #include "3ds_field_trade_impl.h"
 #include "3ds_field_chat_impl.h"
 #include "3ds_field_easychat_impl.h"
+#include "3ds_save_card_impl.h"

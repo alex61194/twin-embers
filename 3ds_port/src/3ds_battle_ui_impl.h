@@ -169,6 +169,8 @@ int CtrBattleUi_Hit(const CtrBattleView *v, int x, int y)
     if (v->state == BUI_PARTY) {
         const CtrBattleParty *p = &v->pty;
 
+        if (p->mode == BUI_PTY_SHOWCASE)
+            return -1;                                      /* the two teams are only shown */
         if (p->panel == BUI_PTY_TEXT || p->panel == BUI_PTY_LEVELUP)
             return BUI_PTY_MESSAGE;                         /* anywhere: the message waits for A */
         if (p->panel == BUI_PTY_ACTIONS || p->panel == BUI_PTY_YESNO) {
@@ -264,6 +266,7 @@ static uint16_t BPpColor(unsigned pp, unsigned max)
 
 /* The battle Party: a header, the six Pokemon in two columns of three, CANCEL. */
 extern int CtrBottomParty_Icon(int slot, unsigned char *tilesOut, unsigned short *palOut);
+extern int CtrBottomParty_ShowcaseIcon(int card, unsigned char *tilesOut, unsigned short *palOut);   /* a multi battle's showcase: the card's own Pokemon */
 /* Party icons: FireRed's 32x32 icon of a slot with both its frames (the second under the first), decoded once per
  * species and slot. */
 static struct {
@@ -273,7 +276,7 @@ static struct {
     uint16_t pal[16];
 } sBPIcon[6];
 
-static int BPartyIcon(int slot, unsigned icon)
+static int BPartyIconOf(int slot, unsigned icon, int showcase)
 {
     static unsigned char tiles[1024];
     static unsigned short pal[16];
@@ -282,7 +285,7 @@ static int BPartyIcon(int slot, unsigned icon)
         return sBPIcon[slot].ok;
     memset(tiles, 0, sizeof(tiles));
     sBPIcon[slot].icon = icon + 1;
-    sBPIcon[slot].ok = CtrBottomParty_Icon(slot, tiles, pal);
+    sBPIcon[slot].ok = showcase ? CtrBottomParty_ShowcaseIcon(slot, tiles, pal) : CtrBottomParty_Icon(slot, tiles, pal);
     if (!sBPIcon[slot].ok)
         return 0;
     for (int y = 0; y < 64; ++y)
@@ -295,6 +298,11 @@ static int BPartyIcon(int slot, unsigned icon)
         sBPIcon[slot].pal[i] = GbaColor(c);
     }
     return 1;
+}
+
+static int BPartyIcon(int slot, unsigned icon)
+{
+    return BPartyIconOf(slot, icon, 0);
 }
 
 /* Text wrapped into `maxLines` lines of `width`, in `ink` over `shadow`, 16 apart; the last ends in "..." when there is more. */
@@ -317,7 +325,10 @@ static int BPartyBounce(const CtrBattleParty *p, int i)
 static int BLCard(const CtrPokeTouchRect *r, int h, const EmPal *p, int focused, int pressed, int shadow)
 {
     TsBgRect(r->x - 2, r->y - 2, r->w + 4, r->h + 4);
-    if (focused)
+    if (focused && sStyleBall && !sBallFaceOn) {                        /* Poke Ball: LlSelectRing draws nothing there, so the chosen card gets a white line with a dark red one inside */
+        UiRoundFill(r->x - 2, r->y - 2, r->w + 4, h + 4, 5, EM_WHITE);
+        UiRoundFill(r->x - 1, r->y - 1, r->w + 2, h + 2, 5, UI_RGB(150, 22, 26));
+    } else if (focused)
         LlSelectRing(r->x, r->y, r->w, h);
     else if (shadow && !pressed)
         Em2CardShadow(r->x, r->y, r->w, h);
@@ -406,7 +417,7 @@ static int BPartyBarred(const CtrBattleParty *p, int i)
  * the HP capsule, a status badge and the numbers, a "1st" ribbon on the first and FireRed's ring of light behind the plate. An empty slot is a hollow. */
 static void BPartyPanel(int i, const CtrBattleView *v)
 {
-    static const char *const code[7] = {"", CTR_TR("Psn", "Env", "Gft"), CTR_TR("Par", "Par", "Par"), CTR_TR("Slp", "Dor", "Slf"), CTR_TR("Frz", "Con", "Efr"), CTR_TR("Brn", "Que", "Brn"), CTR_TR("PKRS", "PKRS", "PKRS")};
+    static const char *const code[7] = {"", CTR_TR("Psn", "Env", "Gft"), CTR_TR("Par", "Par", "Par"), CTR_TR("Slp", "Dor", "Slf"), CTR_TR("Frz", "Con", "Efr"), CTR_TR("Brn", "Que", "Vbr"), CTR_TR("PKRS", "PKRS", "PKRS")};
     static const uint16_t tint[7] = {0, UI_RGB(170, 80, 190), UI_RGB(216, 168, 24), UI_RGB(120, 128, 150),
                                      UI_RGB(80, 170, 220), UI_RGB(226, 96, 48), UI_RGB(200, 90, 160)};
     const CtrBattleParty *p = &v->pty;
@@ -424,7 +435,7 @@ static void BPartyPanel(int i, const CtrBattleView *v)
     BRingDecor(r.x, fy, r.w, fh, r.x + 20, fy + 18, 30, 38, 36);
     LlPlate(r.x + 5, fy + 4, 40, pal->inkSh, UI_RGB(232, 248, 255), 1);
     y0 = fy + 7 + BPartyBounce(p, i);
-    if (BPartyIcon(i, p->icon[i]))
+    if (BPartyIconOf(i, p->icon[i], p->mode == BUI_PTY_SHOWCASE))
         for (int y = 0; y < 32; ++y)
             for (int x = 0; x < 32; ++x) {
                 uint8_t index = sBPIcon[i].pixels[(y + (p->iconFrame[i] & 1) * 32) * 32 + x];
@@ -432,7 +443,7 @@ static void BPartyPanel(int i, const CtrBattleView *v)
                 if (index)
                     Px(r.x + 9 + x, y0 + y, fainted ? Tone(sBPIcon[i].pal[index], 0) : sBPIcon[i].pal[index]);
             }
-    if (i == 0 && p->mode != BUI_PTY_MULTI)                   /* the first, as FireRed's Party draws it big: its ribbon over the plate's foot */
+    if (i == 0 && p->mode != BUI_PTY_MULTI && p->mode != BUI_PTY_SHOWCASE)   /* the first, as FireRed's Party draws it big: its ribbon over the plate's foot */
         LlRibbonBox(r.x + 1, fy + 36, UiTextWidth(CTR_TR("1st", "1\xC2\xBA", "1."), 1) + 18, 11, 7, LL_BL, LL_RIB_TOP, LL_RIB_BOT, CTR_TR("1st", "1\xC2\xBA", "1."));
     if (!p->egg[i]) {
         snprintf(text, sizeof(text), CTR_TR("Lv%u", "Nv%u", "Lv%u"), p->level[i]);
@@ -526,7 +537,9 @@ static void BPCancelButton(const CtrBattleView *v)
  * hairline and, dim, how to answer. */
 static void BPNoteCard(const CtrBattleView *v)
 {
-    const CtrPokeTouchRect *n = &sBPNote;
+    /* The showcase has no buttons: its note takes their place too. */
+    const CtrPokeTouchRect wide = {7, 169, 306, 65}, *n = v->pty.mode == BUI_PTY_SHOWCASE ? &wide : &sBPNote;
+    char hint[96];
     const char *text = v->pty.caption[0] ? v->pty.caption
                      : v->pty.mode == BUI_PTY_FORCED ? CTR_TR("A Pok\xC3\xA9mon must be sent out.", "Tienes que sacar un Pok\xC3\xA9mon.", "Ein Pok\xC3\xA9mon muss antreten.")
                      : v->pty.mode == BUI_PTY_TARGET ? CTR_TR("Use on which one?", "\xC2\xBF" "En cu\xC3\xA1l lo usas?", "Auf welches anwenden?") : CTR_TR("Choose a Pok\xC3\xA9mon.", "Elige un Pok\xC3\xA9mon.", "W\xC3\xA4hle ein Pok\xC3\xA9mon.");
@@ -535,8 +548,14 @@ static void BPNoteCard(const CtrBattleView *v)
     LlWindow(n->x, n->y, n->w, n->h);
     Em2Text(text, n->x + 13, n->y + 11, EM_DARK, EM_DARK_SH, n->x + n->w - 14);
     LlRule(n->x + 13, n->y + 26, n->w - 26);
-    Em2Wrap(CTR_TR("Tap a card or use the D-pad and A.", "Toca una tarjeta o usa la cruceta y A.", "Tippe eine Karte an oder nutze Kreuz und A."),
-            n->x + 13, n->y + 31, n->w - 26, 2, 14, EM_DIM, EM_DARK_SH);
+    if (v->pty.mode == BUI_PTY_SHOWCASE)
+        snprintf(hint, sizeof(hint), "%s", CTR_TR("The battle is about to begin.", "El combate va a empezar.", "Der Kampf beginnt gleich."));
+    else if (v->pty.mode == BUI_PTY_MULTI && v->pty.entryLimit)
+        snprintf(hint, sizeof(hint), CTR_TR("%u of %u picked. Tap %s when ready.", "%u de %u elegidos. Toca %s al acabar.", "%u von %u gew\xC3\xA4hlt. Tippe auf %s, wenn du fertig bist."),
+                 v->pty.entryCount, v->pty.entryLimit, CtrUiText(UIS_PTY_CONFIRM));
+    else
+        snprintf(hint, sizeof(hint), "%s", CTR_TR("Tap a card or use the D-pad and A.", "Toca una tarjeta o usa la cruceta y A.", "Tippe eine Karte an oder nutze Kreuz und A."));
+    Em2Wrap(hint, n->x + 13, n->y + 31, n->w - 26, 2, 14, EM_DIM, EM_DARK_SH);
 }
 
 /* A message in FireRed's text window over the dimmed screen, with "tap to continue" and its arrow (the Party's and the Bag's). */
@@ -638,7 +657,7 @@ static void BParty(const CtrBattleView *v)
         BPartyKeepRing(v, i);
     }
     BPNoteCard(v);
-    if (v->pty.mode != BUI_PTY_FORCED)
+    if (v->pty.mode != BUI_PTY_FORCED && v->pty.mode != BUI_PTY_SHOWCASE)
         BPCancelButton(v);
     BPartyOverlay(v);
 }
@@ -961,10 +980,14 @@ static void BRowLabel(const char *s, const CtrPokeTouchRect *r, int fy, const Em
 }
 
 /* The caption under a row button's name (the mockup's .sub): a sunk pill that darkens the card, the caption in white in the middle of it. */
+static int sBActChosen;                             /* the action card being drawn is the cursor's, in the Poke Ball style (BActFace) */
+
 static void BSubPill(const CtrPokeTouchRect *r, int fy, const char *text, const EmPal *p)
 {
     char fit[32];
 
+    if (sBActChosen)                                    /* Poke Ball: on the pink of the chosen card the pill is the dark one of the others, so its words read */
+        UiRoundFill(r->x + 7, fy + BL_SUB_Y, r->w - 14, 15, 4, UI_RGB(176, 30, 34));
     LlSubPill(r->x + 7, fy + BL_SUB_Y, r->w - 14, 15);
     Em2Fit(text, r->w - 14 - 6, fit, sizeof(fit));
     UiText(fit, r->x + (r->w - UiTextWidth(fit, 1)) / 2, fy + BL_SUB_Y + 3, EM_WHITE, p->inkSh, 1, r->x + r->w - 8);
@@ -1052,6 +1075,31 @@ static void BFightFace(const CtrPokeTouchRect *r, int fy, const CtrBattleView *v
 static const EmPal kEmBallOff = EM_PAL(UI_RGB(216, 212, 222), UI_RGB(200, 196, 206), UI_RGB(176, 172, 184), UI_RGB(150, 146, 160), UI_RGB(104, 100, 116),
                                      LL_EDGE, UI_RGB(232, 230, 238), UI_RGB(120, 116, 134), EM_WHITE, UI_RGB(60, 58, 72));
 
+/* Poke Ball: an action card is dark red, the one the cursor is on pink (Fight stays white while the cursor is elsewhere); its words follow. `q` is the
+ * palette the labels use. */
+static void BActFace(int i, int focused, int off, const EmPal *p, EmPal *q)
+{
+    *q = *p;
+    sBActChosen = sStyleBall && focused;
+    if (!sStyleBall)
+        return;
+    if (focused) {
+        sBallFace = BL_PINK;
+        sBallEdge = UI_RGB(150, 22, 26);
+        q->ink = UI_RGB(150, 22, 26);
+        q->inkSh = BL_PINK;
+    } else if (!off) {
+        sBallFace = i == 0 ? BL_WHITE : UI_RGB(176, 30, 34);
+        sBallEdge = i == 0 ? UI_RGB(150, 22, 26) : UI_RGB(120, 16, 20);
+        if (i != 0) {
+            q->ink = EM_WHITE;
+            q->inkSh = UI_RGB(120, 16, 20);
+        }
+    } else
+        return;
+    sBallFaceOn = 1;
+}
+
 static void BActCard(int i, const CtrBattleView *v)
 {
     static const EmPal *const pal[4] = {&kEmFlame, &kEmBlue, &kEmGreen, &kEmPurple};
@@ -1061,10 +1109,15 @@ static void BActCard(int i, const CtrBattleView *v)
     const CtrPokeTouchRect *r = BActRect(v, i);
     int off = i == BUI_ACT_RUN && v->runBlocked;
     const EmPal *p = off ? &kEmBallOff : pal[i];
-    int fy = BLCard(r, i == 0 ? BL_FIGHT_H : BL_ROW_H, p, v->showCursor && v->cursor == i, v->pressed == i && !off, 1);
+    EmPal q;
+    int fy;
+
+    BActFace(i, v->showCursor && v->cursor == i, off, p, &q);
+    fy = BLCard(r, i == 0 ? BL_FIGHT_H : BL_ROW_H, p, v->showCursor && v->cursor == i, v->pressed == i && !off, 1);
+    sBallFaceOn = 0;
 
     if (i == 0) {
-        BFightFace(r, fy, v, p);
+        BFightFace(r, fy, v, &q);
         return;
     }
     if (i == 2 && v->nextIcon && BPartyIcon(v->nextSlot, v->nextIcon)) {
@@ -1096,7 +1149,7 @@ static void BActCard(int i, const CtrBattleView *v)
     } else {
         BDiscIcon(icon[i], r->x + r->w / 2, fy + BACT_DISC_Y, BACT_DISC_R, p);
     }
-    BRowLabel(label[i], r, fy, p);
+    BRowLabel(label[i], r, fy, &q);
     if (i == 2) {    /* POKEMON: how many are still able, not the word the card already says */
         char able[16];
         unsigned here = 0, left = 0;
@@ -1135,16 +1188,20 @@ static void BBallCard(const CtrBattleView *v)
     const CtrPokeTouchRect *r = BActRect(v, CTR_ACTION_BALL);
     int ready = v->ball == CTR_QUICK_BALL_READY;
     const EmPal *p = ready ? &kEmGold : &kEmBallOff;
-    int fy = BLCard(r, BL_ROW_H, p, v->showCursor && v->cursor == CTR_ACTION_BALL, ready && v->pressed == BUI_ACT_BALL, 1);
+    EmPal q;
+    int fy;
     int cx = r->x + r->w / 2;
     char qty[8];
 
+    BActFace(CTR_ACTION_BALL, v->showCursor && v->cursor == CTR_ACTION_BALL, !ready, p, &q);
+    fy = BLCard(r, BL_ROW_H, p, v->showCursor && v->cursor == CTR_ACTION_BALL, ready && v->pressed == BUI_ACT_BALL, 1);
+    sBallFaceOn = 0;
     if (!ready) {
         const char *why = v->ball == CTR_QUICK_BALL_FULL ? CTR_TR("Box full", "Caja llena", "Box voll")
                         : v->ball == CTR_QUICK_BALL_AREA ? CTR_TR("Area used", "Zona usada", "Gebiet belegt") : CTR_TR("No balls", "Sin balls", "Kein Ball");
 
         BDiscIcon(BX_BALL, cx, fy + BACT_DISC_Y, BACT_DISC_R, p);
-        BRowLabel(why, r, fy, p);
+        BRowLabel(why, r, fy, &q);
         /* The pill on the row's line as on the others: none left, or how many of the ball there would be. */
         snprintf(qty, sizeof(qty), "x%u", v->ball == CTR_QUICK_BALL_FULL || v->ball == CTR_QUICK_BALL_AREA ? (unsigned)v->ballQty : 0u);
         BSubPill(r, fy, qty, p);
@@ -1162,7 +1219,7 @@ static void BBallCard(const CtrBattleView *v)
         /* "BALL" left off too when it is joined to the name, as in German (MEISTERBALL). */
         if (UiTextWidth(name, 1) > r->w - 8 && n > 6 && CtrTextCase_Eq(name + n - 4, "BALL"))
             name[n - (name[n - 5] == ' ' ? 5 : 4)] = 0;
-        BRowLabel(name, r, fy, p);
+        BRowLabel(name, r, fy, &q);
     }
     if (v->ballCount > 1) {
         int count = v->ballCount, gap = (r->w - 16) / count > 8 ? 8 : (r->w - 16) / count;
@@ -1308,7 +1365,9 @@ static void BMoveCard(int i, const CtrBattleView *v)
         dim = dark ? UI_RGB(236, 214, 190) : UI_RGB(96, 48, 22);
         low = dark ? UI_RGB(255, 196, 184) : UI_RGB(160, 16, 16);
         lowSh = sh;
+        sBallTypeCard = 1;
         fy = BLCard(r, BL_CARD_H, &typePal, focused, v->pressed == i, 1);
+        sBallTypeCard = 0;
     } else
         fy = BLCard(r, BL_CARD_H, &kEmCream, focused, v->pressed == i, 1);
     badgeW = UiTextWidth(m->typeName, 1) + 12;
@@ -1418,7 +1477,7 @@ static void BTargetCard(int i, const CtrBattleView *v)
 
 static void BTargetNote(void)
 {
-    BNoteWindow(&sBMNote, CTR_TR("Target", "Objetivo", "ZIEL"), 0, NULL,
+    BNoteWindow(&sBMNote, CTR_TR("Target", "Objetivo", "Ziel"), 0, NULL,
                 CTR_TR("Which Pok\xC3\xA9mon should the move hit?", "\xC2\xBF" "A qu\xC3\xA9 Pok\xC3\xA9mon ataca?", "Welches Pok\xC3\xA9mon angreifen?"));
 }
 
@@ -1740,7 +1799,7 @@ void CtrBattleUi_Update(uint16_t *canvas, const CtrBattleView *old, const CtrBat
                     BPartyKeepRing(v, i);
                     BMark(dirty, &r);
                 }
-            if (v->pty.mode != BUI_PTY_FORCED && ((old->pressed == BUI_PTY_CANCEL) != (v->pressed == BUI_PTY_CANCEL)
+            if (v->pty.mode != BUI_PTY_FORCED && v->pty.mode != BUI_PTY_SHOWCASE && ((old->pressed == BUI_PTY_CANCEL) != (v->pressed == BUI_PTY_CANCEL)
                                                  || (old->pressed == BUI_PTY_CONFIRM) != (v->pressed == BUI_PTY_CONFIRM))) {
                 CtrPokeTouchRect r = UiInset(&sBPCancel, -2);
 

@@ -12,6 +12,10 @@ extern void CtrChat_TapKey(int col, int row);
 extern void CtrChat_TapDelete(void);
 extern void CtrChat_TapSend(void);
 extern void CtrChat_TapPage(int page);
+extern int CtrChat_LogCount(void);
+extern int CtrChat_LogEntry(int i, uint8_t *kind, uint8_t *name, uint8_t *text);   /* recipe 0320: what everybody said, the oldest first */
+
+static int sChatLogOpen;                    /* the CHAT tab: the messages in place of the keys (the lower screen's own, the game is not told) */
 
 static void ChatFill(CtrPokeTouchView *v)
 {
@@ -22,6 +26,22 @@ static void ChatFill(CtrPokeTouchView *v)
     t->page = (uint8_t)CtrChat_PageNow();
     t->length = (uint8_t)CtrChat_Length();
     CtrChat_Message(t->msg);
+    t->logOpen = (uint8_t)sChatLogOpen;
+    t->logCount = 0;
+    for (int i = 0, n = CtrChat_LogCount(); i < n && t->logCount < PT_CHAT_LOG; ++i) {
+        uint8_t kind = 0, name[8], text[32];
+
+        memset(name, 0xff, sizeof(name));
+        memset(text, 0xff, sizeof(text));
+        if (!CtrChat_LogEntry(i, &kind, name, text))
+            continue;
+        t->logKind[t->logCount] = kind;
+        memcpy(t->logName[t->logCount], name, sizeof(name));
+        memcpy(t->logText[t->logCount], text, sizeof(text));
+        t->logName[t->logCount][7] = 0xff;
+        t->logText[t->logCount][31] = 0xff;
+        ++t->logCount;
+    }
     for (int row = 0; row < 10; ++row) {
         if (t->page == 3) {
             CtrChat_Registered(row, t->reg[row]);
@@ -40,7 +60,7 @@ static void ChatFill(CtrPokeTouchView *v)
     }
     v->choice.count = 0;
     snprintf(v->choice.prompt, sizeof(v->choice.prompt), "%s", CTR_TR("Chat with the others in the room.", "Chatea con los de la sala.",
-                                                                      "Chatte mit den anderen im Raum."));
+                                                                      "Chatte mit den anderen im Raum."));   /* the note while nobody has said anything */
 }
 
 static uint16_t ChatTap(int code)
@@ -48,11 +68,18 @@ static uint16_t ChatTap(int code)
     int k = code - PT_CHOICE_HIT_ROW;
 
     if (k >= 0 && k < 50) {
+        if (sChatLogOpen)
+            return 0;                       /* the keys are not on the screen */
         CtrChat_TapKey(k % 5, k / 5);
         return 0;
     }
     if (k >= PT_CHAT_TAB && k < PT_CHAT_TAB + PT_CHAT_PAGES) {
+        sChatLogOpen = 0;                   /* a page tab goes back to the keys */
         CtrChat_TapPage(k - PT_CHAT_TAB);
+        return 0;
+    }
+    if (k == PT_CHAT_LOG_TAB) {
+        sChatLogOpen = !sChatLogOpen;       /* the messages or the keys: nothing for the game */
         return 0;
     }
     if (k == PT_CHAT_DELETE)
@@ -90,10 +117,33 @@ static void WlTrace(int open)
     CtrWl_Trace("open/hold/leader/trade/cursor/chat", now[0], now[1], now[2], now[3] * 100 + now[4], now[5]);
 }
 
+/* A field choice (the Cable Club's rooms, its YES/NO, the Union Room's) is reported closed for a frame now and then while the link runs
+ * (the game redraws the window or changes its callback for a frame), and the lower screen showed the map for that frame in the middle of
+ * the choice. The choice stays up for WL_BLIP_FRAMES frames after the game last had it open. */
+#define WL_BLIP_FRAMES 4
+static int sWlBlip;
+
+/* `mode` (the field) unless the choice that was up a frame ago is only blipping. */
+static int WlBlipMode(int mode)
+{
+    static unsigned long lastFrame = (unsigned long)-1;
+    unsigned long frame;
+
+    if (sWlBlip <= 0 || !sHaveShown || sShown.mode != MODE_CHOICE || CtrBattle_InBattle())
+        return mode;
+    frame = (unsigned long)CtrVideo_GetStats()->frames;
+    if (frame != lastFrame) {
+        lastFrame = frame;
+        --sWlBlip;
+    }
+    return MODE_CHOICE;
+}
+
 static int WlHoldMode(int open)
 {
     WlTrace(open);
     if (open) {
+        sWlBlip = WL_BLIP_FRAMES;
         if (CtrUnionLeader_Active() || CtrTrade_Active() || CtrChat_Active())
             sWlHold = WL_HOLD_FRAMES;
         else
@@ -101,20 +151,49 @@ static int WlHoldMode(int open)
         return MODE_CHOICE;
     }
     if (sWlHold > 0 && sHaveShown && sShown.mode == MODE_CHOICE) {
-        --sWlHold;
+        /* CurrentMode runs several times in a frame: the hold counts frames, not calls (counted per call it ran out in about a
+         * fifth of its time, and the upper and lower screens flashed through the gap, worst online where the gaps are longer). */
+        static unsigned long lastFrame = (unsigned long)-1;
+        unsigned long frame = (unsigned long)CtrVideo_GetStats()->frames;
+
+        if (frame != lastFrame) {
+            lastFrame = frame;
+            --sWlHold;
+        }
         return MODE_CHOICE;
     }
     sWlHold = 0;
+    sChatLogOpen = 0;                       /* the next chat starts on the keys */
     return MODE_OFF;
 }
 
 /* The held frame of the snapshot: what was shown last, taps ignored (the game's choice is not open, so nothing is ready). */
 static void WlHoldSnapshot(Snapshot *s, int rows)
 {
-    if (rows == 0 && sWlHold > 0 && sHaveShown && sShown.mode == MODE_CHOICE) {
+    if (rows == 0 && (sWlHold > 0 || sWlBlip > 0) && sHaveShown && sShown.mode == MODE_CHOICE) {
         s->touch.choice = sShown.touch.choice;
         s->touch.trade = sShown.touch.trade;
         s->touch.chat = sShown.touch.chat;
         s->touch.choice.pressed = -1;
     }
+}
+
+/* The Safari Zone's steps left and balls for HOME's note (safari_zone.c). */
+extern int CtrSafari_Get(int *steps, int *balls);
+/* In the Safari Zone HOME's Trainer Card key is RETIRE: the START menu's own prompt (its YES/NO is a field choice). */
+extern int CtrField_TryRetire(void);
+static int SafariRetireTap(void)
+{
+    int steps, balls;
+
+    return CtrSafari_Get(&steps, &balls) != 0 && CtrField_TryRetire();
+}
+
+static void SafariFill(CtrPokeTouchView *v)
+{
+    int steps = 0, balls = 0;
+
+    v->homeSafari = (uint8_t)(CtrSafari_Get(&steps, &balls) != 0);
+    v->homeSafariSteps = (uint16_t)steps;
+    v->homeSafariBalls = (uint8_t)balls;
 }

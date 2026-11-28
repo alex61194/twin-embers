@@ -114,6 +114,7 @@ extern void CtrListMenu_Ask(int row);
 extern void CtrMenu_Ask(int row);
 /* menu.c: the field's choice the lower screen draws (MODE_CHOICE). */
 extern int CtrFieldChoice_IsOpen(void);
+extern int CtrChoice_TopLive(void);
 extern int CtrFieldChoice_Ready(void);
 extern int CtrFieldChoice_Count(void);
 extern int CtrFieldChoice_Columns(void);
@@ -134,6 +135,7 @@ extern int CtrBottomView_MailFrom(char *out, int size);
 extern int CtrBottomView_EasyChat(void);
 extern int CtrBottomView_HallOfFame(void);
 extern int CtrBottomView_Relearner(void);     /* the move relearner (learn_move.c, recipe 0244) */
+extern int CtrBottomView_TradeScene(void);    /* a link trade's animation (trade_scene.c, recipe 0287) */
 /* The PC's HALL OF FAME fading out of the field and back into it (hof_pc.c, recipe 0181). */
 extern int CtrBottomHof_HoldsTop(void);
 /* The item PC back from DEPOSIT ITEM's Bag or WITHDRAW ITEM's list to its menu (player_pc.c, recipe 0186). */
@@ -407,7 +409,7 @@ extern unsigned CtrBottomDex_Height(unsigned species);
 extern unsigned CtrBottomDex_Weight(unsigned species);
 extern void CtrBottomDex_Description(unsigned species, char *out, int size);
 extern int CtrBottomDex_Types(unsigned species, int *types, char *first, char *second, int size);
-/* Game names in proper case (3ds_text_case.h): the Bag's items and a case's moves as they are read (a mailbox shares the list), the Summary as it is reported. */
+/* Game names in proper case (3ds_text_case.h): the Bag's items, a case's moves. */
 #define CtrBottomBag_ItemName(i, o, n) (CtrBottomBag_ItemName((i), (o), (n)), CtrTextCase(o))
 #define CtrBottomTMCase_MoveName(i, o, n) (CtrBottomTMCase_MoveName((i), (o), (n)), CtrTextCase(o))
 /* The Summary's view is read at most once a frame (the session-ready check and the snapshot both ask, with nothing of the game
@@ -531,6 +533,8 @@ typedef struct {
     char actionNames[PARTY_MAX_ACTIONS][ACTION_NAME_LEN];
     char message[MESSAGE_LEN];
     unsigned char chooseMultiple;
+    unsigned char entryLimit, entryCount, showcase;   /* a link battle's pick (how many it takes and has), the multi battle's two teams */
+    char partner[16];
     unsigned char canChoose;
     unsigned char canAdvance;
     unsigned serial;
@@ -542,6 +546,8 @@ typedef struct {
     unsigned char battleUi;         /* the battle's design is what the lower screen shows (the battle, or its Bag) */
     unsigned char idleLogo;         /* nothing to show for a while (IDLE_LOGO_FRAMES): the logo on the backdrop */
 } Snapshot;
+
+#include "3ds_bottom_team_impl.h"
 
 static void SummaryFill(CtrSummaryUiView *v);
 static int NavPending(int mode);
@@ -782,6 +788,7 @@ static struct {
 #define K_DOWN (1u << 7)
 #define K_LEFT (1u << 5)
 #define K_RIGHT (1u << 4)
+#include "3ds_bottom_card_link_impl.h"   /* another player's Trainer Card (recipe 0340) */
 
 /* Party-owned callback remembered while Task_HandleChooseMonInput runs.
  * The action/context menu, switch, item and field-move substates run under
@@ -810,10 +817,12 @@ static const char *GbaViewTitle(void)
         return CTR_TR("Hall of Fame", "Hall de la Fama", "Ruhmeshalle");
     if (CtrBottomView_Relearner())
         return CTR_TR("Remember", "Recordar", "Erinnern");
+    if (CtrBottomView_TradeScene())
+        return CTR_TR("Trade", "Intercambio", "Tausch");
     return NULL;
 }
 
-static int WlHoldMode(int open);   /* 3ds_bottom_chat_impl.h */
+static int WlHoldMode(int open), WlBlipMode(int);   /* 3ds_bottom_chat_impl.h */
 
 static int CurrentMode(void)
 {
@@ -863,9 +872,9 @@ static int CurrentMode(void)
     /* A choice of the field (a script's multichoice or YES/NO, the PC's menus): its rows here, the field held above. */
     if (CtrFieldChoice_IsOpen() || CtrBattle_ChoiceIsOpen())
         return WlHoldMode(1);
-    /* The Fame Checker, the Teachy TV, a mail, Easy Chat, the PC's Hall of Fame: FireRed's own screen in the viewport. */
+    /* FireRed's own screen in the viewport (Fame Checker, Teachy TV, mail, Easy Chat, Hall of Fame, relearner, trade). */
     if (CtrBottomView_FameChecker() || CtrBottomView_TeachyTv() || CtrBottomView_Mail() || CtrBottomView_EasyChat()
-        || CtrBottomView_HallOfFame() || CtrBottomView_Relearner())
+        || CtrBottomView_HallOfFame() || CtrBottomView_Relearner() || CtrBottomView_TradeScene())
         return MODE_GBAVIEW;
     if (CtrBottomParty_UsesTopPresentation())
         return MODE_OFF;
@@ -883,62 +892,15 @@ static int CurrentMode(void)
      * from the first one so TOP never flashes the GBA Party screen. */
     if (CtrBottomParty_IsPartyCallback())
         return MODE_PARTY;
-    /* True field CB2 only: Summary/Fly/map flows use other CB2 values, so the
-     * session stays alive across them instead of dropping to FIELD. */
+    /* True field CB2 only (Summary/Fly/map use others: the session stays alive). */
     if (CtrBottom_IsFieldCallback())
-        return MODE_FIELD;
+        return WlBlipMode(MODE_FIELD);
     if (sStorageSession)
         return MODE_STORAGE_CHILD; /* summary/box-name/PC item sub-screen */
     return WlHoldMode(0);
 }
 
-/* The bar under the Party screen: the Pokemon under the cursor. */
-static void PartyBar(const Snapshot *s, CtrPokeTouchView *v)
-{
-    /* GetMonAilment's AILMENT_* (constants/party_menu.h). */
-    static const char *const sStatus[] = {"", CTR_TR("Poisoned", "Envenenado", "Vergiftet"), CTR_TR("Paralyzed", "Paralizado", "Paralysiert"), CTR_TR("Asleep", "Dormido", "Schl\xC3\xA4" "ft"), CTR_TR("Frozen", "Congelado", "Eingefroren"), CTR_TR("Burned", "Quemado", "Verbrannt"),
-                                          "Pok\xc3\xa9rus", CTR_TR("Fainted", "Debilitado", "Besiegt")};
-    int slot = s->cursor;
-
-    if (slot < 0 || slot >= PARTY_SIZE || !((s->presentMask >> slot) & 1)) {
-        snprintf(v->bar[0], PT_BAR_LEN, CTR_TR("Choose a Pok\xc3\xa9mon.", "Elige un Pok\xc3\xa9mon.", "W\xC3\xA4hle ein Pok\xC3\xA9mon."));
-        return;
-    }
-    if (s->isEgg[slot]) {
-        snprintf(v->bar[0], PT_BAR_LEN, CTR_TR("Egg", "Huevo", "Ei"));
-        return;
-    }
-    snprintf(v->bar[0], PT_BAR_LEN, "%s  Lv%u", s->nick[slot], s->level[slot]);
-    snprintf(v->bar[1], PT_BAR_LEN, CTR_TR("HP %u/%u", "PS %u/%u", "KP %u/%u"), s->hp[slot], s->maxHp[slot]);
-    if (s->hp[slot] == 0)
-        snprintf(v->bar[2], PT_BAR_LEN, CTR_TR("Fainted", "Debilitado", "Besiegt"));
-    else if (s->status[slot] < sizeof(sStatus) / sizeof(sStatus[0]))
-        snprintf(v->bar[2], PT_BAR_LEN, "%s", sStatus[s->status[slot]]);
-}
-
-/* The bar under the Summary screen: the Pokemon it shows. */
-static void SummaryBar(const CtrSummaryView *v, CtrPokeTouchView *t)
-{
-    /* The bridge's status codes are English in every language. */
-    static const char *const sCodes[] = {"PSN", "PRZ", "SLP", "FRZ", "BRN", "PKR", "FNT"};
-    static const char *const sNames[] = {CTR_TR("Poisoned", "Envenenado", "Vergiftet"), CTR_TR("Paralyzed", "Paralizado", "Paralysiert"), CTR_TR("Asleep", "Dormido", "Schl\xC3\xA4" "ft"), CTR_TR("Frozen", "Congelado", "Eingefroren"), CTR_TR("Burned", "Quemado", "Verbrannt"),
-                                         "Pok\xc3\xa9rus", CTR_TR("Fainted", "Debilitado", "Besiegt")};
-
-    if (!v->species[0])
-        return;
-    if (v->egg) {
-        snprintf(t->bar[0], PT_BAR_LEN, CTR_TR("Egg", "Huevo", "Ei"));
-        return;
-    }
-    const char *level = v->level;
-    while (*level == ' ')       /* the Summary's level is right-aligned */
-        ++level;
-    snprintf(t->bar[0], PT_BAR_LEN, "%s  Lv%s", v->nickname, level);
-    snprintf(t->bar[1], PT_BAR_LEN, "No.%s %s", v->dex, v->species);
-    for (unsigned i = 0; i < sizeof(sCodes) / sizeof(sCodes[0]); ++i)
-        if (CtrTextCase_Eq(v->status, sCodes[i]))
-            snprintf(t->bar[2], PT_BAR_LEN, "%s", sNames[i]);
-}
+#include "3ds_bottom_bars_impl.h"
 
 /* The bar under the Bag: the pocket, the item under the cursor, and the
  * X shortcut when it is the registered item (else the money). */
@@ -1178,35 +1140,6 @@ static void FieldBagFill(CtrPokeTouchView *v, int pressed, const FieldList *f)
         f->message(b->prompt, sizeof(b->prompt));
 }
 
-/* The player's Trainer Card as the card shows it: its side, FireRed's labels and numbers, and its back's records. */
-static void FieldCardFill(CtrPokeTouchView *v, int pressed)
-{
-    CtrPokeTouchCard *c = &v->card;
-    unsigned n[8];
-    int rows = 0;
-
-    memset(c, 0, sizeof(*c));
-    c->on = 1;
-    c->back = (uint8_t)(CtrBottomCard_OnBack() != 0);
-    c->pressed = (uint8_t)(pressed != 0);
-    CtrBottomCard_Name(c->name, sizeof(c->name));
-    for (int i = 0; i < 6; ++i)
-        CtrBottomCard_Label(i, c->label[i], sizeof(c->label[i]));
-    CtrBottomCard_Numbers(n);
-    c->id = n[0];
-    c->money = n[1];
-    c->hasDex = (uint8_t)n[2];
-    c->caught = (uint16_t)n[3];
-    c->hours = (uint16_t)n[4];
-    c->minutes = (uint8_t)n[5];
-    c->stars = (uint8_t)n[6];
-    c->badges = (uint8_t)n[7];
-    while (rows < PT_CARD_ROWS && CtrBottomCard_BackRow(rows, c->row[rows].label, sizeof(c->row[rows].label),
-                                                         c->row[rows].value, sizeof(c->row[rows].value)))
-        ++rows;
-    c->rows = (uint8_t)rows;
-}
-
 /* The Summary choosing the move to forget, as it is now. While it does not take a key the picture last shown stays. */
 static void FieldLearnFill(CtrPokeTouchView *v, int pressed)
 {
@@ -1256,6 +1189,7 @@ static void LearnSnapshot(Snapshot *s, int mode)
 #include "3ds_bottom_union_impl.h"
 #include "3ds_bottom_trade_impl.h"
 #include "3ds_bottom_chat_impl.h"
+#include "3ds_bottom_counter_impl.h"
 
 /* The field's choice as FireRed's menu has it: its rows' labels, the cursor, the message box's question. */
 static void ChoiceSnapshot(Snapshot *s, int mode)
@@ -1286,11 +1220,13 @@ static void ChoiceSnapshot(Snapshot *s, int mode)
         CtrFieldChoice_Prompt(c->prompt, sizeof(c->prompt));
     if (CtrUnionLeader_Active())
         UnionLeaderFill(c);                 /* the Union Room's wait for the others: its own rows and note */
+    else if (CtrLinkup_Active())
+        LinkupFill(c);                      /* the Cable Club counter's wait for the others */
     else if (CtrTrade_Active())
         TradeFill(&s->touch);               /* the trade's choice of a Pokemon: both parties as cards */
     else if (CtrChat_Active())
         ChatFill(&s->touch);                /* the chat's keyboard */
-    else
+    else if (!UnionMsgFill(c))              /* the Union Room's message: its text is the note */
         WlHoldSnapshot(s, n);               /* a gap in the wireless screens: the last one stays */
     s->touch.viewport = 0;
     s->touch.backVisible = 1;
@@ -1709,6 +1645,7 @@ static void HomeMapState(Snapshot *s)
         sHome.centered = 0;
     }
     s->touch.home = 1;
+    SafariFill(&s->touch);
     PlateFill(&s->touch);
     s->touch.homePanel = (uint8_t)(sHomePanel != 0);
     for (int k = 0; k < 3; ++k)
@@ -2037,6 +1974,7 @@ static void BattlePartyFill(Snapshot *s)
     p->caption[0] = 0;
     if (!CtrBottomParty_InBattle() && s->panel != PANEL_MESSAGE)
         BatCopy(p->caption, sizeof(p->caption), s->message);
+    TeamPartyView(s, p);
     for (int i = 0; i < PARTY_SIZE; ++i) {
         p->present[i] = (uint8_t)((s->presentMask >> i) & 1);
         if (!p->present[i])
@@ -2395,7 +2333,7 @@ static void SnapshotState(Snapshot *s, int mode, int pressed)
         if (mode == MODE_CARD) {
             /* The card itself shows its statistics: the bar only says how to turn it. */
             snprintf(s->touch.bar[0], PT_BAR_LEN, "%s", CtrUiText(UIS_CARD_TITLE));
-            snprintf(s->touch.bar[1], PT_BAR_LEN, "%s", CtrUiText(UIS_CARD_TURN));
+            snprintf(s->touch.bar[1], PT_BAR_LEN, "%s", CtrUiText(CardHintId()));
             if (CtrBottomCard_TouchDrawn()) {
                 FieldCardFill(&s->touch, sCardTap.down && sCardTap.inside);
                 s->touch.viewport = 0;
@@ -2464,6 +2402,7 @@ static void SnapshotState(Snapshot *s, int mode, int pressed)
         }
         CtrBottomParty_Message(s->message);
         s->message[MESSAGE_LEN - 1] = 0;
+        TeamFill(s);
         if (CtrBottomParty_SelectionOpen()) {
             int n = CtrBottomParty_ActionCount();
             if (n > PARTY_MAX_ACTIONS)
@@ -2514,7 +2453,7 @@ static void SnapshotState(Snapshot *s, int mode, int pressed)
  * canvas at the next frame. Only those pixels move. */
 static int sGpu;
 static int sBridgeFrames;
-static int sBridging;               /* the last frame kept the picture between two screens: nothing is touchable meanwhile */           /* frames the lower screen has kept its picture between two screens of a session */
+static int sBridging;               /* the last frame kept the picture between two screens: nothing is touchable meanwhile */
 
 static void PresentRect(int x0, int y0, int x1, int y1)
 {
@@ -3240,7 +3179,7 @@ static int BackEnabled(int mode)
     if (mode == MODE_CHOICE)
         return CtrBattle_ChoiceIsOpen() ? CtrBattle_ChoiceReady() : CtrFieldChoice_Ready();
     if (mode == MODE_GBAVIEW)
-        return 1;
+        return !CtrBottomView_TradeScene();   /* a trade has no BACK */
     if (mode == MODE_DEX)
         return CtrBottomDex_State() != DEX_BUSY;
     if (mode == MODE_PARTY_CHILD)
@@ -3582,8 +3521,7 @@ static int UpdateSession(int mode, int planRunning)
         sSession.away = 0;
         return 1;
     }
-    /* A Fame Checker or Teachy TV opened from the session's Bag: still the session, which keeps TOP's picture through
-     * its fades and the Bag's return (counted as away, it ran out and TOP froze a black frame). */
+    /* A Fame Checker or Teachy TV opened from the session's Bag: still the session (TOP keeps its picture). */
     if (mode == MODE_GBAVIEW) {
         sSession.away = 0;
         return 1;
@@ -3682,6 +3620,8 @@ static void PokeTouchActivate(int id)
     case PT_CARD:
         /* The real Trainer Card, opened directly (no START menu). From the native
          * OPTIONS the bottom keeps showing it until the card is ready. */
+        if (!menu && SafariRetireTap())
+            break;
         if (!menu && CtrField_TryOpenCard())
             BeginSessionPending(PT_CARD);
         break;
@@ -4538,7 +4478,7 @@ static void ProcessCardTouch(const CtrInput *in)
         return;
     }
     if (sCardTap.inside)
-        sRouteKey = CtrBottomCard_State() == CARD_BACK ? K_B : K_A;
+        sRouteKey = CardTapKey();
     sCardTap.down = sCardTap.inside = 0;
 }
 
@@ -4918,6 +4858,10 @@ static void ProcessChoiceTouch(const CtrInput *in)
             sRouteKey = TradeTap(sChoiceTap.code);
         } else if (CtrChat_Active()) {
             sRouteKey = ChatTap(sChoiceTap.code);
+        } else if (UnionMsgTap()) {
+            sRouteKey = K_A;
+        } else if (CtrLinkup_Active()) {
+            sRouteKey = K_B;                /* its only row: CANCEL */
         } else {
             if (isBattle)
                 CtrBattle_ChoiceAsk(sChoiceTap.code - PT_CHOICE_HIT_ROW);
@@ -5782,7 +5726,7 @@ void CtrBottom_Frame(void)
 {
     int mode;
     int pressed;
-    int hold, nav;
+    int hold, nav, teamHold;
     int storageBridge;
     uint64_t profT = 0;
     Snapshot state;
@@ -5869,7 +5813,7 @@ void CtrBottom_Frame(void)
     RunStoragePlan(mode);
     if (mode != MODE_BATTLE && !(mode == MODE_BAG && CtrBottomBag_InBattle()) && mode != MODE_PARTY)
         sBat.down = sBat.inside = 0;
-    /* The battle keeps the upper screen from the pick of BAG or POKeMON (or a replacement), before the Bag or Party exists (its fade and setup are never shown). */
+    /* The battle keeps the upper screen from the pick of BAG or POKeMON (or a replacement) until the Bag or Party exists. */
     if (mode == MODE_BATTLE)
         sBatHold = CtrBattle_BagPending() || CtrBattle_PartyPending() ? 1 : 0;
     else if (mode == MODE_BAG || mode == MODE_PARTY)
@@ -5881,8 +5825,7 @@ void CtrBottom_Frame(void)
     if (sRouteKey && !(CtrInput_Get()->held & 0x3ffu))
         sInjected = sRouteKey;
     sRouteKey = 0;
-    /* A field menu drawn below stays out of the upper screen for as long as its GBA window is up: through its pick's
-     * message and fade, and beside the next menu (ITEM STORAGE beside WITHDRAW / DEPOSIT). */
+    /* A field menu drawn below stays out of the upper screen while its GBA window is up (its pick's message and fade too). */
     {
         int x, y, w, h;
 
@@ -5891,15 +5834,14 @@ void CtrBottom_Frame(void)
         else
             CtrVideo_HideBg0Rect(0, 0, 0, 0);
     }
-    /* A choice handing over to the next (the PC's ITEM STORAGE to WITHDRAW / DEPOSIT, a pick to its item list) has a
-     * few frames between them with neither open: released there, TOP drew the field with the first menu's window
-     * still up and froze on it for the second. The hold outlasts a choice by CHOICE_HOLD_GRACE frames. */
+    /* Between two choices (ITEM STORAGE to WITHDRAW / DEPOSIT) neither is open for a few frames: the hold outlasts a
+     * choice by CHOICE_HOLD_GRACE frames, or TOP froze on the field with the first menu's window up. */
     if (mode == MODE_CHOICE)
-        sChoiceGrace = CtrBattle_InBattle() ? 0 : CHOICE_HOLD_GRACE;
+        sChoiceGrace = CtrBattle_InBattle() || CtrChoice_TopLive() ? 0 : CHOICE_HOLD_GRACE;
     else if (sChoiceGrace)
         --sChoiceGrace;
     /* The battle Bag's Berry Pouch: the upper screen keeps the battle it had under the Bag, through the Pouch, its
-     * fades and the way back to the Bag (released there, TOP showed the fade's black until the battle came back). */
+     * fades and the way back to the Bag. */
     {
         static int sPouchGrace;
         int battleBag = (mode == MODE_POUCH && CtrBottomPouch_FromBattle()) || (mode == MODE_BAG && CtrBottomBag_InBattle());
@@ -5914,11 +5856,12 @@ void CtrBottom_Frame(void)
         if (mode == MODE_BATTLE)
             sPouchHold = 0;
     }
-    hold = UpdateSession(mode, sPlan.kind != PLAN_NONE) || SaveActive() || sBatHold || sPouchHold || StorageHoldTop() || CtrBottomShop_HoldsTop() || CtrBottomItemPc_HoldsTop() || CtrBottomMailbox_HoldsTop()
-        || CtrBottomHof_HoldsTop() || CtrPlayerPc_ItemStorageReturnHoldsTop() || CtrBottomBag_ShopOrPCHoldsTop() || (mode == MODE_CHOICE && !CtrBattle_InBattle()) || sChoiceGrace || mode == MODE_GBAVIEW || mode == MODE_MAILBOX
+    teamHold = CtrLinkTeam_Hold();      /* asked every frame: it counts the frames since the Party last was up */
+    hold = UpdateSession(mode, sPlan.kind != PLAN_NONE) || teamHold || SaveActive() || sBatHold || sPouchHold || StorageHoldTop() || CtrBottomShop_HoldsTop() || CtrBottomItemPc_HoldsTop() || CtrBottomMailbox_HoldsTop()
+        || CtrBottomHof_HoldsTop() || CtrPlayerPc_ItemStorageReturnHoldsTop() || CtrBottomBag_ShopOrPCHoldsTop() || (mode == MODE_CHOICE && !CtrBattle_InBattle() && !CtrChoice_TopLive()) || sChoiceGrace || mode == MODE_GBAVIEW || mode == MODE_MAILBOX
         /* The naming screen is its keyboard below, wherever it comes from (a catch, the Name Rater, an egg, a new
          * game): TOP keeps the frame it had when the keyboard opened, after FireRed's fade, not FireRed's GBA screen. */
-        || mode == MODE_NAMING || CtrBattle_NickHold() || CtrBattle_DexHold() || CtrOak_NamingHold() || CtrNaming_Hold();   /* SAVE keeps TOP on the frozen frame */
+        || CtrTrade_Hold() || CtrBottomCard_LinkHold() || mode == MODE_NAMING || CtrBattle_NickHold() || CtrBattle_DexHold() || CtrOak_NamingHold() || CtrNaming_Hold();   /* SAVE keeps TOP on the frozen frame */
     if (hold != sHeldTop) {
         CtrVideo_HoldTop(hold != 0);
         sHeldTop = hold;
