@@ -1401,7 +1401,7 @@
   },
   {
    "path": "3ds_port/src/3ds_intro_title_impl.h",
-   "sha256": "998127d3568d395b112c2ce816d7f995ca366b343566130668d8608dfea772ca",
+   "sha256": "bed77817e5986a00d05976be003e45a4cf033a39e6b527c8c2ad0344cdb6d67f",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
