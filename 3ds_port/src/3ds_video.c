@@ -25,6 +25,7 @@
 #include "3ds_battle_gen4.h"
 #include "3ds_battle_hud.h"
 #include "twin_font.h"
+#include "3ds_save_card.h"
 
 /* Native top-screen layout, shared by the surface and all stereo planes. */
 static CtrPresentation sPresentation;
@@ -5704,6 +5705,8 @@ static void DrawBuildLabel(C3D_RenderTarget *target)
     C2D_Flush();
 }
 
+#include "3ds_save_card_video_impl.h"
+
 /*
  * The bottom screen runs some of the game's menus without showing them (the
  * party menu, the bag): while it does, the top screen keeps the last frame it
@@ -6005,6 +6008,8 @@ void CtrVideo_Present(void)
 #endif
     if (!sHoldTop) DrawBuildLabel(sTop);
     if (stereo) DrawBuildLabel(sTopRight);
+    if (!sHoldTop) DrawSaveCard(sTop);
+    if (stereo) DrawSaveCard(sTopRight);
     if (sFastForward > 1)
     {
         if (!sHoldTop) DrawFastForward(sTop);

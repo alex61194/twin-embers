@@ -5,236 +5,161 @@
     {
       "path": "src/main_menu.c",
       "before_sha256": "963637f7081bb06731b2322ad8504731f01909172ce804e99f65b6b32f92ce33",
-      "after_sha256": "a766b6eca77a0f02ab2c53fb4200037210a3ac7129a1a0dcef5ef28b8d7477e6",
+      "after_sha256": "bb543735eaccc66b9ee1427d1b0f907fcd737c2962e845e6751c1008e06a76f5",
       "remove": false,
       "lines": [
         {
           "span": [
             0,
-            19
+            21
           ]
         },
         {
-          "port": "#ifdef PLATFORM_3DS\n"
+          "port": "#include \"3ds_save_card.h\"\n"
         },
         {
-          "port": "#include \"pokemon_icon.h\"\n"
+          "port": "#include \"overworld.h\"\n"
         },
         {
-          "port": "#endif\n"
+          "port": "#include \"region_map.h\"\n"
         },
         {
           "span": [
-            19,
-            45
+            21,
+            603
           ]
         },
         {
-          "port": "#ifdef PLATFORM_3DS\n"
-        },
-        {
-          "port": "static void CtrMainMenu_CreateTeamIcons(void);\n"
-        },
-        {
-          "port": "#endif\n"
-        },
-        {
-          "span": [
-            64,
-            27
-          ]
-        },
-        {
-          "port": "#ifdef PLATFORM_3DS\n"
-        },
-        {
-          "port": "        .height = 14,   // the save's card: name, time, Pokedex, badges and the team's icons (the rows are on the lower screen)\n"
-        },
-        {
-          "port": "#else\n"
-        },
-        {
-          "span": [
-            91,
-            1
-          ]
-        },
-        {
-          "port": "#endif\n"
-        },
-        {
-          "span": [
-            92,
-            247
-          ]
-        },
-        {
-          "port": "#ifdef PLATFORM_3DS\n"
-        },
-        {
-          "port": "    SetGpuReg(REG_OFFSET_WININ, 0x0011);   // BG0 and the team's icons inside the card\n"
-        },
-        {
-          "port": "#else\n"
-        },
-        {
-          "span": [
-            339,
-            1
-          ]
-        },
-        {
-          "port": "#endif\n"
-        },
-        {
-          "span": [
-            340,
-            22
-          ]
-        },
-        {
-          "port": "#ifdef PLATFORM_3DS\n"
-        },
-        {
-          "port": "        // The rows are the lower screen's: the upper one only shows the save's card.\n"
-        },
-        {
-          "port": "        PrintContinueStats();\n"
-        },
-        {
-          "port": "        MainMenu_DrawWindow(&sWindowTemplate[MAIN_MENU_WINDOW_CONTINUE]);\n"
-        },
-        {
-          "port": "        PutWindowTilemap(MAIN_MENU_WINDOW_CONTINUE);\n"
-        },
-        {
-          "port": "        CopyWindowToVram(MAIN_MENU_WINDOW_CONTINUE, COPYWIN_FULL);\n"
-        },
-        {
-          "port": "        CtrMainMenu_CreateTeamIcons();\n"
-        },
-        {
-          "port": "#else\n"
-        },
-        {
-          "span": [
-            362,
-            9
-          ]
-        },
-        {
-          "port": "#endif\n"
-        },
-        {
-          "span": [
-            371,
-            5
-          ]
-        },
-        {
-          "port": "        gTasks[taskId].tMGErrorType = 1;\n"
-        },
-        {
-          "port": "#ifdef PLATFORM_3DS\n"
-        },
-        {
-          "port": "        // The rows are the lower screen's: the upper one only shows the save's card.\n"
-        },
-        {
-          "port": "        PrintContinueStats();\n"
-        },
-        {
-          "port": "        MainMenu_DrawWindow(&sWindowTemplate[MAIN_MENU_WINDOW_CONTINUE]);\n"
-        },
-        {
-          "port": "        PutWindowTilemap(MAIN_MENU_WINDOW_CONTINUE);\n"
-        },
-        {
-          "port": "        CopyWindowToVram(MAIN_MENU_WINDOW_CONTINUE, COPYWIN_FULL);\n"
-        },
-        {
-          "port": "        CtrMainMenu_CreateTeamIcons();\n"
-        },
-        {
-          "port": "        break;\n"
-        },
-        {
-          "port": "#endif\n"
-        },
-        {
-          "span": [
-            376,
-            2
-          ]
-        },
-        {
-          "span": [
-            379,
-            207
-          ]
-        },
-        {
-          "port": "#ifdef PLATFORM_3DS\n"
-        },
-        {
-          "port": "    if (menuType != MAIN_MENU_NEWGAME)\n"
-        },
-        {
-          "port": "        SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(6, 122));   // the card stays lit: the rows are not on this screen\n"
-        },
-        {
-          "port": "#endif\n"
-        },
-        {
-          "span": [
-            586,
-            116
-          ]
-        },
-        {
-          "port": "#ifdef PLATFORM_3DS\n"
-        },
-        {
-          "port": "#define STAT_ROW(y) ((y) - 14)   // the card has no CONTINUE line above the stats\n"
-        },
-        {
-          "port": "#else\n"
-        },
-        {
-          "port": "#define STAT_ROW(y) (y)\n"
-        },
-        {
-          "port": "#endif\n"
+          "port": "extern void CtrBattle_FireRedText(const u8 *text, char *out, int size);\n"
         },
         {
           "port": "\n"
         },
         {
-          "port": "#ifdef PLATFORM_3DS\n"
+          "port": "// The save's card for the upper screen (3ds_save_card.h): while the menu with a save is up, from its fade in to its fade out.\n"
         },
         {
-          "port": "// The team's icons on the card's last row (the card's window is at 24,8 px; its icons row is 72 px down), one per Pokemon.\n"
-        },
-        {
-          "port": "static void CtrMainMenu_CreateTeamIcons(void)\n"
+          "port": "int CtrMainMenu_SaveCard(CtrSaveCard *out)\n"
         },
         {
           "port": "{\n"
         },
         {
-          "port": "    u8 i, count = gSaveBlock1Ptr->playerPartyCount;\n"
+          "port": "    u8 id = CtrMainMenu_Task(), i, count;\n"
+        },
+        {
+          "port": "    u8 text[64];\n"
+        },
+        {
+          "port": "    u32 flagId;\n"
+        },
+        {
+          "port": "    const struct MapHeader *header;\n"
         },
         {
           "port": "\n"
         },
         {
-          "port": "    if (count > PARTY_SIZE)\n"
+          "port": "    if (id == TASK_NONE)\n"
         },
         {
-          "port": "        count = PARTY_SIZE;\n"
+          "port": "        id = FindTaskIdByFunc(Task_WaitDma3AndFadeIn);\n"
         },
         {
-          "port": "    LoadMonIconPalettes();\n"
+          "port": "    if (id == TASK_NONE)\n"
+        },
+        {
+          "port": "        id = FindTaskIdByFunc(Task_ExecuteMainMenuSelection);\n"
+        },
+        {
+          "port": "    memset(out, 0, sizeof(*out));\n"
+        },
+        {
+          "port": "    if (id == TASK_NONE || gTasks[id].tMenuType == MAIN_MENU_NEWGAME)\n"
+        },
+        {
+          "port": "        return 0;\n"
+        },
+        {
+          "port": "    for (i = 0; i < PLAYER_NAME_LENGTH; i++)\n"
+        },
+        {
+          "port": "        text[i] = gSaveBlock2Ptr->playerName[i];\n"
+        },
+        {
+          "port": "    text[PLAYER_NAME_LENGTH] = EOS;\n"
+        },
+        {
+          "port": "    CtrBattle_FireRedText(text, out->name, sizeof(out->name));\n"
+        },
+        {
+          "port": "    CtrBattle_FireRedText(gText_Player, out->labelPlayer, sizeof(out->labelPlayer));\n"
+        },
+        {
+          "port": "    CtrBattle_FireRedText(gText_Time, out->labelTime, sizeof(out->labelTime));\n"
+        },
+        {
+          "port": "    CtrBattle_FireRedText(gText_Pokedex, out->labelDex, sizeof(out->labelDex));\n"
+        },
+        {
+          "port": "    CtrBattle_FireRedText(gText_Badges, out->labelBadges, sizeof(out->labelBadges));\n"
+        },
+        {
+          "port": "    out->hours = gSaveBlock2Ptr->playTimeHours;\n"
+        },
+        {
+          "port": "    out->minutes = gSaveBlock2Ptr->playTimeMinutes;\n"
+        },
+        {
+          "port": "    out->female = gSaveBlock2Ptr->playerGender != MALE;\n"
+        },
+        {
+          "port": "    if (FlagGet(FLAG_SYS_POKEDEX_GET) == TRUE)\n"
+        },
+        {
+          "port": "        out->dex = IsNationalPokedexEnabled() ? GetNationalPokedexCount(FLAG_GET_CAUGHT) : GetKantoPokedexCount(FLAG_GET_CAUGHT);\n"
+        },
+        {
+          "port": "    else\n"
+        },
+        {
+          "port": "        out->dex = -1;\n"
+        },
+        {
+          "port": "    for (flagId = FLAG_BADGE01_GET; flagId < FLAG_BADGE01_GET + 8; flagId++)\n"
+        },
+        {
+          "port": "        if (FlagGet(flagId))\n"
+        },
+        {
+          "port": "            out->badges |= 1 << (flagId - FLAG_BADGE01_GET);\n"
+        },
+        {
+          "port": "    header = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);\n"
+        },
+        {
+          "port": "    if (header != NULL)\n"
+        },
+        {
+          "port": "    {\n"
+        },
+        {
+          "port": "        GetMapNameGeneric(text, header->regionMapSectionId);\n"
+        },
+        {
+          "port": "        CtrBattle_FireRedText(text, out->place, sizeof(out->place));\n"
+        },
+        {
+          "port": "    }\n"
+        },
+        {
+          "port": "    count = gSaveBlock1Ptr->playerPartyCount;\n"
+        },
+        {
+          "port": "    if (count > CTR_SAVE_CARD_TEAM)\n"
+        },
+        {
+          "port": "        count = CTR_SAVE_CARD_TEAM;\n"
         },
         {
           "port": "    for (i = 0; i < count; i++)\n"
@@ -249,99 +174,33 @@
           "port": "\n"
         },
         {
-          "port": "        CreateMonIcon(GetMonData(mon, MON_DATA_SPECIES_OR_EGG), SpriteCallbackDummy, 40 + 32 * i, 96, 0,\n"
+          "port": "        out->species[i] = GetMonData(mon, MON_DATA_SPECIES);\n"
         },
         {
-          "port": "                      GetMonData(mon, MON_DATA_PERSONALITY), TRUE);\n"
+          "port": "        out->egg[i] = GetMonData(mon, MON_DATA_IS_EGG) != 0;\n"
+        },
+        {
+          "port": "        out->personality[i] = GetMonData(mon, MON_DATA_PERSONALITY);\n"
         },
         {
           "port": "    }\n"
         },
         {
-          "port": "}\n"
+          "port": "    out->count = count;\n"
         },
         {
-          "port": "#endif\n"
+          "port": "    return 1;\n"
+        },
+        {
+          "port": "}\n"
         },
         {
           "port": "\n"
         },
         {
           "span": [
-            702,
-            13
-          ]
-        },
-        {
-          "port": "    AddTextPrinterParameterized3(MAIN_MENU_WINDOW_CONTINUE, FONT_NORMAL, 2, STAT_ROW(18), sTextColor2, -1, gText_Player);\n"
-        },
-        {
-          "span": [
-            716,
-            4
-          ]
-        },
-        {
-          "port": "    AddTextPrinterParameterized3(MAIN_MENU_WINDOW_CONTINUE, FONT_NORMAL, 62, STAT_ROW(18), sTextColor2, -1, name);\n"
-        },
-        {
-          "span": [
-            721,
-            7
-          ]
-        },
-        {
-          "port": "    AddTextPrinterParameterized3(MAIN_MENU_WINDOW_CONTINUE, FONT_NORMAL, 2, STAT_ROW(34), sTextColor2, -1, gText_Time);\n"
-        },
-        {
-          "span": [
-            729,
-            3
-          ]
-        },
-        {
-          "port": "    AddTextPrinterParameterized3(MAIN_MENU_WINDOW_CONTINUE, FONT_NORMAL, 62, STAT_ROW(34), sTextColor2, -1, strbuf);\n"
-        },
-        {
-          "span": [
-            733,
-            13
-          ]
-        },
-        {
-          "port": "        AddTextPrinterParameterized3(MAIN_MENU_WINDOW_CONTINUE, FONT_NORMAL, 2, STAT_ROW(50), sTextColor2, -1, gText_Pokedex);\n"
-        },
-        {
-          "span": [
-            747,
-            2
-          ]
-        },
-        {
-          "port": "        AddTextPrinterParameterized3(MAIN_MENU_WINDOW_CONTINUE, FONT_NORMAL, 62, STAT_ROW(50), sTextColor2, -1, strbuf);\n"
-        },
-        {
-          "span": [
-            750,
-            14
-          ]
-        },
-        {
-          "port": "    AddTextPrinterParameterized3(MAIN_MENU_WINDOW_CONTINUE, FONT_NORMAL, 2, STAT_ROW(66), sTextColor2, -1, gText_Badges);\n"
-        },
-        {
-          "span": [
-            765,
-            2
-          ]
-        },
-        {
-          "port": "    AddTextPrinterParameterized3(MAIN_MENU_WINDOW_CONTINUE, FONT_NORMAL, 62, STAT_ROW(66), sTextColor2, -1, strbuf);\n"
-        },
-        {
-          "span": [
-            768,
-            113
+            624,
+            257
           ]
         }
       ]

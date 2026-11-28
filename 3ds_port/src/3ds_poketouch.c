@@ -22,6 +22,7 @@
 #include <stdlib.h>
 
 #include "3ds_poketouch.h"
+#include "3ds_save_card.h"
 #include "3ds_bottom.h"
 #include "3ds_data.h"
 #include "poketouch_assets.h"
@@ -3050,3 +3051,4 @@ void CtrPokeTouch_Embers(uint16_t *canvas, int on, int low, int pictureShown, Ct
 #include "3ds_field_trade_impl.h"
 #include "3ds_field_chat_impl.h"
 #include "3ds_field_easychat_impl.h"
+#include "3ds_save_card_impl.h"
