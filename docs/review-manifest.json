@@ -1272,7 +1272,7 @@
   },
   {
    "path": "3ds_port/src/3ds_bottom_tr.h",
-   "sha256": "0a55d8af9ed98a322f73115f5d49311e0ae50fd276832988c04bc0549b69fb7a",
+   "sha256": "a9365a954da5ffeb17a38c6d506d28c862c8a6a578d8b3c24e31cfd9dc44ce70",
    "review_status": "reviewed",
    "credit": "andyst-dev (French port work, tools and touch-screen strings)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8024,7 +8024,7 @@
   },
   {
    "path": "tools/test_field_presentation.py",
-   "sha256": "f135e79e41a6da74ca4e6c9d1b49d851c97caa91aecdcb901d460117c4668b0b",
+   "sha256": "6791d86bd73a5444de19f77fd99ac98f2268e65cd33f163b9dab4d027002ad73",
    "review_status": "reviewed",
    "credit": "alex61194; Twin Embers Port contributors; inherited/adapted upstream portions as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; external game/dependency rights excluded",

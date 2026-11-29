@@ -89,7 +89,7 @@ static const char *const kBottomTr[][4] = {
 	{ "Pok\xC3\xA9" "dex", "Pok\xC3\xA9" "dex", "Pok\xC3\xA9" "dex", "Pok\xC3\xA9" "dex" },
 	{ "Tap to select, again to open.", "Toca para elegir, otra vez para abrir.", "Tippen zum W\xC3\xA4hlen, nochmal zum \xC3\x96" "ffnen.", "Choisir, puis ouvrir." },
 	{ "Back goes one step back.", "Atr\xC3\xA1s vuelve un paso atr\xC3\xA1s.", "Zur\xC3\xBC" "ck geht einen Schritt zur\xC3\xBC" "ck.", "Retour : un pas en arri\xC3\xA8re." },
-	{ "Trade", "Intercambio", "Tausch", "\xC3\x89change" },
+	{ "Trade", "Intercambio", "Tausch", "\xC3\x89" "change" },
 };
 
 #define BOTTOM_TR(i) CTR_TR(kBottomTr[i][0], kBottomTr[i][1], kBottomTr[i][2], kBottomTr[i][3])
