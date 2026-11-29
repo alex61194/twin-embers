@@ -108,6 +108,8 @@ int main(void) {
 #include <string.h>
 #include "3ds_poketouch.h"
 #include "3ds_lang.h"
+#pragma GCC diagnostic ignored "-Wformat-security"
+#include "''' + str(ROOT / '3ds_port/src/3ds_bottom_tr.h') + '''"
 #define BRIDGE_MAX 150
 #define CTR_SUMMARY_BATTLE_PARTY 2
 #define CtrLog_Write(...) ((void)0)
