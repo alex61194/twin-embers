@@ -55,6 +55,11 @@ ROMs by the commands in **Order**, so the recipe can be reproduced rather than t
    in the checkout -> the recipe under `builder/`, with `engine_abi` set only once
    nothing is pending.
 
+`finish_recipe_fr.py` prints the ABI it wrote. That number is the digest of this
+pack's own payloads, so the French recipe's value (`0xe58ee055`) is not meant to
+equal the USA recipes' value (`0x128811f1` for `firered-ab8f6bfe`, `0x8f71cf3a` for
+`firered-41cb23d8`); only a recipe and the pack it describes have to agree.
+
 ## What had to be decided by hand
 
 `gen_recipe_fr.py` keeps those cases at the top of the file, each with the reason

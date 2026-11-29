@@ -7615,7 +7615,7 @@
   },
   {
    "path": "tools/lang_fr/README.md",
-   "sha256": "47f2cabdf33349c549bc4ebe6e960681bdb7ca3ae4897e15f01c6fe1ae04803b",
+   "sha256": "08a07cfd65834abc0337d9f6aebc6b36a199c985bb3232bb2616122e95b73e15",
    "review_status": "reviewed",
    "credit": "andyst-dev (French port work, tools and touch-screen strings)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
