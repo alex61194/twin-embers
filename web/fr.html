@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Embers</title>
+<meta name="description" content="Crée le pack de données de Twin Embers à partir de ta propre ROM de Pokémon Rouge Feu, entièrement dans ton navigateur, et installe le jeu sur une 3DS avec un code QR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+<nav class="topbar" aria-label="Sections">
+  <a class="brand" href="#top">
+    <svg class="ball" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M3 16 A13 13 0 0 1 29 16 Z" fill="#e3350d"/><path d="M3 16 A13 13 0 0 0 29 16 Z" fill="#fff"/>
+      <circle cx="16" cy="16" r="13" fill="none" stroke="#30344a" stroke-width="2.5"/>
+      <path d="M3 16 H29" stroke="#30344a" stroke-width="2.5"/>
+      <circle cx="16" cy="16" r="4.5" fill="#fff" stroke="#30344a" stroke-width="2.5"/>
+    </svg>
+    <span>Twin Embers</span>
+  </a>
+  <div class="links">
+    <span class="lang-switch" role="group" aria-label="Langue"><a href="index.html" hreflang="en" lang="en">EN</a><a href="es.html" hreflang="es" lang="es">ES</a><a href="de.html" hreflang="de" lang="de">DE</a><a href="fr.html" hreflang="fr" lang="fr" aria-current="page">FR</a></span>
+    <a href="#features-title">Fonctions</a>
+    <a href="#gallery-title">Écrans</a>
+    <a href="#build-title">Créer</a>
+    <a href="#install-title">Installer</a>
+    <a href="#follow-title">Suivre</a>
+    <a class="x-link" href="https://x.com/Twin_Embers" rel="noopener" aria-label="Twin Embers sur X">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18.2h1.7L6.3 3.7H4.5l13.3 16.5Z"/></svg>
+    </a>
+  </div>
+</nav>
+<div class="page" id="top">
+  <header class="hero">
+    <h1><img class="banner" src="media/twin-embers-banner.png" width="900" height="508" alt="Twin Embers"></h1>
+    <p class="tagline">Pokémon Rouge Feu reconstruit pour les deux écrans de la Nintendo 3DS : Kanto sur le grand écran du haut, chaque menu sous ton pouce en bas.</p>
+    <nav class="hero-actions" aria-label="Démarrer">
+      <a class="btn big" href="#build-title">Crée ton pack</a>
+      <a class="btn secondary" href="#install-title">Installer sur 3DS</a>
+      <a class="btn secondary" href="https://github.com/alex61194/twin-embers/releases/latest">Dernière version</a>
+    </nav>
+    <ul class="features">
+      <li class="t-fire"><span class="type">Natif</span><b>Pas un émulateur</b>Un vrai jeu 3DS construit à partir de la décompilation de FireRed</li>
+      <li class="t-water"><span class="type">400 × 240</span><b>Monde élargi</b>Kanto sur tout l’écran du haut</li>
+      <li class="t-grass"><span class="type">Touch</span><b>Menus en bas</b>Combats, Sac, Pokédex et PC au toucher</li>
+      <li class="t-psychic"><span class="type">Horloge</span><b>Jour et nuit</b>Les villes s’illuminent avec l’horloge de la 3DS</li>
+      <li class="t-electric"><span class="type">HGSS</span><b>Sprites HeartGold</b>Facultatifs, pour les 386 espèces</li>
+      <li class="t-dragon"><span class="type">4×</span><b>Turbo</b>Accélère les passages lents avec START</li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="features-title" id="features">
+      <h2 id="features-title">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="o" x="5" y="3" width="22" height="26" rx="3" fill="#ffd166"/>
+          <path class="o" d="M10 10 H22 M10 16 H22 M10 22 H18" fill="none"/>
+        </svg>
+        Fonctions et changements
+      </h2>
+      <p class="lead">Ce que Twin Embers fait et que le jeu GBA ne fait pas, et ce que chaque version a changé. Les points marqués facultatifs sont des options du Builder ou du menu OPTION.</p>
+      <div class="feat-grid">
+        <article class="feat">
+          <h3>Deux écrans</h3>
+          <ul>
+            <li>Un monde élargi en 400 × 240 : Kanto sur tout l’écran du haut et, au-delà du bord d’une carte, la bordure propre au jeu.</li>
+            <li>PokéTouch, l’écran du bas : une Carte de la ville tactile et des boutons pour le Pokédex, l’équipe, le Sac, la Carte Dresseur, la sauvegarde et les OPTIONS.</li>
+            <li>Équipe, Résumé, Sac, Pokédex, PC, Panthéon, courrier, Chat Facile, Sauvegarde et le tuteur de capacités (SE RAPPELER) se trouvent tous en bas, au toucher.</li>
+            <li>HOME : une carte du monde construite à partir de ta propre Carte de la région, avec zoom, glissement et les îles Sevii ; Vol fonctionne d’une île à l’autre.</li>
+            <li>Un seul style Poké Ball partout : un rouge uni, des pastilles blanches et rouge foncé, des notes blanches sous un bandeau sombre.</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <h3>Combats</h3>
+          <ul>
+            <li>Commandes tactiles, cartes de capacités avec type, puissance, précision et PP, les balles de l’équipe en haut, un bouton de Poké Ball rapide face aux Pokémon sauvages.</li>
+            <li>Le Sac de combat avec les poches en onglets, le Résumé pendant un combat, les questions Oui/Non posées sur l’écran du bas.</li>
+            <li>Dessiné à 1,5 fois la taille de la GBA, sans flou, avec de nouvelles barres de PV et les transitions de FireRed.</li>
+            <li>Sprites HeartGold facultatifs pour les 386 espèces et décors de combat HD facultatifs (par Bentley734).</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <h3>Le monde</h3>
+          <ul>
+            <li>Jour et nuit d’après l’horloge de la 3DS (HORLOGE, FIXE ou NON, toutes les demi-heures) ; les villes s’illuminent la nuit.</li>
+            <li>Les Pokémon exclusifs de Vert Feuille et des Pokémon nocturnes dans la nature.</li>
+            <li>Pokémon sauvages visibles, facultatifs, dans l’herbe et sur l’eau, avec une option silhouette et un réglage du nombre de ceux qui te remarquent.</li>
+            <li>Un Pokémon qui te suit comme dans HeartGold (les 386), facultatif, ou tu joues à sa place. Nouveaux personnages sur la carte, facultatifs (74).</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <h3>Choisis qui tu es</h3>
+          <ul>
+            <li>Facultatif : 26 apparences pour toi, pour Prune et pour ton rival (Sacha en quatre versions, Régis, Silver, Gold, Brendan, Maya, Green, Kris, Harmony, Peach, Aang, Hilbert, Hilda, Nate, Rosa, Red RGBY), issues d’Emerald Lens.</li>
+            <li>Facultatif : onze Pokémon pour surfer (Lokhlass, Tortank, Latias, Pikachu et d’autres), avec un aperçu et le nom de l’artiste.</li>
+            <li>Facultatif : toi en Sacha et en Green, style HeartGold.</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <h3>Confort de jeu</h3>
+          <ul>
+            <li>Turbo : START accélère les passages lents jusqu’à 4×. Un interrupteur de course sur l’écran du bas.</li>
+            <li>PARTAGE D’EXP (moitié ou total), REPOUSSE AUTO, CT RÉUTILISABLES, CS DIRECTES, SOIGNER pour l’équipe, CT et CS en une pression.</li>
+            <li>IV, EV et Puissance Cachée sur la page de statistiques du Résumé ; les montées de niveau au Super Bonbon sous forme de carte sur l’écran du bas.</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <h3>Défi</h3>
+          <ul>
+            <li>Nuzlocke : une capture par zone, clauses DOUBLONS et CHROMATIQUES, NIVEAUX MAX, MODE SUIVI ; les Pokémon K.O. sont relâchés.</li>
+            <li>Randomlocke : Pokémon sauvages et de dresseurs d’espèces aléatoires fixées par ton ID de Dresseur ; choisis sauvages seulement, dresseurs seulement, et si les légendaires peuvent apparaître.</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <h3>Installation et langues</h3>
+          <ul>
+            <li>Le jeu en anglais, espagnol et allemand ; le Builder web dans ces trois langues aussi. Le français est en développement (<a href="https://github.com/alex61194/twin-embers/pull/91">PR 91</a>, par andyst-dev) : pas encore de version, cette page est seulement traduite.</li>
+            <li>Un programme 3DS natif, pas un émulateur. Aucune ROM à l’intérieur : tu apportes ton propre dump de FireRed et le Builder crée le pack de données dans ton navigateur ou sous Windows, vérifié fichier par fichier.</li>
+            <li>Installation avec Universal-Updater, un code QR ou un raccourci du menu HOME.</li>
+          </ul>
+        </article>
+      </div>
+      <h3 class="feat-h">Version par version</h3>
+      <details class="release" open>
+        <summary>v0.7.0</summary>
+        <ul>
+          <li>Jeu en ligne et sans fil local (test) : la Salle Union, les échanges et les combats entre deux consoles, par internet ou à proximité ; la Salle Union, les échanges, le chat et les messages de liaison sur l’écran du bas.</li>
+          <li>Le style Poké Ball comme seul aspect, une nouvelle disposition de HOME, des Pokémon pour surfer, 26 apparences, plus d’options Nuzlocke et Randomlocke et une page Triche dans OPTION.</li>
+          <li>Sauvegardes plus sûres, Builders plus robustes, plus d’expérience pour les œufs, et de nombreux correctifs.</li>
+        </ul>
+      </details>
+      <details class="release">
+        <summary>v0.6.0</summary>
+        <ul>
+          <li>Pokémon sauvages visibles ; Nuzlocke v2 et Randomlocke ; CT RÉUTILISABLES, CS DIRECTES et SE RAPPELER.</li>
+          <li>Un nouvel aspect braise pour l’écran du bas ; une meilleure carte HOME ; plus fluide, sans blocage aux portes.</li>
+        </ul>
+      </details>
+      <details class="release">
+        <summary>v0.5.2</summary>
+        <ul>
+          <li>Choisis qui tu es (18 apparences), PARTAGE D’EXP, IV/EV/Puissance Cachée, SOIGNER, précision sur les cartes de capacités et décors de combat HD.</li>
+        </ul>
+      </details>
+      <details class="release">
+        <summary>v0.5.1</summary>
+        <ul>
+          <li>Le jeu en allemand ; un Pokémon qui te suit ; Poké Ball rapide ; REPOUSSE AUTO ; les transitions de combat de FireRed.</li>
+        </ul>
+      </details>
+      <details class="release">
+        <summary>v0.5.0</summary>
+        <ul>
+          <li>Le jeu en espagnol ; combats à 1,5× avec de nouvelles barres de PV ; nouveaux personnages, arrière-plans et Sacha et Green facultatifs ; quatre choix distincts dans le Builder.</li>
+        </ul>
+      </details>
+      <details class="release">
+        <summary>v0.4.x</summary>
+        <ul>
+          <li>Montées de niveau au Super Bonbon sur l’écran du bas ; l’intro en résolution native ; sprites HeartGold dans les deux Builders ; un Builder web et un UniStore.</li>
+        </ul>
+      </details>
+      <details class="release">
+        <summary>v0.3.0</summary>
+        <ul>
+          <li>La plupart des menus sur l’écran du bas, le toucher partout, jour et nuit sur le GPU, plus rapide sur l’Old 3DS.</li>
+        </ul>
+      </details>
+      <p class="note">La liste complète, avec les problèmes connus, se trouve dans le <a href="https://github.com/alex61194/twin-embers/blob/main/CHANGELOG.md">journal des modifications</a> (en anglais).</p>
+    </section>
+
+    <section class="card" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="o" x="3" y="6" width="26" height="20" rx="3" fill="#ffd166"/>
+          <circle class="o" cx="12" cy="13" r="3" fill="#fff8ec"/>
+          <path class="o" d="M5 24 L13 17 L18 21 L22 18 L27 23 V24 Z" fill="#2f9e5b"/>
+        </svg>
+        Le voir sur une 3DS
+      </h2>
+      <p class="lead">De vraies captures, écran du haut et du bas tels que la console les affiche. Touche-en une pour l’agrandir.</p>
+      <div id="gallery">
+        <h3 class="gallery-group">À la découverte de Kanto</h3>
+        <div class="gallery">
+          <figure><button type="button" class="shot" data-full="media/01-title.png"><img src="media/01-title.png" width="400" height="480" loading="lazy" alt="L’écran titre avec la version, l’écran du bas prêt"></button><figcaption>Écran titre</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/02-night-cerulean.png"><img src="media/02-night-cerulean.png" width="400" height="480" loading="lazy" alt="Azuria la nuit, fenêtres éclairées, la carte tactile de Kanto en bas"></button><figcaption>Azuria la nuit, la carte de la ville en bas</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/04-night-saffron.png"><img src="media/04-night-saffron.png" width="400" height="480" loading="lazy" alt="Safrania la nuit"></button><figcaption>Safrania de nuit</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/03-day-night-off.png"><img src="media/03-day-night-off.png" width="400" height="480" loading="lazy" alt="JOUR/NUIT désactivé, à côté de l’option qui le contrôle"></button><figcaption>Le jour et la nuit peuvent être désactivés</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/05-night-recap.png"><img src="media/05-night-recap.png" width="400" height="480" loading="lazy" alt="Le résumé « Précédemment dans ton aventure » la nuit, avec la carte tactile"></button><figcaption>« Précédemment dans ton aventure », la carte en bas</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/24-pallet-town.png"><img src="media/24-pallet-town.png" width="400" height="480" loading="lazy" alt="Entrée à Bourg Palette : le nom du lieu en haut pendant que l’équipe reste ouverte en bas"></button><figcaption>Noms de lieux en haut, menus en bas</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/34-home-map.png"><img src="media/34-home-map.png" width="400" height="480" loading="lazy" alt="HOME : la carte de Kanto sur l’écran du bas, à côté de la colonne de boutons"></button><figcaption>La carte tactile de Kanto</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/35-home-map-zoom.png"><img src="media/35-home-map-zoom.png" width="400" height="480" loading="lazy" alt="La carte HOME zoomée sur l’endroit où tu te trouves"></button><figcaption>La carte, zoomée</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/36-home-map-sevii.png"><img src="media/36-home-map-sevii.png" width="400" height="480" loading="lazy" alt="La carte HOME montrant les îles Sevii"></button><figcaption>Les îles Sevii sur la carte</figcaption></figure>
+        </div>
+        <h3 class="gallery-group">Combats</h3>
+        <div class="gallery">
+          <figure><button type="button" class="shot" data-full="media/06-battle-intro.png"><img src="media/06-battle-intro.png" width="400" height="480" loading="lazy" alt="Un Dracaufeu chromatique avec son sprite HeartGold, avec COMBAT, SAC, POKéMON et FUITE en bas"></button><figcaption>Sprites HeartGold en combat</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/07-battle-action.png"><img src="media/07-battle-action.png" width="400" height="480" loading="lazy" alt="Latios face à un Piafabec sauvage, avec les cartes COMBAT, SAC, Poké Ball, POKéMON et FUITE sur l’écran du bas"></button><figcaption>Commandes de combat sur l’écran tactile</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/08-battle-moves.png"><img src="media/08-battle-moves.png" width="400" height="480" loading="lazy" alt="Cartes de capacités avec type, puissance, précision et PP"></button><figcaption>Cartes de capacités avec type, puissance et PP</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/11-battle-party.png"><img src="media/11-battle-party.png" width="400" height="480" loading="lazy" alt="Changement de Pokémon en combat : les six cartes de l’équipe"></button><figcaption>Changer de Pokémon</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/09-battle-bag.png"><img src="media/09-battle-bag.png" width="400" height="480" loading="lazy" alt="Le Sac de combat, l’objet sélectionné en grand avec son bouton UTILISER"></button><figcaption>Le Sac de combat</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/37-battle-bag-berries.png"><img src="media/37-battle-bag-berries.png" width="400" height="480" loading="lazy" alt="Le Sac de combat sur sa poche Baies"></button><figcaption>Sac de combat : Baies</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/19-battle-summary.png"><img src="media/19-battle-summary.png" width="400" height="480" loading="lazy" alt="Le Résumé d’un Pokémon pendant un combat"></button><figcaption>Le Résumé sans quitter le combat</figcaption></figure>
+        </div>
+        <h3 class="gallery-group">Menus et PC</h3>
+        <div class="gallery">
+          <figure><button type="button" class="shot" data-full="media/12-party.png"><img src="media/12-party.png" width="400" height="480" loading="lazy" alt="L’équipe sur l’écran du bas"></button><figcaption>Ton équipe, à un toucher</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/29-summary.png"><img src="media/29-summary.png" width="400" height="480" loading="lazy" alt="Le Résumé d’un Pokémon sur l’écran du bas, sa page Infos"></button><figcaption>Résumé</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/30-summary-stats.png"><img src="media/30-summary-stats.png" width="400" height="480" loading="lazy" alt="La page Statistiques du Résumé, avec IV et EV"></button><figcaption>Résumé : statistiques, IV et EV</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/31-remember.png"><img src="media/31-remember.png" width="400" height="480" loading="lazy" alt="SE RAPPELER : choix d’une capacité que Groudon réapprend, sur l’écran du bas"></button><figcaption>SE RAPPELER : réapprendre une capacité n’importe où</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/14-pokedex.png"><img src="media/14-pokedex.png" width="400" height="480" loading="lazy" alt="Le Pokédex sur l’écran du bas"></button><figcaption>Le Pokédex sur l’écran tactile</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/32-pokedex-list.png"><img src="media/32-pokedex-list.png" width="400" height="480" loading="lazy" alt="La liste du Pokédex, l’entrée sélectionnée à côté"></button><figcaption>Pokédex : la liste</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/33-pokedex-habitats.png"><img src="media/33-pokedex-habitats.png" width="400" height="480" loading="lazy" alt="Le Pokédex par habitat"></button><figcaption>Pokédex : habitats</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/13-bag.png"><img src="media/13-bag.png" width="400" height="480" loading="lazy" alt="Le Sac sur sa poche Objets"></button><figcaption>Sac : Objets</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/22-bag-key-items.png"><img src="media/22-bag-key-items.png" width="400" height="480" loading="lazy" alt="Le Sac sur sa poche Objets rares"></button><figcaption>Sac : Objets rares</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/23-bag-balls.png"><img src="media/23-bag-balls.png" width="400" height="480" loading="lazy" alt="Le Sac sur sa poche Poké Balls"></button><figcaption>Sac : Poké Balls</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/15-trainer-card.png"><img src="media/15-trainer-card.png" width="400" height="480" loading="lazy" alt="La Carte Dresseur"></button><figcaption>Carte Dresseur</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/16-save.png"><img src="media/16-save.png" width="400" height="480" loading="lazy" alt="Sauvegarde de la partie, avec la progression à côté"></button><figcaption>Sauvegarde</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/17-options-1.png"><img src="media/17-options-1.png" width="400" height="480" loading="lazy" alt="Options, Réglages : les options propres à FireRed"></button><figcaption>Options : Réglages</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/18-options-2.png"><img src="media/18-options-2.png" width="400" height="480" loading="lazy" alt="Options, Graphismes : cadre, compteur d’IPS, jour et nuit, heure et compagnon"></button><figcaption>Options : Graphismes</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/25-options-looks.png"><img src="media/25-options-looks.png" width="400" height="480" loading="lazy" alt="Options, Apparences : l’apparence du joueur et du rival, avec un aperçu et son artiste"></button><figcaption>Options : Apparences</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/26-options-wilds.png"><img src="media/26-options-wilds.png" width="400" height="480" loading="lazy" alt="Options, Sauvages : Pokémon sauvages visibles, leur affichage et combien te poursuivent"></button><figcaption>Options : Pokémon sauvages visibles</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/27-options-qol.png"><img src="media/27-options-qol.png" width="400" height="480" loading="lazy" alt="Options, Confort de jeu : affinités de types, détails des capacités, Repousse auto, Partage d’EXP, CT réutilisables et CS directes"></button><figcaption>Options : confort de jeu</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/28-options-nuzlocke.png"><img src="media/28-options-nuzlocke.png" width="400" height="480" loading="lazy" alt="Options, Nuzlocke : Nuzlocke, clauses doublons et chromatiques et niveau max"></button><figcaption>Options : Nuzlocke</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/20-pc-menu.png"><img src="media/20-pc-menu.png" width="400" height="480" loading="lazy" alt="Le menu du PC sur l’écran du bas"></button><figcaption>Le PC</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/21-pc-box.png"><img src="media/21-pc-box.png" width="400" height="480" loading="lazy" alt="Une boîte du PC sur l’écran du bas"></button><figcaption>Boîtes du PC déplacées au toucher</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/38-pc-pokemon-menu.png"><img src="media/38-pc-pokemon-menu.png" width="400" height="480" loading="lazy" alt="Le menu Pokémon du PC : retirer, déposer et déplacer des Pokémon ou des objets"></button><figcaption>PC : le menu Pokémon</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/39-pc-items.png"><img src="media/39-pc-items.png" width="400" height="480" loading="lazy" alt="Le stockage d’objets du PC : retirer un objet, avec sa description"></button><figcaption>PC : stockage d’objets</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/40-pc-box-item.png"><img src="media/40-pc-box-item.png" width="400" height="480" loading="lazy" alt="Une boîte du PC montrant l’objet tenu par un Pokémon et sa description"></button><figcaption>Boîtes du PC : objets tenus</figcaption></figure>
+          <figure><button type="button" class="shot" data-full="media/41-hall-of-fame.png"><img src="media/41-hall-of-fame.png" width="400" height="480" loading="lazy" alt="Le Panthéon sur l’écran du bas"></button><figcaption>Panthéon</figcaption></figure>
+        </div>
+      </div>
+      <dialog class="lightbox" id="lightbox" aria-label="Capture">
+        <form method="dialog"><button class="close" aria-label="Fermer">×</button></form>
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-caption"></p>
+      </dialog>
+    </section>
+
+    <section class="card" aria-labelledby="build-title">
+      <h2 id="build-title">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="o" x="5" y="3" width="22" height="26" rx="3" fill="#e0431b"/>
+          <rect class="o" x="9" y="7" width="14" height="10" rx="1.5" fill="#ffd166"/>
+          <rect x="8" y="23" width="2" height="5" fill="#404868"/><rect x="12" y="23" width="2" height="5" fill="#404868"/>
+          <rect x="16" y="23" width="2" height="5" fill="#404868"/><rect x="20" y="23" width="2" height="5" fill="#404868"/>
+        </svg>
+        Créer twinembers.pak
+      </h2>
+      <p class="lead">Le jeu lit ses images, ses cartes et sa musique dans un pack créé à partir du dump de ta propre cartouche. Cette page le crée avec le même Builder que l’application de bureau.</p>
+
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Choisis ta ROM de FireRed</h3>
+          <p>Pokémon FireRed Version (USA), Pokémon Edición Rojo Fuego (Espagne) ou Pokémon Feuerrote Edition (Allemagne), révision 0 : un fichier <span class="mono">.gba</span> de 16 Mio. La ROM espagnole crée le pack du jeu espagnol, l’allemande celui du jeu allemand. La ROM française n’est pas encore prise en charge.</p>
+          <div class="row">
+            <label class="btn secondary" for="rom-input" id="rom-button" tabindex="0" role="button">Choisir la ROM…</label>
+            <input id="rom-input" type="file" accept=".gba,.bin,application/octet-stream" class="hidden">
+            <span class="pill" id="rom-pill">Aucune ROM choisie</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>Options</h3>
+          <label class="switch">
+            <input type="checkbox" id="gen4-toggle">
+            <span class="track"></span>
+            <span class="label">Sprites et icônes HeartGold
+              <small>Facultatif. Télécharge environ 3 Mo d’images depuis pret/pokeheartgold sur GitHub, plus deux dos de joueur faits par des fans, chacun vérifié par SHA-256 : sprites de combat, images de dresseurs, icônes de menu, lettres de Zarbi, formes de Morphéo, taches de Spinda et ton propre dos.</small>
+            </span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="npcs-toggle">
+            <span class="track"></span>
+            <span class="label">Nouveaux personnages sur la carte
+              <small>Facultatif. 74 personnages redessinés dans le style DS (32x32) par Facets et ses artistes KyleDove, Jext, Hyo, DiegoWT, Taiga et PurpleZaffre. Le rival garde celui de FireRed. Environ 150 Ko depuis GitHub, chaque fichier vérifié par SHA-256.</small>
+            </span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="followers-toggle">
+            <span class="track"></span>
+            <span class="label">Pokémon sur la carte (suiveurs &amp; sauvages)
+              <small>Facultatif. Ton premier Pokémon marche derrière toi (comme dans HeartGold) et des Pokémon sauvages visibles, facultatifs, peuvent parcourir l’herbe et l’eau (OPTION, Graphismes, page Sauvages) : les 386 Pokémon. Issus de la décompilation de HeartGold par pret. Environ 2 Mo depuis GitHub, chaque fichier vérifié par SHA-256.</small>
+            </span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="hd-toggle">
+            <span class="track"></span>
+            <span class="label">Décors de combat HD
+              <small>Facultatif. Tout l’écran du haut peint pour chaque décor de combat, de jour comme de nuit, par Bentley734 (HD Dynamic Battlefields), utilisé avec sa permission. Environ 13 Mo depuis GitHub, chaque fichier vérifié par SHA-256.</small>
+            </span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="looks-toggle">
+            <span class="track"></span>
+            <span class="label">Plus de personnages à incarner
+              <small>Facultatif. 26 apparences pour toi, pour Prune et pour ton rival, à choisir dans OPTION : Sacha en quatre versions, Régis, Silver, Gold, Brendan, Maya, Green, Kris, Harmony, Peach, Aang, Hilbert, Hilda, Nate, Rosa, Red RGBY et d’autres. Issues d’Emerald Lens, par les artistes cités dans ses crédits (PKMNTrainerRick, kalarie, Alan_Flygon, LouLilie, DiegoWT et d’autres), utilisées avec la permission de son auteur. Environ 1,2 Mo depuis GitHub, chaque fichier vérifié par SHA-256.</small>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Créer</h3>
+          <div class="row">
+            <button class="btn big" id="build-button" disabled>Créer twinembers.pak</button>
+          </div>
+          <div class="progress hidden" id="progress"><div class="fill" id="progress-fill"></div></div>
+          <p class="status" id="status" aria-live="polite">Le Builder commence à se charger dès l’ouverture de la page.</p>
+          <div class="result hidden" id="result">
+            <div class="row">
+              <a class="btn" id="download" download="twinembers.pak" href="#">Télécharger twinembers.pak</a>
+              <span class="pill ok" id="result-pill">Vérifié</span>
+            </div>
+            <p>Copie-le dans <span class="mono">SD:/3ds/twinembers/twinembers.pak</span>.</p>
+            <p class="mono" id="result-details"></p>
+          </div>
+          <div class="error hidden" id="error" role="alert"></div>
+        </div>
+      </div>
+
+      <div class="note">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
+          <path class="o" d="M16 3 L27 7 V15 C27 22 22 27 16 29 C10 27 5 22 5 15 V7 Z" fill="#2f9e5b"/>
+          <path d="M11 16 L15 20 L22 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span><b>Ta ROM ne quitte jamais ce navigateur.</b> Le Builder s’exécute sur ton appareil avec Pyodide (Python compilé en WebAssembly) ; rien n’est envoyé. Seules les images facultatives que tu choisis (sprites HeartGold, personnages, suiveurs, décors de combat HD, plus de personnages) sont téléchargées.</span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="install-title">
+      <h2 id="install-title">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="o" x="4" y="2" width="24" height="13" rx="2.5" fill="#d9dbe6"/>
+          <rect x="7" y="5" width="18" height="7" rx="1" fill="#404868"/>
+          <rect class="o" x="4" y="17" width="24" height="13" rx="2.5" fill="#e0431b"/>
+          <rect x="11" y="20" width="10" height="7" rx="1" fill="#ffd166"/>
+          <circle cx="8" cy="23.5" r="1.8" fill="#404868"/><circle cx="24.5" cy="23.5" r="1.4" fill="#404868"/>
+        </svg>
+        Installer sur ta 3DS
+      </h2>
+      <p class="lead">Trois façons de l’obtenir. Toutes te donnent toujours la dernière version. Il te faut aussi ton pack, <span class="mono">twinembers.pak</span>, dans <span class="mono">SD:/3ds/twinembers/</span> (crée-le ci-dessus).</p>
+      <div class="qr-grid">
+        <div class="qr-panel">
+          <span class="qr-tag">Le plus simple sur la 3DS</span>
+          <h3>Universal-Updater</h3>
+          <div class="qr-box" id="qr-unistore" role="img" aria-label="Code QR de la boutique Twin Embers pour Universal-Updater"></div>
+          <ol>
+            <li>Ouvre <b>Universal-Updater</b>.</li>
+            <li>Touche <b>Paramètres</b> (l’engrenage) &rarr; <b>Choisir un UniStore</b>.</li>
+            <li>Touche <b>+</b> et scanne ce code.</li>
+            <li>La boutique est ajoutée à la liste sans s’ouvrir : touche <b>Twin Embers</b> dans la liste.</li>
+            <li>Installe <b>twinembers.3dsx</b>, ou <b>twinembers.3dsx (Spanish)</b> (il installe twinembers-es.3dsx) si ton pack vient de la ROM espagnole, ou <b>twinembers.3dsx (German)</b> pour la ROM allemande. Installe aussi le <b>HOME Menu forwarder</b> si tu veux une icône dans le menu HOME.</li>
+          </ol>
+          <span class="mono" id="url-unistore"></span>
+        </div>
+        <div class="qr-panel">
+          <span class="qr-tag">Avec un téléphone ou un PC</span>
+          <h3>Télécharger le jeu</h3>
+          <div class="qr-box" id="qr-game" role="img" aria-label="Code QR qui télécharge le dernier jeu"></div>
+          <ol>
+            <li>Scanne ce code avec ton téléphone, ou appuie sur le bouton.</li>
+            <li>Il télécharge <b id="game-name">twinembers.3dsx</b>, le jeu correspondant à la ROM choisie ci-dessus (twinembers-es.3dsx pour la ROM espagnole, twinembers-de.3dsx pour l’allemande).</li>
+            <li>Copie-le sur la carte SD, dans <span class="mono">SD:/3ds/twinembers/</span>.</li>
+            <li>Lance-le depuis le <b>Homebrew Launcher</b>.</li>
+          </ol>
+          <div class="row qr-actions"><a class="btn secondary" id="game-download" href="#">Télécharger twinembers.3dsx</a></div>
+          <span class="mono" id="url-game"></span>
+        </div>
+        <div class="qr-panel">
+          <span class="qr-tag">Icône du menu HOME</span>
+          <h3>FBI</h3>
+          <div class="qr-box" id="qr-fbi" role="img" aria-label="Code QR du CIA forwarder"></div>
+          <ol>
+            <li>Ouvre <b>FBI</b>.</li>
+            <li>Choisis <b>Remote Install</b> &rarr; <b>Scan QR Code</b> et scanne ce code.</li>
+            <li>Il installe l’icône <b>Twin Embers</b> dans le menu HOME.</li>
+            <li>L’icône lance <span class="mono">SD:/3ds/twinembers/twinembers.3dsx</span>, ou <span class="mono">twinembers-es.3dsx</span> (le plus récent si les deux sont là) : récupère d’abord le jeu avec l’un des deux autres codes.</li>
+          </ol>
+          <span class="mono" id="url-fbi"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card follow" aria-labelledby="follow-title">
+      <h2 id="follow-title">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
+          <circle class="o" cx="16" cy="16" r="13" fill="#14171f"/>
+          <path fill="#fff" d="M20.3 9h2.1l-4.6 5.3 5.4 7.2h-4.2l-3.3-4.3-3.8 4.3H9.8l4.9-5.6L9.5 9h4.3l3 4 3.5-4Zm-.7 11.2h1.2L12.4 10.2h-1.3l8.5 10Z"/>
+        </svg>
+        Suis l’aventure
+      </h2>
+      <div class="follow-panel">
+        <div class="follow-text">
+          <p class="handle">@Twin_Embers</p>
+          <p>Actualités, versions de test et captures fraîches de la 3DS au fil de l’eau.</p>
+        </div>
+        <div class="follow-actions">
+          <a class="btn x" href="https://x.com/Twin_Embers" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18.2h1.7L6.3 3.7H4.5l13.3 16.5Z"/></svg>
+            Suivre sur X
+          </a>
+          <a class="btn kofi" href="https://ko-fi.com/twinembers" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 7h13v6.5A5.5 5.5 0 0 1 11.5 19h-2A5.5 5.5 0 0 1 4 13.5V7Zm13 1.5h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17v-2ZM3 20.5h15V22H3v-1.5Z"/><path fill="#ff5e5b" d="M10.5 15.6 7.9 13a1.6 1.6 0 0 1 2.3-2.3l.3.3.3-.3a1.6 1.6 0 0 1 2.3 2.3l-2.6 2.6Z"/></svg>
+            Offre-moi un café
+          </a>
+          <a class="btn secondary" href="https://github.com/alex61194/twin-embers">Mettre une étoile sur GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Twin Embers est un projet de fans non officiel, sans lien avec Nintendo, Game Freak, Creatures ou The Pokémon Company, ni approuvé par eux. Il te faut ton propre dump de cartouche FireRed obtenu légalement.
+    <a href="https://github.com/alex61194/twin-embers">Code source et versions sur GitHub</a> ·
+    <a href="https://x.com/Twin_Embers" rel="noopener">@Twin_Embers sur X</a> ·
+    <a href="https://ko-fi.com/twinembers" rel="noopener">Offre-moi un café sur Ko-fi</a></p>
+  </footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"
+        integrity="sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1"
+        crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>

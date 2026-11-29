@@ -7157,7 +7157,7 @@
   },
   {
    "path": "tools/build_web.py",
-   "sha256": "d86427b1d5fc30a00d9c8639dd0ef5c98aa42fca2304b95f346ddd999e744325",
+   "sha256": "2503e3283de444d67463e302aa2865214921620ce76682c9c7c179cfc52f323b",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8194,7 +8194,7 @@
   },
   {
    "path": "web/app.js",
-   "sha256": "1456d26f55cd60e760b6dfc14fe9b8fde38422efb3e36dc6258e402f65beff07",
+   "sha256": "73a8002a7de3137105969901ce0927601bf3054802da889df3eab4fdd2837ce7",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8202,7 +8202,7 @@
   },
   {
    "path": "web/de.html",
-   "sha256": "350836fd186b61aced8b4f3b3a5b277fb4ebcea5ef747a3722bca9bb8fc1d56e",
+   "sha256": "076088cbb533cca258f4b1033be5bdc93c778bceca7cd9e8f33dc2d141c838a7",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8210,7 +8210,15 @@
   },
   {
    "path": "web/es.html",
-   "sha256": "77a0b654be483903d38842e263496308a1e1fa567faa16aa746ea90bfee14e06",
+   "sha256": "23d79b7f474d90337343d93ecd0656910b12c97aa0d0ed8322a7c132869191e8",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "web/fr.html",
+   "sha256": "b45a00f5a9402353c3b1480f4799b3e85c8b02521170ebc16e3f02a17307a351",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8218,7 +8226,7 @@
   },
   {
    "path": "web/index.html",
-   "sha256": "e4a188c2283807bdbcc2c31e0519ce06877fa94ce7131abf0d5ce0190b649522",
+   "sha256": "b9f37a7c926e89f2eb28e2c6174c35eecf22bd51b7293128b8a68e6ff48eb26e",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
