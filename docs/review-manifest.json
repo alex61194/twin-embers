@@ -81,7 +81,7 @@
   },
   {
    "path": "3ds_port/Makefile",
-   "sha256": "a1ad1f84eedd4d32412e5d1ffc311d80bbc2d11599b44f2ed0ba685d37471a3d",
+   "sha256": "e0a641b680b84eda024d9f9b63ec6a662f5af5664c476463d142e8913b01e5c0",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -543,7 +543,7 @@
   },
   {
    "path": "3ds_port/include/3ds_lang.h",
-   "sha256": "9a08815aa78c22a4c4b23d9968bbd0226095f8b8066dcd1dea4be890ff1c5dd1",
+   "sha256": "e6efbb2f915b36c78b8dbe04fe63071c9d20644c3048c37b05f72da0d05d45b7",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -666,7 +666,7 @@
   },
   {
    "path": "3ds_port/include/3ds_poketouch.h",
-   "sha256": "292eb8362cfb1ba92f9c3e5d476286b647cac2287df395bf452fac937d37d098",
+   "sha256": "e5ade98efd809b8d682397114cad01c6b899c5b3e464199a9ec1991eb59ea9a5",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -814,7 +814,7 @@
   },
   {
    "path": "3ds_port/include/3ds_ui_strings.h",
-   "sha256": "283fe942c4287979fc3915ad24057036f4533d9d52e5f09962d10afbf1160ce2",
+   "sha256": "6fae9e172cfe411749c8df1996e6b4cb40fe0684e7a7a129bfcc81d41eabef5c",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1115,7 +1115,7 @@
   },
   {
    "path": "3ds_port/src/3ds_battle_hud.c",
-   "sha256": "fb58fba6627e9d856c6e54546b432caecb1ddf4297ae0b2fd99c75d08c4ef70b",
+   "sha256": "46edf7ccc0d931054830d4020b2d39acc311b959fbddd54cd62c8a955d91a639",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1139,7 +1139,7 @@
   },
   {
    "path": "3ds_port/src/3ds_battle_ui_impl.h",
-   "sha256": "d2f9d1500102fb8ed966df37b1f4ed7227848c4f1ddaadfa01aba935b451720d",
+   "sha256": "a0714cf60ae0495971577d7efc1fb99fa6e4ec5ac0e3e26bfa5847b5586633dd",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1178,7 +1178,7 @@
   },
   {
    "path": "3ds_port/src/3ds_bottom.c",
-   "sha256": "750188ae635ae3e18945386dda312b7f44c39c7b6928162c6299505badeb424e",
+   "sha256": "9484ef2ca8b7c52a57136f6c1259c350b701bd30bb7aba257b128e465ef8616c",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1195,7 +1195,7 @@
   },
   {
    "path": "3ds_port/src/3ds_bottom_bars_impl.h",
-   "sha256": "a776a5404cd84d6600c6865612cb32a2cbaf1f886034c9bf78b401e593b9808d",
+   "sha256": "73dadc67e77f72c1247acce4d7b4492a4b7405023f0b41be167de6f9141b361b",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1271,6 +1271,14 @@
    "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
   },
   {
+   "path": "3ds_port/src/3ds_bottom_tr.h",
+   "sha256": "0a55d8af9ed98a322f73115f5d49311e0ae50fd276832988c04bc0549b69fb7a",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port work, tools and touch-screen strings)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
    "path": "3ds_port/src/3ds_bottom_trade_impl.h",
    "sha256": "e67d3285494194ca02ea6ad1cb6f85eb772946b44c046f7c75407618f879da99",
    "review_status": "reviewed",
@@ -1301,7 +1309,7 @@
   },
   {
    "path": "3ds_port/src/3ds_data.c",
-   "sha256": "54f87d7168f5e639f448a63c6cda0880df2ea40de82baeb3fb71795dcb4b83f2",
+   "sha256": "154b70264e36a8d2be3fec2fd9fe4087d0a624764fe2b9acbf603e48f1bc44d6",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1344,7 +1352,7 @@
   },
   {
    "path": "3ds_port/src/3ds_ember2_impl.h",
-   "sha256": "1df6146dbe81e8b0a9de5a262eb7a8071ec15a408cf257e3049267be3cc45154",
+   "sha256": "07b9b4bd74fe7aae93a4ec1eddd812e22718e6df36f784df1d6060a2cbeef25b",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1360,7 +1368,7 @@
   },
   {
    "path": "3ds_port/src/3ds_field_bag_impl.h",
-   "sha256": "6e57fea095183511ce9cdb45129532d24fa88775e84b1e902bda7986db66a902",
+   "sha256": "9d2f60d47307fddec0ddcdd22cf1a40a52a9aa9e9244a92d2e54eca2b984edd7",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1408,7 +1416,7 @@
   },
   {
    "path": "3ds_port/src/3ds_field_easychat_impl.h",
-   "sha256": "92ee73f240b2d864678de1d8425a813a3bce775d2b7463c8ad0a4810dd676df3",
+   "sha256": "da48c4f63aac5f7fb6df09ad476bd8db88ad0a6e235f5eee7004f9c977592b25",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1424,7 +1432,7 @@
   },
   {
    "path": "3ds_port/src/3ds_field_mail_impl.h",
-   "sha256": "eaa4f97cb38de1c5ab971745076424d4a7cb5693bfec45184aa85976aebdb22a",
+   "sha256": "aa67d122827f6196b11af9aac428ce9278c785c3be79e8d7efc2396ef0c69f7d",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1689,7 +1697,7 @@
   },
   {
    "path": "3ds_port/src/3ds_poketouch.c",
-   "sha256": "39fdb37937f50021fbb2bddce638aa8c36b025fadde60d41e37c8d1a10991e04",
+   "sha256": "aebf71fd35da8503733733b429d1d32655b51586255506fb49905a9d69eeabca",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1703,7 +1711,7 @@
   },
   {
    "path": "3ds_port/src/3ds_poketouch_options.c",
-   "sha256": "068ee72b193d8c8b0d078bed227f8dd232863a8e49ae7f66d5c8e2a56c25eced",
+   "sha256": "6ce20cde85111638de3777ad43ab6046ed725f10201e6ebba09f6de39b9d9399",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1796,7 +1804,7 @@
   },
   {
    "path": "3ds_port/src/3ds_summary_ui_impl.h",
-   "sha256": "07b15ffe8e9e9be7c0415677176711bf052cffd73a3b65fb4b115c8c94a5299f",
+   "sha256": "51cab4d3aa784765bd4e5f7cdc45d7a0ad8ffdbd0916f5c321555540830bdb98",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -3378,8 +3386,152 @@
    "basis": "Generated offsets, lengths and CRC32s only (tools/lang_es); no ROM/game payloads"
   },
   {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907.json",
+   "sha256": "1a88c77d07def4f1f587dc313184b08d27669f5f30a4d4ba5978110e79d8e537",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/battle_scripts_1-00.json",
+   "sha256": "85ed9bbcafe945a60210cbdd7a342a441b27ef4ae7a2448c886a01fb8218e1e2",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/engine_units-00.json",
+   "sha256": "713bc7bf49799cad18103f7bfb5f12c507ba7a6623ff988a50a78af6d5dc7ff5",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/entries-00.json",
+   "sha256": "277bb42afd0055c9f85f4bf04074e9b80d9fb21e44c238ad39fa7cd179bfb76e",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/entries-01.json",
+   "sha256": "f38f4807745b436d3fd57e734d481396d01839121386c9fe4074463895dfb369",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/entries-02.json",
+   "sha256": "eb7e01d9397ae0e4a48f3ff4273b2529a9145bf32104cb61cdc92b6d141b3504",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/entries-03.json",
+   "sha256": "8dccc5d4d526850fc5cf6ddb1d3bf581962409e8d4603a271a9a701ff7e455f2",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/entries-04.json",
+   "sha256": "5ea9a567eae00c644f529dc2cb3ba4ff2b8684841df404fc4b97f30263ce6eeb",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/entries-05.json",
+   "sha256": "0fa38dff41055d1f3c7dfcea0d543155483b79ef94b504c9741d449e994e5c60",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/event_scripts-00.json",
+   "sha256": "481510ba15615874bf201cf7740fa211cd8aa659c686ddfbe3183228a153f0b0",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/event_scripts-01.json",
+   "sha256": "b3e03fe8884b1cbc9716904b2025344c4550cd424969e5542d406948c501dbc3",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/event_scripts-02.json",
+   "sha256": "0861d2ba2fda14208bab0dd40026c3b706fb69146b4b82fa0f4d2aba2ef4eb05",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/pending.json",
+   "sha256": "ecb22f79ca6fa6ef64081790aafb1d8e4ad00199a0ad027a60906030652e53fe",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/units-00.json",
+   "sha256": "462341f7df79620a3aba66c2cdb0c1e1e744e816f30c16fd6cdafc8280698a00",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/units-01.json",
+   "sha256": "b7c58ea46a6357d039205869714294df5c1daa8589ee8ef277c84291ff2f8ae9",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/units-02.json",
+   "sha256": "dfabd9320f4e8e9d18097e91bcfeed282f7ac8b4891cc715968237d21b52832c",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/units-03.json",
+   "sha256": "e5c8ae625dde74d9f66eacb85451433dd1931efaafa31df0760057c850d4397e",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
+   "path": "builder/firered3ds_builder/recipes/firered-fc663907/units-04.json",
+   "sha256": "dd07aec0da4967583e1357ec095fff3c76efa63842042db191d0aee1b1a23a8e",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port recipe)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Generated offsets, lengths and CRC32s only (tools/lang_fr); no ROM/game payloads"
+  },
+  {
    "path": "builder/firered3ds_builder/rom.py",
-   "sha256": "f06d4ab04bcf5394c0f8357482fd9a1cd1e6d5af597ec8d96e631e31bfa2ab00",
+   "sha256": "a7a2a05dbdfa0b5affcda98ae5455ac62e2be6edd6d4a833d689bf00cbd5e7b5",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -7194,7 +7346,7 @@
   },
   {
    "path": "tools/es_assets.py",
-   "sha256": "f2929e18a92a1305f2a5028b982bc957ce605f84243ad25532a2444ea218a7ea",
+   "sha256": "f670592944b9389c07d928d7b2cbdfe730a8f6db95da3ad30186506d88fa61bc",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -7458,6 +7610,78 @@
    "sha256": "b67ed9da08f8e02aa41a09fa566fed54d682af0a09dae48059899f3d664a337c",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/lang_fr/README.md",
+   "sha256": "47f2cabdf33349c549bc4ebe6e960681bdb7ca3ae4897e15f01c6fe1ae04803b",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port work, tools and touch-screen strings)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/lang_fr/event_layout_us.py",
+   "sha256": "ae6005429b3ef91a79308207d5e1403388b74b3a2b3233441ab43a6b570f6ff6",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port work, tools and touch-screen strings)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/lang_fr/finish_recipe_fr.py",
+   "sha256": "926b99015512a2fd3778a7b3d8bc35f837ba0545a51b24bf3cc8446f059df2f9",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port work, tools and touch-screen strings)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/lang_fr/fr_events2.py",
+   "sha256": "3aeb1b7af043443b9a4f85f5a58f401c34c6b52c1ed83017e4ed601a137f21fd",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port work, tools and touch-screen strings)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/lang_fr/fr_sizes.py",
+   "sha256": "007bdeee8546749716e23f7132af87fed43b972ec871eeaf367b15402260bca0",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port work, tools and touch-screen strings)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/lang_fr/fr_sizes2.py",
+   "sha256": "ec04d33d1c43e87554773e31d5b8efa9618024142d83c0695565f87c5e0e5059",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port work, tools and touch-screen strings)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/lang_fr/gen_recipe_fr.py",
+   "sha256": "70c8b097706a086d6c893e3a5e058052209f1eb6b65ae00d609b337a17cff8e9",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port work, tools and touch-screen strings)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/lang_fr/scrdis.py",
+   "sha256": "64f50a074a9a7e70742053de83949406552d21cf4fd796c92c78813aff9ac91d",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port work, tools and touch-screen strings)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/lang_fr/script_ops.json",
+   "sha256": "b67ed9da08f8e02aa41a09fa566fed54d682af0a09dae48059899f3d664a337c",
+   "review_status": "reviewed",
+   "credit": "andyst-dev (French port work, tools and touch-screen strings)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
    "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
   },
@@ -7770,7 +7994,7 @@
   },
   {
    "path": "tools/test_column_labels.py",
-   "sha256": "d73f88ea538b146715be141a5bc90dc53f53cbe124996f807182f019d1fef318",
+   "sha256": "f35df4d81c90fadc4d7609c04aa43353e23e60b6d5154b39f8333ae564688fd5",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -7919,7 +8143,7 @@
   },
   {
    "path": "tools/test_option_labels.py",
-   "sha256": "449c86f14a2186ab86f24607a6b02adcb9b8d537bc8f0f0ca092fa54d44452d0",
+   "sha256": "f3bc1873b721a18646ea96c8d4f5b1e69e1f0ecfb0bced230ed8f01a2fa26b37",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
