@@ -309,6 +309,7 @@ Credit where the work is not ours:
 - **Bentley734** painted the HD battle scenes the Builder can add ([HD Dynamic Battlefields](https://github.com/Bentley734/HD-Dynamic-Battlefields)), and let us use them in this port. Details in [docs/THIRD-PARTY-ART.md](docs/THIRD-PARTY-ART.md).
 - **@xsh3d0r_** (Discord) drew the Twin Embers logo used for this README and the HOME Menu banner.
 - **kwak8709** made the HOME Menu forwarder for Twin Embers.
+- **[andyst-dev](https://github.com/andyst-dev)** started the French port (PR #91): the French recipe tools in `tools/lang_fr/` and the French touch-screen strings.
 - **The [pret/pokeheartgold](https://github.com/pret/pokeheartgold) project and its contributors**, authors of the Pokémon HeartGold decompilation, whose files are where the optional HeartGold battle sprites and menu icons come from. The Builder downloads them from that repository at a pinned commit and nothing from it is stored in this repository or shipped in the release; the artwork itself remains Nintendo, Game Freak and Creatures' work, and pret's repository has no licence of its own.
 - **pret/pokefirered contributors** wrote the decompilation. No general redistribution licence for that code was identified, and this project's MIT licence does not cover it.
 - **devkitPro, libctru, citro2d, citro3d, GCC/newlib, Python, Tcl/Tk and PyInstaller** keep their own notices ([NOTICE.md](NOTICE.md), [PROVENANCE.md](PROVENANCE.md), [Builder notices](builder/Windows-GUI-THIRD-PARTY.txt)).

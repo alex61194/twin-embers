@@ -79,6 +79,8 @@ do not expand the license on external game code.
 - **poooooby (Wilds of Hoenn)** — design reference for the visible wild Pokémon
   option (spawning outside the screen, pacing, and fleeing/approaching reactions).
   MIT; no code or assets copied. See NOTICE.md. Its PMDCollab art (CC BY-NC) is not used.
+- **andyst-dev (PR #91)** — the French port: the French recipe tools (`tools/lang_fr/`) and the
+  French touch-screen strings.
 - **mcl5500 / Sh3ld0r (PR #83)** — design and ideas for the visible wild Pokémon
   (silhouette display, the "!" alert, water wilds, roamers, the Pokémon kept into the
   battle, configurable aggression, the WILD POKEMON / WILD DISPLAY / AGGRESSIVE options),
