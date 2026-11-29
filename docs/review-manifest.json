@@ -7309,7 +7309,7 @@
   },
   {
    "path": "tools/build_web.py",
-   "sha256": "d86427b1d5fc30a00d9c8639dd0ef5c98aa42fca2304b95f346ddd999e744325",
+   "sha256": "2503e3283de444d67463e302aa2865214921620ce76682c9c7c179cfc52f323b",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8257,7 +8257,7 @@
   },
   {
    "path": "tools/test_web_builder.py",
-   "sha256": "702b0871669cb3507cb85692a4cd87f11f48599cb2c64575240948e55eeeb273",
+   "sha256": "217d72e43ca86ab4a029614b8508b99eeae01dd034e2a264c6f75c6821833f40",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8418,7 +8418,7 @@
   },
   {
    "path": "web/app.js",
-   "sha256": "1456d26f55cd60e760b6dfc14fe9b8fde38422efb3e36dc6258e402f65beff07",
+   "sha256": "e429135d97055c62365bb9ae1e8d4155aee88fed06882b00c0b68678b1938791",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8426,7 +8426,7 @@
   },
   {
    "path": "web/de.html",
-   "sha256": "350836fd186b61aced8b4f3b3a5b277fb4ebcea5ef747a3722bca9bb8fc1d56e",
+   "sha256": "076088cbb533cca258f4b1033be5bdc93c778bceca7cd9e8f33dc2d141c838a7",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8434,7 +8434,15 @@
   },
   {
    "path": "web/es.html",
-   "sha256": "77a0b654be483903d38842e263496308a1e1fa567faa16aa746ea90bfee14e06",
+   "sha256": "23d79b7f474d90337343d93ecd0656910b12c97aa0d0ed8322a7c132869191e8",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "web/fr.html",
+   "sha256": "32c0438ff7146b0199bba0399773818648331caf00f289afc0b1350028557b1d",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8442,7 +8450,7 @@
   },
   {
    "path": "web/index.html",
-   "sha256": "e4a188c2283807bdbcc2c31e0519ce06877fa94ce7131abf0d5ce0190b649522",
+   "sha256": "b9f37a7c926e89f2eb28e2c6174c35eecf22bd51b7293128b8a68e6ff48eb26e",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
