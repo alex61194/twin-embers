@@ -3,8 +3,8 @@
 // Adapted from the forwarder of ZallaxDev's pokeemerald-3Ds-dualscreen
 // (3ds_port/forwarder, MIT; see licenses/ZallaxDev-MIT.txt and NOTICE.md).
 //
-// Installed once as a CIA, it starts sdmc:/3ds/twinembers/twinembers.3dsx or twinembers-es.3dsx (the Spanish game
-// as the release names it), the newer of the two when both are there, so
+// Installed once as a CIA, it starts sdmc:/3ds/twinembers/twinembers.3dsx or the Spanish, German or French
+// game (twinembers-es/-de/-fr.3dsx, as the release names them), the newest of those there when several are, so
 // updating the game only ever replaces the 3DSX. It asks Luma3DS's hb:ldr to
 // load that file, makes its own title the one Luma loads 3DSX files through
 // (no Homebrew Launcher title has to be installed) and restarts itself, so Luma
@@ -23,8 +23,8 @@
 
 #include "3ds_forwarder.h"
 
-// The games it starts: the English game's name, the Spanish game's, and the German game's.
-static const char *const kTargets[] = {"/3ds/twinembers/twinembers.3dsx", "/3ds/twinembers/twinembers-es.3dsx", "/3ds/twinembers/twinembers-de.3dsx"};
+// The games it starts: the English game's name, the Spanish game's, the German game's and the French game's.
+static const char *const kTargets[] = {"/3ds/twinembers/twinembers.3dsx", "/3ds/twinembers/twinembers-es.3dsx", "/3ds/twinembers/twinembers-de.3dsx", "/3ds/twinembers/twinembers-fr.3dsx"};
 #define PACK_PATH      "sdmc:/3ds/twinembers/twinembers.pak"
 #ifndef TWIN_EMBERS_VERSION
 #define TWIN_EMBERS_VERSION "?"
@@ -189,8 +189,9 @@ static void Explain(Checks c, Result res)
                " the Homebrew Launcher.\n");
     else if (!c.game)
         printf(" The game is not on the SD card.\n\n"
-               " Copy twinembers.3dsx (or the Spanish game,\n"
-               " twinembers-es.3dsx) from the latest release\n"
+               " Copy twinembers.3dsx (or the Spanish, German\n"
+               " or French one: -es, -de, -fr) from the\n"
+               " latest release\n"
                " to the folder above:\n\n"
                "   " C_TITLE "github.com/alex61194/twin-embers" C_TEXT "\n");
     else if (!c.pack)
