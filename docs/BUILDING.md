@@ -51,7 +51,7 @@ make -C build/upstream/3ds_port CLEAN_RELEASE=1 TWIN_EMBERS_VERSION=X.Y.Z PYTHON
 ```
 
 - `TWIN_RELAY=host:port` puts the relay of [RELAY-SERVER.md](RELAY-SERVER.md) into the build, so *Online* works with nothing set up on the console; `REQUIRE_RELAY=1` refuses to build without it (a build without a relay has nobody to reach online). Check that the relay answers (step 5 of RELAY-SERVER.md) before publishing.
-- `ICON_SRC` with `REQUIRE_ART=1`: the Homebrew Launcher icon; without them the placeholder flames ship. `TWIN_LANG=es` or `de` makes the Spanish and German 3DSX (`twinembers-es.3dsx`, `twinembers-de.3dsx`).
+- `ICON_SRC` with `REQUIRE_ART=1`: the Homebrew Launcher icon; without them the placeholder flames ship. `TWIN_LANG=es`, `de` or `fr` makes the Spanish, German and French 3DSX (`twinembers-es.3dsx`, `twinembers-de.3dsx`, `twinembers-fr.3dsx`).
 - `verify-clean-release` ends with `CLEAN RELEASE: PASS` when the executable carries no game data. The `BINARY RELEASE BLOCKED` line that follows only reports that `docs/release-decision.json` names v0.1.0-beta.1 (see [DISTRIBUTION.md](DISTRIBUTION.md)). `python3 tools/source_audit.py` must pass; `--history` is a separate gate.
 - Keep `twinembers.3dsx`, `SHA256SUMS.txt` and the notes together; the CHANGELOG's *Unreleased* section becomes the version's section.
 

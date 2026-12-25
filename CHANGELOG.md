@@ -2,9 +2,15 @@
 
 Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS. This file lists what changed for the player in each release. It does not repeat the detail of the [documentation](docs/).
 
-## Unreleased
+## v0.7.1
+
+### Added
+
+- **Twin Embers in French** (PR #91 and following, by andyst-dev): `twinembers-fr.3dsx` is the French game, built from your own Pokémon Version Rouge Feu (France, Revision 0) with the lower screen's words in French. The Builder (desktop, command line and web page, which has an EN/ES/DE/FR selector) accepts the French ROM and makes its pack. The HOME Menu shortcut starts `twinembers-fr.3dsx` too (the shortcut's .cia is rebuilt for it). Checked on a computer (recipe, Builder and web tests); **not yet played**: the Easy Chat, the credits, the Trainer Card and Teachy TV are the first things to try.
 
 ### Changed
+
+- **Battle pictures for Hilbert, Hilda, Nate and Rosa** (Emerald Lens 1.3.1, by Neon Skylar): the four HGSS-style looks of the Builder's *More characters to be* now bring their own back, front and intro pictures, so in battle, on the Trainer Card and in the intro the player is no longer FireRed's own trainer. The Builder pins Emerald Lens at commit bc4cda4 (the 22 sheets, 241 looks and the surf blobs pinned before are byte-identical there). Checked on a computer (Builder tests); not yet seen in the game.
 
 - **Main menu: the save's card on the upper screen (test)**: with a save, the upper screen shows a Poke Ball card in place of the game's CONTINUE / NEW GAME window (the rows are the lower screen's pills): the player's name and play time on its strip, the Pokedex count, the place the game was saved, FireRed's eight badges and the team's icons. main_menu.c fills it (recipe 0360), the lower screen's pieces paint it and the compositor draws it over the whole top screen, following the screen's fades. Not played yet: checked by reading the code, a PC render of the card and the source audit only.
 - **Safari Zone RETIRE on the lower screen (test)**: inside the Safari Zone the Trainer Card key of HOME reads RETIRE and gives the same prompt as START's RETIRE entry, with its YES/NO on the lower screen (recipe 0350).
@@ -15,6 +21,10 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 - **Link trades on the lower screen (test)**: from the moment a trade starts (Trade Center, Wireless Club or the Union Room) the upper screen keeps the room with both players, and the whole trade is on the lower screen in the Poke Ball look: the choice of a Pokemon (as before), the Summary of your Pokemon or the partner's, the trade's animation in the lower viewport, and the evolution a trade can bring. The upper screen no longer shows the game's own trade screens (recipe 0287). Not played yet: checked by reading the code and the source audit only.
 
 - **Union Room chat window on the lower screen (test)**: the upper screen keeps the Union Room with both players for the whole chat, and what everybody says is on the lower screen in the Poke Ball look: the last three messages in the white note under the keyboard, and a new *Chat* tab that opens the last six (names in red, a join or a leave in grey) in place of the keys, with the page tabs, Delete, Send and Quit still there (recipe 0320). The game's own message window is no longer shown on the upper screen. A mock-up from the real renderer is in [docs/media/online-chat-window.png](docs/media/online-chat-window.png). Not played yet: checked by reading the code, the render test and the source audit only.
+
+### Fixed
+
+- Wireless: a player who leaves a link-up no longer takes the last frame the other side had not read yet with it, so a trade or a battle that ends as one of the two leaves does not lose its last message. The link's wait state is also written to the log with the FIELD line (for a `port.log` when a second console stays at 0 FPS).
 
 ## v0.7.0
 
