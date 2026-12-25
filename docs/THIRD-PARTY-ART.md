@@ -30,6 +30,7 @@ file's size and SHA-256 against the list pinned in `builder/firered3ds_builder/`
   2026-11-23 from Emerald Lens 1.2.0 (commit 67a25e2); nothing already pinned changed. Elvie's permission covers these five too
   (reported by alex61194, 2026-11-24). The two LIBERTY looks of 1.2.0 (by tebited15, from
   LibertyTwins) are not included.
+  On 2026-12-25 the pin moved to commit bc4cda4 (Emerald Lens 1.3.1 and later) for the back, front and intro pictures of those four looks, made by Neon Skylar; every file pinned before is byte-identical at it.
 - **What the Builder does:** with `--alt-looks` it downloads each look's FireRed/LeafGreen sheets at the pinned commit,
   checks them by size and SHA-256 and puts them in the user's own pack (`graphics/gen4/look/<look>/`), for the player to
   pick in the game.

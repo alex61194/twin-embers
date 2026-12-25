@@ -2660,7 +2660,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "53a9e038519a2665e189df5032bccb4dd93c4cea577ab78394bd11ec6ba9dceb",
+   "sha256": "8429a8455fd4e515a1be3e46f48c17a4240b6ef2924c86cd9df3770e57416692",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2676,7 +2676,7 @@
   },
   {
    "path": "CREDITS.md",
-   "sha256": "4559c69c2130da96f363b0d1af6c78a6c767b7d8da9159ddc1b4c9aef9e39ce5",
+   "sha256": "3cff8590f977e8622b3a28719ea2fb7745f9552efd451879cd2176dcac19f7b7",
    "review_status": "reviewed",
    "credit": "Original rightsholders/authors identified in the preserved legal notice",
    "license": "Exact component scope and original notice text; no expanded grant",
@@ -2848,7 +2848,7 @@
   },
   {
    "path": "builder/firered3ds_builder/gen4_looks.py",
-   "sha256": "834160a00b67fe65ba55d4dd8586d7af6e399a87523e8719e9f855dd853c56b7",
+   "sha256": "ee2284f3b8b0e050004a2a0266aa87dfe724bb9864c62fbac49d1d596eed187f",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3868,7 +3868,7 @@
   },
   {
    "path": "docs/THIRD-PARTY-ART.md",
-   "sha256": "0476165f9b5d7eac1a2714183d01f0edf66fa5c4d305017cd83e0d563b806641",
+   "sha256": "91c9acdbd6c10fee0575d61ef181f0ad7bea6802ab5987ea84b0df6c6a1a1b0e",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
