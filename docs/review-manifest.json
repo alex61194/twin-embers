@@ -81,7 +81,7 @@
   },
   {
    "path": "3ds_port/Makefile",
-   "sha256": "e0a641b680b84eda024d9f9b63ec6a662f5af5664c476463d142e8913b01e5c0",
+   "sha256": "b707866f8b80daeacb62c612059da98e685bc7eb030bd10084919629fe71584a",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -227,7 +227,7 @@
   },
   {
    "path": "3ds_port/forwarder/source/main.c",
-   "sha256": "bfecedf98cc378354aeeb206f7da96adbe3b2d48c60b829ec99f4e87a0b7c051",
+   "sha256": "40dd01ed359436cfe5dd5d201344d8deb27fcf0c19719b6e232e48b0b4489390",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2660,7 +2660,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "11b6f286609b50d4f618cfb0b7cdbbd219321cdd55a32fcad2bfecf93be4e3aa",
+   "sha256": "8429a8455fd4e515a1be3e46f48c17a4240b6ef2924c86cd9df3770e57416692",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2676,7 +2676,7 @@
   },
   {
    "path": "CREDITS.md",
-   "sha256": "4559c69c2130da96f363b0d1af6c78a6c767b7d8da9159ddc1b4c9aef9e39ce5",
+   "sha256": "3cff8590f977e8622b3a28719ea2fb7745f9552efd451879cd2176dcac19f7b7",
    "review_status": "reviewed",
    "credit": "Original rightsholders/authors identified in the preserved legal notice",
    "license": "Exact component scope and original notice text; no expanded grant",
@@ -2719,7 +2719,7 @@
   },
   {
    "path": "README.md",
-   "sha256": "9ff363f9df7a3dec4299f7ff35b241385820cffef97b4aa5d237bfccc08f2d09",
+   "sha256": "53e37d563d258790159a4039bcbe5f4c804134deb2c8b7a2702b1ba81ae22b51",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2848,7 +2848,7 @@
   },
   {
    "path": "builder/firered3ds_builder/gen4_looks.py",
-   "sha256": "834160a00b67fe65ba55d4dd8586d7af6e399a87523e8719e9f855dd853c56b7",
+   "sha256": "ee2284f3b8b0e050004a2a0266aa87dfe724bb9864c62fbac49d1d596eed187f",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3695,7 +3695,7 @@
   },
   {
    "path": "docs/BUILDING.md",
-   "sha256": "5c6ab97eeac699fc8e52c595fe0d382677c6c5c34ce16ed2bc5d3f49aad4ffc7",
+   "sha256": "19222232e37f3c67eebb61a70dbd7b8ab1cfe43a6d835eb8e2c88d4f8d9bee32",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3868,7 +3868,7 @@
   },
   {
    "path": "docs/THIRD-PARTY-ART.md",
-   "sha256": "0476165f9b5d7eac1a2714183d01f0edf66fa5c4d305017cd83e0d563b806641",
+   "sha256": "91c9acdbd6c10fee0575d61ef181f0ad7bea6802ab5987ea84b0df6c6a1a1b0e",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",

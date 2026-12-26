@@ -19,7 +19,7 @@ It is a native ARM11 program, not a GBA emulator wrapped in a launcher. It has n
 ## The short version
 
 - **Platform:** Nintendo 3DS / 2DS family through Homebrew Launcher, or from the HOME Menu with the optional shortcut (Luma3DS).
-- **Game:** Pokémon FireRed, USA, Revision 0, Pokémon Edición Rojo Fuego, Spain, Revision 0 (the Spanish game), or Pokémon Feuerrote Edition, Germany, Revision 0 (the German game). Nothing else is accepted.
+- **Game:** Pokémon FireRed, USA, Revision 0, Pokémon Edición Rojo Fuego, Spain, Revision 0 (the Spanish game), or Pokémon Feuerrote Edition, Germany, Revision 0 (the German game), or Pokémon Version Rouge Feu, France, Revision 0 (the French game). Nothing else is accepted.
 - **You provide:** your own ROM dump, an SD card, a Windows PC for a one-time setup step.
 - **You get:** a wide overworld that follows the 3DS clock from day to night, a touch-driven lower screen, native battles with optional HeartGold sprites, LeafGreen's exclusives and night-time Pokémon in the wild, optional visible wild Pokémon, Nuzlocke and Randomlocke options, turbo, and a save file that lives next to the game.
 - **Status:** alpha (v0.7.0). Author-tested on a New 3DS-family console and in the Azahar emulator. Other models are untested. Online play is a **test** feature: checked on a computer and in two Azahar emulators, not yet on two real consoles.
@@ -173,7 +173,7 @@ Setup is a one-time job of about five minutes. You need three things on the SD c
 
 **1. Get the downloads** from the [latest release](https://github.com/alex61194/twin-embers/releases/latest). They are separate files:
 
-- `twinembers.3dsx`, the game itself (English, from the USA ROM), `twinembers-es.3dsx` for the Spanish game (Spanish ROM) or `twinembers-de.3dsx` for the German game (German ROM). The HOME Menu shortcut starts whichever is on the card (the newest when several are).
+- `twinembers.3dsx`, the game itself (English, from the USA ROM), `twinembers-es.3dsx` for the Spanish game (Spanish ROM) `twinembers-de.3dsx` for the German game (German ROM) or `twinembers-fr.3dsx` for the French game (French ROM). The HOME Menu shortcut starts whichever is on the card (the newest when several are).
 - `TwinEmbersBuilder.exe`, the Windows tool that makes `twinembers.pak` from your own ROM.
 - `TwinEmbers-Forwarder.cia`, optional: a HOME Menu shortcut (see below).
 - `SHA256SUMS.txt`, the checksums of the files above; compare them before running anything.
@@ -199,7 +199,7 @@ SD:/3ds/
 
 ### HOME Menu shortcut (optional)
 
-`TwinEmbers-Forwarder.cia` puts a **Twin Embers** icon on the HOME Menu. Install it once with FBI or another CIA installer. It contains no game: it starts `SD:/3ds/twinembers/twinembers.3dsx`, `twinembers-es.3dsx` or `twinembers-de.3dsx` (the newest when several are there), so updating the game only ever means replacing the `.3dsx`. It needs Luma3DS; on a New 3DS it runs the game at 804 MHz with the L2 cache, and on an Old 3DS in the default mode. The Homebrew Launcher entry keeps working as before.
+`TwinEmbers-Forwarder.cia` puts a **Twin Embers** icon on the HOME Menu. Install it once with FBI or another CIA installer. It contains no game: it starts `SD:/3ds/twinembers/twinembers.3dsx`, `twinembers-es.3dsx`, `twinembers-de.3dsx` or `twinembers-fr.3dsx` (the newest when several are there), so updating the game only ever means replacing the `.3dsx`. It needs Luma3DS; on a New 3DS it runs the game at 804 MHz with the L2 cache, and on an Old 3DS in the default mode. The Homebrew Launcher entry keeps working as before.
 
 ### Install from the 3DS itself (optional)
 
@@ -214,13 +214,13 @@ If Windows SmartScreen warns about the Builder, compare its SHA-256 with the one
 
 | | |
 |---|---|
-| | English game (`twinembers.3dsx`) | Spanish game (`twinembers-es.3dsx`) | German game (`twinembers-de.3dsx`) |
-|---|---|---|---|
-| Game | Pokémon FireRed, USA, **Revision 0** | Pokémon Edición Rojo Fuego, Spain, **Revision 0** | Pokémon Feuerrote Edition, Germany, **Revision 0** |
-| Size | 16,777,216 bytes | 16,777,216 bytes | 16,777,216 bytes |
-| SHA-1 | `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc` | `ab8f6bfe0ccdaf41188cd015c8c74c314d02296a` | `18a3758ceeef2c77b315144be2c3910d6f1f69fe` |
+| | English game (`twinembers.3dsx`) | Spanish game (`twinembers-es.3dsx`) | German game (`twinembers-de.3dsx`) | French game (`twinembers-fr.3dsx`) |
+|---|---|---|---|---|
+| Game | Pokémon FireRed, USA, **Revision 0** | Pokémon Edición Rojo Fuego, Spain, **Revision 0** | Pokémon Feuerrote Edition, Germany, **Revision 0** | Pokémon Version Rouge Feu, France, **Revision 0** |
+| Size | 16,777,216 bytes | 16,777,216 bytes | 16,777,216 bytes | 16,777,216 bytes |
+| SHA-1 | `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc` | `ab8f6bfe0ccdaf41188cd015c8c74c314d02296a` | `18a3758ceeef2c77b315144be2c3910d6f1f69fe` | `fc663907256f06a3a09e2d6b967bc9af4919f111` |
 
-Revision 1, LeafGreen, other languages (only English, Spanish and German), modified ROMs and trimmed dumps are refused. No ROM links are provided here or anywhere in this project.
+Revision 1, LeafGreen, other languages (only English, Spanish, German and French), modified ROMs and trimmed dumps are refused. No ROM links are provided here or anywhere in this project.
 
 ### Coming from an older version
 
@@ -267,8 +267,8 @@ What to know:
 
 - **Not listed in Homebrew Launcher.** The file must be exactly `SD:/3ds/twinembers/twinembers.3dsx`.
 - **"Data pack missing."** In the Builder, press **SD folder…** and choose the root of the card, not the `3ds` folder.
-- **Pack does not match the engine.** Rebuild it with the Builder from the same release as the `.3dsx`, and from the ROM of the same language: the Spanish ROM's pack only works with `twinembers-es.3dsx`, the German ROM's with `twinembers-de.3dsx` and the USA ROM's with `twinembers.3dsx`.
-- **"Unsupported ROM."** Check it is FireRed USA, Rojo Fuego Spain or Feuerrote Edition Germany, Revision 0, against the SHA-1s above.
+- **Pack does not match the engine.** Rebuild it with the Builder from the same release as the `.3dsx`, and from the ROM of the same language: the Spanish ROM's pack only works with `twinembers-es.3dsx`, the German ROM's with `twinembers-de.3dsx`, the French ROM's with `twinembers-fr.3dsx` and the USA ROM's with `twinembers.3dsx`.
+- **"Unsupported ROM."** Check it is FireRed USA, Rojo Fuego Spain, Feuerrote Edition Germany or Version Rouge Feu France, Revision 0, against the SHA-1s above.
 - **Builder cannot write.** Free at least 32 MiB and check the card's write-protect switch.
 - **No sound.** Look for `SD:/3ds/dspfirm.cdc`.
 - **Save error.** The message stays on the lower screen until you press A. Leave the card alone, keep your backup (`twinembers.sav.bak`), and report it.
