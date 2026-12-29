@@ -204,7 +204,10 @@ static void SubmitBuffer(int16_t *data, unsigned samples)
     uint64_t perfSubmit = CtrPerf_Begin();
     ndspWaveBuf *buf = &sWave[sNext];
 
-    DSP_FlushDataCache(data, samples * 2 * sizeof(int16_t));
+    /* The same clean and invalidate as DSP_FlushDataCache, by the kernel call of 3ds_gpu_flush.c (linked with --wrap)
+     * instead of a request to the DSP service: that round trip through the system core was nearly all of the 0.5-0.8 ms
+     * a frame of ndspSubmit in the 0.2.6 port.log, a New 3DS acting as an Old one. */
+    GSPGPU_FlushDataCache(data, samples * 2 * sizeof(int16_t));
     memset(buf, 0, sizeof(*buf));
     buf->data_vaddr = data;
     buf->nsamples = samples;

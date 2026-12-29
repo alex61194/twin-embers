@@ -1031,7 +1031,7 @@
   },
   {
    "path": "3ds_port/src/3ds_audio.c",
-   "sha256": "54aacdbccafefbf9f742782682ea6212d9996609fba3c9413d8b5f7c6adbf377",
+   "sha256": "ae39c91baa77683ea479f123002b86852d5d9596b9a241849a1d784943586f4f",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1042,7 +1042,7 @@
    "source_sha256": "310e8941d695a416846e1a0c763399139423f97ad5cbf4baf82d076d4965212f",
    "modified_for_distribution": true,
    "audio_review": "Native sound-mode bandwidth only; unchanged gain, channels, data/ABI and GBA defaults; synthetic spectrum and cadence regressions",
-   "old_3ds_perf_review": "Reviewed Old 3DS PSG choice: APT_CheckNew3DS at audio init keeps the band-limited PSG on a New 3DS only (CTR_AUDIO_PSG_BLEP still forces it off everywhere); an Old 3DS point-samples, logged once. Reviewed cheaper Old 3DS sound frame: point-sampled PSG rendered a channel at a time and FireRed's routing mixed in its own loop, output bit-identical to the previous code (golden hash and routing tests); PSG peak scanned only while port.log is on."
+   "old_3ds_perf_review": "Reviewed Old 3DS PSG choice: APT_CheckNew3DS at audio init keeps the band-limited PSG on a New 3DS only (CTR_AUDIO_PSG_BLEP still forces it off everywhere); an Old 3DS point-samples, logged once. Reviewed cheaper Old 3DS sound frame: point-sampled PSG rendered a channel at a time and FireRed's routing mixed in its own loop, output bit-identical to the previous code (golden hash and routing tests); PSG peak scanned only while port.log is on. Reviewed the sound buffer's cache flush through 3ds_gpu_flush.c's kernel call (same clean and invalidate, falls back to the GSP service)."
   },
   {
    "path": "3ds_port/src/3ds_audio_mix.c",
