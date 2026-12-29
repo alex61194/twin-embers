@@ -363,6 +363,61 @@ static void TestFrameCount(void)
     assert(tail[2 * FRAME] == 0x1234 && tail[2 * FRAME + 1] == 0x4321);
 }
 
+/* The point-sampled output, to the bit. Registers written at random (triggers, sweeps, envelopes, lengths, noise at
+ * every clock, routing and ratios), at both rates the game uses and one that makes a sample hold many noise states.
+ * kGolden is the output of the renderer that worked out the four channels a sample at a time; and a frame rendered
+ * whole is the same as one rendered a sample at a time. */
+static uint32_t Random(uint32_t *s)
+{
+    *s ^= *s << 13;
+    *s ^= *s >> 17;
+    *s ^= *s << 5;
+    return *s;
+}
+
+static void TestGolden(void)
+{
+    static const uint32_t kRates[3] = {13379, 31536, 1024};
+    static const uint32_t kGolden = 0xAB169495u;
+    static const uint8_t kTriggers[4] = {CTR_CGB_REG_NR14, CTR_CGB_REG_NR24, CTR_CGB_REG_NR34, CTR_CGB_REG_NR44};
+    static CtrCgb single;
+    static uint8_t singleRegs[0x400];
+    static int16_t whole[2 * 1100], one[2];
+    uint32_t seed = 0x2A6D365Bu, hash = 2166136261u;
+
+    for (unsigned run = 0; run < 150; ++run)
+    {
+        Reset();
+        CtrCgb_Init(&sCgb, kRates[run % 3]);
+        single = sCgb;
+        for (unsigned frame = 0; frame < 30; ++frame)
+        {
+            unsigned frames = Random(&seed) % 8 ? 528 : 1 + Random(&seed) % 1100;
+
+            for (unsigned writes = Random(&seed) % 6; writes; --writes)
+            {
+                unsigned reg = CTR_CGB_REG_NR10 + Random(&seed) % (CTR_CGB_REG_SPAN - CTR_CGB_REG_NR10);
+                sRegs[reg] = (uint8_t)Random(&seed);
+            }
+            if (Random(&seed) % 2)
+                sRegs[kTriggers[Random(&seed) % 4]] |= 0x80;
+            if (Random(&seed) % 8)
+                sRegs[CTR_CGB_REG_NR52] |= 0x80;
+            memcpy(singleRegs, sRegs, sizeof(sRegs));
+            assert(CtrCgb_Render(&sCgb, sRegs, whole, frames) == frames);
+            for (unsigned i = 0; i < frames; ++i)
+            {
+                assert(CtrCgb_Render(&single, singleRegs, one, 1) == 1);
+                assert(one[0] == whole[2 * i] && one[1] == whole[2 * i + 1]);
+                hash = (hash ^ (uint16_t)one[0]) * 16777619u;
+                hash = (hash ^ (uint16_t)one[1]) * 16777619u;
+            }
+            assert(memcmp(singleRegs, sRegs, sizeof(sRegs)) == 0);
+        }
+    }
+    assert(hash == kGolden);
+}
+
 int main(void)
 {
     TestSilence();
@@ -374,5 +429,6 @@ int main(void)
     TestTrigger();
     TestBounds();
     TestFrameCount();
+    TestGolden();
     return 0;
 }

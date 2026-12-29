@@ -243,45 +243,27 @@ void CtrCgb_Init(CtrCgb *cgb, uint32_t sampleRate)
         cgb->wave[i] = -15;
 }
 
-/* Channel output in eighths of a half DAC step, before routing/master. */
-static int ChannelSample(CtrCgb *cgb, const uint8_t *regs, unsigned n,
-                         unsigned waveGain)
+/* The noise channel's output for one sample, in eighths of a half DAC step, before routing/master. */
+static int NoiseSample(CtrCgb *cgb, const uint8_t *regs)
 {
-    CtrCgbChannel *ch = &cgb->ch[n];
-    int out;
+    CtrCgbChannel *ch = &cgb->ch[3];
+    /* Average every LFSR state inside this sample. */
+    int sum = (cgb->lfsr & 1) ? -1 : 1;
+    int count = 1;
+    int width7 = (regs[CTR_CGB_REG_NR43] & 0x08) != 0;
 
-    if (n < 2)
+    cgb->noiseAcc += ch->step;
+    while (cgb->noiseAcc >= cgb->sampleRate)
     {
-        unsigned duty = regs[sNrx1[n]] >> 6;
-        unsigned bit = (sDuty[duty] >> (7 - (ch->phase >> 29))) & 1;
-        out = (bit ? ch->volume : -(int)ch->volume) * 8;
-        ch->phase += ch->step;
+        unsigned bit = (cgb->lfsr ^ (cgb->lfsr >> 1)) & 1;
+        cgb->noiseAcc -= cgb->sampleRate;
+        cgb->lfsr = (uint16_t)((cgb->lfsr >> 1) | (bit << 14));
+        if (width7)
+            cgb->lfsr = (uint16_t)((cgb->lfsr & ~0x40u) | (bit << 6));
+        sum += (cgb->lfsr & 1) ? -1 : 1;
+        ++count;
     }
-    else if (n == 2)
-    {
-        out = cgb->wave[ch->phase >> 27] * 2 * (int)waveGain;
-        ch->phase += ch->step;
-    }
-    else
-    {
-        /* Average every LFSR state inside this sample. */
-        int sum = (cgb->lfsr & 1) ? -1 : 1;
-        int count = 1;
-        int width7 = (regs[CTR_CGB_REG_NR43] & 0x08) != 0;
-        cgb->noiseAcc += ch->step;
-        while (cgb->noiseAcc >= cgb->sampleRate)
-        {
-            unsigned bit = (cgb->lfsr ^ (cgb->lfsr >> 1)) & 1;
-            cgb->noiseAcc -= cgb->sampleRate;
-            cgb->lfsr = (uint16_t)((cgb->lfsr >> 1) | (bit << 14));
-            if (width7)
-                cgb->lfsr = (uint16_t)((cgb->lfsr & ~0x40u) | (bit << 6));
-            sum += (cgb->lfsr & 1) ? -1 : 1;
-            ++count;
-        }
-        out = sum * (int)ch->volume * 8 / count;
-    }
-    return out;
+    return sum * (int)ch->volume * 8 / count;
 }
 
 void CtrCgb_SetBandLimited(CtrCgb *cgb, int on)
@@ -444,7 +426,7 @@ static void RenderBandLimited(CtrCgb *cgb, uint8_t *regs, int16_t *out, unsigned
             else if (n == 2)
                 BlepWave(b, i, waveGain);
             else
-                Emit(b, n, i, 0, ChannelSample(cgb, regs, n, waveGain));
+                Emit(b, n, i, 0, NoiseSample(cgb, regs));
         }
     }
     for (unsigned i = 0; i < frames; ++i)
@@ -457,6 +439,167 @@ static void RenderBandLimited(CtrCgb *cgb, uint8_t *regs, int16_t *out, unsigned
     /* Carry the kernel tails that reach past this call; clear behind them. */
     memmove(cgb->blep, cgb->blep + 2 * frames, sizeof(int32_t) * 2 * CTR_CGB_BLEP_TAPS);
     memset(cgb->blep + 2 * CTR_CGB_BLEP_TAPS, 0, sizeof(int32_t) * 2 * frames);
+}
+
+/* ── Point-sampled rendering ────────────────────────────────────────────
+ *
+ * A channel at a time between two sequencer clocks, where nothing but its
+ * phase moves, instead of the four channels a sample at a time. A stereo pair
+ * is one 32-bit word (right in the upper half), so routing and master volume
+ * are worked out once per level and a sample is one addition. The halves are
+ * kept from carrying into each other by adding every level's distance from
+ * its channel's lowest one (at most 2 * 120 * 32 = 7680 a channel, 30720 for
+ * the four) and taking the lowest ones away at the end. */
+
+enum { NOISE_COUNTS = 33 };     /* LFSR states in one sample at 31536 Hz: 1 to 18 */
+
+typedef struct {
+    uint32_t gain;              /* left | right << 16: master * 4, 0 where not routed */
+    uint32_t bias;              /* the lowest levels taken out so far, packed as a sample is */
+} Pair;
+
+/* `high` or 0 by the phase's top three bits. */
+static void AddPulse(CtrCgbChannel *ch, uint8_t pattern, uint32_t *mix, unsigned n, Pair *pair)
+{
+    uint32_t phase = ch->phase, step = ch->step;
+
+    ch->phase = phase + step * n;
+    if (ch->volume == 0 || pair->gain == 0)
+        return;
+    uint32_t high = 2u * 8u * ch->volume * pair->gain;
+    uint32_t table[8];
+
+    pair->bias += 8u * ch->volume * pair->gain;
+    for (unsigned i = 0; i < 8; ++i)
+        table[i] = (pattern >> (7 - i)) & 1 ? high : 0;
+    for (; n; --n)
+    {
+        *mix++ += table[phase >> 29];
+        phase += step;
+    }
+}
+
+static void AddWave(CtrCgbChannel *ch, const uint32_t table[32], uint32_t *mix, unsigned n)
+{
+    uint32_t phase = ch->phase, step = ch->step;
+
+    for (; n; --n)
+    {
+        *mix++ += table[phase >> 27];
+        phase += step;
+    }
+    ch->phase = phase;
+}
+
+/* sum / count for |sum| <= count * 120, rounded towards zero: a multiplication for the counts that happen. */
+static int Average(int sum, unsigned count)
+{
+    static uint32_t inverse[NOISE_COUNTS];
+
+    if (count == 1)
+        return sum;
+    if (count >= NOISE_COUNTS)
+        return sum / (int)count;
+    if (inverse[count] == 0)
+        inverse[count] = ((1u << 18) + count - 1) / count;
+    return sum < 0 ? -(int)(((uint32_t)-sum * inverse[count]) >> 18) : (int)(((uint32_t)sum * inverse[count]) >> 18);
+}
+
+static void AddNoise(CtrCgb *cgb, const uint8_t *regs, uint32_t *mix, unsigned n, Pair *pair)
+{
+    CtrCgbChannel *ch = &cgb->ch[3];
+    uint32_t acc = cgb->noiseAcc, step = ch->step, rate = cgb->sampleRate;
+    unsigned lfsr = cgb->lfsr;
+    int width7 = (regs[CTR_CGB_REG_NR43] & 0x08) != 0;
+    int level = ch->volume * 8;
+    uint32_t gain = level ? pair->gain : 0;
+
+    pair->bias += (uint32_t)level * gain;
+    for (; n; --n)
+    {
+        /* Average every LFSR state inside this sample. */
+        int sum = (lfsr & 1) ? -1 : 1;
+        unsigned count = 1;
+
+        acc += step;
+        while (acc >= rate)
+        {
+            unsigned bit = (lfsr ^ (lfsr >> 1)) & 1;
+
+            acc -= rate;
+            lfsr = (lfsr >> 1) | (bit << 14);
+            if (width7)
+                lfsr = (lfsr & ~0x40u) | (bit << 6);
+            sum += (lfsr & 1) ? -1 : 1;
+            ++count;
+        }
+        *mix++ += (uint32_t)(Average(sum * level, count) + level) * gain;
+    }
+    cgb->noiseAcc = acc;
+    cgb->lfsr = (uint16_t)lfsr;
+}
+
+/* frames <= CTR_CGB_BLEP_CHUNK. */
+static void RenderPointSampled(CtrCgb *cgb, uint8_t *regs, int16_t *out, unsigned frames,
+                               uint8_t nr51, int gainL, int gainR, int shift, unsigned waveGain)
+{
+    static uint32_t mix[CTR_CGB_BLEP_CHUNK];
+    uint32_t gain[CTR_CGB_CHANNELS], waveTable[32], waveBias = 0;
+
+    for (unsigned n = 0; n < CTR_CGB_CHANNELS; ++n)
+        gain[n] = (nr51 & (0x10u << n) ? (uint32_t)gainL : 0)
+                | (nr51 & (0x01u << n) ? (uint32_t)gainR << 16 : 0);
+    if (cgb->ch[2].enabled)
+    {
+        waveBias = 15u * 2 * waveGain * gain[2];
+        for (unsigned i = 0; i < 32; ++i)
+            waveTable[i] = (uint32_t)(cgb->wave[i] + 15) * 2 * waveGain * gain[2];
+    }
+    memset(mix, 0, frames * sizeof(*mix));
+    for (unsigned done = 0; done < frames;)
+    {
+        /* The sequencer clocks as a sample starts, then runs free up to the sample that clocks it again. */
+        unsigned end = done;
+        uint32_t bias = 0;
+
+        cgb->seqAcc += 512;
+        if (cgb->seqAcc >= cgb->sampleRate)
+        {
+            cgb->seqAcc -= cgb->sampleRate;
+            Sequence(cgb, regs);
+        }
+        for (++end; end < frames && cgb->seqAcc + 512 < cgb->sampleRate; ++end)
+            cgb->seqAcc += 512;
+
+        unsigned n = end - done;
+        for (unsigned c = 0; c < CTR_CGB_CHANNELS; ++c)
+        {
+            CtrCgbChannel *ch = &cgb->ch[c];
+            Pair pair = {gain[c], 0};
+
+            if (!ch->enabled)
+                continue;
+            if (c < 2)
+                AddPulse(ch, sDuty[regs[sNrx1[c]] >> 6], mix + done, n, &pair);
+            else if (c == 2)
+            {
+                AddWave(ch, waveTable, mix + done, n);
+                pair.bias = waveBias;
+            }
+            else
+                AddNoise(cgb, regs, mix + done, n, &pair);
+            bias += pair.bias;
+        }
+        /* eighths of a half step -> PCM16 (x32 per half step). */
+        int biasL = (int)(bias & 0xFFFF), biasR = (int)(bias >> 16);
+        for (; done < end; ++done)
+        {
+            uint32_t v = mix[done];
+
+            out[2 * done] = (int16_t)(((int)(v & 0xFFFF) - biasL) >> shift);
+            out[2 * done + 1] = (int16_t)(((int)(v >> 16) - biasR) >> shift);
+        }
+    }
 }
 
 unsigned CtrCgb_Render(CtrCgb *cgb, uint8_t *regs, int16_t *out, unsigned frames)
@@ -504,29 +647,11 @@ unsigned CtrCgb_Render(CtrCgb *cgb, uint8_t *regs, int16_t *out, unsigned frames
         return frames;
     }
 
-    for (unsigned i = 0; i < frames; ++i)
+    for (unsigned done = 0; done < frames;)
     {
-        int left = 0, right = 0;
-
-        cgb->seqAcc += 512;
-        if (cgb->seqAcc >= cgb->sampleRate)
-        {
-            cgb->seqAcc -= cgb->sampleRate;
-            Sequence(cgb, regs);
-        }
-        for (unsigned n = 0; n < CTR_CGB_CHANNELS; ++n)
-        {
-            if (!cgb->ch[n].enabled)
-                continue;
-            int s = ChannelSample(cgb, regs, n, waveGain);
-            if (nr51 & (0x10u << n))
-                left += s;
-            if (nr51 & (0x01u << n))
-                right += s;
-        }
-        /* eighths of a half step -> PCM16 (x32 per half step). */
-        out[2 * i] = (int16_t)((left * masterL * 4) >> shift);
-        out[2 * i + 1] = (int16_t)((right * masterR * 4) >> shift);
+        unsigned n = frames - done < CTR_CGB_BLEP_CHUNK ? frames - done : CTR_CGB_BLEP_CHUNK;
+        RenderPointSampled(cgb, regs, out + 2 * done, n, nr51, masterL * 4, masterR * 4, shift, waveGain);
+        done += n;
     }
     return frames;
 }

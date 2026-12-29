@@ -338,16 +338,20 @@ void CtrAudio_OnSoundMain(const CtrAudioFrame *frame)
     }
     CtrCgb_Render(&sCgb, gGbaShadow.regs, sPsg, samples);
 
-    unsigned peak = 0;
-    for (unsigned i = 0; i < 2 * samples; ++i)
+    /* The PSG's own peak is only ever read to be written to port.log. */
+    if (CtrLog_Enabled())
     {
-        unsigned v = sPsg[i] < 0 ? (unsigned)-sPsg[i] : (unsigned)sPsg[i];
-        if (v > peak)
-            peak = v;
+        unsigned peak = 0;
+        for (unsigned i = 0; i < 2 * samples; ++i)
+        {
+            unsigned v = sPsg[i] < 0 ? (unsigned)-sPsg[i] : (unsigned)sPsg[i];
+            if (v > peak)
+                peak = v;
+        }
+        sPsgPeak = peak;
+        if (peak > sPsgWindowPeak)
+            sPsgWindowPeak = peak;
     }
-    sPsgPeak = peak;
-    if (peak > sPsgWindowPeak)
-        sPsgWindowPeak = peak;
 
     if (sReady)
         QueueFrame(frame);
