@@ -409,7 +409,7 @@
   },
   {
    "path": "3ds_port/include/3ds_day_night_lights.h",
-   "sha256": "c66c0d4541f7f43d82dd6ed197d57e63f0d92a27205e573201dcce4deb5b54a9",
+   "sha256": "8231c4b94afc75329b9c7836249f938f92a2b85cbace0e8bcbd3ebbb3caf02fb",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1850,7 +1850,7 @@
   },
   {
    "path": "3ds_port/src/3ds_video.c",
-   "sha256": "bc9d7ee124a539dec584ec2a11001064bc1c69c7e0558b428f5bd889990bb984",
+   "sha256": "74155a8857bc57e1c4c1e179ea8d22e3b051d5f91f64934a81e4b882044b65e6",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2186,7 +2186,7 @@
   },
   {
    "path": "3ds_port/tests/day_night_test.c",
-   "sha256": "8b55e96eafeffaaa17edbb5dd6af371e7d464d3de16af2ede87a80915942d74a",
+   "sha256": "e5f80e3220e2653e889fa2f6a1223939549972efc4173c7b7780636bcf6ec0d4",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8777,7 +8777,7 @@
   },
   {
    "path": "3ds_port/include/3ds_street_lamps.h",
-   "sha256": "61bc8b888ce189926730a5cb0aa013f3e113076400eb507b2cf0cc65e1e182d6",
+   "sha256": "4425ff3b396059a85b6393b4bc772993283d83f0db2e65dd9bb79dc113f48102",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8785,7 +8785,7 @@
   },
   {
    "path": "3ds_port/src/3ds_street_lamps_impl.h",
-   "sha256": "1b917378c5da01e30fb6cba943a8fe00ce691a130dcf9282fa11e667a77417e8",
+   "sha256": "751091a2b379edae4c5a2321e22bdcf5471c8b1c7e211dea579b9488bfc093c5",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",

@@ -42,13 +42,14 @@ static const CtrStreetLamp kCtrLamps_SaffronCity[] = {
 };
 
 /*
- * The two beacons of Vermilion's harbour are the map's own; their domes are lit as windows are
- * (kCtrLights_VermilionCity), and they get a lamp's light around them. A place is the metatile right of the beacon's
+ * The two beacons of Vermilion's harbour are the map's own; they get a lamp's light around them, and
+ * their domes (kCtrBeaconTiles, the left half; the right is its mirror) are drawn lit over it. A place is the metatile right of the beacon's
  * middle, below its dome.
  */
 static const CtrStreetLamp kCtrBeacons_VermilionCity[] = {
     {21, 33}, {26, 33},
 };
+static const uint16_t kCtrBeaconTiles[2] = {700, 716};
 
 /*
  * The lamp, 8x22: its foot a pixel above the bottom of its metatile, its head (CTR_LAMP_HEAD rows) in the metatile

@@ -3974,7 +3974,7 @@ static void Layers(unsigned mask)
             sObjTicks += elapsed;
             if (gCtrPerf.enabled) gCtrPerf.ticks[PERF_OBJ] += elapsed;
         }
-        if (priority == 2) DrawStreetLampLights(mask);
+        DrawStreetLampLights(mask, (unsigned)priority);
     }
     /* Whatever is drawn after the layers is not under the hour. */
     DayNightEnvOff();
