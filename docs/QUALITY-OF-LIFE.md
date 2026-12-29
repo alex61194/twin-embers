@@ -268,6 +268,25 @@ The shiny search keeps the first 16 bits of the personality free: of the 524288 
 keep the low byte and the nature, so the first is found after a few thousand tries. Random numbers are only drawn when the option is not Normal, so a game that never
 uses the page plays as before. `tools/test_cheats_recipe.py` reads the lines the recipe adds; `3ds_port/tests/poketouch_options_test.c` runs the page and the search.
 
+## Instant text
+
+OPTIONS, *Text speed*, fourth value (recipe 0380). `GetTextSpeedSetting` answers `TEXT_SPEED_WHOLE_PAGE` and the text printer prints every
+letter up to the next stop (a prompt, a pause, a sound waited for, the end) in one frame, with one copy of the window. Only text printed at
+the player's speed changes: texts with a speed of their own and self-running text (`gTextFlags.autoScroll`) do not. The save keeps FAST;
+`settings.cfg` has `textinstant=1`.
+
+Checked: `tools/test_text_instant.py` (the game's own `text_printer.c` and the OPTIONS bridge), `settings_test.c`, `poketouch_options_test.c`.
+NEEDS VALIDATION in the game (a sign, a battle, a mart, Oak's speech in a new game).
+
+## The event tickets after the League
+
+Every map entered, by a warp or on foot, asks `GiveEventTicketsAfterLeague` (recipe 0381, `overworld.c`): with the game cleared, the Mystic
+Ticket (Navel Rock: Lugia, Ho-Oh) and the Aurora Ticket (Birth Island: Deoxys) are added with the flags the event sets. None is given to who
+had the event's ticket or fought its Pokemon, and one that does not fit in the pocket is asked again later. No message is shown. The sailor
+in Vermilion City offers the two islands once he takes the Rainbow Pass, as in FireRed.
+
+Checked: `tools/test_event_tickets.py` (the recipe's own code). NEEDS VALIDATION in the game (a save past the League, the ferry, both islands).
+
 ## Not added, and why
 
 - ZL/ZR for the turbo: the port removed it on purpose (`3ds_fast_forward.h`).

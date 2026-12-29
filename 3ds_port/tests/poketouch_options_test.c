@@ -14,7 +14,7 @@ static int failures;
 #define CHECK(c, ...) do { if (!(c)) { printf("FAIL: " __VA_ARGS__); printf("\n"); failures++; } } while (0)
 
 /* The bridge's ranges (ctr_poketouch_options.c); the stored values may be anything the bits hold. */
-static const int sCounts[PT_OPT_GAME_COUNT] = {3, 2, 2, 2, 3, 10, 2};
+static const int sCounts[PT_OPT_GAME_COUNT] = {4, 2, 2, 2, 3, 10, 2};
 static int sStored[PT_OPT_GAME_COUNT];
 static int sSets;
 
@@ -129,7 +129,7 @@ static void TextWord(int row, const char *english)
 
 int main(void)
 {
-    static const char *const valid[][3] = {{"Slow", "Mid", "Fast"}, {"On", "Off"}, {"Shift", "Set"},
+    static const char *const valid[][4] = {{"Slow", "Mid", "Fast", "Instant"}, {"On", "Off"}, {"Shift", "Set"},
                                            {"Mono", "Stereo"}, {"Help", "LR", "L=A"}, {0}, {"On", "Off"}};
     CtrPokeTouchView view;
     char small[4];
@@ -813,11 +813,12 @@ int main(void)
     CHECK(CtrOptions_RepelAgain() == 1 && CtrSettings_RepelAgain() == 1, "REPEL AGAIN back on");
 
     /* Stepping wraps both ways through the valid values. */
-    sStored[PT_OPT_TEXT_SPEED] = 2;
+    sStored[PT_OPT_TEXT_SPEED] = 3;
     CtrOptions_Step(0, 1);
-    CHECK(sStored[PT_OPT_TEXT_SPEED] == 0, "TEXT SPEED forward from FAST");
+    CHECK(sStored[PT_OPT_TEXT_SPEED] == 0, "TEXT SPEED forward from INSTANT");
     CtrOptions_Step(0, -1);
-    CHECK(sStored[PT_OPT_TEXT_SPEED] == 2, "TEXT SPEED back from SLOW");
+    CHECK(sStored[PT_OPT_TEXT_SPEED] == 3, "TEXT SPEED back from SLOW");
+    TextWord(0, "Instant");
     sStored[PT_OPT_FRAME] = 9;
     CtrOptions_Step(7, 1);
     CHECK(sStored[PT_OPT_FRAME] == 0, "FRAME forward from TYPE10");

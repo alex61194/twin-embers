@@ -96,6 +96,9 @@ void CtrSettings_SetHour(int half);
 int CtrSettings_TypeMatchup(void);
 void CtrSettings_SetTypeMatchup(int hidden);
 int CtrSettings_MoveDetails(void);
+/* TEXT SPEED's Instant (textinstant=1, off by default): the save keeps FAST, which every build of the game knows, and this makes it Instant. */
+int CtrSettings_TextInstant(void);
+void CtrSettings_SetTextInstant(int on);
 void CtrSettings_SetMoveDetails(int hidden);
 int CtrSettings_FreeHm(void);                /* an HM in the Bag works in the field with no Pokemon that knows it (FREE HMS, off by default) */
 void CtrSettings_SetFreeHm(int on);

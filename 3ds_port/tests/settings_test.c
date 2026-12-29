@@ -210,23 +210,28 @@ int main(void)
     CtrSettings_SetHour(40);
     CtrSettings_SetTypeMatchup(1);
     CtrSettings_SetMoveDetails(5);
+    assert(CtrSettings_TextInstant() == 0);
+    CtrSettings_SetTextInstant(1);
+    assert(CtrSettings_TextInstant() == 1);
     assert(CtrSettings_DayNight() == 1 && CtrSettings_Hour() == 40 && CtrSettings_TypeMatchup() == 1 && CtrSettings_MoveDetails() == 1);
     file = fopen(CTR_SETTINGS_PATH, "rb");
     memset(big, 0, sizeof(big));
     assert(file != NULL && fread(big, 1, sizeof(big) - 1, file) > 0);
     fclose(file);
     assert(strstr(big, "daynight=1\n") != NULL && strstr(big, "hour=40\n") != NULL && strstr(big, "typematchup=1\n") != NULL
-           && strstr(big, "movedetails=1\n") != NULL);
+           && strstr(big, "movedetails=1\n") != NULL && strstr(big, "textinstant=1\n") != NULL);
     CtrSettings_SetDayNight(3);
     CtrSettings_SetHour(48);
     assert(CtrSettings_DayNight() == 0 && CtrSettings_Hour() == 24);
     CtrSettings_SetTypeMatchup(0);
     CtrSettings_SetMoveDetails(0);
+    CtrSettings_SetTextInstant(0);
     file = fopen(CTR_SETTINGS_PATH, "rb");
     memset(big, 0, sizeof(big));
     assert(file != NULL && fread(big, 1, sizeof(big) - 1, file) > 0);
     fclose(file);
-    assert(strstr(big, "daynight") == NULL && strstr(big, "hour") == NULL && strstr(big, "typematchup") == NULL && strstr(big, "movedetails") == NULL);
+    assert(strstr(big, "daynight") == NULL && strstr(big, "hour") == NULL && strstr(big, "typematchup") == NULL && strstr(big, "movedetails") == NULL
+           && strstr(big, "textinstant") == NULL);
 
     /* RANDOMLOCKE: off until chosen, written only when on. */
     assert(CtrSettings_Randomlocke() == 0);
@@ -341,6 +346,7 @@ int main(void)
     CtrSettings_SetHour(47);
     CtrSettings_SetTypeMatchup(1);
     CtrSettings_SetMoveDetails(1);
+    CtrSettings_SetTextInstant(1);
     CtrSettings_SetWildDensity(3);
     CtrSettings_SetWildSilhouette(1);
     CtrSettings_SetWildAggro(4);
@@ -363,7 +369,7 @@ int main(void)
             --n;                                                    /* the blank padding */
         printf("settings worst case: %u bytes of text\n", (unsigned)n);
         assert(n < 540);   /* the file holds 640 (DAY/NIGHT and its three rows, 47 bytes, a private room's code and flag, 37 bytes, and the seven cheats, 63, are in this worst case); the wild keys are before the looks and the ball */
-        assert(strstr(worst, "daynight=2\n") && strstr(worst, "hour=47\n") && strstr(worst, "typematchup=1\n") && strstr(worst, "movedetails=1\n"));
+        assert(strstr(worst, "daynight=2\n") && strstr(worst, "hour=47\n") && strstr(worst, "typematchup=1\n") && strstr(worst, "movedetails=1\n") && strstr(worst, "textinstant=1\n"));
         assert(strstr(worst, "nuzset=1\n") && strstr(worst, "randtarget=2\n") && strstr(worst, "randnolegend=1\n"));
         assert(strstr(worst, "visiblewilds=3\n") && strstr(worst, "wildsil=1\n") && strstr(worst, "wildaggro=4\n") && strstr(worst, "look_blue=abcdefghijklmno\n") && strstr(worst, "look_surf=abcdefghijklmno\n") && strstr(worst, "ball=65535\n"));
     }
