@@ -142,6 +142,11 @@ void CtrVideo_SetDayNight(bool outdoors, int second, const uint16_t *primary, un
  * mapY), the cells left of it reach viewLeft (negative), and map tells one
  * map from another. Not valid: every listed window is lit. */
 void CtrVideo_SetDayNightCamera(bool valid, int tileX, int tileY, int viewLeft, int mapX, int mapY, unsigned map);
+/* The street lamps near the screen (3ds_street_lamps.h), told again every frame: the GBA screen position of the
+ * top left corner of each one's metatile, which may be a frame old. beacon: one the map already has, given only its
+ * light. Drawn only with the day/night option on. */
+void CtrVideo_ClearStreetLamps(void);
+void CtrVideo_AddStreetLamp(int x, int y, bool beacon);
 /* The field's tile on BG1-3 at a place on the map, in tiles, or 0xffff (the night windows walk their glass on it). */
 void CtrVideo_SetDayNightMapTile(uint16_t (*tile)(unsigned bg, int x, int y));
 /* In battle, the HeartGold picture an OAM entry stands for (3ds_battle_gen4.c), drawn in its place. NULL: none. */

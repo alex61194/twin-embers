@@ -17,7 +17,10 @@
 #include "link_rfu.h"
 #include "overworld.h"
 #include "fieldmap.h"
+#include "field_camera.h"
+#include "event_object_movement.h"
 #include "constants/map_types.h"
+#include "constants/maps.h"
 #include "3ds_audio.h"
 #include "3ds_audio_cadence.h"
 #include "3ds_input.h"
@@ -35,6 +38,7 @@
 #include "3ds_poketouch_options.h"
 #include "3ds_save_card.h"
 #include "3ds_day_night_lights.h"
+#include "3ds_street_lamps.h"
 #include "3ds_palette_fade.h"
 
 extern IntrFunc gIntrTable[];
@@ -304,6 +308,73 @@ static uint16_t DayNightMapTile(unsigned bg, int x, int y)
     }
 }
 
+/* The cities with street lamps (3ds_street_lamps.h). */
+#define LAMPS(map, table, beacon) {map, sizeof(table) / sizeof(table[0]), beacon, table}
+static const struct
+{
+    uint16_t map;               /* MAP_*: the group in the high byte, the number in the low one */
+    uint8_t count;
+    bool8 beacon;
+    const CtrStreetLamp *lamps;
+} sMapLamps[] = {
+    LAMPS(MAP_VIRIDIAN_CITY, kCtrLamps_ViridianCity, FALSE),
+    LAMPS(MAP_PEWTER_CITY, kCtrLamps_PewterCity, FALSE),
+    LAMPS(MAP_CERULEAN_CITY, kCtrLamps_CeruleanCity, FALSE),
+    LAMPS(MAP_VERMILION_CITY, kCtrLamps_VermilionCity, FALSE),
+    LAMPS(MAP_VERMILION_CITY, kCtrBeacons_VermilionCity, TRUE),
+    LAMPS(MAP_CELADON_CITY, kCtrLamps_CeladonCity, FALSE),
+    LAMPS(MAP_FUCHSIA_CITY, kCtrLamps_FuchsiaCity, FALSE),
+    LAMPS(MAP_SAFFRON_CITY, kCtrLamps_SaffronCity, FALSE),
+};
+#undef LAMPS
+
+/* The lamps of a map whose first metatile is at (originX, originY) of the current map, those near the screen. */
+static void AddMapLamps(unsigned map, int originX, int originY)
+{
+    for (unsigned i = 0; i < sizeof(sMapLamps) / sizeof(sMapLamps[0]); ++i)
+    {
+        if (sMapLamps[i].map != map) continue;
+        for (unsigned j = 0; j < sMapLamps[i].count; ++j)
+        {
+            int mapX = originX + sMapLamps[i].lamps[j].x, mapY = originY + sMapLamps[i].lamps[j].y;
+            int awayX = mapX - gSaveBlock1Ptr->pos.x, awayY = mapY - gSaveBlock1Ptr->pos.y;
+            s16 x, y;
+
+            /* The canvas is 25 metatiles by 15 around the player; the light reaches 3 further. */
+            if (awayX < -17 || awayX > 17 || awayY < -12 || awayY > 12) continue;
+            SetSpritePosToMapCoords((s16)(mapX + MAP_OFFSET), (s16)(mapY + MAP_OFFSET), &x, &y);
+            CtrVideo_AddStreetLamp(x + gSpriteCoordOffsetX, y + gSpriteCoordOffsetY, sMapLamps[i].beacon);
+        }
+    }
+}
+
+/* Told to the compositor every frame: the lamps of this map and of the ones that join it, seen across its edge. */
+static void UpdateStreetLamps(bool outdoors)
+{
+    const struct MapConnections *joined = gMapHeader.connections;
+
+    CtrVideo_ClearStreetLamps();
+    if (!outdoors || !gSaveBlock1Ptr || !gMapHeader.mapLayout) return;
+    AddMapLamps(((unsigned)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum, 0, 0);
+    for (s32 i = 0; joined && i < joined->count; ++i)
+    {
+        const struct MapConnection *to = &joined->connections[i];
+        const struct MapHeader *header = GetMapHeaderFromConnection(to);
+        int offset = (int)to->offset, x, y;
+
+        if (!header || !header->mapLayout) continue;
+        switch (to->direction)
+        {
+        case CONNECTION_SOUTH: x = offset; y = gMapHeader.mapLayout->height; break;
+        case CONNECTION_NORTH: x = offset; y = -header->mapLayout->height; break;
+        case CONNECTION_WEST: x = -header->mapLayout->width; y = offset; break;
+        case CONNECTION_EAST: x = gMapHeader.mapLayout->width; y = offset; break;
+        default: continue;
+        }
+        AddMapLamps(((unsigned)to->mapGroup << 8) | to->mapNum, x, y);
+    }
+}
+
 static void UpdateDayNight(void)
 {
     bool outdoors = CtrOptions_DayNight() && FieldOutdoors();
@@ -315,6 +386,7 @@ static void UpdateDayNight(void)
 
     CtrVideo_SetDayNight(outdoors, CtrOptions_DayNightSecond(), primary, primaryCount, secondary, secondaryCount);
     CtrVideo_SetDayNightMapTile(DayNightMapTile);
+    UpdateStreetLamps(outdoors);
     if (camera)
         CtrVideo_SetDayNightCamera(true, (gSaveBlock1Ptr->pos.x * 2 - sCameraKX) & 63,
                                    (gSaveBlock1Ptr->pos.y * 2 - sCameraKY) & 31, CAMERA_VIEW_LEFT,
