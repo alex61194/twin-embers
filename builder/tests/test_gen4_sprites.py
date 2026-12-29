@@ -746,6 +746,12 @@ class FollowerTest(unittest.TestCase):
         expected = [colour(2), colour(0), colour(4), colour(3), colour(3), colour(1), colour(1), colour(5), colour(5)]
         self.assertEqual([frame_colour(n) for n in range(9)], expected)
 
+    def test_the_shiny_colours_go_with_the_normal_ones(self):
+        # The six colours used (front, back, left, two each) are all red in the archive's second palette; the rest are not used.
+        self.assertEqual(gen4_sprites.convert_follower_shiny(nsbtx_archive()), struct.pack("<16H", 0, *([31] * 6), *([0] * 9)))
+        with self.assertRaises(gen4_sprites.Gen4Error):
+            gen4_sprites.convert_follower_shiny(b"BTX0" + bytes(40))
+
     def test_the_big_ones_and_the_bad_ones(self):
         big = gen4_sprites.convert_follower(nsbtx_archive(64))
         self.assertEqual(big[:8], b"G4N1" + bytes([9, 64, 0, 0]))
@@ -765,7 +771,13 @@ class FollowerTest(unittest.TestCase):
             files, info = gen4_sprites.pack_files(gen4_sprites.Downloader(None, get=lambda url: data), groups=("follower",))
             self.assertEqual(sorted(path for path, _ in files), ["graphics/gen4/follower/004.bin",
                                                                   "graphics/gen4/follower/004_f.bin",
-                                                                  "graphics/gen4/follower/009.bin"])
+                                                                  "graphics/gen4/follower/009.bin",
+                                                                  "graphics/gen4/follower/shiny.bin"])
+            table = dict(files)["graphics/gen4/follower/shiny.bin"]
+            self.assertEqual((table[:8], len(table)), (b"G4S1" + bytes(4), 8 + 387 * 2 * 32))
+            red = struct.pack("<16H", 0, *([31] * 6), *([0] * 9))
+            self.assertEqual({n for n in range(387 * 2) if any(table[8 + n * 32:40 + n * 32])}, {8, 9, 18})
+            self.assertEqual(table[8 + 9 * 32:40 + 9 * 32], red)
             self.assertEqual((info["followers"], info["species"], info["npcs"]), (3, 0, 0))
             # An archive that cannot be had leaves that Pokémon without a follower.
             files, info = gen4_sprites.pack_files(gen4_sprites.Downloader(

@@ -61,6 +61,11 @@ enum { CTRW_A_NONE = 0, CTRW_A_TURN, CTRW_A_STEP, CTRW_A_ALERT, CTRW_A_CHARGE, C
 
 #define CTRW_NOTICE_AGGRESSIVE 4    /* an aggressive wild notices the player this close (tiles) */
 #define CTRW_NOTICE_CALM 2          /* a calm one, only to run from a stronger Pokemon (4 when the player runs or bikes) */
+/* What the top screen shows around the player, in tiles, for a Pokemon's picture (32 wide, 32 up from the tile's lower edge): one 14 tiles
+ * to a side, 8 up or 9 down is out of it (at 8 down its head would show). */
+#define CTRW_SIGHT_X 13
+#define CTRW_SIGHT_UP 7
+#define CTRW_SIGHT_DOWN 8
 #define CTRW_CHASE_RANGE 6          /* a chase goes on up to this far */
 
 typedef struct CtrWild
@@ -210,6 +215,9 @@ uint32_t CtrWildsCore_Seed(CtrWildsCore *c);                    /* an unrelated 
 void CtrWildsCore_Stir(CtrWildsCore *c, uint32_t salt);
 /* A new map: the table is cleared (the object events went with the map). Returns how many wilds were in it, or -1 for the same map. */
 int CtrWildsCore_MapChanged(CtrWildsCore *c, uint16_t map);
+/* A new map entered by walking into it (a connection, no warp): as MapChanged, but the wilds stay in the table with what they were doing (the
+ * game moved their object events into the new map's coordinates); a charge is dropped. Returns how many stay. */
+int CtrWildsCore_MapCrossed(CtrWildsCore *c, uint16_t map);
 void CtrWildsCore_Clear(CtrWildsCore *c);
 /* Switches the diagnostics on or off (the glue asks the log's state every CTRW_TICK frames and on a new map, never per frame). A change
  * either way starts from zero: the counters are cleared (on: counting begins now; off: nothing is left behind). The same state does
@@ -223,7 +231,8 @@ void CtrWildsCore_Removed(CtrWildsCore *c);
 /* Every frame, before anything else: TRUE when the option is off and nothing is out (nothing to do at all). It also stops the system
  * working (operative, spawnable, fails), so the game's step encounters are back at once, with no Frame needed. */
 int CtrWildsCore_Idle(CtrWildsCore *c, int density);
-/* The frame's setting: sets whether the system works here. Returns TRUE when every wild must be removed (it stopped working). */
+/* The frame's setting: sets whether the system works here. Returns TRUE when every wild must be removed (it stopped working: the option, a
+ * block). A map without a table is no reason: nothing appears there, and the wilds that came along from the last map go on until they are out of view. */
 int CtrWildsCore_Frame(CtrWildsCore *c, const CtrWildEnv *env);
 
 /* TRUE when this map was probed and neither a land nor a water table of it can show a Pokemon, and no wild is out: nothing to do. */
@@ -251,6 +260,8 @@ int CtrWildsCore_SuppressStep(const CtrWildsCore *c, int tileKind);
 int CtrWildsCore_Stalled(const CtrWildsCore *c);
 
 /* Spawning. */
+/* TRUE when a wild (dx, dy) tiles from the player would show on the screen (dy > 0: below them). */
+int CtrWildsCore_InSight(int dx, int dy);
 /* TRUE when it is time for an attempt and one is wanted. A call counts one operative frame below the target: the wait goes down by one and
  * the answer is TRUE on the call that brings it to 0 (a wait of T: the T-th call; already 0: this one). */
 int CtrWildsCore_SpawnDue(CtrWildsCore *c);

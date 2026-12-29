@@ -8,9 +8,19 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 
 - **Text speed: Instant**, a fourth value of OPTIONS' *Text speed*: a message appears whole, up to the point where it waits for you. Pauses, prompts and text that runs by itself (link battles, the replay at the start) keep their time. The save still says Fast, so it stays readable by any other build; Instant is kept in `settings.cfg`. Checked on a computer; not yet played.
 - **Lugia, Ho-Oh and Deoxys after the League.** The Mystic Ticket and the Aurora Ticket, given out only at events, are in the Key Items pocket once you have beaten the Champion, also in a save that beat them before (they come with the next map you enter). With the Rainbow Pass, the ferry in Vermilion City then goes to Navel Rock and Birth Island. Checked on a computer; not yet played.
+- **Shiny Pokémon in their own colours on the map**: a shiny companion, and a shiny wild Pokémon seen in the grass, are drawn with HeartGold's shiny colours; before, they looked like any other. It needs a pack made again with this Builder; with an older pack they keep the normal colours. Checked on a computer; not yet played.
+- **The companion answers**: press A facing it and it turns to you and cries, with a smile when it is fond of you. It never gets in the way of a sign, an item or a person on the same tile. Checked on a computer; not yet played.
+
+### Changed
+
+- **Pokémon on the map are never quite still**: the companion and the visible wild Pokémon move in place while they rest, as in HeartGold.
+- **The companion jumps ledges** behind you, instead of walking onto the ledge and standing there, and catches up faster when it is left behind.
 
 ### Fixed
 
+- **Companion**: hidden on the shore while you surfed, it could keep you from landing on its tile; standing on the tile of a person or a wild Pokémon, it could keep you from talking to them or starting the battle; in the Trade Center and the Colosseum it followed the first player of the room, whoever that was; and with a map's 16 people and objects all out, it could take the place of one of them.
+- **Visible wild Pokémon**: they no longer appear with their heads already on the lower edge of the screen, vanish from the screen when they run away or when you walk into the next route or town, turn or start their battle in the middle of a step, or disappear just before the battle's transition.
+- **Saves**: the companion and the visible wild Pokémon are no longer written in the save, where another copy of the game (or a GBA) would show a boy who blocks the way. A save made before is cleaned the next time you save. The companion and wild Pokémon points (recipe 0391) were checked on a computer; not yet played.
 - **Wireless**: two consoles that stay in the same room can link up again after one of them leaves a link; before, the second try could never connect. When the link is lost, the game is told at once, and a leader whose radio is off no longer waits for ever. Both consoles need this version: it does not link with earlier ones.
 - **Online rooms at full speed**: in the Trade Center, the Colosseum and everything linked over the internet the game took one step for each round trip to the other player, so the players walked at a fraction of their speed (11 steps a second instead of 60 with 60 ms between them). It now goes on at every frame, and waits only for a console that falls far behind.
 - **Leaving the Union Room**: the receptionist's "I hope to see you again!" stayed on the lower screen for ever, with the upper screen frozen on the door, although the game had gone on. Her note now goes away with her message box, everything she says is on the lower screen from her first words, and the upper screen shows you walking away from the door. The same could happen after any talk with her of two messages or more (recipe 0382). Checked on a computer; not yet played.

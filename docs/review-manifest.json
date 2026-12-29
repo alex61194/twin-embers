@@ -310,7 +310,7 @@
   },
   {
    "path": "3ds_port/include/3ds_battle_gen4.h",
-   "sha256": "f3300553e46425dfbd49898f551f2c2fac02767babeaa1dd7b15dc3840064602",
+   "sha256": "9e703bc219a1e6460a7de7fb01bc3f2551f12d19126a13161aed5ae54954a030",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -502,7 +502,7 @@
   },
   {
    "path": "3ds_port/include/3ds_follower_trail.h",
-   "sha256": "38baf0a4b17f5d3be8a933d63d94b89a2fec64320c6046641aef1251686e3d4e",
+   "sha256": "f46b0e122e428e57e9f85baf1af3494c3d358772cd698980e4047309b2a47473",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -865,7 +865,7 @@
   },
   {
    "path": "3ds_port/include/3ds_wilds_core.h",
-   "sha256": "144d2aa00ae259e40056ae411889182ba8686e13ea02441114107bc29a1fc7f2",
+   "sha256": "b3aa14b5daa9ea00511e666dce964f7be2591f29604c7ee06c491489fff8532d",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1109,7 +1109,7 @@
   },
   {
    "path": "3ds_port/src/3ds_battle_gen4.c",
-   "sha256": "8fd3f9b005115a83c07a751a52841617824b07a507794f45d703e063d9fc8cbd",
+   "sha256": "fff3ad5f1254fdfc79a477583f638d0eb6f7be49933fa7973274a0064248011a",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1891,7 +1891,7 @@
   },
   {
    "path": "3ds_port/src/3ds_wilds_core.c",
-   "sha256": "557873fc7cd063d9302ff0a6e79870def50be15b3bdfa372ffd3bd0aa8735a99",
+   "sha256": "b93e8f22a663ca9dd05306b24b0b7a5343de98497da1db83a63a29528871df9b",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2074,7 +2074,7 @@
   },
   {
    "path": "3ds_port/tests/battle_gen4_test.c",
-   "sha256": "bb1a6eab7388d190c6002b82eac02e4e9de935771704dcfbed36819e276adc98",
+   "sha256": "b19bcfbaf38c34ce60f0bdf41bf521c531e3a758d7fade1cf7f5fe6ae30c2cb0",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2259,7 +2259,7 @@
   },
   {
    "path": "3ds_port/tests/follower_trail_test.c",
-   "sha256": "c3be3fedf4e62ebb486908298766b38bc18d2fc3a29d24bae327f2453cfda6f3",
+   "sha256": "ab3b6a3d3f24815cc830bb1bd9197ddb00cc475cfa2830b0b674263555994389",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2600,7 +2600,7 @@
   },
   {
    "path": "3ds_port/tests/wilds_core_test.c",
-   "sha256": "ad25d4cca50b460609f1b672e53d5f65c7d80c0b4e2c94552f00aae659839bff",
+   "sha256": "87c459b665b6b99aaf3e915c8346b1c8684e633972b7bd3883bfcd6853825445",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "76f4351a8b8641938e1a7e8288bba4510f37ffe2a34f8f6ff6ac3cf9ccf17416",
+   "sha256": "94a35264bece3986f9ac3f527847da38aee8187505927b3f2d810e8819449ecc",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2870,7 +2870,7 @@
   },
   {
    "path": "builder/firered3ds_builder/gen4_sprites.py",
-   "sha256": "b0637757f88b00815bbbc96187c339dad72cd2d9727fe8990e14ef883df67cde",
+   "sha256": "5088992ac62902c212c53de0cb03cf28fb847132813f12e615c5f804dc01718a",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3602,7 +3602,7 @@
   },
   {
    "path": "builder/tests/test_gen4_sprites.py",
-   "sha256": "758f20a61dd3007ab7d6ee6f96b9f8ea45e6c019c31b03431cdfe75b529bb7c2",
+   "sha256": "9baab0d8e9487e81c221f84a7b16ec52c6c6779de75e25483a7c221c1cc9d84c",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3817,7 +3817,7 @@
   },
   {
    "path": "docs/QUALITY-OF-LIFE.md",
-   "sha256": "6d188472d500048ff9ef3934a46877a6b6c4490d49ee4bdd682b30a63c7db70a",
+   "sha256": "b4cdb654cb808b97adaf54e8deb581e841e6fdccd6b3d4608910f45457e93511",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -4286,7 +4286,7 @@
   },
   {
    "path": "docs/overworld-wilds-research.md",
-   "sha256": "a8a253d2f8bd18835c4341e77f2826f7319c16ab95f93452cd4fb4a11fad147f",
+   "sha256": "14782ed70241f3e408db6d44abd2c77d80f0c64f7a61b55a90aa2bbe19bd88e5",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8706,6 +8706,22 @@
   {
    "path": "tools/test_script_layouts.py",
    "sha256": "29b144db7be50fc981f9c0c9b6479f8600af916a54febaa74c5c74d667f19c1d",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0391-companion-and-visible-wilds-review.json",
+   "sha256": "05cd061de26e8aa89174ac2e0d5752b62fc0e676714cb8bbe20591835c68d908",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/test_companion_recipe.py",
+   "sha256": "8de5e22926c7d5b123e954282d4a39a0a8971e43d52ad8d7518e967ec0eb3216",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",

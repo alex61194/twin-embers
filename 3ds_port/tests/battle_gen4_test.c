@@ -71,6 +71,8 @@ static unsigned sHdnFileSize = CTR_BACKDROP_HEADER + CTR_BACKDROP_W * CTR_BACKDR
 unsigned CtrBattleBg_Map(void) { return sMapKey; }
 bool CtrBattleBg_IsNight(void) { return sNight; }
 
+static uint32_t sShinySize = 8 + 387 * 2 * 32;       /* 0: a pack made before the shiny colours */
+
 void *CtrData_Load(const char *path, uint32_t *outSize)
 {
     if (strcmp(path, "graphics/gen4/hd/map.bin") == 0)
@@ -118,6 +120,20 @@ void *CtrData_Load(const char *path, uint32_t *outSize)
         }
     if (strncmp(path, "graphics/gen4/player/", 21) == 0)
         return NULL;
+    if (strcmp(path, "graphics/gen4/follower/shiny.bin") == 0)
+    {
+        /* Shiny colours for number 4 and for number 12's female; none for 5. */
+        uint8_t *copy;
+
+        if (!sShinySize)
+            return NULL;
+        copy = calloc(1, 8 + 387 * 2 * 32);
+        memcpy(copy, "G4S1", 4);
+        memset(copy + 8 + 4 * 2 * 32 + 2, 0x44, 30);
+        memset(copy + 8 + (12 * 2 + 1) * 32 + 2, 0x55, 30);
+        *outSize = sShinySize;
+        return copy;
+    }
     if (strcmp(path, "graphics/gen4/spinda.bin") == 0)
     {
         /* One spot of two pixels, (10, 10) and (11, 10); the other three empty. */
@@ -736,7 +752,23 @@ int main(void)
         sNpcGfx = CTR_NPC_FOLLOWER + CTR_NPC_FOLLOWER_FEMALE + 12;
         assert(CtrNpc_Match(60, 40, 100 | 3 << 12, 16, 32, &person));
         assert(strcmp(sAsked, "graphics/gen4/follower/012_f.bin") == 0);
-        sNpcGfx = CTR_NPC_FOLLOWER + 2 * CTR_NPC_FOLLOWER_FEMALE;   /* past the last one */
+        /* A shiny one: the same entry with the colours of the shiny table; without them (or with a table of another size) its normal ones. */
+        sNpcGfx = CTR_NPC_FOLLOWER + CTR_NPC_FOLLOWER_SHINY + CTR_NPC_FOLLOWER_FEMALE + 12;
+        assert(CtrNpc_Match(60, 40, 100 | 3 << 12, 16, 32, &person));
+        assert(strcmp(sAsked, "graphics/gen4/follower/012_f.bin") == 0);
+        assert(sNpcPalette[person.slot][0] == 0 && sNpcPalette[person.slot][1] == 0x5555 && sNpcPalette[person.slot][15] == 0x5555);
+        sNpcGfx = CTR_NPC_FOLLOWER + CTR_NPC_FOLLOWER_SHINY + 4;
+        assert(CtrNpc_Match(60, 40, 100 | 3 << 12, 16, 32, &person) && sNpcPalette[person.slot][1] == 0x4444);
+        sNpcGfx = CTR_NPC_FOLLOWER + CTR_NPC_FOLLOWER_SHINY + 5;
+        assert(CtrNpc_Match(60, 40, 100 | 3 << 12, 16, 32, &person) && sNpcPalette[person.slot][1] == 0x2011);
+        sShinySize = 0;
+        sNpcGfx = CTR_NPC_FOLLOWER + CTR_NPC_FOLLOWER_SHINY + CTR_NPC_FOLLOWER_FEMALE + 4;
+        assert(CtrNpc_Match(60, 40, 100 | 3 << 12, 16, 32, &person) && sNpcPalette[person.slot][1] == 0x2011);
+        sShinySize = 40;
+        sNpcGfx = CTR_NPC_FOLLOWER + CTR_NPC_FOLLOWER_SHINY + 6;
+        assert(CtrNpc_Match(60, 40, 100 | 3 << 12, 16, 32, &person) && sNpcPalette[person.slot][1] == 0x2011);
+        sShinySize = 8 + 387 * 2 * 32;
+        sNpcGfx = CTR_NPC_IDS;                                    /* past the last one */
         assert(!CtrNpc_Match(60, 40, 100 | 3 << 12, 16, 32, &person));
         sNpcGfx = 700;                                              /* between people and followers */
         assert(!CtrNpc_Match(60, 40, 100 | 3 << 12, 16, 32, &person));

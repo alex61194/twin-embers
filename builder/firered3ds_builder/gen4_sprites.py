@@ -357,6 +357,9 @@ GROUPS = (GROUP_POKEMON, GROUP_NPC, GROUP_FOLLOWER, GROUP_HD, GROUP_LOOKS)   # n
 # "follower", the file's path in the pinned commit, size, SHA-256).
 FOLLOWER_PREFIX = "graphics/gen4/follower/"
 FOLLOWER_FEMALE = 1000
+FOLLOWER_SHINY = FOLLOWER_PREFIX + "shiny.bin"      # every follower's shiny colours (follower_shiny_table)
+FOLLOWER_SHINY_MAGIC = b"G4S1"
+FOLLOWER_SPECIES = 386
 FOLLOWER_FILES = tuple(
     (dex + (FOLLOWER_FEMALE if body == "female" else 0), "follower",
      gen4_followers.MMODEL_PATH.format(gen4_followers.BASE + number), size, digest)
@@ -829,17 +832,11 @@ def convert_npc(sheet: bytes, count: int = NPC_FRAMES, size: int = 32) -> bytes:
     return NPC_MAGIC + bytes([count, size, 0, 0]) + struct.pack("<16H", *colours) + frames
 
 
-def convert_follower(archive: bytes) -> bytes:
-    """A follower Pokémon's pack entry from its HeartGold texture archive: the person entry of nine 32x32 frames (64x64
-    for the big ones, which HeartGold draws a tile taller than a person: Steelix, Lugia, Ho-Oh, Wailord, Kyogre, Groudon,
-    Rayquaza) in
-    FireRed's order (south, north and west standing, then two steps of each, which the game cycles with the standing
-    one), from the archive's eight textures: back (north), front (south), left (west) and right, two each. The east
-    frames are the west ones flipped by the game, so the archive's right ones are not kept. Its normal palette; colour
-    0 is transparent."""
+def follower_frames(archive: bytes, palette: int = 0) -> tuple[int, list]:
+    """(size, the nine frames in FireRed's order) of a follower's texture archive with one of its palettes; see convert_follower."""
     try:
         source = nsbtx.Archive(archive)
-        textures = [source.decode(n) for n in range(len(source.textures))]
+        textures = [source.decode(n, palette) for n in range(len(source.textures))]
     except (nsbtx.NsbtxError, IndexError, struct.error) as error:
         raise Gen4Error("a follower is not a readable texture archive: %s" % error) from error
     if len(textures) != 8:
@@ -849,7 +846,46 @@ def convert_follower(archive: bytes) -> bytes:
         raise Gen4Error("a follower's textures are 32x32 or 64x64")
     # The textures are ordered back, front, left and right, two of each: [back 1, back 2, front 1, front 2, ...].
     north, south, west = (textures[0][2], textures[1][2]), (textures[2][2], textures[3][2]), (textures[4][2], textures[5][2])
-    frames = [south[0], north[0], west[0], south[1], south[1], north[1], north[1], west[1], west[1]]
+    return size, [south[0], north[0], west[0], south[1], south[1], north[1], north[1], west[1], west[1]]
+
+
+def convert_follower_shiny(archive: bytes) -> bytes:
+    """The 16 colours (BGR555) that take the place of convert_follower's for a shiny one: for each of its colours, the one the
+    archive's second palette gives most of the same pixels. Zeros when the archive has no second palette."""
+    try:
+        if len(nsbtx.Archive(archive).palettes) < 2:
+            return bytes(32)
+    except (nsbtx.NsbtxError, IndexError, struct.error) as error:
+        raise Gen4Error("a follower is not a readable texture archive: %s" % error) from error
+    _, normal = follower_frames(archive)
+    _, shiny = follower_frames(archive, 1)
+    _, indices = quantize([pixel for frame in normal for pixel in frame])
+    votes = [{} for _ in range(16)]
+    for index, (r, g, b, _) in zip(indices, (pixel for frame in shiny for pixel in frame)):
+        colour = r >> 3 | (g >> 3) << 5 | (b >> 3) << 10
+        votes[index][colour] = votes[index].get(colour, 0) + 1
+    return struct.pack("<16H", 0, *(max(v, key=lambda c: (v[c], -c)) if v else 0 for v in votes[1:]))
+
+
+def follower_shiny_table(rows: dict[int, bytes]) -> bytes:
+    """The pack's one entry of shiny colours: a row of 32 bytes for each picture (national dex * 2, + 1 for a female's own), from
+    {dex (+ FOLLOWER_FEMALE): convert_follower_shiny}."""
+    table = bytearray((FOLLOWER_SPECIES + 1) * 2 * 32)
+    for number, colours in rows.items():
+        at = (number % FOLLOWER_FEMALE * 2 + (number >= FOLLOWER_FEMALE)) * 32
+        table[at:at + 32] = colours
+    return FOLLOWER_SHINY_MAGIC + bytes(4) + bytes(table)
+
+
+def convert_follower(archive: bytes) -> bytes:
+    """A follower Pokémon's pack entry from its HeartGold texture archive: the person entry of nine 32x32 frames (64x64
+    for the big ones, which HeartGold draws a tile taller than a person: Steelix, Lugia, Ho-Oh, Wailord, Kyogre, Groudon,
+    Rayquaza) in
+    FireRed's order (south, north and west standing, then two steps of each, which the game cycles with the standing
+    one), from the archive's eight textures: back (north), front (south), left (west) and right, two each. The east
+    frames are the west ones flipped by the game, so the archive's right ones are not kept. Its normal palette; colour
+    0 is transparent."""
+    size, frames = follower_frames(archive)
     palette, indices = quantize([pixel for frame in frames for pixel in frame])
     tiles = b""
     for frame in range(NPC_FRAMES):
@@ -1260,6 +1296,9 @@ def pack_files(downloader: Downloader, progress: Callable[[int, int], None] | No
         name = "%s%03d%s.bin" % (FOLLOWER_PREFIX, dex, "_f" if row[0] >= FOLLOWER_FEMALE else "")
         follower_files.append((name, convert_follower(got[row[:3]])))
     files += follower_files
+    if follower_files:
+        files.append((FOLLOWER_SHINY, follower_shiny_table({row[0]: convert_follower_shiny(got[row[:3]])
+                                                            for row in followers if row[:3] in got})))
     # The HD scenes: all of them or none (the map table names every scene), each checked and added as it is.
     hd_files = []
     if hd_rows and all(row[:3] in got for row in hd_rows):
