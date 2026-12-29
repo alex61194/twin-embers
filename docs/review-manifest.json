@@ -743,7 +743,7 @@
   },
   {
    "path": "3ds_port/include/3ds_settings.h",
-   "sha256": "35a400c363a2cbe98b8c6c919c1eb830ec9c082837af2038c9b854bf2e8406fa",
+   "sha256": "f959356c6074708fdf5a09984b89c1a2a37c8abd6cd39b3f56d56d7d57d5a7a6",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1714,7 +1714,7 @@
   },
   {
    "path": "3ds_port/src/3ds_poketouch_options.c",
-   "sha256": "db5798d276f15e1ea791ba9b31a9bb04301db8fe4628fa573f3af8f0fa175ba7",
+   "sha256": "6f989aa5c20bc8c28ffdecd3fa9dd783b78822cf2e0fb13731f6ea328918e975",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1786,7 +1786,7 @@
   },
   {
    "path": "3ds_port/src/3ds_settings.c",
-   "sha256": "0c3ee230d521745668ded2c03a7870992ba5eae614da754c344df1f6f1e8ea89",
+   "sha256": "c5a1eda98a732891f53c07b2d9b87d575b17aaedaa4a6ea7eaf2df7d4fd2d0f8",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2416,7 +2416,7 @@
   },
   {
    "path": "3ds_port/tests/poketouch_options_test.c",
-   "sha256": "5d192d00d69c192d3d435174a4fdebcba74b0c80788de2b909bb84d3b576e20e",
+   "sha256": "37b0fd514dd35910a05dc763a14a3ebfbebfcd6984bc48af61ee9b97c9ea4fd0",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2491,7 +2491,7 @@
   },
   {
    "path": "3ds_port/tests/settings_test.c",
-   "sha256": "e868ee34601e60a3eceed8091d6f8854a4c8b934cd9b423503ed9cabd37463b9",
+   "sha256": "55d2399801d42b52dc205b33ef5ed5a6263bbab6b941c7caea473c4d2fb9315b",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "0a46e159d71503b749658c64725598d33d952765f957f1da0c2e600970263246",
+   "sha256": "74e69286e7caaf769a0c9aeb4f9aa26c77a6a27ea750602c2007c48f8a381411",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3817,7 +3817,7 @@
   },
   {
    "path": "docs/QUALITY-OF-LIFE.md",
-   "sha256": "55d31707cb3252b492eba806ce63022d66f0630b2a85b90234e28bb226776226",
+   "sha256": "6d188472d500048ff9ef3934a46877a6b6c4490d49ee4bdd682b30a63c7db70a",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8562,6 +8562,54 @@
   {
    "path": "tools/check_relay.py",
    "sha256": "e3ab2e411c01d24e0b8e5c7412b457bdfa2fe1ba0b49995aea3f07e68b27d1bc",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/tests/event_tickets_test.c",
+   "sha256": "a41a0a63df7a005fec675f63484fa16c1de4a1e4f9fa00a64a0e6aaee5b88308",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/tests/text_instant_test.c",
+   "sha256": "b6c2361f73fc6362a1457ced6401f71c34f06d4c76179ca92a8bd4938211b311",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0380-instant-text-speed.json",
+   "sha256": "ab58f761b19adbeb4a8d8aa2284ac8be9efef5de1b073b02e31817205827c54e",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0381-event-tickets-after-the-league.json",
+   "sha256": "d2276179def3c626a8c2908eda8a2078d0ba9eab1a03ecfc7b52617fc85c3a6a",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/test_event_tickets.py",
+   "sha256": "ec5df02334d04668a9a925db95cd06d371d249ae9992eda36d13b6eb6cbc8dba",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/test_text_instant.py",
+   "sha256": "f6510cf12ad41240eb4e7d31b27d0b20d4d2d72cb01776dd266bbf7d99dc89e8",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",

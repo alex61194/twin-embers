@@ -38,6 +38,7 @@ static int sFreeHm;
 static int sDayNight;       /* DAY/NIGHT: 0 CLOCK, 1 FIXED, 2 OFF (daynight=) */
 static int sHour = 24;      /* HOUR: FIXED's half hour, 24 is 12:00 (hour=) */
 static int sTypeMatchup;    /* TYPE MATCHUP: 0 shown, 1 hidden (typematchup=) */
+static int sTextInstant;    /* TEXT SPEED: 1 Instant, while the save says FAST (textinstant=) */
 static int sMoveDetails;    /* MOVE DETAILS: 0 shown, 1 hidden (movedetails=) */
 static int sCheat[CTR_CHEAT_COUNT];      /* TRUCOS: cheatN= */
 static const uint8_t kCheatMax[CTR_CHEAT_COUNT] = {1, 6, 1, 1, 3, 1, 1};
@@ -184,6 +185,8 @@ static void Load(void)
             sHour = value < 48 ? (int)value : 24;
         else if (sscanf(line, "typematchup=%u", &value) == 1)
             sTypeMatchup = value != 0;
+        else if (sscanf(line, "textinstant=%u", &value) == 1)
+            sTextInstant = value != 0;
         else if (sscanf(line, "movedetails=%u", &value) == 1)
             sMoveDetails = value != 0;
         else if (strncmp(line, "cheat", 5) == 0 && line[5] >= '0' && line[5] < '0' + CTR_CHEAT_COUNT && sscanf(line + 6, "=%u", &value) == 1)
@@ -290,6 +293,8 @@ static void Format(char *text, size_t size)
         length += snprintf(text + length, size - (size_t)length, "hour=%d\n", sHour);
     if (sTypeMatchup && length > 0 && (size_t)length < size)
         length += snprintf(text + length, size - (size_t)length, "typematchup=1\n");
+    if (sTextInstant && length > 0 && (size_t)length < size)
+        length += snprintf(text + length, size - (size_t)length, "textinstant=1\n");
     if (sMoveDetails && length > 0 && (size_t)length < size)
         length += snprintf(text + length, size - (size_t)length, "movedetails=1\n");
     for (int i = 0; i < CTR_CHEAT_COUNT; ++i)
@@ -575,6 +580,22 @@ void CtrSettings_SetTypeMatchup(int hidden)
     if (hidden == sTypeMatchup)
         return;
     sTypeMatchup = hidden;
+    Save();
+}
+
+int CtrSettings_TextInstant(void)
+{
+    Load();
+    return sTextInstant;
+}
+
+void CtrSettings_SetTextInstant(int on)
+{
+    Load();
+    on = on != 0;
+    if (on == sTextInstant)
+        return;
+    sTextInstant = on;
     Save();
 }
 

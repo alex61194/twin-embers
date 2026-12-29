@@ -4,6 +4,11 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 
 ## Unreleased
 
+### Added
+
+- **Text speed: Instant**, a fourth value of OPTIONS' *Text speed*: a message appears whole, up to the point where it waits for you. Pauses, prompts and text that runs by itself (link battles, the replay at the start) keep their time. The save still says Fast, so it stays readable by any other build; Instant is kept in `settings.cfg`. Checked on a computer; not yet played.
+- **Lugia, Ho-Oh and Deoxys after the League.** The Mystic Ticket and the Aurora Ticket, given out only at events, are in the Key Items pocket once you have beaten the Champion, also in a save that beat them before (they come with the next map you enter). With the Rainbow Pass, the ferry in Vermilion City then goes to Navel Rock and Birth Island. Checked on a computer; not yet played.
+
 ### Fixed
 
 - **Wireless**: two consoles that stay in the same room can link up again after one of them leaves a link; before, the second try could never connect. When the link is lost, the game is told at once, and a leader whose radio is off no longer waits for ever. Both consoles need this version: it does not link with earlier ones.

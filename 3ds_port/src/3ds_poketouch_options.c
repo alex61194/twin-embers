@@ -11,7 +11,8 @@
 #include "3ds_wilds_core.h"
 #include "3ds_lang.h"
 
-static const char *const sTextSpeed[] = {CTR_TR("Slow", "Lenta", "Langsam", "Lent"), CTR_TR("Mid", "Media", "Mittel", "Moyen"), CTR_TR("Fast", "R\xC3\xA1pida", "Schnell", "Rapide")};
+static const char *const sTextSpeed[] = {CTR_TR("Slow", "Lenta", "Langsam", "Lent"), CTR_TR("Mid", "Media", "Mittel", "Moyen"), CTR_TR("Fast", "R\xC3\xA1pida", "Schnell", "Rapide"),
+                                         CTR_TR("Instant", "Al momento", "Sofort", "Imm\xC3\xA9" "diate")};
 static const char *const sBattleScene[] = {CTR_TR("On", "S\xC3\xAD", "Ein", "Oui"), CTR_TR("Off", "No", "Aus", "Non")};
 static const char *const sBattleStyle[] = {CTR_TR("Shift", "Cambio", "Wechsel", "\xC3\x89" "change"), CTR_TR("Set", "Fijo", "Folge", "D\xC3\xA9" "fini")};
 static const char *const sSound[] = {CTR_TR("Mono", "Mono", "Mono", "Mono"), CTR_TR("Stereo", "Est\xC3\xA9reo", "Stereo", "St\xC3\xA9r\xC3\xA9o")};
