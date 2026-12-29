@@ -6,6 +6,9 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 
 ### Fixed
 
+- **Wireless**: two consoles that stay in the same room can link up again after one of them leaves a link; before, the second try could never connect. When the link is lost, the game is told at once, and a leader whose radio is off no longer waits for ever. Both consoles need this version: it does not link with earlier ones.
+- **Online rooms at full speed**: in the Trade Center, the Colosseum and everything linked over the internet the game took one step for each round trip to the other player, so the players walked at a fraction of their speed (11 steps a second instead of 60 with 60 ms between them). It now goes on at every frame, and waits only for a console that falls far behind.
+- **Easy Chat** (the word-choosing screen of the Poke Mart questionnaire and others) no longer writes outside the game's memory when it opens, and neither does Magnitude's animation.
 - **The intro on the whole 400x240 screen**: everything that comes in or leaves now does it past the screen's real sides, not at the old GBA edges in the middle of the picture. The Game Freak star and its trail cross the whole screen; Nidorino, Gengar and the grass of the fight enter from the sides; Nidorino's recoil and the last zoom are no longer cut. No frame between scenes shows cut or black strips any more. On the title, PRESS START and the red footer slide in from the right side whole, without repeated letters.
 - **The intro with the 3D slider up**: the black bars keep their height in every scene (they moved from one scene to the next) and no strip is left open at the screen's sides.
 - **Leaving the title alone until the intro starts again** no longer writes outside the game's task list, which could damage another variable (recipe 0365).

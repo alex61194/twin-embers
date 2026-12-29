@@ -11,6 +11,7 @@
 
 #ifdef _WIN32
 #include <winsock2.h>
+#define usleep(us) Sleep((us) / 1000)
 #else
 #include <unistd.h>
 #endif
@@ -50,6 +51,7 @@ static void Say(const char *what)
 static volatile int sExchange;
 static volatile int sParentFinished;
 static int sParentWaits;
+static int sParentSteps, sParentFailed;         /* exchanges every child answered (the game goes on one step), and whether the last one was not */
 static unsigned sFrames;                         /* frames run, for the frame rate at the end */                        /* turns the parent waited for its children in the E2E_PARENT_CHANGE mode */           /* link_rfu_2.c's gRfu.parentFinished: set by the parent's callback when the adapter is done */
 
 /* Data both ways once linked, as link_rfu_2.c sets it up: the child sends 14 bytes on its slot, the parent 70 to its children (UNI);
@@ -58,6 +60,15 @@ static u8 sChildSend[14], sChildRecv[70], sParentSend[70], sParentRecv[4][14];
 static int sUniReady, sUniSlot, sUniGot, sParentTurn;
 static u8 sNiSend = 0x5A, sNiRecv;                 /* one status byte the child sends reliably (NI), as link_rfu_2.c's partner statuses */
 static u8 sUniLast;
+static int sUniSkipped;                         /* values that never came: the count jumped */
+
+/* The game's own queue of the parent's frames (link_rfu_2.c, gRfu.recvQueue: 20 places, one used a frame): the glue asks how full it is. */
+static u32 sGameQueue, sGameQueueMost;
+
+u32 GetRfuRecvQueueLength(void)
+{
+    return sGameQueue;
+}
 
 static int FirstSlot(u8 mask)
 {
@@ -72,6 +83,8 @@ static void UniCheck(const u8 *data)
 {
     if (data[0] != sUniLast)
     {
+        if (sUniGot && data[0] != (u8)(sUniLast + 1))
+            ++sUniSkipped;
         sUniLast = data[0];
         ++sUniGot;
     }
@@ -90,6 +103,8 @@ static void Msc(u16 command)
         if (sUniReady && gRfuSlotStatusUNI[sUniSlot]->recv.newDataFlag)
         {
             UniCheck(sChildRecv);
+            if (++sGameQueue > sGameQueueMost)
+                sGameQueueMost = sGameQueue;
             rfu_UNI_clearRecvNewDataFlag(sUniSlot);
             ++sChildSend[0];
             if (!getenv("E2E_NI"))
@@ -159,6 +174,19 @@ static void Manager(u8 message, u8 param)
     }
 }
 
+/* Milliseconds of real time (clock() is that on Windows only: elsewhere it counts the processor's, which stands still in a sleep). */
+static uint32_t WallMs(void)
+{
+#ifdef _WIN32
+    return (uint32_t)clock();
+#else
+    struct timespec ts;
+
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint32_t)(ts.tv_sec * 1000u + ts.tv_nsec / 1000000u);
+#endif
+}
+
 static void Frame(void)
 {
     static int n;
@@ -166,6 +194,10 @@ static void Frame(void)
     if (getenv("E2E_TRACE") && ++n % 30 == 0)
         fprintf(stderr, "TICK %d state %d others %d ms %d%c", n, CtrWl_State(), CtrWl_Others(), (int)rfu_getMasterSlave(), 10);
     CtrWl_Tick();
+    if (sGameQueue)
+        --sGameQueue;
+    if (!sIsParent && getenv("E2E_SLOW_CHILD"))
+        usleep(33000);                              /* a child at half the frames or less */
     if (sIsParent && sUniReady && getenv("E2E_PARENT_CHANGE") && rfu_getMasterSlave() == AGB_CLK_MASTER
         && (gRfuLinkStatus->connSlotFlag >> sUniSlot & 1))
     {
@@ -174,9 +206,14 @@ static void Frame(void)
         unsigned spins = 0;
 
         sParentFinished = 0;
-        ++sParentSend[0];
-        rfu_UNI_readySendData(sUniSlot);
-        rfu_LMAN_REQ_sendData(TRUE);
+        if (!sParentFailed)
+        {
+            ++sParentSend[0];
+            rfu_UNI_readySendData(sUniSlot);
+            rfu_LMAN_REQ_sendData(TRUE);
+        }
+        else
+            rfu_REQ_PARENT_resumeRetransmitAndChange();     /* not everyone answered: the game waits, with the same data */
         while (!sParentFinished && (gRfuLinkStatus->connSlotFlag >> sUniSlot & 1))
         {
             if (++spins > 2000000)
@@ -192,6 +229,8 @@ static void Frame(void)
         ++sParentWaits;
         rfu_REQ_recvData();
         rfu_waitREQComplete();
+        sParentFailed = !(lman.parentAck_flag >> sUniSlot & 1);
+        sParentSteps += !sParentFailed;
         if (gRfuSlotStatusUNI[sUniSlot]->recv.newDataFlag)
         {
             UniCheck(sParentRecv[sUniSlot]);
@@ -221,10 +260,10 @@ static void Frame(void)
      * 3ds_game_bridge.c does while a session is on. */
     {
         static uint32_t frameStart;
-        uint32_t now = (uint32_t)clock() * (1000u / CLOCKS_PER_SEC);
+        uint32_t now = WallMs();
 
         if (getenv("E2E_IDLE"))
-            while ((uint32_t)clock() * (1000u / CLOCKS_PER_SEC) - frameStart < 15)
+            while (WallMs() - frameStart < 15)
             {
                 CtrWl_Idle();
 #ifdef _WIN32
@@ -242,7 +281,7 @@ static void Frame(void)
 #endif
         }
         (void)now;
-        frameStart = (uint32_t)clock() * (1000u / CLOCKS_PER_SEC);
+        frameStart = WallMs();
         ++sFrames;
     }
 }
@@ -313,12 +352,15 @@ int main(int argc, char **argv)
     }
     {
         int hold = getenv("E2E_HOLD") ? atoi(getenv("E2E_HOLD")) : 1;
-        clock_t start = clock();
+        uint32_t start = WallMs();
         unsigned first = sFrames;
+        int steps = sParentSteps, got = sUniGot;
 
         for (frames = 0; frames < 60 * hold; ++frames)
             Frame();                                /* a while more (a second unless E2E_HOLD says): the link stays up */
-        printf("FPS %.1f%c", (double)(sFrames - first) * CLOCKS_PER_SEC / (double)(clock() - start + 1), 10);
+        printf("FPS %.1f%c", (double)(sFrames - first) * 1000.0 / (double)(WallMs() - start + 1), 10);
+        printf("STEPS %.1f GOT %.1f LOST %d QUEUE %u%c", (double)(sParentSteps - steps) * 1000.0 / (double)(WallMs() - start + 1),
+               (double)(sUniGot - got) * 1000.0 / (double)(WallMs() - start + 1), sUniSkipped, (unsigned)sGameQueueMost, 10);
     }
     printf("STATE %d others %d%c", CtrWl_State(), CtrWl_Others(), 10);
     printf("UNI got %d NI %02x waits %d%c", sUniGot, sNiRecv, sParentWaits, 10);

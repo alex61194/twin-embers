@@ -45,7 +45,7 @@ typedef struct WlUds {
     uint32_t members;                       /* the other nodes in the network, a bit for each */
     struct { uint8_t kind, node; } events[32];
     uint8_t eventHead, eventCount;
-    struct { uint16_t src, len; uint8_t data[WL_MAX_PAYLOAD + 16]; } in[32];
+    struct { uint16_t src, len; uint8_t data[WL_MAX_PAYLOAD + WL_NET_HEADER]; } in[32];
     uint8_t inHead, inCount;
     uint8_t buffer[UDS_DATAFRAME_MAXSIZE];
 } WlUds;

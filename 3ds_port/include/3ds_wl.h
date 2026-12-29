@@ -23,8 +23,11 @@
 
 #define WL_MAX_NODES 16             /* UDS: a host and up to 15 others; a node's id is 1 to 16 */
 #define WL_MAX_PAYLOAD 160          /* the largest message: an adapter frame is at most 91 bytes (a UDS frame holds 1478) */
-#define WL_WINDOW 24                /* messages to one node that may wait for their acknowledgement */
-#define WL_RESEND_MS 60             /* an unacknowledged message is sent again after this long */
+#define WL_NET_HEADER 18            /* what WlNet puts before it in a radio frame */
+#define WL_LEN_RESTARTED 0xFFFFu    /* the length WlNet_Pop gives for a sender that started again */
+#define WL_WINDOW 48                /* messages to one node that may wait for their acknowledgement: over WL_RFU_AHEAD, and a round trip's worth */
+#define WL_RESEND_MS 60             /* an unacknowledged message is sent again after this long, or longer where the round trip is */
+#define WL_RESEND_MAX_MS 600
 #define WL_SILENT_MS 6000           /* a node that has acknowledged nothing for this long is lost */
 
 typedef struct WlBackend {
@@ -43,6 +46,8 @@ typedef struct WlMessage {
 
 typedef struct WlPeer {
     bool known;
+    uint16_t epoch;                 /* which of this node's streams to that one this is (never 0): a new one each time the numbers start again */
+    uint16_t theirEpoch;            /* the stream of its that `expect` counts in, 0 before anything came */
     uint16_t nextSeq;               /* the sequence number of the next message to this node */
     uint16_t sendBase;              /* the oldest not acknowledged */
     uint16_t expect;                /* the next one to arrive from it */
@@ -50,6 +55,9 @@ typedef struct WlPeer {
     uint32_t lastProgress;          /* when it last acknowledged something (or when a first message was queued) */
     uint32_t lastSent[WL_WINDOW];
     bool sentOnce[WL_WINDOW];
+    uint16_t trip;                  /* the round trip in ms (smoothed), 0 before one was measured */
+    uint16_t stamp;                 /* its clock in the last frame that came (0 none yet), at lastHeard */
+    uint16_t resendMs;              /* how long a message waits before it is sent again */
     uint16_t count;                 /* queued, not acknowledged */
     uint8_t head;                   /* where the oldest sits in the ring */
     WlMessage window[WL_WINDOW];    /* a ring from sendBase */
@@ -59,6 +67,7 @@ typedef struct WlPeer {
 typedef struct WlNet {
     WlBackend io;
     uint16_t self;
+    uint16_t lastEpoch;
     WlPeer peer[WL_MAX_NODES + 1];
     /* messages that arrived, in order for each sender, for WlNet_Pop */
     struct { uint16_t src; WlMessage msg; } inbox[64];
@@ -72,7 +81,8 @@ void WlNet_Init(WlNet *net, const WlBackend *io, uint16_t self);
 bool WlNet_Send(WlNet *net, uint16_t dest, const void *data, uint16_t len);
 /* Receive what the radio has, send what is due again, acknowledge. Call often (every frame or whenever the radio wakes). */
 void WlNet_Step(WlNet *net);
-/* The next message that arrived (in order for its sender); false when none. */
+/* The next message that arrived (in order for its sender); false when none. A length of WL_LEN_RESTARTED is no message: the sender had given
+ * this node up and started again, so what was linked before is over; what follows is from its new stream. */
 bool WlNet_Pop(WlNet *net, uint16_t *src, WlMessage *msg);
 /* A node found silent for WL_SILENT_MS with messages unacknowledged (or one that WlNet_Lose was told of); false when none. */
 bool WlNet_PopLost(WlNet *net, uint16_t *node);
@@ -91,7 +101,8 @@ uint16_t WlNet_Pending(const WlNet *net, uint16_t dest);
 #define WL_RFU_USER_BYTES 8
 #define WL_RFU_ACK_WORDS 29         /* an acknowledgement or a request: the header and up to 28 words */
 #define WL_RFU_PARENT_FRAME 87      /* the most a parent sends in one frame, in bytes */
-#define WL_RFU_RX_QUEUE 8           /* frames a slot keeps behind the one the game has not read yet */
+#define WL_RFU_AHEAD 20             /* frames a host may be ahead of what a child has read */
+#define WL_RFU_RX_QUEUE 32          /* frames a slot keeps behind the one the game has not read yet: over WL_RFU_AHEAD */
 #define WL_RFU_CHILD_FRAME 31       /* and a child */
 
 enum { WL_STATE_IDLE = 0, WL_STATE_HOST_CLOSED = 1, WL_STATE_HOST_OPEN = 2, WL_STATE_SEARCHING = 3, WL_STATE_CONNECTING = 4, WL_STATE_CLIENT = 5 };
@@ -121,11 +132,15 @@ typedef struct WlRfu {
     uint16_t childId[WL_RFU_CHILD_MAX];
     uint16_t childNode[WL_RFU_CHILD_MAX];
     uint32_t childHeard[WL_RFU_CHILD_MAX];
+    uint8_t sentCount[WL_RFU_CHILD_MAX];    /* frames sent to the child since it connected, and how many it says its game has read (both wrap) */
+    uint8_t readCount[WL_RFU_CHILD_MAX];
+    bool held;                      /* the last exchange waited for a child far behind: the game drops what it reads then, so it reads nothing */
     /* child */
     uint16_t parentNode, parentId;
     uint8_t mySlot;
     uint8_t connectStatus;          /* 0 done, 1 in process, 2 slot closed, 3 disconnected */
     uint16_t tryId;
+    uint8_t taken, takenSaid;       /* the host's frames this console's game has read (wraps), and what the host was last told */
     bool linkLost;
     /* what the other consoles are */
     WlRfuPeer seen[WL_MAX_NODES + 1];
