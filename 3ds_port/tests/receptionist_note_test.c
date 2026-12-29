@@ -38,7 +38,8 @@ static const u8 *sPos;
 #define CHECK(c, m) do { if (!(c)) { printf("FAIL: %s\n", m); failures++; } } while (0)
 
 int CtrBottom_IsFieldCallback(void) { return sField; }
-int CtrText_WaitsForButton(void) { return sWaitsA; }
+int CtrScript_WaitsForButton(void);
+int CtrText_WaitsForButton(void) { return sWaitsA || CtrScript_WaitsForButton(); }
 const u8 *CtrTextPrinter_Position(u8 id) { (void)id; return sPrinting ? sPos : NULL; }
 void CtrBattle_FireRedText(const u8 *t, char *out, int size) { int i; for (i = 0; i < size - 1 && t[i] != EOS; i++) out[i] = t[i]; out[i] = 0; }
 u16 StringLength(const u8 *s) { u16 n = 0; while (s[n] != EOS) n++; return n; }
@@ -224,6 +225,18 @@ static void Pages(void)
     CHECK(CtrUnionMsg_Text(out, sizeof(out)) && strlen(out) == 59, "a finished text stays on its last lines");
     while (!IsFieldMessageBoxHidden())
         Frame();
+    /* The last page is out: the script waits for the button, and OK is offered until it is pressed. */
+    CHECK(!CtrFieldChoice_Ready(), "no OK before the script waits");
+    for (i = 0; i < 20; i++)
+    {
+        Frame();
+        CtrScript_NoteButtonWait();
+        CHECK(CtrFieldChoice_IsOpen() && CtrFieldChoice_Count() == 0 && CtrFieldChoice_Ready(), "OK on the last page");
+    }
+    gMain.newKeys = A_BUTTON;
+    CtrScript_NoteButtonWait();
+    CHECK(!CtrFieldChoice_Ready(), "and it is gone once pressed");
+    gMain.newKeys = 0;
     /* The save she asks for prints in the same box by itself (start_menu.c). */
     gStringVar4[0] = 'S';
     gStringVar4[1] = EOS;

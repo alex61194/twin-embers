@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "6d97212ac16738aca02fa92b6126dc1347e8f928636953749a1e00b623310717",
+   "sha256": "7f2efe204edd2b27a39920a18a20353a5ed1a079161d9cfd6a2513597ffe68dc",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8585,7 +8585,7 @@
   },
   {
    "path": "3ds_port/tests/receptionist_note_test.c",
-   "sha256": "d6b0c0f9e8341e55371f59ccdb9be72050fd2e3723abbaa8489084892351c260",
+   "sha256": "0436b939596e08f11f798f3484fe6ae38871b48992e48e24992886a84e944c80",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8624,6 +8624,14 @@
    "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
   },
   {
+   "path": "patches/pokefirered/0385-ok-on-the-last-page.json",
+   "sha256": "77d1265ac73a874a58bfdae0b6350c7e5ea0aa6c001d5e4fa036d816445ad270",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
    "path": "patches/pokefirered/0384-counter-lists-and-long-notes.json",
    "sha256": "1c39267860513cd41416984eb7a5ace42e5b42c290a66e508ce0da8321ce1ff5",
    "review_status": "reviewed",
@@ -8649,7 +8657,7 @@
   },
   {
    "path": "tools/test_receptionist_note.py",
-   "sha256": "6451fae9234e1bf8d7d7b86accdfa7485fdf8598b2f1b817eef59ac63b5fef63",
+   "sha256": "9c0c1a664ff827272a73f2a4335fedcd48d8003a3b9ae14ac41ec579e571bccb",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
