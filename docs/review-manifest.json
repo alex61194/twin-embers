@@ -1392,7 +1392,7 @@
   },
   {
    "path": "3ds_port/src/3ds_field3d.v.pica.txt",
-   "sha256": "d081f1aa726f1a05f7ff95ca3ff52b5c1f9d7cafab2a7004ab7ee3f39c068a88",
+   "sha256": "943942a476fe949b5e353cf98706c518e573ef866fe3b359ba39d508097a738f",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",

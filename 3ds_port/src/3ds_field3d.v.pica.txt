@@ -15,6 +15,10 @@
 .in incolor v2
 
 .proc main
+    ; The GPU freezes if a declared output is left partly unwritten, .zw of a texcoord included. Emulators do not.
+    mov outtc0.zw, ones.zw
+    mov outtc1.zw, ones.zw
+
     mul r0.xyz, fixed.xxx, inpos.xyz
     mov r0.w, ones.w
     dp4 outpos.x, clip[0], r0
