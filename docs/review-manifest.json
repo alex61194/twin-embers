@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "74e69286e7caaf769a0c9aeb4f9aa26c77a6a27ea750602c2007c48f8a381411",
+   "sha256": "b81f2c187b8c9f961f655aea45a761d2b0de990c67bc039700629980f0469a70",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8584,6 +8584,14 @@
    "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
   },
   {
+   "path": "3ds_port/tests/receptionist_note_test.c",
+   "sha256": "e042710507d093463061b9661285178e245ea218dedc564291c63caa97d7d448",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
    "path": "patches/pokefirered/0380-instant-text-speed.json",
    "sha256": "ab58f761b19adbeb4a8d8aa2284ac8be9efef5de1b073b02e31817205827c54e",
    "review_status": "reviewed",
@@ -8600,6 +8608,14 @@
    "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
   },
   {
+   "path": "patches/pokefirered/0382-receptionist-note-leaves-with-its-box.json",
+   "sha256": "ad46a4f9e0d41c0aa65afa964274139fd37b71065fb69637c72e04eb1b4af1b5",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
    "path": "tools/test_event_tickets.py",
    "sha256": "ec5df02334d04668a9a925db95cd06d371d249ae9992eda36d13b6eb6cbc8dba",
    "review_status": "reviewed",
@@ -8610,6 +8626,14 @@
   {
    "path": "tools/test_text_instant.py",
    "sha256": "f6510cf12ad41240eb4e7d31b27d0b20d4d2d72cb01776dd266bbf7d99dc89e8",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/test_receptionist_note.py",
+   "sha256": "96362cfc22acf640d26f3ccbed7bc4f734de3a16d9c177a08743fc4e0a50af1c",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
