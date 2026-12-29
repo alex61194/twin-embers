@@ -1180,7 +1180,7 @@
   },
   {
    "path": "3ds_port/src/3ds_bottom.c",
-   "sha256": "36fb6a04f1d16ebe1e66468c142b86173eeba53d6ac3458613ceb9f7633ffd8e",
+   "sha256": "a01bd4dd15b190bb40edb8afe060869154f51f2cc6bfd5ceb29e53a479e5441d",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "76f4351a8b8641938e1a7e8288bba4510f37ffe2a34f8f6ff6ac3cf9ccf17416",
+   "sha256": "f9094b9776f355d33c7c4414fded2154c78e43b9df2f4bcbc91422210a7ebc94",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8706,6 +8706,54 @@
   {
    "path": "patches/pokefirered/0385-ok-on-the-last-page.json",
    "sha256": "77d1265ac73a874a58bfdae0b6350c7e5ea0aa6c001d5e4fa036d816445ad270",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0400-heal-question-on-the-lower-screen.json",
+   "sha256": "2066835b31821a73c52b8bdfeec2ebea4625ef95b90ded3df9e344e148fc3079",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0401-save-only-where-start-lists-it.json",
+   "sha256": "a2e20785a4b446d4d879f020ea2d25d32667a2a8106f678d18ac4a1a41919cff",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0402-exp-gain-cap-and-pp-in-link-battles.json",
+   "sha256": "1daed6d9f7039d7ec82dfc75e1c7a9ec8bebf4a5e137ee9aae5b61a7194cdd93",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0403-accented-nicknames-whole.json",
+   "sha256": "c54f80eb78e4f147f0a33c92dcb45eab35223592e98334b9b9a3442f856a5722",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0404-damaged-save-sector-skipped.json",
+   "sha256": "b2b109d05a1e865d51e21d8248991d998bbc8130b2e847d75d7ec2e1d9f7b92c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/test_port_review_fixes.py",
+   "sha256": "deb576045655c6cbb6c3a2489e6e2656571f9e1c58c2c54d4195a8d1ec94c03f",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
