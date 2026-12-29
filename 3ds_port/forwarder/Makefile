@@ -10,6 +10,8 @@
 #   ICON_SRC=icon.jpg BANNER_SRC=logo.jpg   the owner's pictures, kept outside the
 #                                           repository, made into the icon and a
 #                                           transparent banner by prepare_art.py (Pillow)
+#   ICON_SRC=icon.png BANNER_BNR=banner.bnr a banner already made (it carries no version): bannertool
+#                                           is not needed
 #   (neither)                               two flames drawn by make_art.py (a PUBLIC release must not
 #                                           ship them: pass REQUIRE_ART=1 and the build stops without both)
 .SUFFIXES:
@@ -50,19 +52,30 @@ build/forwarder.elf: source/main.c ../include/3ds_forwarder.h Makefile ../Makefi
 ifneq ($(and $(ICON_SRC),$(BANNER_SRC)),)
 $(ART)/icon.png $(ART)/banner.png $(ART)/banner.wav &: prepare_art.py make_art.py $(ICON_SRC) $(BANNER_SRC)
 	$(PYTHON) prepare_art.py --icon "$(ICON_SRC)" --icon-crop $(ICON_CROP) --banner "$(BANNER_SRC)" $(ART)
+else ifneq ($(and $(ICON_SRC),$(BANNER_BNR)),)
+$(ART)/icon.png: prepare_art.py make_art.py $(ICON_SRC)
+	$(PYTHON) prepare_art.py --icon "$(ICON_SRC)" --icon-crop $(ICON_CROP) $(ART)
 else
 ifneq ($(REQUIRE_ART),)
-$(error REQUIRE_ART is set but ICON_SRC and BANNER_SRC are not both given: the CIA would get the placeholder flames instead of the Twin Embers icon and banner)
+$(error REQUIRE_ART is set but ICON_SRC and BANNER_SRC (or BANNER_BNR) are not both given: the CIA would get the placeholder flames instead of the Twin Embers icon and banner)
 endif
 $(ART)/icon.png $(ART)/banner.png $(ART)/banner.wav &: make_art.py
 	$(PYTHON) make_art.py $(ART)
 endif
 
-build/icon.smdh: $(ART)/icon.png Makefile ../Makefile
-	$(BANNERTOOL) makesmdh -s "$(APP_TITLE)" -l "$(APP_DESCRIPTION)" -p "$(APP_AUTHOR)" -i $(ART)/icon.png -o $@
+build/icon.smdh: $(ART)/icon.png make_smdh.py Makefile ../Makefile
+	@mkdir -p build
+	$(PYTHON) make_smdh.py --title "$(APP_TITLE)" --description "$(APP_DESCRIPTION)" --author "$(APP_AUTHOR)" --icon $(ART)/icon.png $@
 
+ifneq ($(BANNER_BNR),)
+build/banner.bnr: $(BANNER_BNR)
+	@mkdir -p build
+	cp "$(BANNER_BNR)" $@
+else
 build/banner.bnr: $(ART)/banner.png $(ART)/banner.wav
+	@mkdir -p build
 	$(BANNERTOOL) makebanner -i $(ART)/banner.png -a $(ART)/banner.wav -o $@
+endif
 
 $(CIA): build/forwarder.elf build/banner.bnr build/icon.smdh forwarder-rsf.yml
 	@mkdir -p dist

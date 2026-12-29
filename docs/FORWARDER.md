@@ -80,7 +80,18 @@ make -C 3ds_port/forwarder MAKEROM=/path/to/makerom BANNERTOOL=/path/to/bannerto
 `ICON_CROP=0` takes an `ICON_SRC` that already is the 48x48 icon as it is (v0.4.0's was read back
 from the v0.3.0 CIA, so the icon did not change).
 
-Needs devkitARM with libctru, Python 3, makerom (3DSGuy/Project_CTR) and bannertool. Title ID
+The name, the description and the icon are written by `make_smdh.py` (byte-identical to bannertool's
+on the released icon, but for the last bit of some pixels of its small copy), so they always carry
+this version. Without bannertool, `BANNER_BNR=banner.bnr` in place of `BANNER_SRC` takes a banner
+already made; the banner carries no version.
+
+Before publishing, check the CIA (v0.7.0 and v0.7.1 went out with v0.5.1 in the description):
+
+```
+python3 tools/check_forwarder.py 3ds_port/forwarder/dist/TwinEmbers-Forwarder.cia
+```
+
+Needs devkitARM with libctru, Python 3, Pillow, makerom (3DSGuy/Project_CTR) and bannertool. Title ID
 `0004000001086500`, product code `CTR-H-TWEM`.
 
 ## Checked here, and what needs a console

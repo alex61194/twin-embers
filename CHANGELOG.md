@@ -2,6 +2,13 @@
 
 Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS. This file lists what changed for the player in each release. It does not repeat the detail of the [documentation](docs/).
 
+## Unreleased
+
+### Fixed
+
+- **Universal-Updater**: the store offers the French game (`twinembers-fr.3dsx`), which it lacked.
+- **HOME Menu shortcut**: its description names the right version (v0.7.0 and v0.7.1 still said v0.5.1). For the next release's `.cia`.
+
 ## v0.7.1
 
 ### Added
