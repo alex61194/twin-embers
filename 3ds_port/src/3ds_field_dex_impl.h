@@ -186,7 +186,7 @@ static void FDStrip(const char *s, const char *tail, char *out, int size)
 {
     int n = (int)strlen(s), t = (int)strlen(tail);
 
-    if (n > t && !strcmp(s + n - t, tail))
+    if (n > t && CtrTextCase_Eq(s + n - t, tail))      /* the names come in mixed case (3ds_text_case_views.h) */
         n -= t;
     if (n >= size)
         n = size - 1;
@@ -213,12 +213,12 @@ static void FDNumber(unsigned n, char *out, int size)
 }
 
 /* FireRed's own conversions: feet and inches, pounds to the tenth. The
- * Spanish and German releases print the raw metric data instead (height in
+ * Spanish, German and French releases print the raw metric data instead (height in
  * decimetres, weight in hectograms) with a decimal comma, and their label
  * already reads "kg", so a pound value would be shown 2.2 times too heavy. */
 static void FDHeight(const CtrPokeTouchDex *d, char *out, int size)
 {
-#if CTR_LANG_ES || CTR_LANG_DE
+#if CTR_LANG_ES || CTR_LANG_DE || CTR_LANG_FR
     if (!(d->sel.flags & 2))
         snprintf(out, (size_t)size, "??,? m");
     else
@@ -241,7 +241,7 @@ static void FDHeight(const CtrPokeTouchDex *d, char *out, int size)
 
 static void FDWeight(const CtrPokeTouchDex *d, char *out, int size)
 {
-#if CTR_LANG_ES || CTR_LANG_DE
+#if CTR_LANG_ES || CTR_LANG_DE || CTR_LANG_FR
     if (!(d->sel.flags & 2))
         snprintf(out, (size_t)size, "???,? %s", CtrUiText(UIS_DEX_LBS));
     else
@@ -488,17 +488,18 @@ static int FDCard(const CtrPokeTouchRect *r, const EmPal *p, int chosen, int pre
     return EmButton(r->x, r->y, r->w, r->h, p, FB_DEPTH, pressed);
 }
 
-/* SEEN n / OWNED n: the words dim, the seen count dark, the owned count blue. */
+/* SEEN n / OWNED n: the words dim, the seen count dark, the owned count blue (both white on the Poke Ball style's dark-red card). */
 static void FDCounts(int x, int y, int w, unsigned seen, unsigned owned)
 {
+    uint16_t sh = sStyleBall ? kEmCream.inkSh : EM_DARK_SH;
     char n[8];
 
-    Em2Text(CtrUiText(UIS_DEX_SEEN), x + 10, y, EM_DIM, EM_DARK_SH, x + w - 40);
+    Em2Text(CtrUiText(UIS_DEX_SEEN), x + 10, y, EM_CREAM_DIM, sh, x + w - 40);
     snprintf(n, sizeof(n), "%u", seen);
-    UiTextRight(n, x + w - 10, y, EM_DARK, EM_DARK_SH, 1);
-    Em2Text(CtrUiText(UIS_DEX_OWNED), x + 10, y + 13, EM_DIM, EM_DARK_SH, x + w - 40);
+    UiTextRight(n, x + w - 10, y, sStyleBall ? kEmCream.ink : EM_DARK, sh, 1);
+    Em2Text(CtrUiText(UIS_DEX_OWNED), x + 10, y + 13, EM_CREAM_DIM, sh, x + w - 40);
     snprintf(n, sizeof(n), "%u", owned);
-    UiTextRight(n, x + w - 10, y + 13, EM2_COUNT_INK, EM2_COUNT_SH, 1);
+    UiTextRight(n, x + w - 10, y + 13, sStyleBall ? kEmCream.ink : EM2_COUNT_INK, sStyleBall ? sh : EM2_COUNT_SH, 1);
 }
 
 /* A page arrow (dir: 0 up, 1 down, 2 left, 3 right) on a cream card, red when there is somewhere to go. */
@@ -506,7 +507,7 @@ static void FDArrow(const CtrPokeTouchRect *r, int dir, int on)
 {
     int fy = EmButton(r->x, r->y, r->w, r->h, &kEmCream, FB_DEPTH, 0), vert = dir < 2, aw = vert ? 8 : 6, ah = vert ? 5 : 10;
 
-    LlArrow(r->x + (r->w - aw) / 2, fy + (r->h - FB_DEPTH - ah) / 2, aw, ah, dir, on ? LL_CURSOR : FB_IDLE_ARROW);
+    LlArrow(r->x + (r->w - aw) / 2, fy + (r->h - FB_DEPTH - ah) / 2, aw, ah, dir, on ? EM_ARROW_ON : EM_ARROW_OFF(FB_IDLE_ARROW));
 }
 
 static void FDMenu(const CtrPokeTouchDex *d, int pressed)
@@ -638,10 +639,10 @@ static void FDList(const CtrPokeTouchDex *d, int pressed)
         if (m->flags & 2)
             FDCaughtDraw(r.x + 8, ry + 7);
         if (sel)
-            LlCursor(r.x + 25, ry + (r.h - FB_DEPTH - 10) / 2, EM_WHITE);
+            LlCursor(r.x + 25, ry + (r.h - FB_DEPTH - 10) / 2, EM_CHOSEN_CURSOR);
         nx = r.x + (sel ? 35 : 27);
         snprintf(no, sizeof(no), "%03u", m->number > 999 ? 999 : m->number);
-        UiText(no, nx, ty2, sel ? UI_RGB(255, 233, 168) : EM_DIM, p->inkSh, 1, nx + 24);
+        UiText(no, nx, ty2, sel ? (sStyleBall ? BL_REDTXT : UI_RGB(255, 233, 168)) : EM_CREAM_DIM, p->inkSh, 1, nx + 24);
         Em2Text(m->flags & 1 ? m->name : "-----", r.x + (sel ? 58 : 50), ty2, p->ink, p->inkSh, r.x + r.w - 4);
     }
     if (d->listCount > PT_DEX_ROWS) {

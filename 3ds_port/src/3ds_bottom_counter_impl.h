@@ -11,15 +11,15 @@ static void LinkupFill(CtrPokeTouchChoice *c)
     int players = CtrLinkup_Players();
 
     memset(c->label, 0, sizeof(c->label));
-    snprintf(c->label[0], sizeof(c->label[0]), "%s", CTR_TR("CANCEL", "CANCELAR", "ABBRECHEN"));
+    snprintf(c->label[0], sizeof(c->label[0]), "%s", CTR_TR("CANCEL", "CANCELAR", "ABBRECHEN", "ANNULER"));
     c->count = 1;
     c->cols = 1;
     c->cursor = 0;
     if (c->prompt[0] != 0)
         return;                             /* FireRed's own message is up: its words are the note */
     if (players >= 2)
-        snprintf(c->prompt, sizeof(c->prompt), CTR_TR("%d players are linked.", "%d jugadores conectados.", "%d Spieler sind verbunden."), players);
+        snprintf(c->prompt, sizeof(c->prompt), CTR_TR("%d players are linked.", "%d jugadores conectados.", "%d Spieler sind verbunden.", "%d joueurs sont connect\xC3\xA9s."), players);
     else
         snprintf(c->prompt, sizeof(c->prompt), "%s", CTR_TR("Please wait for the other players.", "Espera a los otros jugadores.",
-                                                            "Warte auf die anderen Spieler."));
+                                                            "Warte auf die anderen Spieler.", "Attendez les autres joueurs."));
 }

@@ -231,11 +231,13 @@ static bool OpenPak(void)
            would come out as two garbage glyphs each. */
         SetError("The data pack comes from another ROM.",
                  CTR_TR("Only Pokemon FireRed (USA, Europe) is\n"
-                        "supported. Run the builder with that ROM.", "This Spanish build needs a pack made\n"
-                        "from Pokemon Rojo Fuego (Spain).\n"
-                        "Run the builder with that ROM.", "Diese deutsche Version ben\xC3\xB6tigt ein Pack,\n"
-                        "das aus Pok\xC3\xA9mon Feuerrot (Deutschland)\n"
-                        "erstellt wurde. Starte den Builder erneut.", "Seule la ROM Pok" "\xC3" "\xA9" "mon Rouge Feu (France) est\nprise en charge. Lancez le builder avec cette ROM."));
+                        "supported. Run the builder with that ROM.", "Esta version espanola necesita un pack\n"
+                        "creado con Pokemon Rojo Fuego (Espana).\n"
+                        "Usa el Builder con esa ROM.", "Diese deutsche Version braucht ein Pack\n"
+                        "aus Pokemon Feuerrote Edition\n"
+                        "(Deutschland). Nutze den Builder damit.", "Cette version demande un pack cree avec\n"
+                        "Pokemon Rouge Feu (France).\n"
+                        "Lancez le Builder avec cette ROM."));
         goto fail;
     default:
         SetError("The data pack is damaged.",

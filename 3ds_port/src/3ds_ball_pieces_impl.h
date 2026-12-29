@@ -57,10 +57,10 @@ static void FEBallRail(int x, int y, int w, int h, int top, int thumb)
     }
 }
 
-/* HOME's layout in the Poke Ball style (and every other screen drawn in it that is not a whole-screen view): EmButton draws a flat pill (BallHomeButton). */
+/* HOME's layout in the Poke Ball style (and every other screen drawn in it that is not a whole-screen view), the battle and the Summary: EmButton draws a flat pill (BallHomeButton). */
 static int BallHomeSkin(void)
 {
-    return sStyleBall && sLayoutHome && !sBallFull;
+    return sStyleBall && (sFlatPieces || (sLayoutHome && !sBallFull));
 }
 
 static int BallHomeButton(int x, int y, int w, int h, const EmPal *p, int depth, int pressed)
@@ -199,13 +199,13 @@ static void BallShiftedScreen(const CtrPokeTouchView *v)
 static void BallMailScreen(const CtrPokeTouchView *v)
 {
     const CtrPokeTouchMail *m = &v->mail;
-    const char *label = CTR_TR("From:", "De:", "Von:");
+    const char *label = CTR_TR("From:", "De:", "Von:", "De :");
     int nw = UiTextWidth(m->name, 1), lw = UiTextWidth(label, 1) + 5, fw = UiTextWidth(m->from, 1), tw, cx = 8 + 232 / 2;
 
-    BmFrame(NULL, CTR_TR("Tap to close", "Toca para cerrar", "Tippen zum Schlie\xC3\x9F" "en"), "", CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK"), v->backPressed,
+    BmFrame(NULL, CTR_TR("Tap to close", "Toca para cerrar", "Tippen zum Schlie\xC3\x9F" "en", "Touchez pour fermer"), "", CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK", "RETOUR"), v->backPressed,
             v->backEnabled);
     BmCard(8, 8, 232, 148);                             /* inside the viewport's rectangle (4, 4, 240, 160): a touch of it closes the letter */
-    BmStrip(10, 10, 228, CTR_TR("MAIL", "CORREO", "BRIEF"));
+    BmStrip(10, 10, 228, CTR_TR("MAIL", "CARTA", "BRIEF", "LETTRE"));
     TsDisc(cx, 66, 26, UI_RGB(244, 238, 238));
     ItemArt(ICON_MAIL, m->item, cx - 10, 54, 1);
     if (nw > 216)

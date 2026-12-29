@@ -65,7 +65,7 @@ static void BallLookPanel(const CtrPokeTouchView *v)
     const CtrPokeTouchLook *l = &v->optLook;
     int x = BO_ROW_X, y = BO_ROW_Y + v->optCount * BO_ROW_STEP + 4, w = BO_ROW_W, h = BO_BAND_Y - 6 - y;
     int textX = x + 54, right = x + w - 12, lines;
-    const char *tag = CTR_TR("Art", "Arte", "Kunst");
+    const char *tag = CTR_TR("Art", "Arte", "Kunst", "Art");
     int pw = UiTextWidth(tag, 1) + 12;
 
     if (h < 34)
@@ -113,7 +113,7 @@ static void BallOptionsScreen(const CtrPokeTouchView *v)
             BallLookPanel(v);
     }
     {
-        const char *label = CTR_TR("EXIT", "SALIR", "ZUR\xC3\x9C" "CK");
+        const char *label = CTR_TR("EXIT", "SALIR", "ZUR\xC3\x9C" "CK", "SORTIR");
         int tw = UiTextWidth(label, 1);
 
         UiRoundFill(sBallExitR.x, sBallExitR.y, sBallExitR.w, sBallExitR.h, 5, BL_BAND);
@@ -122,6 +122,6 @@ static void BallOptionsScreen(const CtrPokeTouchView *v)
     }
     UiText(v->bar[0], 14, BO_BAND_Y + 14, BL_BAND, BL_WHITE, 1, 232);
     if (body[0])
-        MenuWrap(body, 14, BO_BAND_Y + 30, 216, 3, 12, UI_RGB(132, 128, 130), BL_WHITE);
+        MenuWrap(body, 14, BO_BAND_Y + 28, 292, 3, 11, UI_RGB(132, 128, 130), BL_WHITE);
     sUiS = &sUiNavy;
 }

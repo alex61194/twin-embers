@@ -151,7 +151,7 @@ static void FRRowDraw(const CtrPokeTouchRelearn *l, int i)
         LlSelectRing(r.x, r.y, r.w, r.h);
     fy = EmButton(r.x, r.y, r.w, r.h, p, FB_DEPTH, l->pressed == PT_RL_HIT_ROW + i);
     if (chosen)
-        LlCursor(r.x + 8, fy + (r.h - FB_DEPTH - 10) / 2, EM_WHITE);
+        LlCursor(r.x + 8, fy + (r.h - FB_DEPTH - 10) / 2, EM_CHOSEN_CURSOR);
     if (cancel)
         LlArrow(r.x + (chosen ? 18 : 10), fy + (r.h - FB_DEPTH - 10) / 2, 6, 10, 2, EM_WHITE);
     else if (l->row[i].type >= 0 && UiTextWidth(l->row[i].name, 1) + 18 + UiTextWidth(l->row[i].typeName, 1) + 12 + 14 <= r.w) {
@@ -168,7 +168,7 @@ static void FRArrow(const CtrPokeTouchRect *r, int dir, int on, int pressed)
 {
     int fy = EmButton(r->x + 1, r->y + 4, r->w - 2, 16, &kEmCream, FB_DEPTH, pressed);
 
-    LlArrow(r->x + (r->w - 8) / 2, fy + 4, 8, 5, dir, on ? LL_CURSOR : FB_IDLE_ARROW);
+    LlArrow(r->x + (r->w - 8) / 2, fy + 4, 8, 5, dir, on ? EM_ARROW_ON : EM_ARROW_OFF(FB_IDLE_ARROW));
 }
 
 /* The question over the dimmed list: FireRed's words in the text window, YES and NO under it (the cursor's one flame with the ring). */

@@ -1935,20 +1935,28 @@ static uint8_t PartyIconFrame(unsigned tick, unsigned hp, unsigned maxHp, int eg
     return (uint8_t)((hp != 0 || egg ? phase : 0) | phase << 1);
 }
 
-/* What FireRed's card says in its description box when a TM, HM, tutor or stone is being offered to the Party. These
- * are the game's own words, so the Spanish build matches the Spanish FireRed's (which has no "!" forms). */
+/* What FireRed's card says in its description box when a TM, HM, tutor or stone is being offered to the Party, compared
+ * with the game's own strings (they come from the player's ROM), so no language's wording is spelled out here. */
+extern const uint8_t gText_NoUse[], gText_Able[], gText_Able2[], gText_Able3[], gText_NotAble[], gText_NotAble2[], gText_Learned[];
+extern void CtrText_CopyFireRed(const uint8_t *src, char *out, unsigned size);
+
+static int TagIs(const char *text, const uint8_t *game)
+{
+    char words[24];                                     /* as long as a card's description (Snapshot) */
+
+    CtrText_CopyFireRed(game, words, sizeof(words));
+    return words[0] && strcmp(text, words) == 0;
+}
+
 static uint8_t PartyTag(const char *text)
 {
-    const char *const kNoUse = BOTTOM_TR(52);
-
-    /* The text is the game's raw ALL CAPS (CtrBottomParty_Description does not case it), so compare without case. */
-    if (CtrTextCase_Eq(text, BOTTOM_TR(53)) || CtrTextCase_Eq(text, BOTTOM_TR(54)))
+    if (TagIs(text, gText_Able) || TagIs(text, gText_Able2) || TagIs(text, gText_Able3))
         return BUI_PTY_TAG_ABLE;
-    if (CtrTextCase_Eq(text, BOTTOM_TR(55)) || CtrTextCase_Eq(text, BOTTOM_TR(56)))
+    if (TagIs(text, gText_NotAble) || TagIs(text, gText_NotAble2))
         return BUI_PTY_TAG_NOT_ABLE;
-    if (CtrTextCase_Eq(text, BOTTOM_TR(57)))
+    if (TagIs(text, gText_Learned))
         return BUI_PTY_TAG_LEARNED;
-    if (CtrTextCase_EqN(text, kNoUse, strlen(kNoUse)))
+    if (TagIs(text, gText_NoUse))
         return BUI_PTY_TAG_NO_USE;
     return BUI_PTY_TAG_NONE;
 }

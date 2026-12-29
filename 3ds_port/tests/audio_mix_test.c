@@ -146,5 +146,36 @@ int main(void)
         assert(sBuf[i] == 0x7A7A);
         assert(sBuf[GUARD + 2 * FRAMES + i] == 0x7A7A);
     }
+    /* Every routing against the arithmetic of the header, clipping included (FireRed's own takes a shorter loop). */
+    uint32_t noise = 0x5EED1234u;
+    for (unsigned run = 0; run < 2000; ++run)
+    {
+        uint16_t cnt = run & 1 ? kFireRed : (uint16_t)(noise >> 7);
+        int gainA = cnt & CTR_MIX_A_FULL ? 128 : 64, gainB = cnt & CTR_MIX_B_FULL ? 128 : 64;
+        int expected = 0;
+
+        for (unsigned i = 0; i < FRAMES; ++i)
+        {
+            noise = noise * 1664525u + 1013904223u;
+            sA[i] = (int8_t)(noise >> 24);
+            sB[i] = (int8_t)(noise >> 16);
+            sPsg[2 * i] = (int16_t)((noise >> 8) & 0xFFFF);
+            sPsg[2 * i + 1] = (int16_t)((noise >> 12) & 0x7FFF) - 0x4000;
+        }
+        unsigned peak = Mix(sA, sB, cnt, sPsg);
+        for (unsigned i = 0; i < FRAMES; ++i)
+            for (unsigned side = 0; side < 2; ++side)
+            {
+                int v = sPsg[2 * i + side];
+
+                if (cnt & (side ? CTR_MIX_A_RIGHT : CTR_MIX_A_LEFT)) v += sA[i] * gainA;
+                if (cnt & (side ? CTR_MIX_B_RIGHT : CTR_MIX_B_LEFT)) v += sB[i] * gainB;
+                if (v > 32767) v = 32767;
+                if (v < -32768) v = -32768;
+                assert(sOut[2 * i + side] == v);
+                if ((v < 0 ? -v : v) > expected) expected = v < 0 ? -v : v;
+            }
+        assert(peak == (unsigned)expected);
+    }
     return 0;
 }

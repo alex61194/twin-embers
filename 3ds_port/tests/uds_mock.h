@@ -12,7 +12,7 @@ static const uint8_t kOther[WL_UDS_BUILD_BYTES] = {9, 9, 9};
 
 static struct {
     int initCalls, exitCalls;
-    Result initResult;
+    Result initResult, createResult;
     int created, connected, destroyed, disconnected, unbound;
     char pass[80];
     size_t passLen;
@@ -66,6 +66,8 @@ Result udsCreateNetwork(const udsNetworkStruct *network, const void *passphrase,
                         u32 recv_buffer_size)
 {
     (void)context; (void)data_channel; (void)recv_buffer_size;
+    if (R_FAILED(M.createResult))
+        return M.createResult;
     ++M.created;
     M.maxNodes = network->max_nodes;
     M.passLen = passphrase_size;

@@ -60,7 +60,7 @@ static void ChatFill(CtrPokeTouchView *v)
     }
     v->choice.count = 0;
     snprintf(v->choice.prompt, sizeof(v->choice.prompt), "%s", CTR_TR("Chat with the others in the room.", "Chatea con los de la sala.",
-                                                                      "Chatte mit den anderen im Raum."));   /* the note while nobody has said anything */
+                                                                      "Chatte mit den anderen im Raum.", "Discutez avec les autres joueurs du salon."));   /* the note while nobody has said anything */
 }
 
 static uint16_t ChatTap(int code)

@@ -596,9 +596,9 @@ void WlInet_Close(WlInet *net)
 static bool BackendSend(void *user, uint16_t dest, const void *data, uint16_t len)
 {
     WlInet *net = user;
-    uint8_t body[1 + WL_INET_SEAL_BYTES + WL_MAX_PAYLOAD + 16], aad[2];
+    uint8_t body[1 + WL_INET_SEAL_BYTES + WL_MAX_PAYLOAD + WL_NET_HEADER], aad[2];
 
-    if (net->sock < 0 || !net->welcomed || dest < 1 || dest > WL_MAX_NODES || len > WL_MAX_PAYLOAD + 16 || net->counter == 0xffffffffu)
+    if (net->sock < 0 || !net->welcomed || dest < 1 || dest > WL_MAX_NODES || len > WL_MAX_PAYLOAD + WL_NET_HEADER || net->counter == 0xffffffffu)
         return false;
     body[0] = (uint8_t)dest;
     memcpy(body + 1, net->session, 8);

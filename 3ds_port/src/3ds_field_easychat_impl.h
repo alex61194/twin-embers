@@ -301,7 +301,7 @@ static void FEArrowButton(const CtrPokeTouchRect *r, int dir, int on, int presse
     }
     int fy = EmButton(r->x, r->y, r->w, r->h, &kEmCream, FB_DEPTH, pressed);
 
-    LlArrow(r->x + (r->w - 8) / 2, fy + (r->h - FB_DEPTH - 5) / 2, 8, 5, dir, on ? LL_CURSOR : FB_IDLE_ARROW);
+    LlArrow(r->x + (r->w - 8) / 2, fy + (r->h - FB_DEPTH - 5) / 2, 8, 5, dir, on ? EM_ARROW_ON : EM_ARROW_OFF(FB_IDLE_ARROW));
 }
 
 /* The phrase as one line (the preview, the editor's word count): the words with a space between, empty slots left out. */
@@ -468,7 +468,7 @@ static void FERowsDraw(const CtrPokeTouchEasy *e)
                 LlSelectRing(r.x, r.y, r.w, r.h);
             fy = EmButton(r.x, r.y, r.w, r.h, p, FB_DEPTH, e->pressed == PT_EC_HIT_ROW + k);
             if (sel)
-                LlCursor(r.x + 6, fy + (r.h - FB_DEPTH - 10) / 2, EM_WHITE);
+                LlCursor(r.x + 6, fy + (r.h - FB_DEPTH - 10) / 2, EM_CHOSEN_CURSOR);
             Em2Fit(e->list[k], r.w - (sel ? 22 : 16), fit, sizeof(fit));
             UiText(fit, r.x + (sel ? 16 : 10), fy + (r.h - FB_DEPTH - UI_TEXT_H) / 2, p->ink, p->inkSh, 1, r.x + r.w - 4);
         }

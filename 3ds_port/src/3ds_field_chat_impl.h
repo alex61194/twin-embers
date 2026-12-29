@@ -90,9 +90,9 @@ static void FChatLine(const CtrPokeTouchChat *t, int i, char *name, int nameSize
     name[0] = 0;
     said[0] = 0;
     if (t->logKind[i] == PT_CHAT_JOINED)
-        snprintf(said, (size_t)saidSize, CTR_TR("%s joined the chat.", "%s se ha unido al chat.", "%s ist dem Chat beigetreten."), who);
+        snprintf(said, (size_t)saidSize, CTR_TR("%s joined the chat.", "%s se ha unido al chat.", "%s ist dem Chat beigetreten.", "%s a rejoint le chat."), who);
     else if (t->logKind[i] == PT_CHAT_LEFT)
-        snprintf(said, (size_t)saidSize, CTR_TR("%s left the chat.", "%s ha salido del chat.", "%s hat den Chat verlassen."), who);
+        snprintf(said, (size_t)saidSize, CTR_TR("%s left the chat.", "%s ha salido del chat.", "%s hat den Chat verlassen.", "%s a quitt\xC3\xA9 le chat."), who);
     else {
         snprintf(name, (size_t)nameSize, "%s:", who);
         FNText(t->logText[i], (int)sizeof(t->logText[i]), said, saidSize);
@@ -123,7 +123,7 @@ static void FChatLogView(const CtrPokeTouchChat *t)
 
     BmCard(r.x, r.y, r.w, r.h);
     if (!t->logCount) {
-        const char *none = CTR_TR("Nobody has said anything yet.", "Nadie ha dicho nada todav\xC3\xAD" "a.", "Noch hat niemand etwas gesagt.");
+        const char *none = CTR_TR("Nobody has said anything yet.", "Nadie ha dicho nada todav\xC3\xAD" "a.", "Noch hat niemand etwas gesagt.", "Personne n'a encore rien dit.");
 
         UiText(none, r.x + (r.w - UiTextWidth(none, 1)) / 2, r.y + (r.h - UI_TEXT_H) / 2, BM_DIM, BM_CARD_FACE, 1, r.x + r.w - 6);
         return;
@@ -143,7 +143,7 @@ static void FChatNote(const CtrPokeTouchView *v)
 
     if (t->logOpen || !t->logCount) {
         MenuWrap(t->logOpen ? CTR_TR("The room's messages. Tap a page to type.", "Mensajes de la sala. Toca una p\xC3\xA1gina para escribir.",
-                                     "Nachrichten im Raum. Seite antippen zum Schreiben.")
+                                     "Nachrichten im Raum. Seite antippen zum Schreiben.", "Messages du salon. Touchez une page pour \xC3\xA9" "crire.")
                             : v->choice.prompt,
                  14, BO_BAND_Y + 14, 292, 3, 14, BL_BAND, BL_WHITE);
         return;
@@ -168,7 +168,7 @@ static void FChatFrame(const CtrPokeTouchView *v)
         int fy = BxFace(r.x, r.y, r.w, r.h, pal, 2, pressed == PT_CHOICE_HIT_ROW + (isLog ? PT_CHAT_LOG_TAB : PT_CHAT_TAB + p));
         static const char *const names[PT_CHAT_PAGES] = {"ABC", "abc", "!?&", "\xE2\x99\xA5"};
 
-        BxLabel(isLog ? CTR_TR("Chat", "Chat", "Chat") : p == 3 ? CTR_TR("Saved", "Frases", "Eigene") : names[p], r.x, r.w, fy, r.h - 2, pal);
+        BxLabel(isLog ? CTR_TR("Chat", "Chat", "Chat", "Chat") : p == 3 ? CTR_TR("Saved", "Frases", "Eigene", "Textes") : names[p], r.x, r.w, fy, r.h - 2, pal);
     }
     {
         CtrPokeTouchRect r = {(int16_t)(PT_VIEW_X + 2), (int16_t)(PT_VIEW_Y + FCH_MSG_Y), (int16_t)(PT_VIEW_W - 4), FCH_MSG_H};
@@ -179,14 +179,14 @@ static void FChatFrame(const CtrPokeTouchView *v)
             if (t->length)
                 UiText(text, r.x + 6, r.y + 4, BM_INK, BM_CARD_FACE, 1, r.x + r.w - 5);
             else
-                UiText(CTR_TR("Type a message", "Escribe un mensaje", "Nachricht eingeben"), r.x + 6, r.y + 4, BM_DIM, BM_CARD_FACE, 1, r.x + r.w - 5);
+                UiText(CTR_TR("Type a message", "Escribe un mensaje", "Nachricht eingeben", "\xC3\x89" "crivez un message"), r.x + 6, r.y + 4, BM_DIM, BM_CARD_FACE, 1, r.x + r.w - 5);
         } else {
             UiRoundFill(r.x, r.y, r.w, r.h, 5, UI_RGB(34, 6, 6));
             FNText(t->msg, (int)sizeof(t->msg), text, (int)sizeof(text));
             if (t->length)
                 UiText(text, r.x + 5, r.y + 4, EM_WHITE, UI_RGB(60, 12, 12), 1, r.x + r.w - 5);
             else
-                UiText(CTR_TR("Type a message", "Escribe un mensaje", "Nachricht eingeben"), r.x + 5, r.y + 4, UI_RGB(150, 110, 100),
+                UiText(CTR_TR("Type a message", "Escribe un mensaje", "Nachricht eingeben", "\xC3\x89" "crivez un message"), r.x + 5, r.y + 4, UI_RGB(150, 110, 100),
                        UI_RGB(60, 12, 12), 1, r.x + r.w - 5);
         }
     }
@@ -213,8 +213,8 @@ static void FChatFrame(const CtrPokeTouchView *v)
         CtrPokeTouchRect r = FChatButton(k);
         const EmPal *pal = k == 1 ? (t->length ? &kEmFlame : &kEmGrey) : k == 0 ? (t->length ? &kEmSlate : &kEmGrey) : (t->length ? &kEmGrey : &kEmSlate);
         int fy = BxFace(r.x, r.y, r.w, r.h, pal, 2, pressed == PT_CHOICE_HIT_ROW + PT_CHAT_DELETE + k);
-        const char *label = k == 0 ? CTR_TR("DELETE", "BORRAR", "L\xC3\x96SCHEN") : k == 1 ? CTR_TR("SEND", "ENVIAR", "SENDEN")
-                                                                                           : CTR_TR("QUIT", "SALIR", "VERLASSEN");
+        const char *label = k == 0 ? CTR_TR("DELETE", "BORRAR", "L\xC3\x96SCHEN", "EFFACER") : k == 1 ? CTR_TR("SEND", "ENVIAR", "SENDEN", "ENVOYER")
+                                                                                           : CTR_TR("QUIT", "SALIR", "VERLASSEN", "QUITTER");
 
         BxLabel(label, r.x, r.w, fy, r.h - 2, pal);
     }
