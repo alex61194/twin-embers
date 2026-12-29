@@ -43,6 +43,13 @@ CFLAGS += -DCTR_AUDIO_PSG_BLEP=$(CTR_AUDIO_PSG_BLEP)
 # speed. The file sdmc:/3ds/twinembers/force_old3ds does the same at run time.
 CTR_FORCE_OLD3DS ?= 0
 CFLAGS += -DCTR_FORCE_OLD3DS=$(CTR_FORCE_OLD3DS)
+# Prototype, off by default: 1 draws the towns that have a baked mesh on the SD card (3ds/twinembers/field3d) in 3D
+# (include/3ds_field_mesh.h). Changing it needs a clean build.
+FIELD3D ?= 0
+CFLAGS += -DCTR_FIELD3D=$(FIELD3D)
+ifeq ($(FIELD3D),1)
+CFLAGS += -Wno-missing-field-initializers    # CtrEffectOam has the sprites' ground position too
+endif
 # The lower screen's own words (include/3ds_lang.h): en, or es/de for the localized builds.
 TWIN_LANG ?= en
 ifeq ($(TWIN_LANG),es)
@@ -90,7 +97,7 @@ verify: all verify-host verify-game-core build/gpu_regs_probe.o build/main_game_
 	$(DEVKITARM)/bin/arm-none-eabi-readelf -h $(TARGET).elf | grep -q 'Machine:.*ARM'
 	@test -s $(TARGET).3dsx
 
-verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_alias_test.exe build/input_test.exe build/bios_test.exe build/bios_semantics_test.exe build/bios_math_test.exe build/dma_test.exe build/flash_test.exe build/rex_test.exe build/obj_window_test.exe build/map_edge_test.exe build/poketouch_options_test.exe build/forwarder_test.exe build/type_chart_test.exe build/text_case_test.exe build/dirty_rect_test.exe build/leafgreen_test.exe build/night_wild_test.exe build/audio_cadence_test.exe build/audio_catchup_test.exe build/vram_track_test.exe build/fast_forward_test.exe build/settings_test.exe build/settings_reload_test.exe build/looks_test.exe build/wl_test.exe build/wl_crypto_test.exe build/wl_uds_test.exe build/wl_glue_test.exe build/palette_fade_test.exe build/day_night_test.exe build/data_error_text_test.exe build/cgb_audio_test.exe build/cgb_blep_test.exe build/audio_mix_test.exe build/battle_gen4_test.exe build/battle_hud_test.exe build/shake_pointer_test.exe build/wilds_core_test.exe build/wilds_settings_test.exe build/party_grid_test.exe build/follower_trail_test.exe build/bag_pockets_test.exe
+verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_alias_test.exe build/input_test.exe build/bios_test.exe build/bios_semantics_test.exe build/bios_math_test.exe build/dma_test.exe build/flash_test.exe build/rex_test.exe build/obj_window_test.exe build/map_edge_test.exe build/poketouch_options_test.exe build/forwarder_test.exe build/type_chart_test.exe build/text_case_test.exe build/dirty_rect_test.exe build/leafgreen_test.exe build/night_wild_test.exe build/audio_cadence_test.exe build/audio_catchup_test.exe build/vram_track_test.exe build/fast_forward_test.exe build/settings_test.exe build/settings_reload_test.exe build/looks_test.exe build/wl_test.exe build/wl_crypto_test.exe build/wl_uds_test.exe build/wl_glue_test.exe build/palette_fade_test.exe build/day_night_test.exe build/data_error_text_test.exe build/cgb_audio_test.exe build/cgb_blep_test.exe build/audio_mix_test.exe build/battle_gen4_test.exe build/battle_hud_test.exe build/shake_pointer_test.exe build/wilds_core_test.exe build/wilds_settings_test.exe build/party_grid_test.exe build/follower_trail_test.exe build/bag_pockets_test.exe build/field_mesh_test.exe
 	./build/gba_shadow_test.exe
 	./build/video_decode_test.exe
 	./build/gba_alias_test.exe
@@ -102,6 +109,7 @@ verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_ali
 	./build/flash_test.exe
 	./build/rex_test.exe
 	./build/obj_window_test.exe
+	./build/field_mesh_test.exe
 	./build/map_edge_test.exe
 	./build/poketouch_options_test.exe
 	./build/forwarder_test.exe
@@ -184,6 +192,21 @@ GAME_PLATFORM_OBJS += build/3ds_wl_net.o build/3ds_wl_rfu.o build/3ds_wl_uds.o b
 GAME_PLATFORM_OBJS += build/3ds_cgb_audio.o build/3ds_audio_mix.o build/3ds_audio.o
 GAME_PLATFORM_OBJS += build/3ds_video.o build/3ds_gpu_flush.o build/3ds_fast_cells.o build/3ds_video_decode.o build/3ds_input.o build/3ds_input_decode.o build/3ds_platform_min.o
 GAME_PLATFORM_OBJS += build/3ds_perf.o
+ifeq ($(FIELD3D),1)
+FIELD3D_OBJS := build/3ds_field3d.o build/3ds_field3d_shbin.o
+GAME_PLATFORM_OBJS += $(FIELD3D_OBJS)
+$(TARGET).elf: $(FIELD3D_OBJS)
+build/3ds_field3d.shbin: src/3ds_field3d.v.pica.txt
+	@mkdir -p build
+	$(DEVKITPRO)/tools/bin/picasso -o $@ $<
+# The assembler's .incbin, not bin2s: the names 3ds_field3d.c uses, whatever the file is called.
+build/3ds_field3d_shbin.h:
+	@mkdir -p build
+	printf 'extern const u8 _3ds_field3d_shbin[];\nextern const u32 _3ds_field3d_shbin_size;\n' > $@
+build/3ds_field3d_shbin.o: build/3ds_field3d.shbin
+	printf '.section .rodata\n.balign 4\n.global _3ds_field3d_shbin\n_3ds_field3d_shbin:\n.incbin "$<"\n9:\n.balign 4\n.global _3ds_field3d_shbin_size\n_3ds_field3d_shbin_size: .word 9b - _3ds_field3d_shbin\n' | $(CC) $(ARCH) -x assembler -c - -o $@
+build/3ds_field3d.o: build/3ds_field3d_shbin.h include/3ds_field3d.h include/3ds_field_mesh.h
+endif
 # LeafGreen's version exclusives in the wild encounters (wild_encounter.c calls it).
 GAME_PLATFORM_OBJS += build/3ds_leafgreen.o
 build/3ds_leafgreen.o: CFLAGS += -iquote ../include
@@ -491,6 +514,10 @@ build/settings_test.exe: tests/settings_test.c src/3ds_settings.c include/3ds_se
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_SETTINGS_PATH='"build/settings_test.cfg"' -Iinclude tests/settings_test.c src/3ds_settings.c -o $@
 
+build/field_mesh_test.exe: tests/field_mesh_test.c include/3ds_field_mesh.h
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/field_mesh_test.c -o $@ -lm
+
 build/obj_window_test.exe: tests/obj_window_test.c include/3ds_obj_window.h
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/obj_window_test.c -o $@
@@ -583,7 +610,7 @@ build/main_game_probe.o: ../src/main.c ../include/gba/defines.h ../include/gba/i
 
 build/game_bridge_probe.o: src/3ds_game_bridge.c include/3ds_fast_forward.h ../include/gba/defines.h include/gba_shadow.h include/3ds_input.h include/3ds_audio.h include/3ds_cgb_audio.h
 	@mkdir -p build
-	$(CC) $(ARCH) -std=gnu11 -DPLATFORM_3DS -DMODERN=1 -DFIRERED -DENGLISH -DREVISION=0 -I$(CTRULIB)/include -iquote include -iquote ../include -iquote ../include/constants -iquote .. -c $< -o $@
+	$(CC) $(ARCH) -std=gnu11 -DPLATFORM_3DS -DMODERN=1 -DFIRERED -DENGLISH -DREVISION=0 -DCTR_FIELD3D=$(FIELD3D) -I$(CTRULIB)/include -iquote include -iquote ../include -iquote ../include/constants -iquote .. -c $< -o $@
 
 # FireRed translation units need the same charmap preprocessing as the GBA
 # build. The pipe runs from the repository root so source-relative includes
@@ -810,6 +837,7 @@ $(GAME_DATA_OBJS) $(GAME_M4A_OBJS) $(GAME_SOUND_OBJS): ../asm/macros/music_voice
 
 build/3ds_video.o: include/3ds_fast_cells.h include/3ds_vram_track.h src/3ds_intro_fallback.h include/3ds_intro_native.h src/3ds_field_trail_impl.h src/3ds_line_brightness_impl.h src/3ds_obj_window_impl.h
 build/3ds_fast_cells.o: include/3ds_fast_cells.h
+build/3ds_video.o: src/3ds_field3d_impl.h include/3ds_field3d.h include/3ds_field_mesh.h
 build/3ds_poketouch.o: include/poketouch_assets.h include/3ds_poketouch.h
 build/3ds_bottom.o: include/3ds_storage_touch.h include/3ds_storage_bridge.h
 build/game/pokemon_storage_system_tasks.o build/game/pokemon_storage_system_menu.o build/game/pokemon_storage_system_data.o build/game/naming_screen.o: include/3ds_storage_bridge.h

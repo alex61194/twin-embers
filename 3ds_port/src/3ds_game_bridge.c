@@ -17,6 +17,7 @@
 #include "link_rfu.h"
 #include "overworld.h"
 #include "fieldmap.h"
+#include "field_camera.h"
 #include "constants/map_types.h"
 #include "3ds_audio.h"
 #include "3ds_audio_cadence.h"
@@ -920,6 +921,13 @@ void VBlankIntrWait(void)
     CtrVideo_SetMapNamePopup(IsMapNamePopupTaskActive() != 0);   /* the map-name popup's own lifetime, for the compositor */
     CtrVideo_SetForestPreview(ForestMapPreviewScreenIsRunning() == FALSE);
     UpdateDayNight();
+#if CTR_FIELD3D
+    if (gSaveBlock1Ptr && gMapHeader.mapLayout && CtrBottom_IsFieldCallback())
+        CtrVideo_SetField3d(true, (unsigned)gSaveBlock1Ptr->location.mapGroup & 255, (unsigned)gSaveBlock1Ptr->location.mapNum & 255,
+                            gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y, gFieldCamera.x, gFieldCamera.y);
+    else
+        CtrVideo_SetField3d(false, 0, 0, 0, 0, 0, 0);
+#endif
     u64 phaseKeys = svcGetSystemTick();
     GbaShadow_SetHeldKeys((uint16_t)(CtrBottom_FilterGameKeys(CtrInput_Get()->held) | CtrBottom_InjectedKeys()));
     u64 phaseEnd = svcGetSystemTick();

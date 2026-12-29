@@ -1,0 +1,41 @@
+; A baked field mesh: position by a matrix, everything else read as stored (3ds_field_mesh.h).
+.fvec clip[4]
+.fvec atlas      ; 1 / width, -1 / height, 0, 1: texels from the top left to texture coordinates
+.fvec shade      ; the same for the shade map, from cells: scale x, scale z, offset x, offset z
+.fvec fixed      ; 1 / perCell, 1 / perTexel, 1 / 255
+.constf ones(1.0, 1.0, 1.0, 1.0)
+
+.out outpos position
+.out outtc0 texcoord0
+.out outtc1 texcoord1
+.out outclr color
+
+.in inpos v0     ; x y z ground
+.in inuv v1
+.in incolor v2
+
+.proc main
+    ; The GPU freezes if a declared output is left partly unwritten, .zw of a texcoord included. Emulators do not.
+    mov outtc0.zw, ones.zw
+    mov outtc1.zw, ones.zw
+
+    mul r0.xyz, fixed.xxx, inpos.xyz
+    mov r0.w, ones.w
+    dp4 outpos.x, clip[0], r0
+    dp4 outpos.y, clip[1], r0
+    dp4 outpos.z, clip[2], r0
+    dp4 outpos.w, clip[3], r0
+
+    mul r1.xy, fixed.yy, inuv.xy
+    mul r1.xy, atlas.xy, r1.xy
+    add outtc0.xy, atlas.zw, r1.xy
+
+    ; Only the ground takes the shade map: the rest reads its clear first texel, at (0, 1).
+    mul r2.xy, shade.xy, r0.xz
+    add r2.xy, shade.zw, r2.xy
+    mul r2.xy, inpos.ww, r2.xy
+    add outtc1.xy, atlas.zw, r2.xy
+
+    mul outclr, fixed.zzzz, incolor
+    end
+.end
