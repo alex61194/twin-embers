@@ -6,9 +6,14 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 
 ### Fixed
 
+- **The intro on the whole 400x240 screen**: everything that comes in or leaves now does it past the screen's real sides, not at the old GBA edges in the middle of the picture. The Game Freak star and its trail cross the whole screen; Nidorino, Gengar and the grass of the fight enter from the sides; Nidorino's recoil and the last zoom are no longer cut. No frame between scenes shows cut or black strips any more. On the title, PRESS START and the red footer slide in from the right side whole, without repeated letters.
+- **The intro with the 3D slider up**: the black bars keep their height in every scene (they moved from one scene to the next) and no strip is left open at the screen's sides.
+- **Leaving the title alone until the intro starts again** no longer writes outside the game's task list, which could damage another variable (recipe 0365).
 - **Universal-Updater**: the store offers the French game (`twinembers-fr.3dsx`), which it lacked.
 - **Builder** (Windows and command line): when it ends it names the game that reads the pack, `twinembers-es.3dsx`, `-de` or `-fr` for those ROMs; it said `twinembers.3dsx` for all of them, which refuses their packs.
 - **HOME Menu shortcut**: its description names the right version (v0.7.0 and v0.7.1 still said v0.5.1). For the next release's `.cia`.
+
+The intro and title points were checked frame by frame on a computer, with the game's own intro code and the port's compositor drawn by a software stand-in for the GPU; not yet played.
 
 ## v0.7.1
 

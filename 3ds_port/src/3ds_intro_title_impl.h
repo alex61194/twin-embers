@@ -49,17 +49,30 @@ static void IntroBlit(unsigned bg, int x0, int x1, int y0, int y1, int sx, int s
     }
 }
 
+/*
+ * BG2 (the bands, PRESS START and the footer) slides in from the right by its scroll, 240 columns to none, behind the
+ * edge of window 0, which crosses the whole canvas meanwhile (IntroWindowCurtain). The widened bands travel the canvas's
+ * 400 columns in the same frames, level with that edge: PRESS START comes in whole, where 240 columns of travel left its
+ * right part repeated to the side.
+ */
+static int TitleSlide(unsigned bg)
+{
+    int scroll = Reg(0x10 + bg * 4) & 511;
+
+    return bg == 2 && scroll > 256 ? 512 - scroll : 0;
+}
+
 /* Map rows [top, bottom) of a title layer onto the stage rows from y0, across the canvas: the map's own columns, then
  * its last tile column onward and its first one backward. */
 static void TitleRows(unsigned bg, int top, int bottom, int y0)
 {
-    int y1 = y0 + (bottom - top);
+    int y1 = y0 + (bottom - top), slide = TitleSlide(bg), at = (slide * CTR_GAME_WIDTH + 120) / 240;
 
-    IntroBlit(bg, 0, 256, y0, y1, 0, top);                      /* the map's own columns, 240..255 included */
+    IntroBlit(bg, at, at + 256, y0, y1, slide, top);            /* the map's own columns, 240..255 included */
     for (int x = 256; x < VIEW_RIGHT; x += 8)
-        IntroBlit(bg, x, x + 8, y0, y1, 248, top);              /* the last tile column, onward */
+        IntroBlit(bg, at + x, at + x + 8, y0, y1, slide + 248, top);    /* the last tile column, onward */
     for (int x = 0; x > VIEW_LEFT; x -= 8)
-        IntroBlit(bg, x - 8, x, y0, y1, 0, top);                /* the first one, backward */
+        IntroBlit(bg, at + x - 8, at + x, y0, y1, slide, top);  /* the first one, backward */
 }
 
 static bool DrawTitleBand(unsigned bg)
