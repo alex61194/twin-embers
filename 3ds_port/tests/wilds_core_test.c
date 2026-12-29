@@ -982,11 +982,21 @@ static void TestAi(void)
             Make(&c, 0, CTRW_TEMPER_CALM, 1000);
             c.wild[0].state = CTRW_S_FLEE;
             c.wild[0].steps = 0;
-            SenseAt(&s, 7, 0, 0, 0);
+            SenseAt(&s, 14, 0, 0, 0);
             CtrWildsCore_Think(&c, 0, &s, &a);
             left += a.kind == CTRW_A_LEAVE;
         }
-        CHECK(left > 80 && left < 160, "a far runner leaves with a 30%% chance (%d of 400)", left);
+        CHECK(left > 80 && left < 160, "a runner out of sight leaves with a 30%% chance (%d of 400)", left);
+        for (int seed = 0; seed < 400; ++seed)
+        {
+            CtrWildsCore_Init(&c, (uint32_t)(77 + seed * 13));
+            Make(&c, 0, CTRW_TEMPER_CALM, 1000);
+            c.wild[0].state = CTRW_S_FLEE;
+            c.wild[0].steps = 0;
+            SenseAt(&s, seed % 27 - 13, 0, 0, 0);
+            CtrWildsCore_Think(&c, 0, &s, &a);
+            CHECK(a.kind != CTRW_A_LEAVE, "a runner on the screen does not vanish");
+        }
     }
     /* the temperament comes from the setting */
     for (int aggro = 0; aggro < CTRW_AGGROS; ++aggro)
@@ -2417,6 +2427,72 @@ static void TestGlueSupport(void)
     CHECK(CtrWildsCore_Stale(&c, 2, 9) && !CtrWildsCore_Stale(&c, 9, 9) && !CtrWildsCore_Stale(&c, -1, 9), "wandering is; bad slots are not");
 }
 
+/* What a player would see go wrong: a wild that appears or vanishes on the screen, one that starts its battle or turns in mid-step. */
+static void TestInPlainSight(void)
+{
+    CtrWildsCore c;
+    CtrWildMon mon = {16, 5, 0, 0, 1, 100};
+    CtrWildEnv env = {2, 0, 6, 0, 10000};
+    CtrWildSense s;
+    CtrWildAct a;
+
+    /* the picture of a wild on tile (dx, dy): 32 x 32, centred across the tile, its feet on the tile's lower edge; the screen is 400 x 240
+     * with the player's tile in the middle */
+    for (int dx = -20; dx <= 20; ++dx)
+        for (int dy = -20; dy <= 20; ++dy)
+        {
+            int left = 200 + dx * 16 - 16, bottom = 120 + dy * 16 + 8;
+            int seen = left < 400 && left + 32 > 0 && bottom > 0 && bottom - 32 < 240;
+
+            CHECK(!seen || CtrWildsCore_InSight(dx, dy), "(%d, %d) shows on the screen", dx, dy);
+        }
+    CHECK(!CtrWildsCore_InSight(14, 0) && !CtrWildsCore_InSight(-14, 0) && !CtrWildsCore_InSight(0, -8) && !CtrWildsCore_InSight(0, 9), "the ring is as near as it can be");
+
+    /* walking into the next map: the wilds stay, a charge does not, and the map is probed again */
+    CtrWildsCore_Init(&c, 5);
+    CtrWildsCore_MapChanged(&c, 1);
+    c.mapLand = c.probed = 1;
+    CtrWildsCore_Commit(&c, 0, &mon, 0, 0, 7);
+    CtrWildsCore_SetObject(&c, 0, 9);
+    CtrWildsCore_Commit(&c, 3, &mon, 0, 1, 8);
+    c.wild[3].state = CTRW_S_ENCOUNTER;
+    CtrWildsCore_Arm(&c, 3);
+    CHECK(CtrWildsCore_MapCrossed(&c, 2) == 2 && c.active == 2 && c.map == 2 && !c.probed && !c.mapLand, "both wilds cross");
+    CHECK(c.wild[0].gfx == 7 && c.wild[0].obj == 9 && c.wild[3].shiny && c.wild[3].state == CTRW_S_IDLE && CtrWildsCore_ChargeSlot(&c) < 0, "as they were, the charge dropped");
+    /* the new map has no table: they are not removed, nothing appears and the game's encounters are its own */
+    c.probed = 1;
+    CHECK(!CtrWildsCore_Frame(&c, &env) && !c.operative && !CtrWildsCore_SpawnDue(&c) && !CtrWildsCore_SuppressStep(&c, CTRW_TILE_LAND), "a town: they walk on");
+    CHECK(!CtrWildsCore_Unsupported(&c), "and are still run");
+    env.blocked = 1;
+    CHECK(CtrWildsCore_Frame(&c, &env), "a block removes them");
+    env.blocked = 0;
+    env.density = 0;
+    CHECK(CtrWildsCore_Frame(&c, &env), "the option off removes them");
+
+    /* mid-step: neither the "!" nor the battle; both on the frame the step ends */
+    CtrWildsCore_Init(&c, 6);
+    c.leadPower = 100;
+    Make(&c, 0, CTRW_TEMPER_AGGRESSIVE, 1000);
+    c.wild[0].cool = 0;
+    SenseAt(&s, 2, 0, 0, 1);
+    for (int i = 0; i < 16; ++i)
+    {
+        CtrWildsCore_Think(&c, 0, &s, &a);
+        CHECK(a.kind == CTRW_A_NONE, "it ends its step before it notices");
+    }
+    s.busy = 0;
+    CtrWildsCore_Think(&c, 0, &s, &a);
+    CHECK(a.kind == CTRW_A_ALERT, "then it does");
+    c.wild[0].state = CTRW_S_CHASE;
+    c.wild[0].steps = 4;
+    SenseAt(&s, 1, 0, 0, 1);
+    CtrWildsCore_Think(&c, 0, &s, &a);
+    CHECK(a.kind == CTRW_A_NONE && c.wild[0].state == CTRW_S_CHASE, "still walking up to the player");
+    s.busy = 0;
+    CtrWildsCore_Think(&c, 0, &s, &a);
+    CHECK(a.kind == CTRW_A_CHARGE, "there: it charges");
+}
+
 /* Micro-benchmarks: the pure logic's cost per frame on this host (not a console's). */
 static double Now(void)
 {
@@ -2895,6 +2971,7 @@ int main(void)
     TestZoneExtremes();
     TestCharge();
     TestWanderDirections();
+    TestInPlainSight();
     printf("wilds_core_test: %d checks, %d failures\n", checks, failures);
     if (failures == 0)
         Bench();

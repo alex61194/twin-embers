@@ -218,6 +218,13 @@ computer: the Builder's follower data (`builder/tests/test_gen4_sprites.py`) and
 before the pack opens or read from a truncated file. No hardware result is recorded in this repository; the companion's local id
 (0xF7) is kept apart from the visible wilds by their own tests.
 
+Recipe 0391 reviewed it: it jumps ledges (it waits before one until the player leaves the tile they landed on), walks faster than the player
+while it is behind, moves in place at rest, shows its shiny colours (`graphics/gen4/follower/shiny.bin`, made by the Builder; a pack
+without it shows the normal ones), and turns and cries when the player presses A facing it and nothing else is there. It is left out of
+the game's "what stands on this tile" question, gives its object event to a person of the map when all 16 are taken, is absent from
+the link rooms and is not written in the save. The decisions are in `3ds_port/include/3ds_follower_trail.h`, run by
+`3ds_port/tests/follower_trail_test.c`; the glue is checked by `tools/test_companion_recipe.py`. Not yet played.
+
 ## Visible wild Pokémon
 
 Optional wild Pokémon seen walking in the grass and on the water of the overworld, one system for all of them

@@ -295,6 +295,22 @@ screen, reload in the same session and from a cold start: no leftover Boy-lookin
 first wild and to the target on a route (the `first` and `fill` of the summary line in `port.log`), and that 24 to 36 real frames is not
 too abrupt; (16) frame time with the quicker retries in a place with no room.
 
+### Review of 2026-12-29 (recipe 0391)
+Where this differs from the text above, this is what the code does now:
+- **Out of sight** is one rule, `CtrWildsCore_InSight`: a wild's picture is 32 x 32 with its feet on its tile, so 14 tiles to a side, 8 up
+  or 9 down are off the 400 x 240 screen. A new wild appears only out of sight of the tile the player stands on and of the one it is
+  leaving (the screen is still there in the middle of a step), up to 15 tiles across and 10 up or down; a runner is gone (30%) only out
+  of sight. Since recipe 0262 cells are drawn around the player (`CtrWild_PickNear`), not in the three zones of `CtrWildsCore_PickCell`,
+  and the waits of the table above are cut to 12 to 24 frames while under the target.
+- **Walking into the next map** keeps the wilds that are out (`CtrWildsCore_MapCrossed`), all but a roamer; a map with no table makes none and
+  lets those go on until they are out of view. A warp clears the table as before.
+- **No reaction in mid-step**: the "!" and the charge wait for the wild's step to end, and it turns to the player before its battle.
+- **The wild stays in sight during the battle's transition**; its object event is taken when the field is rebuilt.
+- One that wanders does not walk into the companion. A shiny one has its shiny colours. At rest they move in place.
+- **The save's copy of the object events** has neither the wilds nor the companion (`CtrObjects_StripSaved`). The sweep of orphans stays, for
+  older saves.
+- With all 16 object events taken, a map's own object takes the farthest wild's at once (`CtrObjects_MakeRoom`), not at the next 30-frame pass.
+
 ### Credit
 Design after Wilds of Hoenn by poooooby (MIT; `NOTICE.md`), and the ideas of PR #83 by mcl5500/Sh3ld0r (MIT): silhouettes, the "!" alert
 with `SE_PIN`, water wilds, roamers, personality kept into the battle, configurable aggression. No code of either is copied.

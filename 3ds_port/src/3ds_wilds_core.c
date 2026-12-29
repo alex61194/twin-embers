@@ -127,6 +127,20 @@ int CtrWildsCore_MapChanged(CtrWildsCore *c, uint16_t map)
     return had;
 }
 
+int CtrWildsCore_MapCrossed(CtrWildsCore *c, uint16_t map)
+{
+    CtrWild kept[CTRW_SLOTS];
+    uint8_t active = c->active;
+
+    CtrWildsCore_Interrupt(c);          /* a charge is dropped and its wild settles */
+    memcpy(kept, c->wild, sizeof(kept));
+    if (CtrWildsCore_MapChanged(c, map) < 0)
+        return active;
+    memcpy(c->wild, kept, sizeof(kept));
+    c->active = active;
+    return active;
+}
+
 int CtrWildsCore_Idle(CtrWildsCore *c, int density)
 {
     if (density > 0 || c->active != 0)
@@ -139,12 +153,15 @@ int CtrWildsCore_Idle(CtrWildsCore *c, int density)
 
 int CtrWildsCore_Frame(CtrWildsCore *c, const CtrWildEnv *env)
 {
+    int works;
+
     c->aggro = (uint8_t)CtrWildsCore_ClampAggro(env->aggro);
     c->leadPower = env->leadPower;
-    c->operative = env->density > 0 && env->consoleCap > 0 && !env->blocked && (c->mapLand || c->mapWater);
+    works = env->density > 0 && env->consoleCap > 0 && !env->blocked;
+    c->operative = works && (c->mapLand || c->mapWater);
     if (!c->operative)
         c->spawnable = 0;
-    return !c->operative && c->active > 0;
+    return !works && c->active > 0;
 }
 
 int CtrWildsCore_Unsupported(CtrWildsCore *c)
@@ -244,6 +261,11 @@ int CtrWildsCore_SuppressStep(const CtrWildsCore *c, int tileKind)
 }
 
 /* Spawning ---------------------------------------------------------------------------------------------------------------- */
+
+int CtrWildsCore_InSight(int dx, int dy)
+{
+    return Abs(dx) <= CTRW_SIGHT_X && dy >= -CTRW_SIGHT_UP && dy <= CTRW_SIGHT_DOWN;
+}
 
 int CtrWildsCore_SpawnDue(CtrWildsCore *c)
 {
@@ -754,7 +776,8 @@ void CtrWildsCore_Think(CtrWildsCore *c, int slot, const CtrWildSense *s, CtrWil
         --w->cool;
 
     /* Noticing the player. */
-    if ((w->state == CTRW_S_IDLE || w->state == CTRW_S_WANDER) && w->cool == 0 && s->sameElev && manh > 0)
+    if ((w->state == CTRW_S_IDLE || w->state == CTRW_S_WANDER) && w->cool == 0 && s->sameElev && manh > 0
+        && !s->busy)                    /* it ends its step first: turning in the middle of one would make it slide */
     {
         int range = w->temper == CTRW_TEMPER_AGGRESSIVE ? CTRW_NOTICE_AGGRESSIVE : (s->fast ? 4 : CTRW_NOTICE_CALM);
 
@@ -855,7 +878,7 @@ void CtrWildsCore_Think(CtrWildsCore *c, int slot, const CtrWildSense *s, CtrWil
             CtrWildsCore_Calm(c, slot, 600);
             return;
         }
-        if (manh == 1)
+        if (manh == 1 && !s->busy)      /* mid-step it is there only on the map: the picture has a tile to go */
         {
             w->state = CTRW_S_ENCOUNTER;
             w->timer = 90;
@@ -880,8 +903,8 @@ void CtrWildsCore_Think(CtrWildsCore *c, int slot, const CtrWildSense *s, CtrWil
         if (w->steps == 0)
         {
             CtrWildsCore_Calm(c, slot, 600);
-            if (dist >= 6 && CtrWildsCore_Rand(c) % 100 < 30)
-                act->kind = CTRW_A_LEAVE;           /* far enough: it is gone, with a 30% chance */
+            if (!CtrWildsCore_InSight(-s->dx, -s->dy) && CtrWildsCore_Rand(c) % 100 < 30)
+                act->kind = CTRW_A_LEAVE;           /* out of the player's sight: it is gone, with a 30% chance */
             return;
         }
         Step(c, w, s->dx, s->dy, 1, act);

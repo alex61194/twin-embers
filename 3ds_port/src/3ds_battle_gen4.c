@@ -892,11 +892,33 @@ typedef struct {
 
 static Npc sNpcs[CTR_GEN4_SLOTS];
 static uint32_t sNpcTick;
-static uint32_t sNpcFailed[(CTR_NPC_FOLLOWER + 2 * CTR_NPC_FOLLOWER_FEMALE) / 32];   /* graphics ids whose entry is not there or not right: asked once */
+static uint32_t sNpcFailed[CTR_NPC_IDS / 32];   /* graphics ids whose entry is not there or not right: asked once */
+
+/* The shiny colours of a follower over its entry's own (3ds_battle_gen4.h, CTR_NPC_FOLLOWER_SHINY). Read when a shiny one comes on the
+ * screen, which is rare: nothing is kept. */
+static void FollowerShiny(uint8_t *entry, unsigned dex, bool female)
+{
+    uint32_t size = 0;
+    uint8_t *table = CtrData_Load("graphics/gen4/follower/shiny.bin", &size);
+    const uint8_t *row;
+
+    if (!table)
+        return;
+    row = table + 8 + (dex * 2 + (female ? 1 : 0)) * 32;
+    if (size == 8 + (CTR_FOLLOWER_SPECIES + 1) * 2 * 32 && !memcmp(table, "G4S1", 4) && dex <= CTR_FOLLOWER_SPECIES)
+        for (unsigned i = 0; i < 32; ++i)
+            if (row[i])
+            {
+                memcpy(entry + 8, row, 32);
+                break;
+            }
+    free(table);
+}
 
 static Npc *NpcLoad(unsigned gfx)
 {
-    unsigned i, slot = 0;
+    unsigned i, slot = 0, dex = 0;
+    bool female = false, shiny = false;
     char path[64];
     uint32_t size = 0;
     uint8_t *entry;
@@ -905,15 +927,16 @@ static Npc *NpcLoad(unsigned gfx)
     for (i = 0; i < CTR_GEN4_SLOTS; ++i)
         if (sNpcs[i].used && sNpcs[i].gfx == gfx)
             return &sNpcs[i];
-    if (gfx >= CTR_NPC_FOLLOWER + 2 * CTR_NPC_FOLLOWER_FEMALE || (gfx > 255 && gfx < CTR_NPC_FOLLOWER)
+    if (gfx >= CTR_NPC_IDS || (gfx > 255 && gfx < CTR_NPC_FOLLOWER)
         || (sNpcFailed[gfx / 32] >> (gfx % 32) & 1))
         return NULL;
     sNpcFailed[gfx / 32] |= 1u << (gfx % 32);
     if (gfx >= CTR_NPC_FOLLOWER)
     {
-        unsigned dex = gfx - CTR_NPC_FOLLOWER, female = dex >= CTR_NPC_FOLLOWER_FEMALE;
-
-        dex -= female ? CTR_NPC_FOLLOWER_FEMALE : 0;
+        shiny = gfx - CTR_NPC_FOLLOWER >= CTR_NPC_FOLLOWER_SHINY;
+        dex = (gfx - CTR_NPC_FOLLOWER) % CTR_NPC_FOLLOWER_SHINY;
+        female = dex >= CTR_NPC_FOLLOWER_FEMALE;
+        dex %= CTR_NPC_FOLLOWER_FEMALE;
         snprintf(path, sizeof(path), "graphics/gen4/follower/%03u%s.bin", dex, female ? "_f" : "");
     }
     else if (!LookNpcPath(gfx, path, sizeof(path)))
@@ -932,6 +955,8 @@ static Npc *NpcLoad(unsigned gfx)
         free(entry);
         return NULL;
     }
+    if (shiny)
+        FollowerShiny(entry, dex, female);
     for (i = 0; i < CTR_GEN4_SLOTS; ++i)
         if (!sNpcs[i].used)
         {
