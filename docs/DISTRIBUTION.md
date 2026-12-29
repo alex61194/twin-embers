@@ -29,8 +29,10 @@ its RIFF length), is hashed byte for byte in the manifest, keeps mode 100644 and
 compared against `--rom`. `.gitattributes` marks `docs/media/*` as binary so Git never
 rewrites their bytes. An image anywhere else, or any other binary type, is refused.
 
-`tools/source_audit.py --history` verifies every reachable commit against its
-own reviewed manifest. Paths, file types, Git modes, text encoding, sizes,
+`tools/source_audit.py --history` verifies every commit in the history of the
+checked-out one against its own reviewed manifest. Each branch is audited by its own push,
+so an unreviewed commit turns its own branch red and not the others; merged, it is in the
+history audited here (owner's decision, 2026-12-29). Paths, file types, Git modes, text encoding, sizes,
 encoded payload patterns and reviewed hashes are checked. Optional `--rom`
 uses no uploaded ROM. File hashes follow Git's canonical LF text format; the
 first Windows-reviewed import also proves exact LF/CRLF equivalence against
@@ -54,6 +56,11 @@ snapshot's manifest first). `historical_manifest_repairs` in the current manifes
 
 It repairs the audit's reading of one snapshot and does not touch history, the other 800-odd entries, or the rows still missing for other
 revisions (`--history` reports those until the owner supplies them).
+
+**Historical row without its license (one commit).** The merge `0ea6d3aeb3` (2026-11-27) added the row of recipe 0287 without its `license`
+field; the next commit, `ee2d04f`, added it. `historical_missing_licenses` holds the owner's record for that snapshot: the full commit, the
+SHA-256 of its exact manifest bytes, the path and that same license. The row must lack only its license, its hash still has to prove the
+file's bytes, and the rest of the snapshot is audited as usual (`complete_license`, tested in `tools/test_source_audit.py`).
 
 `tools/audit_clean_release.py --release` inspects ELF/map, embedded RomFS,
 required runtime symbols, engine ABI and size/CRC coverage of every expected

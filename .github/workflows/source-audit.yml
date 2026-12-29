@@ -15,7 +15,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Reviewed source and every reachable commit
+      - name: Reviewed source and every commit of this history
         run: python3 tools/source_audit.py --history
       - name: Confirm the release gate follows the owner decision record
         run: |
@@ -32,7 +32,7 @@ jobs:
       - name: Reject release events
         if: github.event_name == 'release'
         run: python3 tools/source_audit.py --release
-  # Its own job: a refused history (one old commit, or a commit on somebody else's branch) must not hide a broken test.
+  # Its own job: a refused history (one old commit is enough) must not hide a broken test.
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 20

@@ -54,7 +54,7 @@
   },
   {
    "path": ".github/workflows/source-audit.yml",
-   "sha256": "1dc9f74b21de39450dd50d95f77c9e6646a098bddc87ba2af3fb769d1aed0e4b",
+   "sha256": "813e6f7588d870d98b71bc414eae92cf5e7ef2dac22be4c102d013a11978abdf",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3704,7 +3704,7 @@
   },
   {
    "path": "docs/DISTRIBUTION.md",
-   "sha256": "02bf284ddddf82679ccbfb3a9f575160ee2dd82a6829cb951e92d1c5cf850d25",
+   "sha256": "e4cf6e62df8afead52cf32b5b338b6576d0af989dc04c934a66441144b68e290",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -7910,7 +7910,7 @@
   },
   {
    "path": "tools/source_audit.py",
-   "sha256": "efd5d5aadd41968c3bda22a8760995d2a6b08012253abcc8dca0247a692531ed",
+   "sha256": "a691023d0089592b3cac5461f35ccbe44bbd1a19d5db5270492d4d656e90bb5c",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8234,7 +8234,7 @@
   },
   {
    "path": "tools/test_source_audit.py",
-   "sha256": "f76718f55dcaa68b79b962ad45623e400461cac760c4a1663992dd6dc786e740",
+   "sha256": "fc19d527aa69ec92c54bd13894b3f9b1c81ea24ae682e4dbd8c6f000dafcefba",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -17930,6 +17930,16 @@
    "path": "docs/media/_23.10.26_01.59.17.662.png",
    "sha256": "e0cfed1a8a66c16962834f26f69a521890930e0171534018e4b1a6777248a986",
    "basis": "Owner decision 2026-10-25 (alex61194): raw AzaharPlus screenshot of Twin Embers v0.1.4 (3600x4320) uploaded through the GitHub web editor without review and removed in PR #13, which added reduced, reviewed copies. Kept in history rather than rewriting main; only the size cap and manifest record are waived for this one snapshot, the image must still be a single well-formed PNG with no ROM fragment."
+  }
+ ],
+ "historical_missing_licenses": [
+  {
+   "commit": "0ea6d3aeb38093005e1011a493413a67636ec65e",
+   "manifest_sha256": "1dbef221fe892cd528875270231826c183edae4fd6a9f592986b9729c9db168d",
+   "path": "patches/pokefirered/0287-trade-on-the-lower-screen-over-the-room.json",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "decided_by": "alex61194",
+   "basis": "Decided by the owner on 2026-12-29. The merge added this row without its license; the next commit (ee2d04f) added the one given here. The row's own hash still proves the file's bytes and nothing else in the snapshot changes. tools/source_audit.py complete_license; docs/DISTRIBUTION.md."
   }
  ],
  "historical_manifest_repairs": [
