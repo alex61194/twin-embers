@@ -14,6 +14,14 @@ SUPPORTED_ROMS = {
     GERMAN_SHA1: 'de',      # Feuerrote Edition (Germany) 1.0
     FRENCH_SHA1: 'fr',      # Version Rouge Feu (France) 1.0
 }
+
+
+def game_file(sha1: str) -> str:
+    """The released .3dsx that reads the pack made from this ROM."""
+    language = SUPPORTED_ROMS[sha1]
+    return 'twinembers.3dsx' if language == 'en' else f'twinembers-{language}.3dsx'
+
+
 ROM_SIZE = 16 * 1024 * 1024
 
 
