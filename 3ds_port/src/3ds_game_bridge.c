@@ -328,6 +328,24 @@ static const struct
 };
 #undef LAMPS
 
+/* Whether a street lamp stands at (x, y) of the current map's grid (MAP_OFFSET included): solid while it is shown, so
+ * with DAY/NIGHT off the way is as free as it looks. A player already there (the option just turned on, an older save)
+ * can walk off it: only the tile stepped onto is asked. */
+bool8 CtrStreetLamps_Blocks(s32 x, s32 y)
+{
+    unsigned map;
+
+    if (!gSaveBlock1Ptr || !CtrOptions_DayNight()) return FALSE;
+    map = ((unsigned)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+    for (unsigned i = 0; i < sizeof(sMapLamps) / sizeof(sMapLamps[0]); ++i)
+    {
+        if (sMapLamps[i].map != map || sMapLamps[i].beacon) continue;
+        for (unsigned j = 0; j < sMapLamps[i].count; ++j)
+            if (sMapLamps[i].lamps[j].x + MAP_OFFSET == x && sMapLamps[i].lamps[j].y + MAP_OFFSET == y) return TRUE;
+    }
+    return FALSE;
+}
+
 /* The lamps of a map whose first metatile is at (originX, originY) of the current map, those near the screen. */
 static void AddMapLamps(unsigned map, int originX, int originY)
 {

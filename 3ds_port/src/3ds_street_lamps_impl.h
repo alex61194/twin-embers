@@ -14,10 +14,11 @@
 #define LAMP_POOL_W 96
 #define LAMP_POOL_H 56
 #define LAMP_HALO 48
+#define LAMP_TEX 64
 /* A beacon is the map's own: only its light is drawn here. */
 static struct { int16_t x, y; bool beacon; } sLamps[LAMPS_MAX];
 static unsigned sLampCount;
-/* Post at (0, 0), glass at (8, 0), 8x22 each; the pool at (0, 0) and the halo at (0, 64). */
+/* The lamp at (0, 0), its lit glass at (16, 0), a beacon's dome at (32, 0); the pool at (0, 0) and the halo at (0, 64). */
 static C3D_Tex sLampTex, sLampLightTex;
 static bool sLampReady, sLampFailed;
 
@@ -37,14 +38,14 @@ static bool LampPrepare(void)
 
     if (sLampReady) return true;
     if (sLampFailed) return false;
-    if (!C3D_TexInit(&sLampTex, 32, 32, GPU_RGBA8)) { sLampFailed = true; return false; }
+    if (!C3D_TexInit(&sLampTex, LAMP_TEX, LAMP_TEX, GPU_RGBA8)) { sLampFailed = true; return false; }
     if (!C3D_TexInit(&sLampLightTex, 128, 128, GPU_RGBA8))
     {
         C3D_TexDelete(&sLampTex);
         sLampFailed = true;
         return false;
     }
-    memset(sLampTex.data, 0, 32 * 32 * 4);
+    memset(sLampTex.data, 0, LAMP_TEX * LAMP_TEX * 4);
     memset(sLampLightTex.data, 0, 128 * 128 * 4);
     C3D_TexSetFilter(&sLampTex, GPU_NEAREST, GPU_NEAREST);
     C3D_TexSetFilter(&sLampLightTex, GPU_LINEAR, GPU_LINEAR);
@@ -52,9 +53,8 @@ static bool LampPrepare(void)
     for (unsigned y = 0; y < CTR_LAMP_HEIGHT; ++y)
         for (unsigned x = 0; x < CTR_LAMP_WIDTH; ++x)
         {
-            texels[CtrVideo_Texel(x, y, 32)] = CtrStreetLamp_Pixel(x, y);
-            /* CTR_DAY_NIGHT_LAMP, as the windows' glass. */
-            if (kCtrLampArt[y][x] == 'g') texels[CtrVideo_Texel(8 + x, y, 32)] = 0xffc55affu;
+            texels[CtrVideo_Texel(x, y, LAMP_TEX)] = CtrStreetLamp_Pixel(x, y);
+            texels[CtrVideo_Texel(16 + x, y, LAMP_TEX)] = CtrStreetLamp_Glass(x, y);
         }
     texels = (uint32_t *)sLampLightTex.data;
     /* Both fade to nothing at their edge: the bell less its value there. */
@@ -114,7 +114,8 @@ static bool LampsShown(void) { return sLampCount && sFieldLayers && sDayNightReq
 static void DrawStreetLamps(unsigned bg, bool effects)
 {
     unsigned top = bg == 1 ? 0 : CTR_LAMP_HEAD, rows = bg == 1 ? CTR_LAMP_HEAD : CTR_LAMP_HEIGHT - CTR_LAMP_HEAD;
-    const Tex3DS_SubTexture post = {CTR_LAMP_WIDTH, rows, 0, 1.0f - top / 32.0f, 8 / 32.0f, 1.0f - (top + rows) / 32.0f};
+    const Tex3DS_SubTexture post = {CTR_LAMP_WIDTH, rows, 0, 1.0f - top / (float)LAMP_TEX,
+                                   CTR_LAMP_WIDTH / (float)LAMP_TEX, 1.0f - (top + rows) / (float)LAMP_TEX};
     C2D_ImageTint tint;
     bool begun = false;
     float toward;
@@ -135,12 +136,12 @@ static void DrawStreetLamps(unsigned bg, bool effects)
             begun = true;
         }
         ++sStats.tiles;
-        C2D_DrawImageAt((C2D_Image){&sLampTex, &post}, x + 4 + CTR_VIEW_X + sLayerShift,
+        C2D_DrawImageAt((C2D_Image){&sLampTex, &post}, x + 8 - CTR_LAMP_WIDTH / 2 + CTR_VIEW_X + sLayerShift,
                         y + 15 - CTR_LAMP_HEIGHT + (int)top + CTR_VIEW_Y, 0, &tint, 1.0f, 1.0f);
     }
 }
 
-/* The beacons' dome lit, 16x16 at (16, 0) of the lamps' texture: the map's own two tiles (and their mirror), each of
+/* The beacons' dome lit, 16x16 at (32, 0) of the lamps' texture: the map's own two tiles (and their mirror), each of
  * the dome's greys a step of lamplight, so it keeps its shape. Made from what is in the tile memory, again if that
  * changes. */
 static void BeaconDome(void)
@@ -160,8 +161,8 @@ static void BeaconDome(void)
             unsigned index = tiles[y / 8][(y & 7) * 4 + x / 2] >> ((x & 1) * 4) & 15;
             uint32_t color = dome[y / 8] >> index & 1 ? light[index] : 0;
 
-            ((uint32_t *)sLampTex.data)[CtrVideo_Texel(16 + x, y, 32)] = color;
-            ((uint32_t *)sLampTex.data)[CtrVideo_Texel(31 - x, y, 32)] = color;
+            ((uint32_t *)sLampTex.data)[CtrVideo_Texel(32 + x, y, LAMP_TEX)] = color;
+            ((uint32_t *)sLampTex.data)[CtrVideo_Texel(47 - x, y, LAMP_TEX)] = color;
         }
     C3D_TexFlush(&sLampTex);
     for (unsigned t = 0; t < 2; ++t) memcpy(made[t], tiles[t], 32);
@@ -178,8 +179,9 @@ static void DrawStreetLampLights(unsigned mask, unsigned priority)
 {
     static const Tex3DS_SubTexture pool = {LAMP_POOL_W, LAMP_POOL_H, 0, 1, LAMP_POOL_W / 128.0f, 1 - LAMP_POOL_H / 128.0f};
     static const Tex3DS_SubTexture halo = {LAMP_HALO, LAMP_HALO, 0, 0.5f, LAMP_HALO / 128.0f, 0.5f - LAMP_HALO / 128.0f};
-    static const Tex3DS_SubTexture glass = {CTR_LAMP_WIDTH, CTR_LAMP_HEIGHT, 8 / 32.0f, 1, 16 / 32.0f, 1 - CTR_LAMP_HEIGHT / 32.0f};
-    static const Tex3DS_SubTexture dome = {16, 16, 0.5f, 1, 1, 0.5f};
+    static const Tex3DS_SubTexture glass = {CTR_LAMP_WIDTH, CTR_LAMP_HEIGHT, 16 / (float)LAMP_TEX, 1,
+                                           (16 + CTR_LAMP_WIDTH) / (float)LAMP_TEX, 1 - CTR_LAMP_HEIGHT / (float)LAMP_TEX};
+    static const Tex3DS_SubTexture dome = {16, 16, 0.5f, 1, 0.75f, 0.75f};
     float strength;
     uint32_t to;
 
@@ -220,11 +222,11 @@ static void DrawStreetLampLights(unsigned mask, unsigned priority)
                 if (beacon) BeaconDome();
                 ++sStats.tiles;
                 if (beacon) C2D_DrawImageAt((C2D_Image){&sLampTex, &dome}, x - 8 + sLayerShift, y - 16, 0, &tint, 1.0f, 1.0f);
-                else C2D_DrawImageAt((C2D_Image){&sLampTex, &glass}, x + 4 + sLayerShift, y + 15 - CTR_LAMP_HEIGHT, 0,
-                                     &tint, 1.0f, 1.0f);
+                else C2D_DrawImageAt((C2D_Image){&sLampTex, &glass}, x + 8 - CTR_LAMP_WIDTH / 2 + sLayerShift,
+                                     y + 15 - CTR_LAMP_HEIGHT, 0, &tint, 1.0f, 1.0f);
                 continue;
             }
-            /* A lamp stands in the middle of its metatile, a beacon on the side of it, its dome 6 pixels higher. */
+            /* A lamp stands in the middle of its metatile, a beacon on the side of it. */
             x += beacon ? 0 : 8;
             if (!pass)
                 /* Twice: one multiply can no more than double, and the night takes red down to under a third. */
@@ -238,7 +240,7 @@ static void DrawStreetLampLights(unsigned mask, unsigned priority)
             {
                 ++sStats.tiles;
                 C2D_DrawImageAt((C2D_Image){&sLampLightTex, &halo}, x - LAMP_HALO / 2 + sLayerShift,
-                                y - (beacon ? 8 : 2) - LAMP_HALO / 2, 0, &tint, 1.0f, 1.0f);
+                                y + (beacon ? -8 : 15 - CTR_LAMP_HEIGHT + CTR_LAMP_LIGHT) - LAMP_HALO / 2, 0, &tint, 1.0f, 1.0f);
             }
         }
         if (!begun) return;
