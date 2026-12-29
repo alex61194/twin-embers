@@ -3,12 +3,15 @@
  * pills. tools/test_field_choices.py builds it with the workspace's sources, the texts of the language under test (texts.inc) and the
  * calls the scripts make (calls.inc). */
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "global.h"
 #include "src/menu.c"
 #include "script_menu.h"
 #include "constants/menu.h"
 #include "constants/seagallop.h"
+
+void DrawSeagallopDestinationMenu(void);   /* script_menu.c, a special: no header has it */
 
 struct Main gMain;
 struct Task gTasks[NUM_TASKS];

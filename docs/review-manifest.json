@@ -8657,7 +8657,7 @@
   },
   {
    "path": "3ds_port/tests/field_choices_test.c",
-   "sha256": "21ae1f985c682c40c2990861deb6c6a15bc11d50c891775066c4163bb485d9a5",
+   "sha256": "5a0ba87a65ead9854c10fc977e9e116226042ebbf06c6c0719b4e0828e6e47cb",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
