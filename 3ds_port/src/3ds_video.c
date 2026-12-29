@@ -7,10 +7,12 @@
 #include <3ds.h>
 #include <citro2d.h>
 #include <math.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 #include "3ds_platform.h"
 #include "3ds_vram_track.h"
+#include "3ds_tile_decode.h"
 #include "3ds_fast_cells.h"
 #include "3ds_video.h"
 #include "3ds_obj_window.h"
@@ -204,15 +206,18 @@ static unsigned sBrightnessValue;
 /* A full native BG with 2x2 mosaic needs 24,000 sample quads. */
 #define MAX_DRAWS 32768
 
+/* A tile found as it was left, nearly all of them in a frame, is answered from its first 32 bytes: one line of the
+ * ARM11's data cache, which an Old 3DS has 16 KiB of and nothing behind. */
 typedef struct
 {
     uint32_t key, checked, paletteVersion;
     /* Changes whenever this slot is decoded again (sTileSerial). */
     uint32_t serial;
-    uint8_t bytes[64];
-    uint32_t colors[8];
     bool valid, visible;
-} Tile;
+    uint32_t colors[8];
+    uint8_t bytes[64];
+} __attribute__((aligned(32))) Tile;
+_Static_assert(sizeof(Tile) == 128 && offsetof(Tile, visible) < 32, "a tile's state is one cache line");
 
 static CtrVideoMemory sMemory;
 /* OBJ Window is an OAM alpha mask, not visible sprite geometry. */
@@ -273,7 +278,6 @@ static uint16_t sPalette[512];
 #define NPC_BANKS 16u
 #define PAL_IDS (NPC_BANK0 + NPC_BANKS)
 static uint16_t sTexturePalette[512 + NPC_BANKS * 16];
-static uint8_t sMorton[64];
 static C2D_ImageTint sTint;
 /* The pass composing the OBJ window's surface (ObjWindowCompose), if one is: its sprites into the mask, or the layers
  * it adds over them. */
@@ -999,31 +1003,14 @@ static int GetTileSlotFrom(unsigned address, unsigned bank, bool color256, bool 
             unsigned paletteBase = color256 ? (bank >= 16 ? 256 : 0) : bank >= NPC_BANK0 ? 512 + (bank - NPC_BANK0) * 16 : bank * 16;
             uint16_t *dest = (uint16_t *)sAtlas.data + slot * 64;
             const uint16_t *palette = fadeBase && paletteBase < 256 ? sFadeBaseTexture : sTexturePalette;
-            /* Decoded aside first: a tile that comes out texel for texel as the slot already holds keeps its
-             * serial, so no layer cell showing it is redrawn (a palette or VRAM write that changed nothing it
-             * shows). 4bpp is read a byte, two pixels, at a time. */
-            uint16_t texels[64];
+            /* A tile that comes out texel for texel as the slot already holds keeps its serial, so no layer cell
+             * showing it is redrawn (a palette or VRAM write that changed nothing it shows). */
             uint32_t used[8] = {0};
-            if (color256)
-                for (unsigned pixel = 0; pixel < 64; ++pixel)
-                {
-                    unsigned index = tile->bytes[pixel];
-                    texels[sMorton[pixel]] = !index ? 0 : palette[paletteBase + index];
-                    used[index / 32] |= 1u << (index & 31);
-                }
-            else
-                for (unsigned pair = 0; pair < 32; ++pair)
-                {
-                    unsigned lo = tile->bytes[pair] & 15, hi = tile->bytes[pair] >> 4;
-                    texels[sMorton[pair * 2]] = !lo ? 0 : palette[paletteBase + lo];
-                    texels[sMorton[pair * 2 + 1]] = !hi ? 0 : palette[paletteBase + hi];
-                    used[0] |= (1u << lo) | (1u << hi);
-                }
-            used[0] &= ~1u;   /* index 0 is transparent */
+            bool changed = color256 ? CtrTile_Decode8(tile->bytes, palette + paletteBase, dest, used)
+                                    : CtrTile_Decode4(tile->bytes, palette + paletteBase, dest, used);
+            bool same = tile->valid && !changed;
             memcpy(tile->colors, used, sizeof(tile->colors));
             tile->visible = (used[0] | used[1] | used[2] | used[3] | used[4] | used[5] | used[6] | used[7]) != 0;
-            bool same = tile->valid && memcmp(dest, texels, sizeof(texels)) == 0;
-            if (!same) memcpy(dest, texels, sizeof(texels));
             /* C3D_FrameEnd(0) flushes linear memory once before submitting
              * the queue, including this atlas and Citro2D's geometry. A
              * separate GSP service call per tile costs hundreds of calls
@@ -5050,8 +5037,6 @@ bool CtrVideo_Init(void)
     }
     else
         CtrLog_Write(CTR_LOG_VIDEO, "no bottom screen target: PokeTouch viewport disabled");
-    for (unsigned i = 0; i < 64; ++i)
-        sMorton[i] = CtrVideo_Texel(i & 7, i / 8, 8);
     for (unsigned i = 0; i < 512; ++i)
         sTexturePalette[i] = CtrVideo_RGBA5551(sPalette[i]);
     C2D_Prepare();

@@ -2,9 +2,57 @@
 #include <stdio.h>
 #include <string.h>
 #include "3ds_video.h"
+#include "3ds_tile_decode.h"
+
+/* The atlas tile decoders against a pixel at a time: index 0 transparent, the entries used, and whether it changed. */
+static void TestTileDecode(void)
+{
+    static uint16_t palette[256];
+    uint32_t seed = 0x71E5u, texelWords[32] = {0};
+    uint16_t *texels = (uint16_t *)texelWords;
+    uint16_t before[64], expected[64];
+
+    for (unsigned run = 0; run < 20000; ++run)
+    {
+        uint8_t source[64];
+        uint32_t used[8] = {0}, expectedUsed[8] = {0};
+        bool color256 = run & 1, changed;
+
+        if (run % 16 == 0)
+            for (unsigned i = 0; i < 256; ++i)
+                palette[i] = (uint16_t)((seed = seed * 1664525u + 1013904223u) >> 16 | 1);
+        if (run % 5)
+        {
+            unsigned kinds = 1 + run % 7 * 40;
+
+            for (unsigned i = 0; i < 64; ++i)
+                source[i] = (uint8_t)(((seed = seed * 1664525u + 1013904223u) >> 20) % kinds);
+        }
+        else
+            memset(source, run % 3 ? 0x31 : 0, sizeof(source));
+        memcpy(before, texels, sizeof(before));
+        for (unsigned y = 0; y < 8; ++y)
+            for (unsigned x = 0; x < 8; ++x)
+            {
+                unsigned index = color256 ? source[y * 8 + x] : source[y * 4 + x / 2] >> (x & 1) * 4 & 15;
+
+                expected[CtrVideo_Texel(x, y, 8)] = index ? palette[index] : 0;
+                if (index) expectedUsed[index / 32] |= 1u << (index & 31);
+            }
+        changed = color256 ? CtrTile_Decode8(source, palette, texels, used)
+                           : CtrTile_Decode4(source, palette, texels, used);
+        assert(memcmp(texels, expected, sizeof(expected)) == 0);
+        assert(memcmp(used, expectedUsed, sizeof(used)) == 0);
+        assert(changed == (memcmp(before, expected, sizeof(expected)) != 0));
+        changed = color256 ? CtrTile_Decode8(source, palette, texels, used)
+                           : CtrTile_Decode4(source, palette, texels, used);
+        assert(!changed);
+    }
+}
 
 int main(void)
 {
+    TestTileDecode();
     /* All GBA colours survive the reduced atlas format, including black's
      * opaque alpha (transparent index zero is handled separately). */
     assert(CtrVideo_RGBA5551(0x001f) == 0xf801);
