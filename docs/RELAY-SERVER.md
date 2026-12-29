@@ -33,7 +33,8 @@ pay-as-you-go (still free while only always-free resources are used) avoids that
 
    The script installs the relay as the service `twinembers-relay` (it restarts by itself and starts with the machine), opens
    the port in the machine's own firewall (Oracle's Ubuntu images refuse new ports until told), and shows its status.
-5. Check it from another computer: `python3 -c "import socket; socket.create_connection(('PUBLIC-ADDRESS', 47311), 5); print('open')"`.
+5. Check it from another computer: `python3 tools/check_relay.py PUBLIC-ADDRESS:47311` joins a room of its own with two test consoles, sends
+   60 frames a second for 20 seconds and prints the round trip and whether any was lost.
 
 A fixed name is easier to keep than an address: a free dynamic-DNS name (DuckDNS, for instance) pointed at the machine's address
 can go into the build instead.

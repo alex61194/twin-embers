@@ -3819,7 +3819,7 @@
   },
   {
    "path": "docs/RELAY-SERVER.md",
-   "sha256": "d2b03bcbf3ae4eb8d898cb1349c07d0c0fe84e766a4eb15e3d749ea83a9a0337",
+   "sha256": "db0353b806f5577fa60c047162962dccc310076b8aa3ad442072c756aa2e6602",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8411,6 +8411,14 @@
   {
    "path": "tools/wl_relay.py",
    "sha256": "0038d416f4f0dcbdfcb9b0ef19ab2d8d1c07b2b5f5f2d1955889f787059b22d5",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/check_relay.py",
+   "sha256": "e3ab2e411c01d24e0b8e5c7412b457bdfa2fe1ba0b49995aea3f07e68b27d1bc",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
