@@ -409,7 +409,7 @@
   },
   {
    "path": "3ds_port/include/3ds_day_night_lights.h",
-   "sha256": "8231c4b94afc75329b9c7836249f938f92a2b85cbace0e8bcbd3ebbb3caf02fb",
+   "sha256": "c66c0d4541f7f43d82dd6ed197d57e63f0d92a27205e573201dcce4deb5b54a9",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2186,7 +2186,7 @@
   },
   {
    "path": "3ds_port/tests/day_night_test.c",
-   "sha256": "e5f80e3220e2653e889fa2f6a1223939549972efc4173c7b7780636bcf6ec0d4",
+   "sha256": "8b55e96eafeffaaa17edbb5dd6af371e7d464d3de16af2ede87a80915942d74a",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "121466964c051bb31be0aedb6847989702457f1fc1962c0dd1c12a51f9bc2841",
+   "sha256": "eabd050f3cebc76e5318dcbee5ae98f08fd2fa5cee1f9ebd09a54642556f7730",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3817,7 +3817,7 @@
   },
   {
    "path": "docs/QUALITY-OF-LIFE.md",
-   "sha256": "b4cdb654cb808b97adaf54e8deb581e841e6fdccd6b3d4608910f45457e93511",
+   "sha256": "b0d53ca4370a132e6f10047ef17334930660ecd87234cde8a97be2a313cbcd16",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",

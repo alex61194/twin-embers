@@ -198,7 +198,8 @@ kept in the save and is CLOCK again after a restart.
 - Where: `3ds_game_bridge.c` asks for it each frame only while the field's own main callback runs
   (`CB1_Overworld`), outside a battle, on map types 1, 2, 3 and 6, passing the light lists of the map's
   primary and secondary tilesets. No game patch.
-- Not yet: street lamps, fireflies and other night effects.
+- The two beacons of Vermilion's harbour are lit all night, with the windows' own glow. Not yet played.
+- Not yet: street lamps (FireRed's maps have none), fireflies and other night effects.
 
 Checked: `tests/day_night_test.c` (in `verify-host`: the day is exactly white, the keys land at their hours,
 no hour is darker than the night, no channel moves more than one step per second, the day wraps; the

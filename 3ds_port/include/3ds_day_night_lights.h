@@ -61,6 +61,9 @@ static const uint16_t kCtrLights_VermilionCity[] = {
     /* Not 601-603 (palette 8): the house walls' base trim and corners use them too, and lit a stripe along the wall. */
     644 | 9 << 12, 645 | 9 << 12, 646 | 9 << 12,
     660 | 9 << 12, 661 | 9 << 12, 662 | 9 << 12, 739 | 10 << 12,
+    /* Not windows: the domes of the harbour's two beacons, white and pale grey, lit all night. */
+    CTR_LIGHT_GLASS(700 | CTR_LIGHT_PUBLIC | 3 << 12, 1u << 1 | 1u << 2 | 1u << 4),
+    CTR_LIGHT_GLASS(716 | CTR_LIGHT_PUBLIC | 3 << 12, 1u << 2 | 1u << 3),
 };
 static const uint16_t kCtrLights_LavenderTown[] = {
     862 | 10 << 12, 878 | 10 << 12, 894 | 10 << 12, 827 | 11 << 12, 828 | 11 << 12, 829 | 11 << 12,

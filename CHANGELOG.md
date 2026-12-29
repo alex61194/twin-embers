@@ -10,6 +10,7 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 - **Lugia, Ho-Oh and Deoxys after the League.** The Mystic Ticket and the Aurora Ticket, given out only at events, are in the Key Items pocket once you have beaten the Champion, also in a save that beat them before (they come with the next map you enter). With the Rainbow Pass, the ferry in Vermilion City then goes to Navel Rock and Birth Island. Checked on a computer; not yet played.
 - **Shiny Pokémon in their own colours on the map**: a shiny companion, and a shiny wild Pokémon seen in the grass, are drawn with HeartGold's shiny colours; before, they looked like any other. It needs a pack made again with this Builder; with an older pack they keep the normal colours. Checked on a computer; not yet played.
 - **The companion answers**: press A facing it and it turns to you and cries, with a smile when it is fond of you. It never gets in the way of a sign, an item or a person on the same tile. Checked on a computer; not yet played.
+- **Vermilion's harbour beacons are lit at night.** Checked on a computer; not yet played.
 
 ### Changed
 

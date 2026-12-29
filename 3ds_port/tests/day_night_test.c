@@ -35,8 +35,9 @@ static void Table(const uint16_t *table, unsigned count, int general)
         unsigned tile = table[i] & 1023, bank = table[i] >> 12;
         assert(bank < 13);
         if (general) assert(tile < 640 && bank < 7);
-        /* Only General's buildings are open all night, and not its houses. */
-        if (table[i] & CTR_LIGHT_PUBLIC) assert(general && tile != 557 && tile != 558);
+        /* Only General's buildings are open all night, and not its houses; and Vermilion's two beacons (700, 716). */
+        if (table[i] & CTR_LIGHT_PUBLIC)
+            assert(general ? tile != 557 && tile != 558 : table == kCtrLights_VermilionCity && (tile == 700 || tile == 716));
         for (unsigned j = 0; j < i; ++j)
         {
             assert((table[j] & 0xf3ffu) != (table[i] & 0xf3ffu));
@@ -170,6 +171,11 @@ int main(void)
     TABLE(kCtrLights_SeviiIslands45, 0);
     TABLE(kCtrLights_SeviiIslands67, 0);
     /* The Pokemon Tower's dark panes are lit by their index, with the houses' hours. */
+    /* Vermilion's beacons: lit all night, by colour index. */
+    assert(kCtrLights_VermilionCity[7] == (700 | CTR_LIGHT_PUBLIC | CTR_LIGHT_MASKED | 3 << 12)
+        && kCtrLights_VermilionCity[8] == 0x16);
+    assert(kCtrLights_VermilionCity[9] == (716 | CTR_LIGHT_PUBLIC | CTR_LIGHT_MASKED | 3 << 12)
+        && kCtrLights_VermilionCity[10] == 0x0c);
     assert(kCtrLights_LavenderTown[19] == (722 | CTR_LIGHT_MASKED | 9 << 12) && kCtrLights_LavenderTown[20] == 1u << 6);
     /* The Poke Mart's roof shares the windows' colours: none of its tiles is listed. */
     static const unsigned martRoof[] = {192, 193, 194, 195, 208, 209, 210, 224, 240, 241, 242, 243, 256, 257, 258, 259, 273, 275};
