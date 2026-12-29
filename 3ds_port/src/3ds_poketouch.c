@@ -1876,7 +1876,7 @@ static void HomeStatus(const CtrPokeTouchView *v)
         ItemArt(ICON_REPEL + kind, v->homeRepelItem[kind], r->x + 5, r->y + 6, 1);
         SmallText(kName[kind], r->x + 28, r->y + 1, EM_DIM, EM_DARK_SH, r->x + r->w - 4);
         snprintf(money, sizeof(money), CTR_TR("%u steps", "%u pasos", "%u Schritte", "%u pas"), (unsigned)v->homeRepelSteps);
-        Em2Text(money, r->x + 28, r->y + 13, EM_DARK, EM_DARK_SH, r->x + r->w - 4);
+        Em2Text(money, r->x + 28, r->y + 15, EM_DARK, EM_DARK_SH, r->x + r->w - 4);
         fill = (int)((unsigned)barW * v->homeRepelSteps / (unsigned)(total > 0 ? total : 1));
         if (fill > barW)
             fill = barW;
@@ -1934,7 +1934,7 @@ static void HomeStatusWide(const CtrPokeTouchView *v)
         SmallText(kName[kind], textX, r->y + 1, EM_DIM, EM_DARK_SH, chipX - 4);
         /* German "Schritte" leaves no room beside the Repel's icon on this plate, so it is shortened there; English and Spanish fit whole. */
         snprintf(steps, sizeof(steps), CTR_TR("%u steps", "%u pasos", "%u Schr.", "%u pas"), (unsigned)v->homeRepelSteps);
-        Em2Text(steps, textX, r->y + 13, EM_DARK, EM_DARK_SH, chipX - 4);
+        Em2Text(steps, textX, r->y + 15, EM_DARK, EM_DARK_SH, chipX - 4);
         fill = (int)((unsigned)barW * v->homeRepelSteps / (unsigned)(total > 0 ? total : 1));
         if (fill > barW)
             fill = barW;
@@ -2191,7 +2191,7 @@ static void HomePanel(const CtrPokeTouchView *v)
         snprintf(text, sizeof(text), "%u.%03u", m / 1000, m % 1000);
     else
         snprintf(text, sizeof(text), "%u", m);
-    Em2Text(text, PN_X + 10, PN_Y + 124, EM_DARK, EM_DARK_SH, PN_X + PN_W - 10);
+    Em2Text(text, PN_X + 10, PN_Y + 128, EM_DARK, EM_DARK_SH, PN_X + PN_W - 10);
 }
 
 static void HomeDraw(const CtrPokeTouchView *v)

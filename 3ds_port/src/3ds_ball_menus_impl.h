@@ -47,12 +47,27 @@ static void BmPill(const CtrPokeTouchRect *r, const char *label, int chosen, int
     UiText(label, r->x + (r->w - tw) / 2 + (chosen && cursor ? 5 : 0), r->y + (r->h - UI_TEXT_H) / 2, chosen ? BL_REDTXT : EM_WHITE, face, 1, r->x + r->w - 4);
 }
 
+/* The exit piece at sBallExitR: a white key in a black frame, grey when there is no way back. */
+static void BmExit(const char *exitLabel, int backPressed, int backOn)
+{
+    int tw = UiTextWidth(exitLabel, 1);
+
+    UiRoundFill(sBallExitR.x, sBallExitR.y, sBallExitR.w, sBallExitR.h, 5, BL_BAND);
+    UiRoundFill(sBallExitR.x + 3, sBallExitR.y + 3, sBallExitR.w - 6, sBallExitR.h - 6, 4,
+                !backOn ? UI_RGB(196, 190, 190) : backPressed ? UI_RGB(222, 218, 218) : BL_WHITE);
+    UiText(exitLabel, sBallExitR.x + (sBallExitR.w - tw) / 2, sBallExitR.y + (sBallExitR.h - UI_TEXT_H) / 2, BL_BAND, BL_WHITE, 1, sBallExitR.x + sBallExitR.w - 4);
+}
+
+/* The note's three lines on the white: under the exit piece, so they have the whole width, and close enough for the last one to be whole. */
+static void BmNote(const char *note)
+{
+    MenuWrap(note, 14, BO_BAND_Y + 28, 292, 3, 11, UI_RGB(132, 128, 130), BL_WHITE);
+}
+
 /* The exit piece on the band (the same as the OPTIONS' one), the header word at the top left (none when `title` is NULL: the screen has its own top)
  * and the note on the white under the band. */
 static void BmFrame(const char *title, const char *noteTitle, const char *note, const char *exitLabel, int backPressed, int backOn)
 {
-    int tw = exitLabel ? UiTextWidth(exitLabel, 1) : 0;
-
     sBallExitR = exitLabel ? (CtrPokeTouchRect){240, 162, 74, 38} : (CtrPokeTouchRect){0, 0, 0, 0};   /* no label: no exit piece (SAVE has no BACK) */
     EmSurface();
     TsBallGround(BO_BAND_Y);
@@ -60,15 +75,11 @@ static void BmFrame(const char *title, const char *noteTitle, const char *note, 
         UiText(title, 14, 10, EM_WHITE, BL_DEEP, 1, 220);
         Fill(8, 26, 304, 1, BL_HAIR);
     }
-    if (exitLabel) {
-        UiRoundFill(sBallExitR.x, sBallExitR.y, sBallExitR.w, sBallExitR.h, 5, BL_BAND);
-        UiRoundFill(sBallExitR.x + 3, sBallExitR.y + 3, sBallExitR.w - 6, sBallExitR.h - 6, 4,
-                    !backOn ? UI_RGB(196, 190, 190) : backPressed ? UI_RGB(222, 218, 218) : BL_WHITE);
-        UiText(exitLabel, sBallExitR.x + (sBallExitR.w - tw) / 2, sBallExitR.y + (sBallExitR.h - UI_TEXT_H) / 2, BL_BAND, BL_WHITE, 1, sBallExitR.x + sBallExitR.w - 4);
-    }
+    if (exitLabel)
+        BmExit(exitLabel, backPressed, backOn);
     UiText(noteTitle, 14, BO_BAND_Y + 14, BL_BAND, BL_WHITE, 1, 232);
     if (note[0])
-        MenuWrap(note, 14, BO_BAND_Y + 30, exitLabel ? 216 : 292, 3, 12, UI_RGB(132, 128, 130), BL_WHITE);
+        BmNote(note);
 }
 
 /* A labelled row of a card: the label on the left, the value (red) right-aligned at `right`, a hairline under it. */

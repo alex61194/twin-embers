@@ -88,7 +88,7 @@ void CtrPokeTouch_DrawSaveCard(uint16_t *canvas, const CtrSaveCard *c)
         ScRow(c->labelDex, text, y);
         y += 26;
     }
-    if (c->place[0]) {
+    if (c->place[strspn(c->place, " ")]) {      /* a place the game has no name for is all blanks: no row */
         ScRow(CTR_TR("LOCATION", "LUGAR", "ORT"), c->place, y);
         y += 26;
     }

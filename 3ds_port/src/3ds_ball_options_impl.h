@@ -122,6 +122,6 @@ static void BallOptionsScreen(const CtrPokeTouchView *v)
     }
     UiText(v->bar[0], 14, BO_BAND_Y + 14, BL_BAND, BL_WHITE, 1, 232);
     if (body[0])
-        MenuWrap(body, 14, BO_BAND_Y + 30, 216, 3, 12, UI_RGB(132, 128, 130), BL_WHITE);
+        MenuWrap(body, 14, BO_BAND_Y + 28, 292, 3, 11, UI_RGB(132, 128, 130), BL_WHITE);
     sUiS = &sUiNavy;
 }
