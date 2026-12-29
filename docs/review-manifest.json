@@ -814,7 +814,7 @@
   },
   {
    "path": "3ds_port/include/3ds_ui_strings.h",
-   "sha256": "20c19b229fcea31c131fd18838f9146d10292e260c4b6afddcbf745c0ac7cc08",
+   "sha256": "c57ce89911d9008bcdf99f5a008772c8cce47315e8bbef5e66c602aca3553343",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1352,7 +1352,7 @@
   },
   {
    "path": "3ds_port/src/3ds_ember2_impl.h",
-   "sha256": "07b9b4bd74fe7aae93a4ec1eddd812e22718e6df36f784df1d6060a2cbeef25b",
+   "sha256": "160145afee78d48f9d83317351669898fd27f01f74680b3c9646b90788d1fa29",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1408,7 +1408,7 @@
   },
   {
    "path": "3ds_port/src/3ds_field_dex_impl.h",
-   "sha256": "3997256b188d35bc14bb4796c5a245e55382cfa2155117902222a8d6e784b50e",
+   "sha256": "231745200d0b38ec426eb566eaa0c77ca7496b98836ffe8b57eb5ea1da02bbef",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",

@@ -186,7 +186,7 @@ static void FDStrip(const char *s, const char *tail, char *out, int size)
 {
     int n = (int)strlen(s), t = (int)strlen(tail);
 
-    if (n > t && !strcmp(s + n - t, tail))
+    if (n > t && CtrTextCase_Eq(s + n - t, tail))      /* the names come in mixed case (3ds_text_case_views.h) */
         n -= t;
     if (n >= size)
         n = size - 1;

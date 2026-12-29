@@ -28,7 +28,7 @@
  * HP:
  *   LlHpBox(x,y,w,h)         .hpb: the cream HP box, slate outline, left edge slanted 9 px. The caller writes name / level / numbers on it.
  *   LlHpBar(x,y,w,cur,max)   .bar: 9 tall slate capsule, orange HP/PS/KP label (CTR_TR), track, green / yellow / red fill (>1/2, >1/5, else).
- *   LlMiniText(s,x,y,c)      the bar's 4x5 H P S K letters (others are blanks); returns the width.
+ *   LlMiniText(s,x,y,c)      the bar's 4x5 H P S K V letters (others are blanks); returns the width.
  * Ribbons, badges, arrows:
  *   LlRibbon(x,y,text,top,bottom)  .rib: the slanted ribbon, 13 tall, textW + 18 wide, slant 7; returns the width. LL_RIB_TOP/BOT = red, LL_BLUE_TOP/BOT.
  *   LlRibbonBox(x,y,w,h,slant,corners,top,bottom,text)  any size (key tab X/Y: h 11, slant 7, corners LL_TL; "1o": h 11, LL_BL); text cut with "...".
@@ -864,14 +864,14 @@ UI_FN void LlHpBox(int x, int y, int w, int h)
     LlSlab(x + 1, y + 1, w - 2, h - 2, 9, 0, 0, colour);
 }
 
-/* The HP bar's label, in 4 x 5 letters (FireRed draws its own small "HP" too): H, P, S or K, the others a space. Returns the width. */
+/* The HP bar's label, in 4 x 5 letters (FireRed draws its own small "HP" too): H, P, S, K or V, the others a space. Returns the width. */
 UI_FN int LlMiniText(const char *s, int x, int y, uint16_t c)
 {
-    static const uint8_t glyph[4][5] = {{9, 9, 15, 9, 9}, {14, 9, 14, 8, 8}, {7, 8, 6, 1, 14}, {9, 10, 12, 10, 9}};   /* H P S K, a row a nibble */
+    static const uint8_t glyph[5][5] = {{9, 9, 15, 9, 9}, {14, 9, 14, 8, 8}, {7, 8, 6, 1, 14}, {9, 10, 12, 10, 9}, {9, 9, 9, 6, 6}};   /* H P S K V, a row a nibble */
     int w = 0;
 
     for (; *s; ++s, w += 5) {
-        int g = *s == 'H' ? 0 : *s == 'P' ? 1 : *s == 'S' ? 2 : *s == 'K' ? 3 : -1;
+        int g = *s == 'H' ? 0 : *s == 'P' ? 1 : *s == 'S' ? 2 : *s == 'K' ? 3 : *s == 'V' ? 4 : -1;
 
         for (int row = 0; g >= 0 && row < 5; ++row)
             for (int col = 0; col < 4; ++col)
@@ -881,7 +881,7 @@ UI_FN int LlMiniText(const char *s, int x, int y, uint16_t c)
     return w ? w - 1 : 0;
 }
 
-/* LlHpBar: the capsule (.bar), 9 tall and w wide: slate, the orange label (HP in English, PS in Spanish, KP in German) and the track
+/* LlHpBar: the capsule (.bar), 9 tall and w wide: slate, the orange label (HP in English, PS in Spanish, KP in German, PV in French) and the track
  * (#586080) whose fill is green over half the HP, yellow over a fifth, red below: a light band over its upper 40 percent. */
 UI_FN void LlHpBar(int x, int y, int w, unsigned cur, unsigned max)
 {
