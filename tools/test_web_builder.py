@@ -129,6 +129,11 @@ class UniStoreTest(unittest.TestCase):
         self.assertEqual(german[0], game[0])
         self.assertEqual(german[1], {'type': 'downloadFile', 'file': RELEASES + 'twinembers-de.3dsx',
                                      'output': 'sdmc:/3ds/twinembers/twinembers-de.3dsx'})
+        # The French game, for a pack from the French ROM, likewise.
+        french = entry['twinembers.3dsx (French)']
+        self.assertEqual(french[0], game[0])
+        self.assertEqual(french[1], {'type': 'downloadFile', 'file': RELEASES + 'twinembers-fr.3dsx',
+                                     'output': 'sdmc:/3ds/twinembers/twinembers-fr.3dsx'})
         cia = entry['HOME Menu forwarder (CIA)']
         self.assertEqual([a['type'] for a in cia], ['downloadFile', 'installCia', 'deleteFile'])
         self.assertEqual(cia[0]['file'], RELEASES + 'TwinEmbers-Forwarder.cia')

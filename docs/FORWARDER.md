@@ -1,11 +1,12 @@
 # HOME Menu forwarder
 
 `3ds_port/forwarder` builds `TwinEmbers-Forwarder.cia`: a HOME Menu icon that starts
-`sdmc:/3ds/twinembers/twinembers.3dsx`. It is installed once (FBI or similar); an update of the
+`sdmc:/3ds/twinembers/twinembers.3dsx`, or `twinembers-es.3dsx`, `twinembers-de.3dsx` or
+`twinembers-fr.3dsx` (the newest when several are there). It is installed once (FBI or similar); an update of the
 game still only replaces the 3DSX. It needs Luma3DS (it uses Luma's `hb:ldr`); without Luma it
 shows a message and the game is started from the Homebrew Launcher as before.
 
-Its description reads "Twin Embers v0.4.0, a FireRed port for the 3DS (shortcut)": the game's
+Its description reads "Twin Embers vX.Y.Z, a FireRed port for the 3DS (shortcut)": the game's
 version comes from `TWIN_EMBERS_VERSION` in `3ds_port/Makefile`. The CIA's own version (shown by
 FBI) is `APP_VERSION`, 1.1.0, raised when the forwarder itself changes.
 
@@ -14,8 +15,8 @@ Twin Embers by kwak8709, received as a ZIP and reviewed before use.
 
 ## How it works
 
-1. The forwarder checks that Luma's `hb:ldr` is on and that `twinembers.3dsx` and
-   `twinembers.pak` are both in `sdmc:/3ds/twinembers/`. If any is missing it does not start
+1. The forwarder checks that Luma's `hb:ldr` is on and that one of the four games and
+   `twinembers.pak` are in `sdmc:/3ds/twinembers/`. If any is missing it does not start
    anything: the top screen shows a checklist (`[ OK ]` / `[MISS]` for Luma3DS, the game and the
    pack), what to do about the first missing one (where to download the game, how to make the pack
    with the Builder and the web page's address), and START goes back to the HOME Menu.

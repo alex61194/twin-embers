@@ -2660,7 +2660,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "8429a8455fd4e515a1be3e46f48c17a4240b6ef2924c86cd9df3770e57416692",
+   "sha256": "45cf67efcc601d2b15e5ac5f694d51165c45dd933d2c628318b23591c8a53e82",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2719,7 +2719,7 @@
   },
   {
    "path": "README.md",
-   "sha256": "53e37d563d258790159a4039bcbe5f4c804134deb2c8b7a2702b1ba81ae22b51",
+   "sha256": "e2493df3b0351446ce0607b736170a7e142491d303daa0f194241825198f10c6",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2747,7 +2747,7 @@
   },
   {
    "path": "builder/README.md",
-   "sha256": "1ce6b11c79c84641787f2b812f2468f77b4de17be59d9528a617325e420103a1",
+   "sha256": "e01aded839947b89fc8c2f83459cf73fd664081e8448eef929ac5a55c0333c86",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -3759,7 +3759,7 @@
   },
   {
    "path": "docs/FORWARDER.md",
-   "sha256": "9da5945e75f13717137ed9b373502a491927ca087c770f656ae15497deccb8b6",
+   "sha256": "2dd693a359bdb0f79236d0385b7b9321de609e24a4ebd7bea4079d895c4d0551",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3886,7 +3886,7 @@
   },
   {
    "path": "docs/WEB-BUILDER.md",
-   "sha256": "e690540f6e278709e81879970e7ac3ece41f90f3d3a4fdd36916d256d3bdcab6",
+   "sha256": "185ed5c5031637460bcfed5b51c103680e8d08effb81fc6994fb0a7bbe2af946",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8257,7 +8257,7 @@
   },
   {
    "path": "tools/test_web_builder.py",
-   "sha256": "217d72e43ca86ab4a029614b8508b99eeae01dd034e2a264c6f75c6821833f40",
+   "sha256": "66e6a48de4d40d2c2d786ef064921f91e7cbdc0896c3fb6e13467b137e0780ef",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8418,7 +8418,7 @@
   },
   {
    "path": "web/app.js",
-   "sha256": "e429135d97055c62365bb9ae1e8d4155aee88fed06882b00c0b68678b1938791",
+   "sha256": "648af68009617234fa384ab92ab3232049b2802511cb96004cbf0f45aaaf6fd5",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8426,7 +8426,7 @@
   },
   {
    "path": "web/de.html",
-   "sha256": "076088cbb533cca258f4b1033be5bdc93c778bceca7cd9e8f33dc2d141c838a7",
+   "sha256": "19e52aba998bdd7a55616aa5e092eb459c8e76de9ab6a0abdb6fd935e8370dfa",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8434,7 +8434,7 @@
   },
   {
    "path": "web/es.html",
-   "sha256": "23d79b7f474d90337343d93ecd0656910b12c97aa0d0ed8322a7c132869191e8",
+   "sha256": "ff58997b4c5f74c877f923340c91eb212037cc1561881544cae10f538293a5d7",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8442,7 +8442,7 @@
   },
   {
    "path": "web/fr.html",
-   "sha256": "32c0438ff7146b0199bba0399773818648331caf00f289afc0b1350028557b1d",
+   "sha256": "7c6f77cf827b4c16ac2a0790354763f561065c494ec4c03ddd0a640df79a82fd",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8450,7 +8450,7 @@
   },
   {
    "path": "web/index.html",
-   "sha256": "b9f37a7c926e89f2eb28e2c6174c35eecf22bd51b7293128b8a68e6ff48eb26e",
+   "sha256": "f9ab984966b32d30c3f6608cdb7fc2560c5b729fb230a14778e08f94cbee998f",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8466,7 +8466,7 @@
   },
   {
    "path": "web/twinembers.unistore",
-   "sha256": "fef97a4afd65d163f0b406b553004e2e4ab8f35a39a2ef608ca3902cd7456968",
+   "sha256": "4dc4ddce739ea9406150f6208a1150eb8eb355b56d90f1ac651555cac0d5b1a2",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
