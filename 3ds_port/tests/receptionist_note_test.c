@@ -1,4 +1,4 @@
-/* The receptionist's note on the lower screen (recipes 0351 and 0382) goes away with her message box. The note's code (union_room.c), the
+/* The receptionist's note on the lower screen (recipes 0351, 0382 and 0384) goes away with her message box. The note's code (union_room.c), the
  * field's message box (field_message_box.c), the menu's rows (menu.c, recipe 0383) and the box's drawing and clearing (new_menu_helpers.c, bg.c) are the workspace's own, cut out by
  * tools/test_receptionist_note.py into receptionist_note.inc; the script played is the exit from the Union Room. */
 #include <limits.h>
@@ -93,7 +93,7 @@ u8 GetFontAttribute(u8 f, u8 a) { (void)f; (void)a; return 14; }
 u8 Menu_RedrawCursorStub(u8 a, u8 b) { (void)a; (void)b; return 0; }
 #define Menu_RedrawCursor Menu_RedrawCursorStub
 static void MultichoiceGrid_RedrawCursor(u8 a, u8 b) { (void)a; (void)b; }
-int CtrUnionLeader_Active(void) { return 0; }
+int CtrUnionLeader_Active(void);
 int CtrTrade_Active(void) { return 0; }
 int CtrChat_Active(void) { return 0; }
 int CtrLinkup_Active(void) { return 0; }
@@ -103,10 +103,13 @@ int CtrMainMenu_Rows(void) { return 0; }
 int CtrMainMenu_Cursor(void) { return 0; }
 const u8 *CtrMainMenu_LabelText(int r) { (void)r; return gStringVar1; }
 void CtrMainMenu_Ask(int r) { (void)r; }
-void CtrListMenu_Ask(int r) { (void)r; }
+static int sListAsk = -1;
+void CtrListMenu_Ask(int r) { sListAsk = r; }
 
 #include "receptionist_note.inc"
 #include "src/field_message_box.c"
+
+int CtrUnionLeader_Active(void) { return sCtrLeaderFrame != 0 && (s32)(gMain.vblankCounter2 - sCtrLeaderFrame) <= 30; }
 
 static int Frame(void)
 {
@@ -190,6 +193,104 @@ static void Choice(int delay)
     CHECK(!CtrFieldChoice_IsOpen(), "nothing is open once the box is gone");
 }
 
+/* A long text: its pages are the box's, to the last, and a scroll keeps the line before it. */
+static void Pages(void)
+{
+    static u8 text[701];
+    char out[400];
+    int i;
+
+    for (i = 0; i < 700; i++)
+        text[i] = 'a' + i / 100;
+    for (i = 99; i < 600; i += 100)
+        text[i] = CHAR_PROMPT_CLEAR;
+    text[640] = CHAR_NEWLINE;
+    text[660] = CHAR_PROMPT_SCROLL;
+    text[700] = EOS;
+    ShowFieldMessage(text);
+    Frame();
+    Frame();
+    sPrinting = 1000;
+    for (i = 0; i < 6; i++)
+    {
+        sPos = gStringVar4 + i * 100 + 50;
+        CHECK(CtrUnionMsg_Text(out, sizeof(out)) && out[0] == 'a' + i && strlen(out) == 99, "each page is the one the printer is on");
+    }
+    sPos = gStringVar4 + 610;
+    CHECK(CtrUnionMsg_Text(out, sizeof(out)) && out[0] == 'g' && strlen(out) == 60, "the last page up to where it scrolls");
+    sPos = gStringVar4 + 670;
+    CHECK(CtrUnionMsg_Text(out, sizeof(out)) && out[0] == 'g' && strlen(out) == 59, "then the line before the scroll and the next");
+    sPrinting = 0;
+    CHECK(CtrUnionMsg_Text(out, sizeof(out)) && strlen(out) == 59, "a finished text stays on its last lines");
+    while (!IsFieldMessageBoxHidden())
+        Frame();
+    /* The save she asks for prints in the same box by itself (start_menu.c). */
+    gStringVar4[0] = 'S';
+    gStringVar4[1] = EOS;
+    CtrFieldMessage_NoteReceptionist();
+    CHECK(Frame() && CtrUnionMsg_Text(out, sizeof(out)) && !strcmp(out, "S"), "the save's question is the note");
+}
+
+/* The groups to join: only the places with a group are rows, and a row is the place it has on the list. */
+static void Groups(void)
+{
+    static const u8 ana[] = {'A', EOS}, bob[] = {'B', EOS};
+    struct ListMenu *list = (struct ListMenu *)gTasks[1].data;
+    char out[32];
+
+    gTasks[1].isActive = TRUE;
+    list->template.totalItems = 16;
+    list->template.maxShowed = 5;
+    list->template.windowId = sMenuWindow = 2;
+    for (int i = 0; i < 40; i++)
+    {
+        Frame();
+        CtrListMenu_Seen(1);
+        CtrUnionGroups_Begin();
+        CHECK(CtrFieldChoice_IsOpen() && CtrFieldChoice_Count() == 0 && CtrFieldChoice_Ready(), "no group: open, no rows, BACK works");
+    }
+    for (int i = 0; i < 40; i++)
+    {
+        Frame();
+        CtrListMenu_Seen(1);
+        CtrUnionGroups_Begin();
+        CtrUnionGroups_Add(0, ana);
+        CtrUnionGroups_Add(3, bob);
+        CHECK(CtrFieldChoice_Count() == 2 && CtrFieldChoice_Ready() && CtrFieldChoice_Columns() == 0, "a row for each group");
+        CHECK(CtrFieldChoice_Cursor() == 0, "the cursor's row");
+    }
+    CtrFieldChoice_Label(1, out, sizeof(out));
+    CHECK(!strcmp(out, "B"), "the second group's name");
+    CtrMenu_Ask(1);
+    CHECK(sListAsk == 3, "its row is its place on the list");
+    list->cursorPos = 1;
+    CtrFieldChoice_IsOpen();
+    CHECK(sListAsk == 3, "down from the first goes past the empty places");
+    list->cursorPos = 3;
+    CHECK(CtrFieldChoice_IsOpen() && CtrFieldChoice_Cursor() == 1, "on the second");
+    list->cursorPos = 4;
+    CtrFieldChoice_IsOpen();
+    CHECK(sListAsk == 3, "down from the last stays");
+    list->cursorPos = 2;
+    CtrFieldChoice_IsOpen();
+    CHECK(sListAsk == 0, "up goes back");
+    CtrUnionMsg_NoteText(gStringVar4);                 /* "asked to join, please wait" */
+    CHECK(Frame() && CtrFieldChoice_IsOpen() && CtrFieldChoice_Count() == 0, "the names go with the list");
+    gTasks[1].isActive = FALSE;
+    sMenuWindow = WINDOW_NONE;
+}
+
+/* The leader's wait ends with the room's next words. */
+static void Leader(void)
+{
+    sCtrLeaderFrame = gMain.vblankCounter2 | 1;
+    CHECK(CtrUnionLeader_Active(), "the leader waits");
+    CtrUnionMsg_NoteText(gStringVar4);
+    CHECK(!CtrUnionLeader_Active(), "and is asked about a player at once");
+    HideFieldMessageBox();
+    Frame();
+}
+
 int main(void)
 {
     gObjectEvents[1].graphicsId = OBJ_EVENT_GFX_CABLE_CLUB_RECEPTIONIST;
@@ -200,6 +301,9 @@ int main(void)
 
     Choice(12);
     Choice(0);
+    Pages();
+    Groups();
+    Leader();
 
     CtrUnionMsg_NoteText(gStringVar4);                 /* a text whose box never comes */
     for (int i = 0; i < 9; i++)

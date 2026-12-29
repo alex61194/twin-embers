@@ -1,4 +1,4 @@
-"""The receptionist's note on the lower screen goes away with her message box, and a menu under it keeps its rows (3ds_port/tests/receptionist_note_test.c).
+"""The receptionist's note on the lower screen goes away with her message box, and a menu or a list under it keeps its rows (3ds_port/tests/receptionist_note_test.c).
 
 Needs a workspace made by tools/bootstrap.py: NOTE_TREE or RNG_TEST_TREE, else build/upstream; skipped without one.
 """
