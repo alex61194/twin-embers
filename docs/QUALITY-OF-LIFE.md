@@ -198,11 +198,11 @@ kept in the save and is CLOCK again after a restart.
 - Where: `3ds_game_bridge.c` asks for it each frame only while the field's own main callback runs
   (`CB1_Overworld`), outside a battle, on map types 1, 2, 3 and 6, passing the light lists of the map's
   primary and secondary tilesets. No game patch.
-- Street lamps (`3ds_street_lamps.h`, `3ds_street_lamps_impl.h`): 77 in the seven cities with fences (Viridian, Pewter,
-  Cerulean, Vermilion, Celadon, Fuchsia, Saffron). FireRed's maps have no lamps, so these are the port's own, in the
-  greys of its fences. They stand on fence tiles that were solid already, so no path changes and the save and the maps
-  are untouched. By day they are off; they light with the windows, with a halo and a pool of light on the ground. You
-  walk in front of the post and behind the head. With DAY/NIGHT off there are none.
+- Street lamps (`3ds_street_lamps.h`, `3ds_street_lamps_impl.h`): 77 in seven cities (Viridian, Pewter, Cerulean,
+  Vermilion, Celadon, Fuchsia, Saffron). FireRed's maps have no lamps, so these are the port's own: wrought iron
+  lanterns on open ground, away from fences, doors, signs and people. They are solid (recipe 0405) and close no way; the
+  save and the maps are untouched. By day they are off; they light with the windows, with a halo and a pool of light on
+  the ground. You walk in front of the post and behind the head. With DAY/NIGHT off there are none, and nothing blocks.
 - The two beacons of Vermilion's harbour are lit all night, with the same light around them.
 - Checked: `tests/street_lamps_test.c`, `tools/test_street_lamps.py` (every place against the maps). NEEDS VALIDATION in
   the game: the lamps while walking, at a city's edge, under the 3D slider, and the frame rate on an Old 3DS.

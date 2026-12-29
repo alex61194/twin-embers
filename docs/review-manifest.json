@@ -409,7 +409,7 @@
   },
   {
    "path": "3ds_port/include/3ds_day_night_lights.h",
-   "sha256": "c66c0d4541f7f43d82dd6ed197d57e63f0d92a27205e573201dcce4deb5b54a9",
+   "sha256": "8231c4b94afc75329b9c7836249f938f92a2b85cbace0e8bcbd3ebbb3caf02fb",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1490,7 +1490,7 @@
   },
   {
    "path": "3ds_port/src/3ds_game_bridge.c",
-   "sha256": "52535b559879b9adcbe7e12dc97b20421e456baa5b2a4c19fcc55ae88b745da3",
+   "sha256": "58e82087fdd62607dfe87eab07d9c54f2aee6519147a8f40e02e09ed4ebc1ebf",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1850,7 +1850,7 @@
   },
   {
    "path": "3ds_port/src/3ds_video.c",
-   "sha256": "bc9d7ee124a539dec584ec2a11001064bc1c69c7e0558b428f5bd889990bb984",
+   "sha256": "74155a8857bc57e1c4c1e179ea8d22e3b051d5f91f64934a81e4b882044b65e6",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2186,7 +2186,7 @@
   },
   {
    "path": "3ds_port/tests/day_night_test.c",
-   "sha256": "8b55e96eafeffaaa17edbb5dd6af371e7d464d3de16af2ede87a80915942d74a",
+   "sha256": "e5f80e3220e2653e889fa2f6a1223939549972efc4173c7b7780636bcf6ec0d4",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2347,7 +2347,7 @@
   },
   {
    "path": "3ds_port/tests/map_edge_draw_test.c",
-   "sha256": "d1f24973bea605cdec0168fd98515c78d4f579e138679f59958f68b7e27dc4d6",
+   "sha256": "cf561471d67cf67222a258d11b4462ba143a4ccda971b0dfcb627bb5845c7e8f",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "7e92d21ec1dc0ac3202e54a6cb451d22088ac69c956bcf377e157c1d680306c2",
+   "sha256": "1316ea9cd7d03ab23d988b246397cdb61b60c35bcd1a9f0a9e69791288f501fb",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3817,7 +3817,7 @@
   },
   {
    "path": "docs/QUALITY-OF-LIFE.md",
-   "sha256": "afac49f83c524bf24d372f98f0ce6ff23a47e1f496f620cefbc1be73e0864da1",
+   "sha256": "8a1cb6cc2300b56b1f254506e305a8abcb666836e795106698df7adeb3dbcbe9",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8801,7 +8801,7 @@
   },
   {
    "path": "3ds_port/include/3ds_street_lamps.h",
-   "sha256": "61bc8b888ce189926730a5cb0aa013f3e113076400eb507b2cf0cc65e1e182d6",
+   "sha256": "b460a80e9d5c76255d3aff9cd51bed10f9b59b3f0a7516f377cc7fa412f467d2",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8809,7 +8809,7 @@
   },
   {
    "path": "3ds_port/src/3ds_street_lamps_impl.h",
-   "sha256": "1b917378c5da01e30fb6cba943a8fe00ce691a130dcf9282fa11e667a77417e8",
+   "sha256": "59326586d1ccbf2bae4fdd1eac8095d53fc4dce1da96d7397fdef030c040e74c",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8817,7 +8817,7 @@
   },
   {
    "path": "3ds_port/tests/street_lamps_test.c",
-   "sha256": "e7bffc423dbda4e82bc7a90228c1e671330c5d018bc2076c821e4fbe40af6028",
+   "sha256": "ec5e8ccd6e8e9bdd2750c4e26e680b8da2c27926ceacf8c87f4b3ef945cc9515",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8825,7 +8825,15 @@
   },
   {
    "path": "tools/test_street_lamps.py",
-   "sha256": "cef64b314bac632515da514b97d771304cfabea290ea2481fb19f8aea1109570",
+   "sha256": "219734633db9eabbc4893e165d285d30fdb890e261fc7edf62e20ef8a1961982",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0405-street-lamps-are-solid.json",
+   "sha256": "b4475b8af718d800e2321ff679cdd1ebccf676fed3e1d87a440c7dee82fe17b7",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",

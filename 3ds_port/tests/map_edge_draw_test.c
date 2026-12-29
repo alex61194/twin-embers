@@ -70,6 +70,8 @@ void RunOnLoadMapScript(void) {}
 void TintPalette_GrayScale(u16 *a, u16 b) { (void)a; (void)b; }
 void TintPalette_SepiaTone(u16 *a, u16 b) { (void)a; (void)b; }
 
+/* The street lamps' collision (recipe 0405): none here. */
+bool8 CtrStreetLamps_Blocks(s32 x, s32 y) { (void)x; (void)y; return FALSE; }
 #include "fieldmap.c"
 #include "field_camera.c"
 

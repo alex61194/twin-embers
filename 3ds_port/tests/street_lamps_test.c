@@ -31,7 +31,10 @@ int main(void)
             char c = kCtrLampArt[y][x];
 
             assert(c && (c == '.') == !CtrStreetLamp_Pixel(x, y));
-            glass += c == 'g';
+            assert(!CtrStreetLamp_Glass(x, y) == !(c == 'w' || c == 'y' || c == 'a'));
+            /* Lit glass is all in the head: it is drawn over everything, people too. */
+            assert(!CtrStreetLamp_Glass(x, y) || y < CTR_LAMP_HEAD);
+            glass += CtrStreetLamp_Glass(x, y) != 0;
         }
     assert(glass);
     /* Standing still or a few pixels late, a lamp lands on the same metatile. */
