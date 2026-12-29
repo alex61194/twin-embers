@@ -22,6 +22,8 @@
 
 /* The game's own half (librfu_stwi.c, recipe 0272): a computer's test does not have it. */
 extern void CtrStwi_SlaveTick(void) __attribute__((weak));
+enum { CTR_WL_GAME_QUEUE = 12 };        /* host's frames the game may hold unused before the adapter keeps the next ones */
+extern uint32_t GetRfuRecvQueueLength(void) __attribute__((weak));   /* link_rfu_2.c: the host's frames this console's game has yet to use */
 
 static WlUds sUds;
 static WlInet sInet;
@@ -807,7 +809,12 @@ int CtrRfu_PollSlave(uint32_t *request)
     int words, before = sWhereSaved();
 
     WL_WHERE(WL_WHERE_POLL);
-    words = sSetup ? WlRfu_PollSlave(&sRfu, request) : 0;
+    /* The game's own queue holds 20 of the host's frames and gives the link up when it is full: a child that is slow for a moment
+     * leaves them with the adapter, and the host waits for it (WL_RFU_AHEAD). */
+    if (sRfu.state == WL_STATE_CLIENT && !sRfu.lostSlots && GetRfuRecvQueueLength && GetRfuRecvQueueLength() >= CTR_WL_GAME_QUEUE)
+        words = 0;
+    else
+        words = sSetup ? WlRfu_PollSlave(&sRfu, request) : 0;
     WL_WHERE(before);
     return words;
 }

@@ -3,7 +3,8 @@
  * A radio frame is: 'W', a kind (1 data, 2 acknowledgement), the sequence number of the message (data), the number of
  * the next message expected from the receiver (always: it acknowledges everything before it), the length (data), the
  * sender's stream, the receiver's stream that the acknowledgement counts in (0: none heard yet), the oldest message the
- * sender still keeps, and the message. A node keeps its messages for each peer in a small ring until the peer's number moves past them, and
+ * sender still keeps, the sender's clock, the receiver's clock as it last came plus the time since (0: none came; what is missing to
+ * now, when it arrives, is the round trip), and the message. A node keeps its messages for each peer in a small ring until the peer's number moves past them, and
  * sends again any that has waited WL_RESEND_MS. A peer sends only the message it expects next into the inbox; one
  * that is ahead is dropped (the sender will send it again) and one that is old is answered with an acknowledgement.
  *
@@ -15,8 +16,7 @@
 
 #include "3ds_wl.h"
 
-enum { KIND_DATA = 1, KIND_ACK = 2, HEADER = 14 };
-_Static_assert(HEADER + WL_MAX_PAYLOAD <= WL_MAX_PAYLOAD + 16, "a frame fits what the radios carry (3ds_wl_inet.h, 3ds_wl_uds.h)");
+enum { KIND_DATA = 1, KIND_ACK = 2, HEADER = WL_NET_HEADER };
 
 static void Put16(uint8_t *p, uint16_t v)
 {
@@ -49,6 +49,7 @@ static WlPeer *Peer(WlNet *net, uint16_t node)
             ++net->lastEpoch;
         net->peer[node].epoch = net->lastEpoch;
         net->peer[node].lastHeard = net->io.now(net->io.user);
+        net->peer[node].resendMs = WL_RESEND_MS;
     }
     return &net->peer[node];
 }
@@ -74,9 +75,19 @@ bool WlNet_Send(WlNet *net, uint16_t dest, const void *data, uint16_t len)
     return true;
 }
 
-/* What every frame says of the two streams. */
-static void PutStreams(uint8_t *frame, const WlPeer *p)
+/* A clock's low 16 bits, never 0. */
+static uint16_t Stamp(uint32_t ms)
 {
+    return (uint16_t)ms ? (uint16_t)ms : 1;
+}
+
+/* What every frame says of the two streams, and of the time. */
+static void PutStreams(const WlNet *net, uint8_t *frame, const WlPeer *p)
+{
+    uint32_t now = net->io.now(net->io.user);
+
+    Put16(frame + 14, Stamp(now));
+    Put16(frame + 16, p->stamp ? Stamp(p->stamp + (now - p->lastHeard)) : 0);
     Put16(frame + 4, p->expect);
     Put16(frame + 8, p->epoch);
     Put16(frame + 10, p->theirEpoch);
@@ -91,7 +102,7 @@ static void SendData(WlNet *net, uint16_t node, WlPeer *p, unsigned at, uint16_t
     frame[0] = 'W';
     frame[1] = KIND_DATA;
     Put16(frame + 2, seq);
-    PutStreams(frame, p);
+    PutStreams(net, frame, p);
     Put16(frame + 6, m->len);
     if (m->len)
         memcpy(frame + HEADER, m->data, m->len);
@@ -106,7 +117,7 @@ static void SendAck(WlNet *net, uint16_t node, WlPeer *p)
     frame[0] = 'W';
     frame[1] = KIND_ACK;
     Put16(frame + 2, 0);
-    PutStreams(frame, p);
+    PutStreams(net, frame, p);
     Put16(frame + 6, 0);
     net->io.send(net->io.user, node, frame, HEADER);
     p->ackOwed = false;
@@ -136,6 +147,21 @@ static void InboxPut(WlNet *net, uint16_t src, const uint8_t *data, uint16_t len
     ++net->inboxCount;
 }
 
+/* A round trip took `ms`: over the internet that is longer than the radio's WL_RESEND_MS, and with many messages under way every one of them
+ * would be sent twice and more. */
+static void Measured(WlPeer *p, uint32_t ms)
+{
+    uint32_t wait;
+
+    if (ms > 30000u)                                /* no trip: a clock a step behind the other's reading of it */
+        return;
+    if (ms > 2u * WL_RESEND_MAX_MS)
+        ms = 2u * WL_RESEND_MAX_MS;
+    p->trip = (uint16_t)(p->trip ? (p->trip * 7u + ms + 7u) / 8u : ms);
+    wait = p->trip + p->trip / 2u + 30u;
+    p->resendMs = (uint16_t)(wait < WL_RESEND_MS ? WL_RESEND_MS : wait > WL_RESEND_MAX_MS ? WL_RESEND_MAX_MS : wait);
+}
+
 void WlNet_Step(WlNet *net)
 {
     uint8_t frame[HEADER + WL_MAX_PAYLOAD];
@@ -153,6 +179,9 @@ void WlNet_Step(WlNet *net)
         if (!p)
             continue;
         p->lastHeard = now;
+        p->stamp = Get16(frame + 14);
+        if (Get16(frame + 16))
+            Measured(p, (uint16_t)(Stamp(now) - Get16(frame + 16)));
         stream = Get16(frame + 8);
         if (stream != p->theirEpoch)
         {
@@ -177,8 +206,9 @@ void WlNet_Step(WlNet *net)
         if (frame[1] != KIND_DATA)
         {
             /* An acknowledgement that does not move on while messages wait means the oldest one is missing at the
-             * other end: send it again now, not after the timer. */
-            if (moved == 0 && p->count > 0)
+             * other end: send it again now, not after the timer. Unless it left less than a round trip ago: then the
+             * acknowledgement may be from before it arrived. */
+            if (moved == 0 && p->count > 0 && p->sentOnce[p->head] && now - p->lastSent[p->head] > p->trip + p->trip / 4u)
                 p->sentOnce[p->head] = false;
             continue;
         }
@@ -203,7 +233,7 @@ void WlNet_Step(WlNet *net)
         {
             unsigned at = (p->head + i) % WL_WINDOW;
 
-            if (!p->sentOnce[at] || now - p->lastSent[at] >= WL_RESEND_MS)
+            if (!p->sentOnce[at] || now - p->lastSent[at] >= p->resendMs)
             {
                 SendData(net, node, p, at, (uint16_t)(p->sendBase + i));
                 p->sentOnce[at] = true;

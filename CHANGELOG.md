@@ -7,6 +7,7 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 ### Fixed
 
 - **Wireless**: two consoles that stay in the same room can link up again after one of them leaves a link; before, the second try could never connect. When the link is lost, the game is told at once, and a leader whose radio is off no longer waits for ever. Both consoles need this version: it does not link with earlier ones.
+- **Online rooms at full speed**: in the Trade Center, the Colosseum and everything linked over the internet the game took one step for each round trip to the other player, so the players walked at a fraction of their speed (11 steps a second instead of 60 with 60 ms between them). It now goes on at every frame, and waits only for a console that falls far behind.
 - **Easy Chat** (the word-choosing screen of the Poke Mart questionnaire and others) no longer writes outside the game's memory when it opens, and neither does Magnitude's animation.
 
 ## v0.7.1

@@ -872,7 +872,7 @@
   },
   {
    "path": "3ds_port/include/3ds_wl.h",
-   "sha256": "8e5d994e0c302ca3c1fa281bb2f28d3b5e101cd95b30758cbd701a3b09d80b1f",
+   "sha256": "c185472df2ea5f7abfb4b4fb62f53282bd9271361c6aa3a8e73309164f2efaa9",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -896,7 +896,7 @@
   },
   {
    "path": "3ds_port/include/3ds_wl_inet.h",
-   "sha256": "f67d178f18f7071532f93f7c8a1fc9f1cb56fa136a1ec36028a852b2bb16e564",
+   "sha256": "6d52795b2c4cefa2d2ba506c8010002f0800466810f8bdc50943a89440378475",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -904,7 +904,7 @@
   },
   {
    "path": "3ds_port/include/3ds_wl_uds.h",
-   "sha256": "79e2990a85a38dd4607032ec066ef1e45677b44af26b91541a50a0d46d90289c",
+   "sha256": "dec2c8533e51fea4be5e43a773104227b44d4bc1aac0bf4adde0272125c067d5",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1904,7 +1904,7 @@
   },
   {
    "path": "3ds_port/src/3ds_wl_glue.c",
-   "sha256": "4d9d36e5c487129aa797d53dc7a587724d7b01d30db14e5bb330e819f2200b4d",
+   "sha256": "21820b821314a9abbe1be859ae2d40f19862670c75b325e493992beaec25f4d8",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1912,7 +1912,7 @@
   },
   {
    "path": "3ds_port/src/3ds_wl_inet.c",
-   "sha256": "8da1345e17dd7593b2d4b8e2d76e662b8f56f4948ad8e2d95d9a76a118336475",
+   "sha256": "c2878767f6e8f2cf47821d39a205e1e8f3b571cfe6d681ea936dde920a5f4ae2",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1920,7 +1920,7 @@
   },
   {
    "path": "3ds_port/src/3ds_wl_net.c",
-   "sha256": "aebb5f2a04b7d4d0449a830df91af791e34e69609f1d879b65835d3d7387372b",
+   "sha256": "3e0043e5598892c38f2ec6a425dbbb03b7c1ed8115a39be61822b26955635560",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1928,7 +1928,7 @@
   },
   {
    "path": "3ds_port/src/3ds_wl_rfu.c",
-   "sha256": "5989de4642f620939ccb789ea951fabdd4201b87e56269709148b371cfecc7c9",
+   "sha256": "e5f4a7f26df54598d1f2024905d867927a6926db5c1e4238983d72e526acd5a9",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2440,7 +2440,7 @@
   },
   {
    "path": "3ds_port/tests/rfu_game_test.c",
-   "sha256": "0567a3b1e891033153b289dcf69a6e0a574137c6705ab3b4b5bb113c6a698721",
+   "sha256": "604197b81b981ce9e8afeb798c0f81543f32cf9867699812890d32ec52c074f8",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2634,7 +2634,7 @@
   },
   {
    "path": "3ds_port/tests/wl_test.c",
-   "sha256": "a34f80f25886de8ee67ac43f56428a5ef3e5a1e244286a1c1b6463d1b1c288fa",
+   "sha256": "e76573c71710516f389bd063ef76f4933edc4df27678f63f377e5045a7a75657",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2660,7 +2660,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "b18c95fe469df72f02098c91c5e29a154715cc4437556c1964efe359aed1926f",
+   "sha256": "862d7592850f422face018606d77410f3cca12cefc7f44138d41047509c75f43",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3894,7 +3894,7 @@
   },
   {
    "path": "docs/WL-RELAY-PROTOCOL.md",
-   "sha256": "11641d02c2fcde20221cf58df160145104069b8bc331bbf3e07c77551fcc3f41",
+   "sha256": "bc2de0449d156a0dd2da3bb92ca7ac5397cdded23f3716eb1bb440ae88aa698e",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8289,7 +8289,7 @@
   },
   {
    "path": "tools/test_wl_e2e.py",
-   "sha256": "4dcdfc5a120514cd82794878858da47a262ada4fdff99a162eaa30fc3a3f0270",
+   "sha256": "572ff99abb912f3cc37ace7533ea7cbd5aee0536ae31ff37d146d29ea3d8ee83",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",

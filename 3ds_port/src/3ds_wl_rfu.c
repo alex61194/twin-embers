@@ -8,7 +8,15 @@
  *   ACCEPT      host to child: the slot it has
  *   REJECT      host to child
  *   DISCONNECT  either way
- *   FRAME       a link frame: the slot, librfu's 32-bit header, the bytes
+ *   FRAME       a link frame: from a host the slot, from a child how many of the host's frames its game has read; librfu's 32-bit
+ *               header, the bytes
+ *   READ        child to host: that count alone, when no frame of its own carried it
+ *
+ * A host's exchange. The real adapter tells the host "everyone answered" once each child's answer to this very frame has come, and
+ * until then the game does not go on: over the internet that is a round trip for every step of the game, and the players of a link
+ * room walked at a quarter of their speed. Nothing gets lost here (WlNet), so the host is told so at once while a child is no more than
+ * WL_RFU_AHEAD frames behind, and reads each answer when it comes, in order. A child further behind holds the host: then the game sends
+ * nothing new and throws away what it reads (RfuMain2_Parent), so it is given nothing until the exchange goes through.
  *
  * The console's librfu is the clock master except after a command that changes it (DataTxAndChange, MS_Change,
  * ResumeRetransmitAndChange); then the adapter talks first, through WlRfu_PollSlave: "data ready" (0x28) when what the
@@ -18,7 +26,7 @@
 
 #include "3ds_wl.h"
 
-enum { M_BEACON = 1, M_CONNECT, M_ACCEPT, M_REJECT, M_DISCONNECT, M_FRAME };
+enum { M_BEACON = 1, M_CONNECT, M_ACCEPT, M_REJECT, M_DISCONNECT, M_FRAME, M_READ };
 enum { LEAVE_GRACE_MS = 500, BEACON_EVERY_MS = 200, HOST_LISTED_MS = 2000, EXCHANGE_WAIT_MS = 8, EMPTY_WAIT_MS = 16, SIGNAL = 0xA0 };
 enum { MAX_PARAM_WORDS = WL_RFU_ACK_WORDS - 1, RX_BYTES_MAX = MAX_PARAM_WORDS * 4 };
 
@@ -110,6 +118,7 @@ static void DropLink(WlRfu *rfu)
     memset(rfu->rxqCount, 0, sizeof(rfu->rxqCount));
     rfu->txOwed = false;
     rfu->dataReady = false;
+    rfu->held = false;
     rfu->leaveNode = 0;
 }
 
@@ -165,6 +174,8 @@ static void RxPut(WlRfu *rfu, unsigned slot, uint32_t header, const uint8_t *dat
         rfu->rxqHead[slot] = (uint8_t)((rfu->rxqHead[slot] + 1) % WL_RFU_RX_QUEUE);
         --rfu->rxqCount[slot];
         ++rfu->rxDropped;
+        if (rfu->state == WL_STATE_CLIENT)
+            ++rfu->taken;
     }
     {
         unsigned at = (rfu->rxqHead[slot] + rfu->rxqCount[slot]) % WL_RFU_RX_QUEUE;
@@ -269,6 +280,7 @@ static void OnMessage(WlRfu *rfu, uint16_t src, const WlMessage *msg)
         else
         {
             rfu->childHeard[slot] = rfu->nowMs;
+            rfu->sentCount[slot] = rfu->readCount[slot] = 0;
             SendType(rfu, src, M_ACCEPT, (uint8_t)slot);
         }
         break;
@@ -277,6 +289,7 @@ static void OnMessage(WlRfu *rfu, uint16_t src, const WlMessage *msg)
         if (rfu->state == WL_STATE_CONNECTING && src == rfu->parentNode && msg->len >= 2 && m[1] < WL_RFU_CHILD_MAX)
         {
             rfu->mySlot = m[1];
+            rfu->taken = rfu->takenSaid = 0;
             RxClear(rfu, 0);                        /* nothing of an earlier link */
             rfu->state = WL_STATE_CLIENT;
             rfu->connectStatus = 0;
@@ -320,9 +333,16 @@ static void OnMessage(WlRfu *rfu, uint16_t src, const WlMessage *msg)
                 {
                     RxPut(rfu, i, (uint32_t)(m[2] | m[3] << 8 | m[4] << 16 | (uint32_t)m[5] << 24), m + 6, bytes);
                     rfu->childHeard[i] = rfu->nowMs;
+                    rfu->readCount[i] = m[1];
                 }
         break;
     }
+    case M_READ:
+        if (msg->len >= 2 && (rfu->state == WL_STATE_HOST_OPEN || rfu->state == WL_STATE_HOST_CLOSED))
+            for (unsigned i = 0; i < WL_RFU_CHILD_MAX; ++i)
+                if (rfu->childUsed[i] && rfu->childNode[i] == src)
+                    rfu->readCount[i] = m[1];
+        break;
     default:
         break;
     }
@@ -364,6 +384,11 @@ void WlRfu_Step(WlRfu *rfu)
     }
     if (rfu->leaveNode && (!HasUnread(rfu, rfu->leaveNode) || (int32_t)(rfu->nowMs - rfu->leaveAt) >= 0))
         Depart(rfu, rfu->leaveNode);
+    if (rfu->state == WL_STATE_CLIENT && rfu->taken != rfu->takenSaid)
+    {
+        SendType(rfu, rfu->parentNode, M_READ, rfu->taken);
+        rfu->takenSaid = rfu->taken;
+    }
     if ((rfu->state == WL_STATE_HOST_OPEN || rfu->state == WL_STATE_HOST_CLOSED) && rfu->configured
         && rfu->nowMs - rfu->lastBeacon >= BEACON_EVERY_MS)
     {
@@ -566,7 +591,7 @@ int WlRfu_Command(WlRfu *rfu, const uint32_t *req, uint32_t *ack)
             memcpy(m + 6, req + 2, bytes);
             if (rfu->state == WL_STATE_CLIENT)
             {
-                m[1] = rfu->mySlot;
+                m[1] = rfu->takenSaid = rfu->taken;
                 Send(rfu, rfu->parentNode, m, (uint16_t)(6 + bytes));
             }
             else if (rfu->state == WL_STATE_HOST_OPEN || rfu->state == WL_STATE_HOST_CLOSED)
@@ -575,6 +600,7 @@ int WlRfu_Command(WlRfu *rfu, const uint32_t *req, uint32_t *ack)
                     {
                         m[1] = (uint8_t)i;
                         Send(rfu, rfu->childNode[i], m, (uint16_t)(6 + bytes));
+                        ++rfu->sentCount[i];
                     }
             rfu->txOwed = true;
             rfu->txMs = rfu->nowMs;
@@ -594,6 +620,7 @@ int WlRfu_Command(WlRfu *rfu, const uint32_t *req, uint32_t *ack)
             memset(ack + 2, 0, n * 4);
             memcpy(ack + 2, rfu->rx[0], rfu->rxLen[0] < n * 4 ? rfu->rxLen[0] : n * 4);
             RxTaken(rfu, 0);
+            ++rfu->taken;
             rfu->txOwed = false;
             return Answer(ack, command, 1 + n);
         }
@@ -603,6 +630,8 @@ int WlRfu_Command(WlRfu *rfu, const uint32_t *req, uint32_t *ack)
             unsigned bytes = 0;
             uint8_t *out = (uint8_t *)(ack + 2);
 
+            if (rfu->held)
+                return Answer(ack, command, 0);
             for (unsigned i = 0; i < WL_RFU_CHILD_MAX; ++i)
             {
                 unsigned len;
@@ -685,20 +714,30 @@ int WlRfu_PollSlave(WlRfu *rfu, uint32_t *req)
         req[1] = rfu->lostSlots | 0u << 8;              /* slots, then the reason: 0 disconnected */
         rfu->lostSlots = 0;
         rfu->slave = false;
+        rfu->held = false;
         return 2;
     }
     if (host)
     {
         uint8_t answered = 0, connected = ChildMask(rfu);
+        bool soon = false;                              /* a child that keeps up: its answer is a moment away */
 
         for (unsigned i = 0; i < WL_RFU_CHILD_MAX; ++i)
-            if (rfu->childUsed[i] && rfu->rxNew[i])
-                answered |= (uint8_t)(1u << i);
-        if (connected ? (answered != connected && rfu->nowMs - rfu->txMs < EXCHANGE_WAIT_MS)
+            if (rfu->childUsed[i])
+            {
+                uint8_t behind = (uint8_t)(rfu->sentCount[i] - rfu->readCount[i]);
+
+                if (behind <= WL_RFU_AHEAD)
+                    answered |= (uint8_t)(1u << i);
+                if (behind > WL_RFU_AHEAD || (behind <= 1 && !rfu->rxNew[i]))
+                    soon = true;
+            }
+        if (connected ? (soon && rfu->nowMs - rfu->txMs < EXCHANGE_WAIT_MS)
                       : rfu->nowMs - rfu->txMs < EMPTY_WAIT_MS)
             return 0;
         rfu->slave = false;
-        if (connected == 0 || answered == connected)
+        rfu->held = answered != connected;
+        if (!rfu->held)
         {
             req[0] = Header(0, WLC_DATA_READY_AND_CHANGE);  /* everyone answered */
             return 1;

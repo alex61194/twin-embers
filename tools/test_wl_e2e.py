@@ -8,6 +8,7 @@ both must stay linked through a second of data exchange. Skipped when there is n
 import hashlib
 import os
 import pathlib
+import queue
 import re
 import shutil
 import struct
@@ -15,6 +16,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 
@@ -36,6 +38,50 @@ def libctru_include():
         if base and (pathlib.Path(base) / 'libctru/include/3ds/services/uds.h').exists():
             return pathlib.Path(base) / 'libctru/include'
     return None
+
+
+class SlowWay:
+    """A way to the relay that takes `ms` milliseconds each way, as the internet does."""
+
+    def __init__(self, port, ms):
+        self.to, self.delay = port, ms / 1000
+        self.server = socket.create_server(('127.0.0.1', 0))
+        self.port = self.server.getsockname()[1]
+        threading.Thread(target=self.accept, daemon=True).start()
+
+    def accept(self):
+        try:
+            while True:
+                near = self.server.accept()[0]
+                far = socket.create_connection(('127.0.0.1', self.to))
+                for a, b in ((near, far), (far, near)):
+                    a.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+                    late = queue.Queue()
+                    threading.Thread(target=self.read, args=(a, late), daemon=True).start()
+                    threading.Thread(target=self.write, args=(b, late), daemon=True).start()
+        except OSError:
+            pass
+
+    def read(self, sock, late):
+        data = b'-'
+        while data:
+            try:
+                data = sock.recv(65536)
+            except OSError:
+                data = b''
+            late.put((time.monotonic() + self.delay, data))
+
+    def write(self, sock, late):
+        while True:
+            at, data = late.get()
+            time.sleep(max(0, at - time.monotonic()))
+            try:
+                if not data:
+                    sock.shutdown(socket.SHUT_WR)
+                    return
+                sock.sendall(data)
+            except OSError:
+                return
 
 
 class EndToEnd(unittest.TestCase):
@@ -82,6 +128,11 @@ class EndToEnd(unittest.TestCase):
             for parent, child, hold, extra in (('parent', 'child', '1', {}), ('pcparent', 'pcchild', '10', {}),
                                                ('parent', 'child', '5', {'E2E_PARENT_CHANGE': '1', 'E2E_IDLE': '1'})):
                 self.run_pair(exe, out, parent, child, hold, extra)
+            # The same linked parent with a round trip of about 60 and 160 ms between the consoles: the game goes on at (nearly) every frame.
+            for ms in (15, 40):
+                self.run_pair(exe, out, 'parent', 'child', '8', {'E2E_PARENT_CHANGE': '1', 'E2E_IDLE': '1'}, ms)
+            # A child that runs at half the frames: the host waits for it, and the child's game never has more than its queue holds.
+            self.run_pair(exe, out, 'parent', 'child', '8', {'E2E_PARENT_CHANGE': '1', 'E2E_IDLE': '1', 'E2E_SLOW_CHILD': '1'}, 15)
             self.run_full_public_room(exe, out)
 
     def run_full_public_room(self, exe, out):
@@ -123,12 +174,15 @@ class EndToEnd(unittest.TestCase):
         second = room_of('twinembers-public-2').decode()
         self.assertIn('room %s node 1 joined' % second, notes, 'the 17th console did not go to the second public room:\n' + notes[-1500:])
 
-    def run_pair(self, exe, out, parent, child, hold, extra):
+    def run_pair(self, exe, out, parent, child, hold, extra, slow=0):
         files = []
         relay = subprocess.Popen([sys.executable, '-u', str(ROOT / 'tools/wl_relay.py'), '--host', '127.0.0.1', '--port', '0'],
                                  stdout=subprocess.PIPE, text=True)
         try:
             port = relay.stdout.readline().split()[1]
+            way = SlowWay(int(port), slow) if slow else None
+            if way:
+                port = str(way.port)
             logs, procs = {}, {}
             env = dict(os.environ, E2E_HOLD=hold, **extra)
             # Output goes to files: a pipe nobody reads fills up and stops the console that writes to it.
@@ -156,11 +210,19 @@ class EndToEnd(unittest.TestCase):
                 got = re.search(r'UNI got (\d+)', text[role])
                 self.assertTrue(got and int(got.group(1)) > 20, role + ' received too little data: ' + (got.group(0) if got else 'none'))
             if extra.get('E2E_IDLE'):
-                # Both keep the frame rate while linked: the child answers in its spare time, the parent waits a few milliseconds at most.
-                for role in text:
+                # (A child made slow does not.) Both keep the frame rate while linked: the child answers in its spare time, the parent waits a few milliseconds at most.
+                for role in (parent,) if extra.get('E2E_SLOW_CHILD') else text:
                     fps = re.search(r'FPS ([0-9.]+)', text[role])
                     self.assertTrue(fps and float(fps.group(1)) > 45, role + ' ran slowly: ' + (fps.group(0) if fps else 'no rate'))
             if extra.get('E2E_PARENT_CHANGE'):
+                rates = {role: re.search(r'STEPS ([0-9.]+) GOT ([0-9.]+) LOST (\d+) QUEUE (\d+)', text[role]) for role in text}
+                print('%d ms each way:' % slow, {role: rates[role].group(0) for role in rates})
+                self.assertLess(int(rates[child].group(4)), 20, "the child's game had its queue full")
+                least = 12 if extra.get('E2E_SLOW_CHILD') else 45
+                self.assertGreater(float(rates[parent].group(1)), least, 'the game waits for its partner')
+                for role in rates:
+                    self.assertGreater(float(rates[role].group(2)), least, role + ' gets the data slowly')
+                    self.assertEqual(rates[role].group(3), '0', role + ' missed frames')
                 waits = re.search(r'waits (\d+)', text[parent])
                 self.assertTrue(waits and int(waits.group(1)) > 20, 'the parent did not get through its waits')
         finally:
