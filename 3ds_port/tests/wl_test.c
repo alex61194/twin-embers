@@ -428,7 +428,7 @@ static void TestLink(unsigned children, unsigned loss)
         const uint8_t *got;
 
         memset(body, 0xD7, sizeof(body));
-        p[0] = 3;
+        p[0] = 3u << 13;                                    /* slot 1's size field in the header */
         memcpy(&p[1], body, 12);
         CHECK(Cmd(&kid[1].rfu, WLC_DATA_TX, p, 4, ack) == 1, "the last child sends its last frame");
         CHECK(Cmd(&kid[1].rfu, WLC_DISCONNECT, NULL, 0, ack) == 1, "and leaves at once");
@@ -446,6 +446,128 @@ static void TestLink(unsigned children, unsigned loss)
     printf("link with %u children and %u%% loss: ok\n", children, loss);
 }
 
+static void Exchange(Air *air, Node *a, Node *b, unsigned ms)
+{
+    Node *both[2] = {a, b};
+
+    Tick(air, both, 2, ms);
+}
+
+/* The child connects to the host it sees and is in its first slot. */
+static void Connect(Air *air, Node *host, Node *kid, const char *when)
+{
+    uint32_t ack[WL_RFU_ACK_WORDS], p[1] = {0};
+    unsigned tries = 0, words;
+
+    Cmd(&kid->rfu, WLC_SP_START, NULL, 0, ack);
+    do
+    {
+        Exchange(air, host, kid, 20);
+        words = (unsigned)Cmd(&kid->rfu, WLC_SP_POLL, NULL, 0, ack);
+    } while (words == 1 && ++tries < 50);                   /* a second: a beacon goes five times in it */
+    CHECK(words == 8, "%s: the child sees the host", when);
+    p[0] = ack[1] & 0xFFFF;
+    Cmd(&kid->rfu, WLC_SP_END, NULL, 0, ack);
+    Cmd(&kid->rfu, WLC_CP_START, p, 1, ack);
+    Exchange(air, host, kid, 200);
+    Cmd(&kid->rfu, WLC_CP_POLL, NULL, 0, ack);
+    CHECK((ack[1] >> 24) == 0 && host->rfu.childUsed[0], "%s: the child connects", when);
+}
+
+/* Two consoles of one room that stay in it: a link that ends and is made again, and one that stops for longer than WL_SILENT_MS (the HOME
+ * Menu) and comes back. Each time they must see and reach one another at once, though only one of them started its numbers again. */
+static void TestAgain(void)
+{
+    static Air air;
+    Node host, kid;
+    uint32_t ack[WL_RFU_ACK_WORDS];
+
+    memset(&air, 0, sizeof(air));
+    air.delayMs = 2;
+    NodeInit(&host, &air, 1, 0x1111);
+    NodeInit(&kid, &air, 2, 0x2222);
+    Configure(&host, "POKEMON FIRE", "ALEX", 4);
+    Configure(&kid, "POKEMON FIRE", "BEA", 4);
+    WlRfu_SetMembers(&host.rfu, 1u << 2);
+    WlRfu_SetMembers(&kid.rfu, 1u << 1);
+    Cmd(&host.rfu, WLC_SC_START, NULL, 0, ack);
+    Connect(&air, &host, &kid, "first");
+
+    Cmd(&kid.rfu, WLC_DISCONNECT, NULL, 0, ack);
+    Exchange(&air, &host, &kid, 50);
+    CHECK(!host.rfu.childUsed[0], "the child left");
+    Connect(&air, &host, &kid, "after the child left");
+
+    {
+        uint32_t slots[1] = {1};
+
+        Cmd(&host.rfu, WLC_DISCONNECT, slots, 1, ack);
+        Exchange(&air, &host, &kid, 50);
+        CHECK(kid.rfu.state == WL_STATE_IDLE, "the host dropped the child");
+        Connect(&air, &host, &kid, "after the host dropped it");
+    }
+
+    /* the child stops while linked: the host gives its slot up, and the child hears of it when it goes on */
+    for (unsigned t = 0; t < WL_SILENT_MS + 1000; ++t)
+    {
+        ++air.now;
+        WlRfu_Step(&host.rfu);
+    }
+    CHECK(!host.rfu.childUsed[0], "the host gave the silent child up");
+    memset(air.inbox[2], 0, sizeof(air.inbox[2]));          /* what waited for the child did not fit in its radio's queue */
+    Exchange(&air, &host, &kid, 500);
+    CHECK(kid.rfu.state == WL_STATE_IDLE && kid.rfu.lostSlots, "the child learns that its link is over");
+    Connect(&air, &host, &kid, "after the child had stopped");
+    puts("links made again: ok");
+}
+
+/* A seat's numbers are cleared on one side only while messages wait on both: everything sent afterwards arrives, once and in order. */
+static void TestRestart(unsigned loss)
+{
+    static Air air;
+    Node a, b;
+    uint16_t src;
+    WlMessage msg;
+    uint8_t next[2] = {100, 100};
+
+    memset(&air, 0, sizeof(air));
+    air.delayMs = 3;
+    air.lossPercent = loss;
+    air.seed = 7 + loss;
+    NodeInit(&a, &air, 1, 1);
+    NodeInit(&b, &air, 2, 2);
+    for (unsigned ms = 0; ms < 4000; ++ms)
+    {
+        uint8_t m = (uint8_t)(ms / 50);
+
+        ++air.now;
+        if (ms < 1500 && ms % 50 == 0)
+        {
+            WlNet_Send(&a.net, 2, &m, 1);
+            WlNet_Send(&b.net, 1, &m, 1);
+        }
+        if (ms == 1520)
+            WlNet_Forget(&a.net, 2);
+        if (ms >= 2000 && ms < 3000 && ms % 50 == 0)
+        {
+            m = (uint8_t)(100 + (ms - 2000) / 50);
+            WlNet_Send(&a.net, 2, &m, 1);
+            WlNet_Send(&b.net, 1, &m, 1);
+        }
+        WlNet_Step(&a.net);
+        WlNet_Step(&b.net);
+        for (int side = 0; side < 2; ++side)
+            while (WlNet_Pop(side ? &b.net : &a.net, &src, &msg))
+                if (msg.len == 1 && msg.data[0] >= 100)
+                {
+                    CHECK(msg.data[0] == next[side], "side %d: message %u came as %u", side, next[side], msg.data[0]);
+                    ++next[side];
+                }
+    }
+    CHECK(next[0] == 120 && next[1] == 120, "after a restart, with %u%% loss: %u and %u of 20 arrived", loss, next[0] - 100, next[1] - 100);
+    CHECK(!WlNet_PopLost(&a.net, &src) && !WlNet_PopLost(&b.net, &src), "and nobody was taken for lost");
+}
+
 int main(void)
 {
     TestNet(0);
@@ -456,6 +578,9 @@ int main(void)
     TestLink(1, 0);
     TestLink(1, 15);
     TestLink(2, 10);
+    TestRestart(0);
+    TestRestart(20);
+    TestAgain();
     puts("wl_test ok");
     return 0;
 }

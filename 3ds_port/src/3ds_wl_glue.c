@@ -291,15 +291,15 @@ static volatile uint32_t sWatchTicks;
 static volatile int sWhere;
 static volatile unsigned sWhereCommand;
 static Thread sWatchThread;
+static LightEvent sWatchStop;
 
 static void WatchMain(void *unused)
 {
     uint32_t last = sWatchTicks, stalledMs = 0;
 
     (void)unused;
-    for (;;)
+    while (LightEvent_WaitTimeout(&sWatchStop, 250000000LL))     /* a look every 250 ms; the stop ends it at once */
     {
-        svcSleepThread(250000000LL);
         if (sWatchTicks != last)
         {
             if (stalledMs >= 1000)
@@ -323,8 +323,21 @@ static void WatchMain(void *unused)
 
 static void WatchStart(void)
 {
-    if (!sWatchThread && sNetLog)
-        sWatchThread = threadCreate(WatchMain, NULL, 0x2000, 0x28, -2, true);
+    if (sWatchThread || !sNetLog)
+        return;
+    LightEvent_Init(&sWatchStop, RESET_STICKY);
+    sWatchThread = threadCreate(WatchMain, NULL, 0x2000, 0x28, -2, false);
+}
+
+/* Its stack is heap memory, which libctru unmaps at exit (as the bridge's watchdog, 3ds_game_bridge.c): it ends first. */
+static void WatchEnd(void)
+{
+    if (!sWatchThread)
+        return;
+    LightEvent_Signal(&sWatchStop);
+    threadJoin(sWatchThread, U64_MAX);
+    threadFree(sWatchThread);
+    sWatchThread = NULL;
 }
 #define WL_WHERE(place) (sWhere = (place))
 #define WL_TICKED() (++sWatchTicks)
@@ -335,6 +348,7 @@ static int sWhereSaved(void) { return sWhere; }
 #define NetLog(...) ((void)0)
 #define NetLogFlush() ((void)0)
 #define WatchStart() ((void)0)
+#define WatchEnd() ((void)0)
 #define WL_WHERE(place) ((void)(place))
 #define WL_TICKED() ((void)0)
 #define WL_COMMAND(c) ((void)(c))
@@ -532,6 +546,7 @@ void CtrWl_Trace(const char *what, int a, int b, int c, int d, int e)
 void CtrWl_Shutdown(void)
 {
     Close();
+    WatchEnd();
     if (sUds.ready)
         WlUds_Exit(&sUds);
 }
@@ -564,16 +579,42 @@ static void LostLink(uint32_t now)
         WlUds_Leave(&sUds);
     WlNet_Init(&sNet, &none, 0);
     WlRfu_SetMembers(&sRfu, 0);
+    /* Said now, not when the game's own watchdog gives up (six seconds): nobody will answer on this link again, and once the relay
+     * takes this console back it has another seat, which the partner does not know. */
+    for (uint16_t n = 1; n <= WL_MAX_NODES; ++n)
+        WlNet_Lose(&sNet, n);
+    WlRfu_Step(&sRfu);
     sState = CTR_WL_SEARCH;
     sJobState = 0;
     sInetRetryAt = now + CTR_WL_RECONNECT_MS;
 }
 
+/* Who came and went, told to the message layer. Every turn of the radio that is followed by a step of the adapter does this in between: a
+ * console that took a seat was otherwise heard with the numbers of whoever had it before, or its first messages were counted and then
+ * forgotten. */
+static void TakeEvents(void)
+{
+    int kind;
+    uint16_t node;
+
+    if (sInternet)
+        while (WlInet_PopEvent(&sInet, &kind, &node))
+        {
+            NetLog("node %u %s", (unsigned)node, kind == WL_INET_EVENT_LEFT ? "left" : "joined");
+            if (kind == WL_INET_EVENT_LEFT)
+                WlNet_Lose(&sNet, node);            /* reported to the adapter: its slot is freed and the game hears the partner left */
+            else if (kind == WL_INET_EVENT_JOINED)
+                WlNet_Forget(&sNet, node);          /* a console that joins starts its counting from nothing, whether or not the seat's last one left */
+        }
+    else
+        while (WlUds_PopEvent(&sUds, &kind, &node))
+            if (kind == WL_UDS_EVENT_LEFT)
+                WlNet_Lose(&sNet, node);            /* reported to the adapter, as on the relay */
+}
+
 void CtrWl_Tick(void)
 {
     uint32_t now;
-    int kind;
-    uint16_t node;
 
     if (!sSetup)
         return;
@@ -646,14 +687,7 @@ void CtrWl_Tick(void)
         WL_WHERE(WL_WHERE_PUMP);
         WlInet_Pump(&sInet);
         WL_WHERE(WL_WHERE_TICK);
-        while (WlInet_PopEvent(&sInet, &kind, &node))
-        {
-            NetLog("node %u %s", (unsigned)node, kind == WL_INET_EVENT_LEFT ? "left" : "joined");
-            if (kind == WL_INET_EVENT_LEFT)
-                WlNet_Lose(&sNet, node);            /* reported to the adapter: its slot is freed and the game hears the partner left */
-            else if (kind == WL_INET_EVENT_JOINED)
-                WlNet_Forget(&sNet, node);          /* a console that joins starts its counting from nothing, whether or not the seat's last one left */
-        }
+        TakeEvents();
         if (!WlInet_Connected(&sInet))
             LostLink(now);
         else
@@ -679,9 +713,7 @@ void CtrWl_Tick(void)
     else if (sState == CTR_WL_HOST || sState == CTR_WL_JOINED)
     {
         WlUds_Pump(&sUds);
-        while (WlUds_PopEvent(&sUds, &kind, &node))
-            if (kind == WL_UDS_EVENT_LEFT)
-                WlNet_Lose(&sNet, node);    /* reported to the adapter, as on the relay */
+        TakeEvents();
         if (!sUds.active)
             LostLink(now);                  /* the host left, or the radio was lost */
         else
@@ -716,6 +748,8 @@ void CtrWl_Tick(void)
             }
         }
     }
+    if (sState == CTR_WL_SEARCH || sState == CTR_WL_OFF)
+        WlRfu_Step(&sRfu);                  /* no link: its clock still runs, for a console that waits for the adapter's word */
     WL_WHERE(WL_WHERE_SLAVE);
     if (CtrStwi_SlaveTick)
         CtrStwi_SlaveTick();
@@ -790,23 +824,27 @@ void CtrRfu_Wait(void)
 }
 
 /* One turn of the radio and the adapter between frames, while the console has time to spare (3ds_game_bridge.c): the GBA's interrupts
- * came while the game waited for the next frame, so a child answers its parent at once instead of at its next frame. */
+ * came while the game waited for the next frame, so a child answers its parent at once instead of at its next frame. With no session at all
+ * (the console's radio went off and no network could be made) the adapter has its turn too: a parent that is in the loop of CtrRfu_Wait
+ * leaves it only by the adapter's word, and without it the game stood still for good. */
 void CtrWl_Idle(void)
 {
     int before = sWhereSaved();
 
-    if (!sSetup || sState == CTR_WL_OFF)
+    if (!sSetup)
         return;
     WL_WHERE(WL_WHERE_WAIT);
     if (sState == CTR_WL_ONLINE && WlInet_Connected(&sInet))
     {
         WlInet_Pump(&sInet);
+        TakeEvents();
         WlRfu_SetMembers(&sRfu, sInet.members);
         WlRfu_Step(&sRfu);
     }
     else if ((sState == CTR_WL_HOST || sState == CTR_WL_JOINED) && sUds.active)
     {
         WlUds_Pump(&sUds);
+        TakeEvents();
         WlRfu_SetMembers(&sRfu, sUds.members);
         WlRfu_Step(&sRfu);
     }

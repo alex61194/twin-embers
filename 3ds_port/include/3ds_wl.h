@@ -23,6 +23,7 @@
 
 #define WL_MAX_NODES 16             /* UDS: a host and up to 15 others; a node's id is 1 to 16 */
 #define WL_MAX_PAYLOAD 160          /* the largest message: an adapter frame is at most 91 bytes (a UDS frame holds 1478) */
+#define WL_LEN_RESTARTED 0xFFFFu    /* the length WlNet_Pop gives for a sender that started again */
 #define WL_WINDOW 24                /* messages to one node that may wait for their acknowledgement */
 #define WL_RESEND_MS 60             /* an unacknowledged message is sent again after this long */
 #define WL_SILENT_MS 6000           /* a node that has acknowledged nothing for this long is lost */
@@ -43,6 +44,8 @@ typedef struct WlMessage {
 
 typedef struct WlPeer {
     bool known;
+    uint16_t epoch;                 /* which of this node's streams to that one this is (never 0): a new one each time the numbers start again */
+    uint16_t theirEpoch;            /* the stream of its that `expect` counts in, 0 before anything came */
     uint16_t nextSeq;               /* the sequence number of the next message to this node */
     uint16_t sendBase;              /* the oldest not acknowledged */
     uint16_t expect;                /* the next one to arrive from it */
@@ -59,6 +62,7 @@ typedef struct WlPeer {
 typedef struct WlNet {
     WlBackend io;
     uint16_t self;
+    uint16_t lastEpoch;
     WlPeer peer[WL_MAX_NODES + 1];
     /* messages that arrived, in order for each sender, for WlNet_Pop */
     struct { uint16_t src; WlMessage msg; } inbox[64];
@@ -72,7 +76,8 @@ void WlNet_Init(WlNet *net, const WlBackend *io, uint16_t self);
 bool WlNet_Send(WlNet *net, uint16_t dest, const void *data, uint16_t len);
 /* Receive what the radio has, send what is due again, acknowledge. Call often (every frame or whenever the radio wakes). */
 void WlNet_Step(WlNet *net);
-/* The next message that arrived (in order for its sender); false when none. */
+/* The next message that arrived (in order for its sender); false when none. A length of WL_LEN_RESTARTED is no message: the sender had given
+ * this node up and started again, so what was linked before is over; what follows is from its new stream. */
 bool WlNet_Pop(WlNet *net, uint16_t *src, WlMessage *msg);
 /* A node found silent for WL_SILENT_MS with messages unacknowledged (or one that WlNet_Lose was told of); false when none. */
 bool WlNet_PopLost(WlNet *net, uint16_t *node);

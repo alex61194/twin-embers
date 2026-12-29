@@ -77,12 +77,12 @@ static void SendType(WlRfu *rfu, uint16_t node, uint8_t type, uint8_t arg)
     Send(rfu, node, m, 2);
 }
 
-/* Tell a node we are leaving and let the radio have it at once: forgetting the node would drop it from the queue. */
+/* Tell a node we are leaving, and let the radio have it at once: the session may close right after. The stream to it goes on: both may stay
+ * in the room and link again. */
 static void Farewell(WlRfu *rfu, uint16_t node)
 {
     SendType(rfu, node, M_DISCONNECT, 0);
     WlNet_Step(rfu->net);
-    WlNet_Forget(rfu->net, node);
 }
 
 /* Leave whatever the link was: tell the other side, clear the slots. */
@@ -244,6 +244,8 @@ static void OnMessage(WlRfu *rfu, uint16_t src, const WlMessage *msg)
     {
         int slot = -1;
 
+        if (rfu->leaveNode == src)
+            Depart(rfu, src);                       /* its earlier link was over, only waiting to be read: this is a new one */
         if (msg->len < 3 || (rfu->state != WL_STATE_HOST_OPEN && rfu->state != WL_STATE_HOST_CLOSED))
         {
             SendType(rfu, src, M_REJECT, 0);
@@ -350,7 +352,10 @@ void WlRfu_Step(WlRfu *rfu)
     rfu->nowMs = rfu->net->io.now(rfu->net->io.user);
     WlNet_Step(rfu->net);
     while (WlNet_Pop(rfu->net, &src, &msg))
-        OnMessage(rfu, src, &msg);
+        if (msg.len == WL_LEN_RESTARTED)
+            Depart(rfu, src);                       /* it had given this console up: the link there was is over on its side */
+        else
+            OnMessage(rfu, src, &msg);
     while (WlNet_PopLost(rfu->net, &lost))
     {
         WlMessage gone = {1, {M_DISCONNECT}};
@@ -523,6 +528,7 @@ int WlRfu_Command(WlRfu *rfu, const uint32_t *req, uint32_t *ack)
                 rfu->parentId = id;
                 rfu->state = WL_STATE_CONNECTING;
                 rfu->connectStatus = 1;
+                rfu->leaveNode = 0;                 /* a goodbye of an earlier link does not end this one */
                 Send(rfu, node, m, sizeof(m));
                 return Answer(ack, command, 0);
             }

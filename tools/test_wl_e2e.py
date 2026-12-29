@@ -51,6 +51,11 @@ class EndToEnd(unittest.TestCase):
                 obj = out / (name + '.o')
                 subprocess.run([cc, '-std=c11', '-O1', '-w', '-I' + str(SRC / 'include'), '-c', str(SRC / 'src' / (name + '.c')), '-o', str(obj)], check=True)
                 objs.append(str(obj))
+            if not windows:
+                # libctru has a netdb.h of its own, whose addrinfo is laid out for the console: only its 3ds/ headers are wanted here.
+                (out / 'ctru').mkdir()
+                (out / 'ctru/3ds').symlink_to(ctru / '3ds')
+                ctru = out / 'ctru'
             # The library carves its tables out of one buffer at offsets fixed for 32-bit pointers; on a computer the structures are larger:
             # the test's copy takes the offsets from the structures.
             text = (ws / 'src/librfu_rfu.c').read_text()
@@ -68,7 +73,7 @@ class EndToEnd(unittest.TestCase):
                        ws / 'src/AgbRfu_LinkManager.c'] + [SRC / 'src' / n for n in
                        ('3ds_wl_glue.c', '3ds_wl_net.c', '3ds_wl_rfu.c', '3ds_wl_inet.c', '3ds_wl_crypto.c', '3ds_wl_uds.c')] + [SRC / 'tests/uds_mock_unit.c']
             exe = out / 'rfu.exe'
-            link = ['-lws2_32', '-Wl,--disable-dynamicbase', '-Wl,--image-base=0x10000000', '-Wl,--disable-high-entropy-va'] if windows else []
+            link = ['-lws2_32', '-Wl,--disable-dynamicbase', '-Wl,--image-base=0x10000000', '-Wl,--disable-high-entropy-va'] if windows else ['-no-pie', '-lm']
             subprocess.run([cc] + flags + [str(s) for s in sources] + objs + link + ['-o', str(exe)], check=True)
 
             # Fixed roles; both searching as parent and child in turn as in the Union Room (holding the link 10 s); and a parent that hands

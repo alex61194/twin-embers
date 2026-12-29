@@ -153,6 +153,60 @@ int main(void)
     CtrWl_Tick();
     assert(CtrWl_State() == CTR_WL_HOST && !sRfu.childUsed[0] && (sRfu.lostSlots & 1u));
 
+    /* the console's radio goes off while the game leads a link and waits in its loop for the children's answer (CtrRfu_Wait does nothing
+     * but this): the adapter says the slot is lost, and goes on answering when no other network can be made and the session is over */
+    Fresh();
+    Cmd(WLC_SP_START, NULL, 0, ack);
+    CtrWl_Tick();
+    SetStatus(1, 1 | 2);
+    M.statusEvent = true;
+    CtrWl_Tick();
+    assert(CtrWl_State() == CTR_WL_HOST);
+    for (int round = 0; round < 2; ++round)
+    {
+        uint32_t request[WL_RFU_ACK_WORDS], began;
+        int words = 0;
+
+        sRfu.state = WL_STATE_HOST_CLOSED;
+        if (round == 0)
+        {
+            sRfu.childUsed[0] = true;
+            sRfu.childNode[0] = 2;
+            SetStatus(0, 0);
+            M.statusEvent = true;
+            M.createResult = -1;
+            CtrWl_Tick();
+            assert(CtrWl_State() == CTR_WL_SEARCH && !sRfu.childUsed[0]);
+            CtrWl_Tick();                                                            /* nobody found, and no network of its own */
+            assert(CtrWl_State() == CTR_WL_OFF);
+        }
+        assert(Cmd(WLC_MS_CHANGE, NULL, 0, ack) >= 1 && WlRfu_IsSlave(&sRfu));
+        began = NowMs();
+        while (!words && NowMs() - began < 1000)
+        {
+            CtrWl_Idle();
+            words = CtrRfu_PollSlave(request);
+        }
+        assert(words && !WlRfu_IsSlave(&sRfu));
+        assert((request[0] & 0xffu) == (round == 0 ? WLC_DISCONNECTED_AND_CHANGE : WLC_DATA_READY_AND_CHANGE));
+    }
+    M.createResult = 0;
+
+    /* somebody leaves and the turn that hears of it is one between frames (CtrWl_Idle): told to the adapter there and then */
+    Fresh();
+    Cmd(WLC_SP_START, NULL, 0, ack);
+    CtrWl_Tick();
+    SetStatus(1, 1 | 2);
+    M.statusEvent = true;
+    CtrWl_Tick();
+    sRfu.state = WL_STATE_HOST_OPEN;
+    sRfu.childUsed[0] = true;
+    sRfu.childNode[0] = 2;
+    SetStatus(1, 1);
+    M.statusEvent = true;
+    CtrWl_Idle();
+    assert(!sRfu.childUsed[0] && (sRfu.lostSlots & 1u));
+
     /* the game can reset the adapter at any time, and the answer to a reset is the usual one */
     CtrRfu_Reset();
     assert(Cmd(WLC_RESET, NULL, 0, ack) >= 1 && (ack[0] & 0xffu) == (0x80u | WLC_RESET));

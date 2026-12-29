@@ -159,6 +159,19 @@ static void Manager(u8 message, u8 param)
     }
 }
 
+/* Milliseconds of real time (clock() is that on Windows only: elsewhere it counts the processor's, which stands still in a sleep). */
+static uint32_t WallMs(void)
+{
+#ifdef _WIN32
+    return (uint32_t)clock();
+#else
+    struct timespec ts;
+
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint32_t)(ts.tv_sec * 1000u + ts.tv_nsec / 1000000u);
+#endif
+}
+
 static void Frame(void)
 {
     static int n;
@@ -221,10 +234,10 @@ static void Frame(void)
      * 3ds_game_bridge.c does while a session is on. */
     {
         static uint32_t frameStart;
-        uint32_t now = (uint32_t)clock() * (1000u / CLOCKS_PER_SEC);
+        uint32_t now = WallMs();
 
         if (getenv("E2E_IDLE"))
-            while ((uint32_t)clock() * (1000u / CLOCKS_PER_SEC) - frameStart < 15)
+            while (WallMs() - frameStart < 15)
             {
                 CtrWl_Idle();
 #ifdef _WIN32
@@ -242,7 +255,7 @@ static void Frame(void)
 #endif
         }
         (void)now;
-        frameStart = (uint32_t)clock() * (1000u / CLOCKS_PER_SEC);
+        frameStart = WallMs();
         ++sFrames;
     }
 }
@@ -313,12 +326,12 @@ int main(int argc, char **argv)
     }
     {
         int hold = getenv("E2E_HOLD") ? atoi(getenv("E2E_HOLD")) : 1;
-        clock_t start = clock();
+        uint32_t start = WallMs();
         unsigned first = sFrames;
 
         for (frames = 0; frames < 60 * hold; ++frames)
             Frame();                                /* a while more (a second unless E2E_HOLD says): the link stays up */
-        printf("FPS %.1f%c", (double)(sFrames - first) * CLOCKS_PER_SEC / (double)(clock() - start + 1), 10);
+        printf("FPS %.1f%c", (double)(sFrames - first) * 1000.0 / (double)(WallMs() - start + 1), 10);
     }
     printf("STATE %d others %d%c", CtrWl_State(), CtrWl_Others(), 10);
     printf("UNI got %d NI %02x waits %d%c", sUniGot, sNiRecv, sParentWaits, 10);

@@ -250,7 +250,7 @@ int main(void)
     atexit(ExitAudio);
     CtrGameBridge_StartWatchdog();
     {
-        static const char kLinkId[] = "TwinEmbers link v1|" CTR_BUILD_LABEL "|" CTR_LINK_LANG;
+        static const char kLinkId[] = "TwinEmbers link v2|" CTR_BUILD_LABEL "|" CTR_LINK_LANG;
         uint8_t digest[32];
 
         WlSha256(kLinkId, sizeof(kLinkId) - 1, digest);

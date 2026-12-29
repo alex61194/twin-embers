@@ -81,7 +81,7 @@ class Relay(unittest.TestCase):
         exe = os.path.join(exe_dir, 'wl_inet_test.exe')
         cc = os.environ.get('CC', 'gcc')
         libs = ['-lws2_32'] if os.name == 'nt' else []
-        subprocess.run([cc, '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-I', str(ROOT / '3ds_port/include'),
+        subprocess.run([cc, '-std=gnu11', '-O2', '-Wall', '-Wextra', '-Werror', '-I', str(ROOT / '3ds_port/include'),
                         str(ROOT / '3ds_port/tests/wl_inet_test.c'), str(ROOT / '3ds_port/src/3ds_wl_inet.c'),
                         str(ROOT / '3ds_port/src/3ds_wl_net.c'), str(ROOT / '3ds_port/src/3ds_wl_crypto.c'), '-o', exe] + libs, check=True)
         out = subprocess.run([exe, str(self.port)], capture_output=True, text=True, timeout=120)
@@ -96,7 +96,7 @@ class Relay(unittest.TestCase):
         exe = os.path.join(exe_dir, 'wl_inet_test.exe')
         cc = os.environ.get('CC', 'gcc')
         libs = ['-lws2_32'] if os.name == 'nt' else []
-        subprocess.run([cc, '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-I', str(ROOT / '3ds_port/include'),
+        subprocess.run([cc, '-std=gnu11', '-O2', '-Wall', '-Wextra', '-Werror', '-I', str(ROOT / '3ds_port/include'),
                         str(ROOT / '3ds_port/tests/wl_inet_test.c'), str(ROOT / '3ds_port/src/3ds_wl_inet.c'),
                         str(ROOT / '3ds_port/src/3ds_wl_net.c'), str(ROOT / '3ds_port/src/3ds_wl_crypto.c'), '-o', exe] + libs, check=True)
         for code in (b'a-secret-code-for-the-test', b'twinembers-private-4821907356120894'):
@@ -164,7 +164,7 @@ class Relay(unittest.TestCase):
         exe = os.path.join(tempfile.mkdtemp(), 'wl_inet_silent.exe')
         cc = os.environ.get('CC', 'gcc')
         libs = ['-lws2_32'] if os.name == 'nt' else []
-        subprocess.run([cc, '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-DWL_INET_DEAD_MS=1500', '-I', str(ROOT / '3ds_port/include'),
+        subprocess.run([cc, '-std=gnu11', '-O2', '-Wall', '-Wextra', '-Werror', '-DWL_INET_DEAD_MS=1500', '-I', str(ROOT / '3ds_port/include'),
                         str(ROOT / '3ds_port/tests/wl_inet_test.c'), str(ROOT / '3ds_port/src/3ds_wl_inet.c'),
                         str(ROOT / '3ds_port/src/3ds_wl_net.c'), str(ROOT / '3ds_port/src/3ds_wl_crypto.c'), '-o', exe] + libs, check=True)
         server = socket.socket()
