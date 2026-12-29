@@ -145,9 +145,10 @@ static void BallRelearnScreen(const CtrPokeTouchView *v)
     const CtrPokeTouchRelearn *l = &v->relearn;
     int c = FRCursorRow(l), have = c >= 0 && l->row[c].move != 0;
     CtrPokeTouchRect ground = {0, 0, 320, BO_BAND_Y};
+    const char *back = CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK", "RETOUR");
 
     BmFrame(l->panel == PT_RL_PANEL_BLANK ? "" : l->question, have ? l->row[c].name : "", have ? l->desc : "",
-            CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK", "RETOUR"), v->backPressed, v->backEnabled);
+            back, v->backPressed, v->backEnabled);
     if (l->panel == PT_RL_PANEL_BLANK) {                /* being set up: the ground, nothing of FireRed's */
         sUiS = &sUiNavy;
         return;
@@ -165,6 +166,7 @@ static void BallRelearnScreen(const CtrPokeTouchView *v)
     }
     if (l->panel == PT_RL_PANEL_YESNO || l->panel == PT_RL_PANEL_MESSAGE) {
         UiDim(&ground);
+        BmExit(back, v->backPressed, v->backEnabled);   /* it stands on the band, half out of what dims: whole again */
         if (l->panel == PT_RL_PANEL_YESNO) {
             CtrPokeTouchRect ask = BlAsk(l), yes = BlButton(l, 0), no = BlButton(l, 1);
 

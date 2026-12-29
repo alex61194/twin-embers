@@ -44,6 +44,11 @@ class BattleUi(unittest.TestCase):
                                   env=dict(os.environ, BATTLE_UI_NO_PACK='1')).stdout
             self.assertIn('PASS battle ui', bare)
             self.assertEqual(now, bare, 'the fallback icons moved something')
+            # The Poke Ball style, the one the game draws in: the same states and touch areas, its words legible on its
+            # flat pieces, and the same look whatever screen was up before (asserted in the C test).
+            ball = subprocess.run([str(exe), 'print'], check=True, capture_output=True, text=True,
+                                  env=dict(os.environ, BATTLE_UI_STYLE='1')).stdout
+            self.assertIn('PASS battle ui', ball)
 
     def test_move_cards_draw_the_matchup_tags(self):
         """x2 and x4 green, x1/2 orange, x0 red, a neutral hit nothing; incremental redraws equal full ones."""

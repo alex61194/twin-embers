@@ -109,7 +109,7 @@ static void SGender(char gender, int x, int y)
     static const uint8_t sMale[9] = {0x0F, 0x03, 0x05, 0x38, 0x44, 0x44, 0x44, 0x38, 0x00};
     static const uint8_t sFemale[9] = {0x1C, 0x22, 0x22, 0x22, 0x1C, 0x08, 0x3E, 0x08, 0x08};
     const uint8_t *g = gender == 'M' ? sMale : sFemale;
-    uint16_t c = gender == 'M' ? UI_RGB(110, 170, 255) : UI_RGB(255, 110, 120);
+    uint16_t c = gender == 'M' ? UI_RGB(110, 170, 255) : sStyleBall ? BL_PINK : UI_RGB(255, 110, 120);
 
     if (gender != 'M' && gender != 'F')
         return;
@@ -216,6 +216,10 @@ static int SPic(const CtrSummaryUiView *v, int x, int y)
  * (LlWindow) for the data, with its hairlines; the chosen tab and cursor in flame, BACK slate. */
 #define S_INK EM_DARK
 #define S_LABEL EM_DIM
+/* The same on a cream card (the header, the move cards), which is dark red in the Poke Ball style. */
+#define SC_INK (sStyleBall ? EM_WHITE : EM_DARK)
+#define SC_LABEL EM_CREAM_DIM
+#define SC_SH (sStyleBall ? kEmCream.inkSh : EM_DARK_SH)
 /* A cream raised card (the mockup's .c.cr: a lip 2 px under it). The caller has put the backdrop back under it. */
 static void SCardBox(int x, int y, int w, int h)
 {
@@ -242,6 +246,8 @@ static uint16_t SPpColor(unsigned pp, unsigned max)
 {
     uint16_t c = BPpColor(pp, max);
 
+    if (sStyleBall)                 /* on a dark-red card: light ones */
+        return c == UI_TEXT ? EM_WHITE : c == UI_HP_MID ? UI_RGB(255, 216, 96) : UI_RGB(255, 170, 90);
     /* The battle's yellows are for a dark card: deeper ones on the light card. */
     return c == UI_TEXT ? S_INK : c == UI_HP_MID ? UI_RGB(196, 128, 0) : c == UI_WARN ? UI_RGB(222, 96, 24) : c;
 }
@@ -262,7 +268,7 @@ static void SHeader(const CtrSummaryUiView *v)
 
         while (*level == ' ')
             ++level;
-        Em2Text(d->nickname, 46, 8, S_INK, EM_DARK_SH, 190);
+        Em2Text(d->nickname, 46, 8, SC_INK, SC_SH, 190);
         w = UiTextWidth(d->nickname, 1);
         if (!d->egg)
             SGender(d->gender[0], 46 + w + 4, 8);
@@ -270,13 +276,13 @@ static void SHeader(const CtrSummaryUiView *v)
             snprintf(line, sizeof(line), CTR_TR("Egg", "Huevo", "Ei", "Oeuf"));
         else
             snprintf(line, sizeof(line), "No.%s  %s", d->dex, d->species);
-        Em2Text(line, 46, 23, S_LABEL, EM_DARK_SH, 200);
+        Em2Text(line, 46, 23, SC_LABEL, SC_SH, 200);
         if (!d->egg) {
             const char *lv = CTR_TR("Lv", "Nv", "Lv", "Nv");
             int lw = UiTextWidth(level, 1);
 
-            UiTextRight(level, 238, 8, S_INK, EM_DARK_SH, 1);
-            UiText(lv, 238 - lw - UiTextWidth(lv, 1) - 1, 8, EM_VALUE, UI_RGB(248, 200, 184), 1, 238);
+            UiTextRight(level, 238, 8, SC_INK, SC_SH, 1);
+            UiText(lv, 238 - lw - UiTextWidth(lv, 1) - 1, 8, sStyleBall ? BL_PINK : EM_VALUE, sStyleBall ? kEmCream.inkSh : UI_RGB(248, 200, 184), 1, 238);
             /* Sized by the label it draws, which is not the bridge's code outside English. */
             int st = SStatusIndex(d->status);
             if (st >= 0)
@@ -289,7 +295,7 @@ static void SHeader(const CtrSummaryUiView *v)
         const EmPal *pal = on ? &kEmCream : &kEmGrey;
         int fy = EmButton(r->x, r->y, r->w, r->h, pal, 2, pressed);
 
-        LlArrow(r->x + r->w / 2 - 6, fy + (r->h - 2 - 8) / 2, 12, 8, i, on ? LL_CURSOR : pal->ink);
+        LlArrow(r->x + r->w / 2 - 6, fy + (r->h - 2 - 8) / 2, 12, 8, i, on ? EM_ARROW_ON : EmInkOn(pal));
     }
 }
 
@@ -511,18 +517,18 @@ static void SMoveCard(const CtrSummaryUiView *v, int i)
     }
     fy = EmButton(r.x, r.y, r.w, r.h, &kEmCream, 2, v->pressed == SUI_HIT_MOVE + i);
     UiRoundFill(r.x + 1, fy + 1, 7, r.h - 4, 3, UiTypeColor(d->moveTypeIds[i]));
-    Em2Text(d->moveNames[i], r.x + 14, fy + 7, S_INK, EM_DARK_SH, r.x + r.w - 6);
+    Em2Text(d->moveNames[i], r.x + 14, fy + 7, SC_INK, SC_SH, r.x + r.w - 6);
     bw = UiTextWidth(d->moveTypes[i], 1) + 12;
     LlTypeBadge(r.x + r.w - 6 - bw, fy + 22, d->moveTypes[i], UiTypeColor(d->moveTypeIds[i]));
     {
         unsigned pp = SNumber(d->pp[i], 0), max = SNumber(d->pp[i], 1);
 
-        UiText(CTR_TR("Pwr", "Pot", "St\xC3\xA4", "Pui"), r.x + 14, fy + 25, S_LABEL, EM_DARK_SH, 1, r.x + 40);
-        UiText(d->power[i], r.x + 40, fy + 25, S_INK, EM_DARK_SH, 1, r.x + r.w - 6 - bw - 2);
-        UiText(CTR_TR("Acc", "Pre", "Gen", "Pr\xC3\xA9"), r.x + 14, fy + 41, S_LABEL, EM_DARK_SH, 1, r.x + 40);
-        UiText(d->accuracy[i], r.x + 40, fy + 41, S_INK, EM_DARK_SH, 1, r.x + 84);
-        UiText("PP", r.x + 86, fy + 41, S_LABEL, EM_DARK_SH, 1, r.x + 104);
-        UiText(d->pp[i], r.x + 104, fy + 41, SPpColor(pp, max), EM_DARK_SH, 1, r.x + r.w - 4);
+        UiText(CTR_TR("Pwr", "Pot", "St\xC3\xA4", "Pui"), r.x + 14, fy + 25, SC_LABEL, SC_SH, 1, r.x + 40);
+        UiText(d->power[i], r.x + 40, fy + 25, SC_INK, SC_SH, 1, r.x + r.w - 6 - bw - 2);
+        UiText(CTR_TR("Acc", "Pre", "Gen", "Pr\xC3\xA9"), r.x + 14, fy + 41, SC_LABEL, SC_SH, 1, r.x + 40);
+        UiText(d->accuracy[i], r.x + 40, fy + 41, SC_INK, SC_SH, 1, r.x + 84);
+        UiText("PP", r.x + 86, fy + 41, SC_LABEL, SC_SH, 1, r.x + 104);
+        UiText(d->pp[i], r.x + 104, fy + 41, SPpColor(pp, max), SC_SH, 1, r.x + r.w - 4);
     }
 }
 
@@ -544,18 +550,18 @@ static void SMoveRow(const CtrSummaryUiView *v, int i)
     fy = EmButton(r.x, r.y, r.w, r.h, pal, 2, pressed);
     if (i == 4) {
         if (cursor)
-            LlCursor(r.x + 9, fy + (r.h - 2 - 10) / 2, EM_WHITE);
+            LlCursor(r.x + 9, fy + (r.h - 2 - 10) / 2, EM_CHOSEN_CURSOR);
         EmLabel(CTR_TR("Cancel", "Cancelar", "Zur\xC3\xBC" "ck", "Annuler"), r.x, r.w, fy, r.h - 2, pal);
     } else if (d->moves[i]) {
         if (!cursor)
             UiRoundFill(r.x + 1, fy + 1, 5, r.h - 4, 2, UiTypeColor(d->moveTypeIds[i]));
         if (cursor || swap)
-            LlCursor(r.x + 9, fy + (r.h - 2 - 10) / 2, cursor ? EM_WHITE : LL_CURSOR);
+            LlCursor(r.x + 9, fy + (r.h - 2 - 10) / 2, cursor ? EM_CHOSEN_CURSOR : EM_ARROW_ON);
         Em2Text(d->moveNames[i], r.x + 20, fy + 5, pal->ink, pal->inkSh, r.x + 108);
         UiTextRight(d->pp[i], r.x + r.w - 7, fy + 5, cursor ? pal->ink : SPpColor(SNumber(d->pp[i], 0), SNumber(d->pp[i], 1)),
                     pal->inkSh, 1);
     } else
-        UiText("-", r.x + 20, fy + 5, S_LABEL, EM_DARK_SH, 1, r.x + r.w);
+        UiText("-", r.x + 20, fy + 5, SC_LABEL, SC_SH, 1, r.x + r.w);
 }
 
 static void SMoveDetail(const CtrSummaryUiView *v)
@@ -649,19 +655,21 @@ static void SFooter(const CtrSummaryUiView *v)
     Em2Text(hint, sSFooter.x + 12, sSFooter.y + (sSFooter.h - UI_TEXT_H) / 2, S_LABEL, EM_DARK_SH, sSFooter.x + sSFooter.w - 10);
     fy = EmButton(sSBack.x, sSBack.y, sSBack.w, sSBack.h, &kEmSlate, 2, pressed);
     x = sSBack.x + (sSBack.w - w - 12) / 2;
-    LlArrow(x, fy + (sSBack.h - 2 - 10) / 2, 6, 10, 2, kEmSlate.ink);   /* the palette's own ink: white on Embers' slate, dark on Poke Ball's white pill */
-    UiText(CTR_TR("Back", "Atr\xC3\xA1s", "Zur\xC3\xBC" "ck", "Retour"), x + 12, fy + (sSBack.h - 2 - UI_TEXT_H) / 2, kEmSlate.ink, kEmSlate.inkSh, 1, sSBack.x + sSBack.w);
+    LlArrow(x, fy + (sSBack.h - 2 - 10) / 2, 6, 10, 2, EmInkOn(&kEmSlate));
+    UiText(CTR_TR("Back", "Atr\xC3\xA1s", "Zur\xC3\xBC" "ck", "Retour"), x + 12, fy + (sSBack.h - 2 - UI_TEXT_H) / 2, EmInkOn(&kEmSlate), EmInkShOn(&kEmSlate), 1, sSBack.x + sSBack.w);
 }
 
 void CtrSummaryUi_Draw(uint16_t *canvas, const CtrSummaryUiView *v)
 {
     sCanvas = canvas;
     EmSurface();
+    sFlatPieces = 1;
     TsBackdrop();                       /* the embers, as PokeTouch's */
     SHeader(v);
     STabs(v);
     SBody(v);
     SFooter(v);
+    sFlatPieces = 0;
     sUiS = &sUiNavy;
 }
 
@@ -704,6 +712,7 @@ void CtrSummaryUi_Update(uint16_t *canvas, const CtrSummaryUiView *old, const Ct
 {
     sCanvas = canvas;
     EmSurface();
+    sFlatPieces = 1;
     CtrDirty_Clear(dirty);
     if (SHeaderChanged(old, v)) {
         SHeader(v);
@@ -721,5 +730,6 @@ void CtrSummaryUi_Update(uint16_t *canvas, const CtrSummaryUiView *old, const Ct
         SFooter(v);
         CtrDirty_Add(dirty, sSFooter.x, sSFooter.y, sSBack.x + sSBack.w, sSFooter.y + sSFooter.h);
     }
+    sFlatPieces = 0;
     sUiS = &sUiNavy;
 }

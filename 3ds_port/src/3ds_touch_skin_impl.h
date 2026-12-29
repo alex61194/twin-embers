@@ -18,6 +18,7 @@ static uint16_t sBallFace, sBallEdge;
 static int sBallTypeCard;                           /* 1 while a move card of the Poke Ball style is drawn: BallHomeButton keeps its own palette's colours */
 static int sStyleBall;                              /* 1: the Poke Ball style (TsApplyStyle) */
 static CtrPokeTouchRect sBallExitR = {238, 146, 76, 38};   /* the exit piece of the whole-screen view shown (it is the view's BACK) */
+static int sFlatPieces;                              /* 1 while the battle's or the Summary's screens are drawn: flat pieces, whatever screen came before */
 static int sBallFull;                               /* 1: a Poke Ball view of the whole lower screen is up: no HOME layout, no side columns, its own BACK */
 
 static void TsBgPrepare(void)
@@ -287,6 +288,8 @@ static void EmFramedRows(int x, int y, int w, int h, int radius, int inner, uint
 
 /* The Poke Ball style draws the buttons of HOME's layout flat (3ds_ball_pieces_impl.h): a pill with a dark-red edge, no lip. */
 static int BallHomeSkin(void);
+static uint16_t BxFaceColour(const EmPal *p);
+static uint16_t BxInkColour(const EmPal *p);
 static int BallHomeButton(int x, int y, int w, int h, const EmPal *p, int depth, int pressed);
 
 /* A raised piece: the lip `depth` pixels under the face, both outlined; pressed, the face sinks onto the lip. The
@@ -349,6 +352,30 @@ static void EmGlowRing(int x, int y, int w, int h)
     }
 }
 
+/* The ink of a word on a button drawn with the palette `p`, and its shadow. The flat pills of the Poke Ball style have a face of their own for CANCEL and
+ * BACK (near black), a disabled piece (light grey) and the Party's cards (white, pink): the word takes the ink that goes with that face. */
+static int EmFlatFace(const EmPal *p)
+{
+    return BallHomeSkin() && (p == &kEmSlate || p == &kEmGrey || p == &kEmPartyBlue || p == &kEmPartyRed);
+}
+
+static uint16_t EmInkOn(const EmPal *p)
+{
+    return EmFlatFace(p) ? BxInkColour(p) : p->ink;
+}
+
+static uint16_t EmInkShOn(const EmPal *p)
+{
+    return EmFlatFace(p) ? BxFaceColour(p) : p->inkSh;
+}
+
+/* The dim ink on a cream card, which is dark red in the Poke Ball style. */
+#define EM_CREAM_DIM (sStyleBall ? BL_PINK : EM_DIM)
+/* A scroll arrow on a cream button, with somewhere to go and without; the cursor's triangle on a chosen (flame) row, white in the Poke Ball style. */
+#define EM_ARROW_ON (sStyleBall ? EM_WHITE : LL_CURSOR)
+#define EM_ARROW_OFF(idle) (sStyleBall ? UI_RGB(120, 16, 20) : (idle))
+#define EM_CHOSEN_CURSOR (sStyleBall ? BL_REDTXT : EM_WHITE)
+
 /* A label centred across [x, x + w) on a face that starts at `fy` and is `fh` tall. */
 static void EmLabel(const char *s, int x, int w, int fy, int fh, const EmPal *p)
 {
@@ -356,7 +383,7 @@ static void EmLabel(const char *s, int x, int w, int fy, int fh, const EmPal *p)
 
     if (left < x + 2)
         left = x + 2;       /* a label wider than its button starts at its left edge: cut on the right, not spilled on the left */
-    UiText(s, left, fy + (fh - UI_TEXT_H) / 2, p->ink, p->inkSh, 1, x + w);
+    UiText(s, left, fy + (fh - UI_TEXT_H) / 2, EmInkOn(p), EmInkShOn(p), 1, x + w);
 }
 
 /* The note card (Em2Note): warm paper with an ember stripe on its left; the text is the caller's. */

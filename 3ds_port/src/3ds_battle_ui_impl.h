@@ -424,6 +424,7 @@ static void BPartyPanel(int i, const CtrBattleView *v)
     CtrPokeTouchRect r = BPanel(p, i);
     int fainted = p->present[i] && !p->egg[i] && p->hp[i] == 0, selected = p->cursor == i;
     const EmPal *pal = fainted ? &kEmPartyRed : BPartyBarred(p, i) ? &kEmSlate : &kEmPartyBlue;
+    uint16_t ink = EmFlatFace(pal) ? EmInkOn(pal) : EM_WHITE, inkSh = EmInkShOn(pal);
     int fy, fh = BP_CARD_H - B_DEPTH, y0, right = r.x + 144, levelLeft = right;
     char text[24];
 
@@ -448,9 +449,9 @@ static void BPartyPanel(int i, const CtrBattleView *v)
     if (!p->egg[i]) {
         snprintf(text, sizeof(text), CTR_TR("Lv%u", "Nv%u", "Lv%u", "Nv%u"), p->level[i]);
         levelLeft = right - UiTextWidth(text, 1);
-        UiTextRight(text, right, fy + 5, EM_WHITE, pal->inkSh, 1);
+        UiTextRight(text, right, fy + 5, ink, inkSh, 1);
     }
-    Em2Text(p->name[i], r.x + 52, fy + 5, EM_WHITE, pal->inkSh, levelLeft - 4);
+    Em2Text(p->name[i], r.x + 52, fy + 5, ink, inkSh, levelLeft - 4);
     if (p->egg[i])
         return;
     LlHpBar(r.x + 52, fy + 19, 92, p->hp[i], p->maxHp[i]);
@@ -466,7 +467,7 @@ static void BPartyPanel(int i, const CtrBattleView *v)
         }
         if (!BPartyTagBadge(p, i, &r, fy + 32, badgeRight + 4)) {
             snprintf(text, sizeof(text), "%u/%u", p->hp[i], p->maxHp[i]);
-            UiTextRight(text, right, fy + 34, EM_WHITE, pal->inkSh, 1);
+            UiTextRight(text, right, fy + 34, ink, inkSh, 1);
         }
     }
 }
@@ -498,7 +499,7 @@ static void BPartyEntry(int i, const CtrBattleView *v)
     UiDisc(cx, cy, 8, kEmFlame.edge);
     UiDisc(cx, cy, 7, kEmFlame.lip);
     UiDisc(cx, cy - 1, 6, kEmFlame.top);
-    UiText(digit, cx - UiTextWidth(digit, 1) / 2, cy - 5, EM_WHITE, kEmFlame.inkSh, 1, cx + 8);
+    UiText(digit, cx - UiTextWidth(digit, 1) / 2, cy - 5, sStyleBall ? kEmFlame.ink : EM_WHITE, kEmFlame.inkSh, 1, cx + 8);
 }
 
 /* The round back arrow, a word under it: the label of a tall CANCEL (a slate button whose face starts at `fy`: the disc `discY` and the word
@@ -1452,6 +1453,7 @@ static void BTargetCard(int i, const CtrBattleView *v)
     int focused = v->showCursor && v->cursor == i, fy, badgeW;
     uint16_t side = t->side ? UI_RGB(60, 120, 230) : UI_RGB(220, 60, 50);
     const char *sideWord = t->side ? CTR_TR("Ally", "Aliado", "Partner", "Alli\xC3\xA9") : CTR_TR("Foe", "Rival", "Gegner", "Ennemi");
+    uint16_t ink = sStyleBall ? kEmCream.ink : EM_DARK, inkSh = sStyleBall ? kEmCream.inkSh : EM_DARK_SH;
     char text[20];
 
     if (!t->present) {
@@ -1462,16 +1464,16 @@ static void BTargetCard(int i, const CtrBattleView *v)
     badgeW = UiTextWidth(sideWord, 1) + 12;
     BColorBand(r->x + 1, fy + 1, BL_CARD_H - B_DEPTH - 2, side);
     if (focused)
-        LlCursor(r->x + 11, fy + 6, LL_CURSOR);
-    Em2Text(t->name, r->x + (focused ? 21 : 13), fy + 6, EM_DARK, EM_DARK_SH, r->x + r->w - 5 - badgeW - 4);
+        LlCursor(r->x + 11, fy + 6, sStyleBall ? ink : LL_CURSOR);
+    Em2Text(t->name, r->x + (focused ? 21 : 13), fy + 6, ink, inkSh, r->x + r->w - 5 - badgeW - 4);
     LlTypeBadge(r->x + r->w - 5 - badgeW, fy + 5, sideWord, side);
     snprintf(text, sizeof(text), CTR_TR("Lv%u", "Nv%u", "Lv%u", "Nv%u"), t->level);
-    UiText(text, r->x + 13, fy + 22, EM_DARK, EM_DARK_SH, 1, r->x + 64);
+    UiText(text, r->x + 13, fy + 22, ink, inkSh, 1, r->x + 64);
     BFxBadge(t->matchup, r->x + r->w - 5, fy + 18, 80, 1);
     LlHpBar(r->x + 13, fy + 35, 72, t->hp, t->maxHp);
     if (t->side) {
         snprintf(text, sizeof(text), "%u/%u", t->hp, t->maxHp);
-        UiTextRight(text, r->x + r->w - 8, fy + 35, EM_DARK, EM_DARK_SH, 1);
+        UiTextRight(text, r->x + r->w - 8, fy + 35, ink, inkSh, 1);
     }
 }
 
@@ -1528,7 +1530,7 @@ static void BBagRow(int i, const CtrBattleView *v)
     fy = EmButton(r.x, r.y, r.w, r.h, p, 2, v->pressed == BUI_BAG_ROW + i);
     BItemDraw(b->row[i].item, r.x + 3, fy, 1);
     if (chosen)
-        LlCursor(r.x + 29, fy + 7, EM_WHITE);
+        LlCursor(r.x + 29, fy + 7, EM_CHOSEN_CURSOR);
     if (b->pocket != 1) {                       /* key items are one of each: no count */
         char qty[8];
 
@@ -1563,7 +1565,7 @@ static void BBagArrow(const CtrPokeTouchRect *r, int down, int on)
 {
     int fy = EmButton(r->x, down ? r->y + r->h - 20 : r->y, 20, 20, &kEmCream, 2, 0);
 
-    LlArrow(r->x + 6, fy + (down ? 7 : 6), 8, 5, down ? 1 : 0, on ? LL_CURSOR : UI_RGB(184, 176, 168));
+    LlArrow(r->x + 6, fy + (down ? 7 : 6), 8, 5, down ? 1 : 0, on ? EM_ARROW_ON : EM_ARROW_OFF(UI_RGB(184, 176, 168)));
 }
 
 static void BBagList(const CtrBattleView *v)
@@ -1686,12 +1688,14 @@ void CtrBattleUi_Draw(uint16_t *canvas, const CtrBattleView *v)
 {
     sCanvas = canvas;
     EmSurface();
+    sFlatPieces = 1;
     if (v->state == BUI_PARTY)
         BParty(v);
     else if (v->state == BUI_BAG)
         BBag(v);
     else
         BScreen(v);
+    sFlatPieces = 0;
     sUiS = &sUiNavy;
 }
 
@@ -1755,6 +1759,7 @@ void CtrBattleUi_Update(uint16_t *canvas, const CtrBattleView *old, const CtrBat
 
     sCanvas = canvas;
     EmSurface();
+    sFlatPieces = 1;
     CtrDirty_Clear(dirty);
     if (v->state == BUI_PARTY || old->state == BUI_PARTY) {
         /* The Party: a move of the selection or a press redraws its cards, anything else all of it. */
@@ -1856,5 +1861,6 @@ void CtrBattleUi_Update(uint16_t *canvas, const CtrBattleView *old, const CtrBat
             BMark(dirty, &g);
         }
     }
+    sFlatPieces = 0;
     sUiS = &sUiNavy;
 }

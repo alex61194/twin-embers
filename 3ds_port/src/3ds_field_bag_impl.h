@@ -210,7 +210,7 @@ static void FBLlButton(const CtrPokeTouchRect *r, const EmPal *p, const char *la
         LlSelectRing(r->x, r->y, r->w, r->h);
     fy = EmButton(r->x, r->y, r->w, r->h, p, FB_DEPTH, pressed);
     if (chosen)
-        LlCursor(r->x + 9, fy + (face - 10) / 2, EM_WHITE);
+        LlCursor(r->x + 9, fy + (face - 10) / 2, EM_CHOSEN_CURSOR);
     if (UiTextWidth(label, 1) > r->w - 8 && strchr(label, ' ')) {   /* a label that would touch both edges: two lines (CLOSE / BOX) */
         char first[40];
         const char *rest = strchr(label, ' ');
@@ -301,7 +301,7 @@ static void FBRowDraw(const CtrPokeTouchBag *b, int i)
     LlWell(r.x + 2, fy + 2, 26, 18);
     BItemDraw(b->row[i].item, r.x + 3, fy - 1, 1);
     if (selected) {
-        LlCursor(r.x + 31, fy + (FB_FACE - 10) / 2, EM_WHITE);
+        LlCursor(r.x + 31, fy + (FB_FACE - 10) / 2, EM_CHOSEN_CURSOR);
         nameX = r.x + 41;
     } else
         nameX = r.x + 33;
@@ -343,10 +343,10 @@ static void FBRail(const CtrPokeTouchBag *b)
         thumbH = 12;
     thumbY = range > 0 ? (RAIL_H - thumbH) * (b->first < range ? b->first : range) / range : 0;
     fy = EmButton(sFBUp.x, sFBUp.y, sFBUp.w, FB_FACE, &kEmCream, FB_DEPTH, b->pressed == PT_BAG_HIT_UP);
-    LlArrow(sFBUp.x + 7, fy + 7, 8, 5, 0, upOn ? LL_CURSOR : FB_IDLE_ARROW);
+    LlArrow(sFBUp.x + 7, fy + 7, 8, 5, 0, upOn ? EM_ARROW_ON : EM_ARROW_OFF(FB_IDLE_ARROW));
     LlScrollRail(sFBUp.x + 6, RAIL_Y, 10, RAIL_H, thumbY, thumbH);
     fy = EmButton(sFBUp.x, DOWN_Y, sFBUp.w, FB_FACE, &kEmCream, FB_DEPTH, b->pressed == PT_BAG_HIT_DOWN);
-    LlArrow(sFBUp.x + 7, fy + 8, 8, 5, 1, downOn ? LL_CURSOR : FB_IDLE_ARROW);
+    LlArrow(sFBUp.x + 7, fy + 8, 8, 5, 1, downOn ? EM_ARROW_ON : EM_ARROW_OFF(FB_IDLE_ARROW));
 }
 
 static void FBList(const CtrPokeTouchBag *b)
@@ -402,7 +402,7 @@ static void FBQtyButton(const CtrPokeTouchRect *r, int dir, int pressed)
 {
     int fy = EmButton(r->x, r->y, r->w, r->h, &kEmCream, FB_DEPTH, pressed);
 
-    LlArrow(r->x + (r->w - 12) / 2, fy + (r->h - FB_DEPTH - 7) / 2, 12, 7, dir, LL_CURSOR);
+    LlArrow(r->x + (r->w - 12) / 2, fy + (r->h - FB_DEPTH - 7) / 2, 12, 7, dir, EM_ARROW_ON);
 }
 
 /* The quantity box: how many to toss, the count in its sunk well between DOWN and UP, OK and CANCEL under it. */

@@ -1055,7 +1055,7 @@ static void OptRow(int row, const CtrPokeTouchView *v)
     wy = fy + 2;
     UiRoundFill(r.x + 4, fy + 4, 3, 12, 1, selected ? EM_WHITE : OptPageColor(v->optSection));
     if (selected)
-        LlCursor(r.x + 10, fy + 5, EM_WHITE);
+        LlCursor(r.x + 10, fy + 5, EM_CHOSEN_CURSOR);
     Em2Text(v->optLabel[row], r.x + (selected ? 19 : 12), fy + 5, pal->ink, pal->inkSh, boxX - 2);
     if (v->optSegCount[row]) {
         const char *names[PT_OPT_SEGS];
@@ -1876,7 +1876,7 @@ static void HomeStatus(const CtrPokeTouchView *v)
         ItemArt(ICON_REPEL + kind, v->homeRepelItem[kind], r->x + 5, r->y + 6, 1);
         SmallText(kName[kind], r->x + 28, r->y + 1, EM_DIM, EM_DARK_SH, r->x + r->w - 4);
         snprintf(money, sizeof(money), CTR_TR("%u steps", "%u pasos", "%u Schritte", "%u pas"), (unsigned)v->homeRepelSteps);
-        Em2Text(money, r->x + 28, r->y + 13, EM_DARK, EM_DARK_SH, r->x + r->w - 4);
+        Em2Text(money, r->x + 28, r->y + 15, EM_DARK, EM_DARK_SH, r->x + r->w - 4);
         fill = (int)((unsigned)barW * v->homeRepelSteps / (unsigned)(total > 0 ? total : 1));
         if (fill > barW)
             fill = barW;
@@ -1934,7 +1934,7 @@ static void HomeStatusWide(const CtrPokeTouchView *v)
         SmallText(kName[kind], textX, r->y + 1, EM_DIM, EM_DARK_SH, chipX - 4);
         /* German "Schritte" leaves no room beside the Repel's icon on this plate, so it is shortened there; English and Spanish fit whole. */
         snprintf(steps, sizeof(steps), CTR_TR("%u steps", "%u pasos", "%u Schr.", "%u pas"), (unsigned)v->homeRepelSteps);
-        Em2Text(steps, textX, r->y + 13, EM_DARK, EM_DARK_SH, chipX - 4);
+        Em2Text(steps, textX, r->y + 15, EM_DARK, EM_DARK_SH, chipX - 4);
         fill = (int)((unsigned)barW * v->homeRepelSteps / (unsigned)(total > 0 ? total : 1));
         if (fill > barW)
             fill = barW;
@@ -2178,10 +2178,10 @@ static void HomePanel(const CtrPokeTouchView *v)
         fy = EmButton(r.x, r.y, r.w, r.h, pal, 2, 0);
         ItemArt(ICON_REPEL + k, v->homeRepelItem[k], r.x + 4, fy + 3, can);
         snprintf(text, sizeof(text), "x%u", (unsigned)v->homeRepelHave[k]);
-        SmallText(text, r.x + 27, fy - 1, pal->ink, pal->inkSh, r.x + r.w - 2);
+        SmallText(text, r.x + 27, fy - 1, EmInkOn(pal), EmInkShOn(pal), r.x + r.w - 2);
         snprintf(text, sizeof(text), CTR_TR("%u st.", "%u p.", "%u S.", "%u p."), kSteps[k]);
-        SmallText(text, r.x + 27, fy + 10, EM_DIM, pal->inkSh, r.x + r.w - 2);
-        SmallText(kName[k], r.x + 4, fy + 24, pal->ink, pal->inkSh, r.x + r.w - 2);
+        SmallText(text, r.x + 27, fy + 10, can ? EM_CREAM_DIM : EM_DIM, EmInkShOn(pal), r.x + r.w - 2);
+        SmallText(kName[k], r.x + 4, fy + 24, EmInkOn(pal), EmInkShOn(pal), r.x + r.w - 2);
     }
     Fill(PN_X + 8, PN_Y + 112, PN_W - 16, 1, UI_RGB(214, 206, 190));
     SmallText(CTR_TR("Money", "Dinero", "Geld", "Argent"), PN_X + 10, PN_Y + 112, EM_DIM, EM_DARK_SH, PN_X + PN_W);
@@ -2191,7 +2191,7 @@ static void HomePanel(const CtrPokeTouchView *v)
         snprintf(text, sizeof(text), "%u.%03u", m / 1000, m % 1000);
     else
         snprintf(text, sizeof(text), "%u", m);
-    Em2Text(text, PN_X + 10, PN_Y + 124, EM_DARK, EM_DARK_SH, PN_X + PN_W - 10);
+    Em2Text(text, PN_X + 10, PN_Y + 128, EM_DARK, EM_DARK_SH, PN_X + PN_W - 10);
 }
 
 static void HomeDraw(const CtrPokeTouchView *v)
@@ -2362,8 +2362,8 @@ static void BackTop(const CtrPokeTouchView *v)
 
     Em2CardShadow(r->x, r->y, r->w, r->h);
     fy = EmButton(r->x, r->y, r->w, r->h, pal, BTN_DEPTH, v->backEnabled && v->backPressed);
-    LlArrow(r->x + 8, fy + (fh - 10) / 2, 6, 10, 2, v->backEnabled ? EM_WHITE : pal->ink);
-    UiText(CTR_TR("Back", "Atrás", "Zurück", "Retour"), r->x + 18, fy + (fh - UI_TEXT_H) / 2, pal->ink, pal->inkSh, 1, r->x + r->w - 2);
+    LlArrow(r->x + 8, fy + (fh - 10) / 2, 6, 10, 2, v->backEnabled ? EM_WHITE : EmInkOn(pal));
+    UiText(CTR_TR("Back", "Atrás", "Zurück", "Retour"), r->x + 18, fy + (fh - UI_TEXT_H) / 2, EmInkOn(pal), EmInkShOn(pal), 1, r->x + r->w - 2);
 }
 
 bool CtrPokeTouch_HitBack(int x, int y)
