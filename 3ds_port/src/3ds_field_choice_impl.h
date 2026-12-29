@@ -35,36 +35,59 @@ static CtrPokeTouchRect FChRow(const CtrPokeTouchChoice *c, int i)
 /* ---- Poke Ball: a choice of the field (YES/NO, a multichoice, a grid) on the whole lower screen ----
  * Its rows are pills in the red above the band (the chosen one white with a red dot); the question is the note on the white; the exit piece on the
  * band is the menu's own B (HitBack). A YES/NO is two tall pills. */
-static CtrPokeTouchRect FBallChRow(const CtrPokeTouchChoice *c, int i)
+static CtrPokeTouchRect FBallChRowOf(const CtrPokeTouchChoice *c, int i, int small)
 {
-    int cols = FChColumns(c), rows = (c->count + cols - 1) / cols, gap = 8, areaTop = 14, areaH = 136;
+    int cols = FChColumns(c), rows = (c->count + cols - 1) / cols, gap = 8, areaTop = 8, areaH = 132, areaW = small ? 312 : 296;
     int h = rows ? (areaH - (rows - 1) * gap) / rows : 0, w, x0, y0;
 
     if (h > 54)
         h = 54;
-    w = cols == 1 ? 248 : (296 - (cols - 1) * gap) / cols;
+    w = cols == 1 ? 248 : (areaW - (cols - 1) * gap) / cols;
     x0 = (320 - (cols * w + (cols - 1) * gap)) / 2;
     y0 = areaTop + (areaH - (rows * h + (rows - 1) * gap)) / 2;
     CtrPokeTouchRect r = {(int16_t)(x0 + (i % cols) * (w + gap)), (int16_t)(y0 + (i / cols) * (h + gap)), (int16_t)w, (int16_t)h};
     return r;
 }
 
+/* A label too wide for its pill beside the red dot (a prize and its price, in two columns): the rows of that menu are a little wider and in the
+ * small font, the one FireRed has its prices in. */
+#define FBCH_TEXT_X 21                                  /* the first letter of a row at the least: after the dot */
+static int FBallChSmall(const CtrPokeTouchChoice *c)
+{
+    int room = FBallChRowOf(c, 0, 0).w - 2 * FBCH_TEXT_X;
+
+    for (int i = 0; i < c->count && i < PT_CHOICE_MAX; ++i)
+        if (UiTextWidth(c->label[i], 1) > room)
+            return 1;
+    return 0;
+}
+
+static CtrPokeTouchRect FBallChRow(const CtrPokeTouchChoice *c, int i)
+{
+    return FBallChRowOf(c, i, FBallChSmall(c));
+}
+
 static void BallChoiceScreen(const CtrPokeTouchView *v)
 {
     const CtrPokeTouchChoice *c = &v->choice;
+    int small = FBallChSmall(c);
 
     sBallExitR = (CtrPokeTouchRect){238, 146, 76, 38};
     EmSurface();
     TsBallGround(160);
     for (int i = 0; i < c->count && i < PT_CHOICE_MAX; ++i) {
-        CtrPokeTouchRect r = FBallChRow(c, i);
-        int on = c->cursor == i, press = c->pressed == PT_CHOICE_HIT_ROW + i, tw = UiTextWidth(c->label[i], 1);
+        CtrPokeTouchRect r = FBallChRowOf(c, i, small);
+        int on = c->cursor == i, press = c->pressed == PT_CHOICE_HIT_ROW + i, tw = small ? SmallWidth(c->label[i]) : UiTextWidth(c->label[i], 1);
+        int tx = r.x + (r.w - tw) / 2 > r.x + FBCH_TEXT_X ? r.x + (r.w - tw) / 2 : r.x + FBCH_TEXT_X;
         uint16_t bg = on ? BL_WHITE : press ? UI_RGB(222, 70, 66) : UI_RGB(196, 34, 38);
 
         UiRoundFill(r.x, r.y, r.w, r.h, 5, bg);
         if (on)
             TsDisc(r.x + 14, r.y + r.h / 2, 4, BL_REDTXT);
-        UiText(c->label[i], r.x + (r.w - tw) / 2, r.y + (r.h - UI_TEXT_H) / 2, on ? BL_REDTXT : EM_WHITE, on ? BL_WHITE : BL_DEEP, 1, r.x + r.w - 6);
+        if (small)
+            SmallText(c->label[i], tx, r.y + (r.h - 8) / 2 - 3, on ? BL_REDTXT : EM_WHITE, on ? BL_WHITE : BL_DEEP, r.x + r.w - 6);
+        else
+            UiText(c->label[i], tx, r.y + (r.h - UI_TEXT_H) / 2, on ? BL_REDTXT : EM_WHITE, on ? BL_WHITE : BL_DEEP, 1, r.x + r.w - 6);
     }
     {
         static const CtrPokeTouchRect exitR = {238, 146, 76, 38};

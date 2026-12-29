@@ -22,9 +22,11 @@ class ReceptionistNote(unittest.TestCase):
         if not (tree / 'src/union_room.c').is_file():
             self.skipTest('needs a bootstrapped, patched workspace')
         room, box, bg, menu = ((tree / 'src' / n).read_text(encoding='utf-8') for n in ('union_room.c', 'new_menu_helpers.c', 'bg.c', 'menu.c'))
+        strings = (tree / 'src/string_util.c').read_text(encoding='utf-8')
         with tempfile.TemporaryDirectory() as tmp:
             parts = re.findall(r'^#define (?:DLG|STD)_WINDOW_\w+ \w+\n', box, re.M)
             parts.append(function(bg, 'CopyTileMapEntry'))
+            parts.append(function(strings, 'GetExtCtrlCodeLength'))
             parts += [function(box, n) for n in ('WindowFunc_DrawDialogueFrame', 'WindowFunc_ClearDialogWindowAndFrame', 'DrawDialogueFrame',
                                                  'ClearDialogWindowAndFrame')]
             start = room.index('#define CTR_UNION_MSG_LEN')

@@ -58,6 +58,14 @@ int main(void)
     is("CENTRE DU VILLAGE", "Centre du Village");
     is("AL", "Al");
     is("DE LA", "De La");
+    is("CENTRO de CAMBIO", "Centro de Cambio");
+    is("PC del PROF. OAK", "PC del Prof. Oak");
+    is("PC de ALGUIEN", "PC de Alguien");
+    is("PC de Rick", "PC de Rick");                 /* a name with small letters: left alone */
+    is("de", "de");
+    is("A LA MOCHILA", "A la Mochila");
+    is("MT13 4.000 FICHAS", "MT13 4.000 Fichas");
+    is("PB", "PB");
     is("GRUPO AL", "Grupo Al");
     is("ALTO DELTA NORTE", "Alto Delta Norte");
     /* The small "er" of "1er" is no letter. */
