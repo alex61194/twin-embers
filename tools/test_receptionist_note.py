@@ -1,4 +1,4 @@
-"""The receptionist's note on the lower screen goes away with her message box (3ds_port/tests/receptionist_note_test.c).
+"""The receptionist's note on the lower screen goes away with her message box, and a menu or a list under it keeps its rows (3ds_port/tests/receptionist_note_test.c).
 
 Needs a workspace made by tools/bootstrap.py: NOTE_TREE or RNG_TEST_TREE, else build/upstream; skipped without one.
 """
@@ -21,7 +21,7 @@ class ReceptionistNote(unittest.TestCase):
         tree = Path(os.environ.get('NOTE_TREE') or os.environ.get('RNG_TEST_TREE') or ROOT / 'build/upstream').resolve()
         if not (tree / 'src/union_room.c').is_file():
             self.skipTest('needs a bootstrapped, patched workspace')
-        room, box, bg = ((tree / 'src' / n).read_text(encoding='utf-8') for n in ('union_room.c', 'new_menu_helpers.c', 'bg.c'))
+        room, box, bg, menu = ((tree / 'src' / n).read_text(encoding='utf-8') for n in ('union_room.c', 'new_menu_helpers.c', 'bg.c', 'menu.c'))
         with tempfile.TemporaryDirectory() as tmp:
             parts = re.findall(r'^#define (?:DLG|STD)_WINDOW_\w+ \w+\n', box, re.M)
             parts.append(function(bg, 'CopyTileMapEntry'))
@@ -29,6 +29,11 @@ class ReceptionistNote(unittest.TestCase):
                                                  'ClearDialogWindowAndFrame')]
             start = room.index('#define CTR_UNION_MSG_LEN')
             parts.append(room[start:room.index('\n#endif', start) + 1])
+            script = (tree / 'src/scrcmd.c').read_text(encoding='utf-8')
+            start = script.index('static u32 sCtrButtonWaitFrame;')
+            parts.append(script[start:script.index('#endif', start)])
+            start = menu.index('static s16 sCtrMenuAsk = -1;')
+            parts.append(menu[start:menu.index('#define CTR_MENU_TAKE_ASK()', start)])
             (Path(tmp) / 'receptionist_note.inc').write_text(''.join(parts), encoding='utf-8')
             (Path(tmp) / 'constants').mkdir()
             (Path(tmp) / 'constants/map_event_ids.h').write_text('')     # made by the game's build; nothing here uses it

@@ -783,7 +783,7 @@
   },
   {
    "path": "3ds_port/include/3ds_text_case.h",
-   "sha256": "dbcac64f43a7e9aaaceb51817d45420d0efc851ba330e5998711cf2d0875682b",
+   "sha256": "f015b3c17e824ab0415467b3c766e8eb0aad0f0278ed0a73506b1cbda70742c7",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1290,7 +1290,7 @@
   },
   {
    "path": "3ds_port/src/3ds_bottom_union_impl.h",
-   "sha256": "f3d84a588809d5f3f1fa77165b6b015feeef4f97d6c25f1f361caa6c405dd96a",
+   "sha256": "9480499c09576f6105664f3e9c927ffe9ab973043692d3f2e2d4d423d2dc9db6",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2533,7 +2533,7 @@
   },
   {
    "path": "3ds_port/tests/text_case_test.c",
-   "sha256": "dfb28a9ae9f998ea8ef26f8c0614ad712585c817725240098cf8803c6a4730b1",
+   "sha256": "8c9f247243cc691d36ce737fe610bc575cd588253ca46c41b4aaf3d7794adab0",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "b81f2c187b8c9f961f655aea45a761d2b0de990c67bc039700629980f0469a70",
+   "sha256": "7f2efe204edd2b27a39920a18a20353a5ed1a079161d9cfd6a2513597ffe68dc",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8585,7 +8585,7 @@
   },
   {
    "path": "3ds_port/tests/receptionist_note_test.c",
-   "sha256": "e042710507d093463061b9661285178e245ea218dedc564291c63caa97d7d448",
+   "sha256": "0436b939596e08f11f798f3484fe6ae38871b48992e48e24992886a84e944c80",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8633,7 +8633,31 @@
   },
   {
    "path": "tools/test_receptionist_note.py",
-   "sha256": "96362cfc22acf640d26f3ccbed7bc4f734de3a16d9c177a08743fc4e0a50af1c",
+   "sha256": "9c0c1a664ff827272a73f2a4335fedcd48d8003a3b9ae14ac41ec579e571bccb",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0383-counter-menu-stays-under-its-question.json",
+   "sha256": "2ad4ae908c60831099a4fac7f64007fcafc1fa7554ea654adfd9bd3622198aa9",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0385-ok-on-the-last-page.json",
+   "sha256": "77d1265ac73a874a58bfdae0b6350c7e5ea0aa6c001d5e4fa036d816445ad270",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0384-counter-lists-and-long-notes.json",
+   "sha256": "1c39267860513cd41416984eb7a5ace42e5b42c290a66e508ce0da8321ce1ff5",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
