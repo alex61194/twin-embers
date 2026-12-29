@@ -2,6 +2,16 @@
 
 Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS. This file lists what changed for the player in each release. It does not repeat the detail of the [documentation](docs/).
 
+## Unreleased
+
+### Fixed
+
+- **The intro on the whole 400x240 screen**: everything that comes in or leaves now does it past the screen's real sides, not at the old GBA edges in the middle of the picture. The Game Freak star and its trail cross the whole screen; Nidorino, Gengar and the grass of the fight enter from the sides; Nidorino's recoil and the last zoom are no longer cut. No frame between scenes shows cut or black strips any more. On the title, PRESS START and the red footer slide in from the right side whole, without repeated letters.
+- **The intro with the 3D slider up**: the black bars keep their height in every scene (they moved from one scene to the next) and no strip is left open at the screen's sides.
+- **Leaving the title alone until the intro starts again** no longer writes outside the game's task list, which could damage another variable (recipe 0365).
+
+These were checked frame by frame on a computer, with the game's own intro code and the port's compositor drawn by a software stand-in for the GPU; not yet played.
+
 ## v0.7.1
 
 ### Added
