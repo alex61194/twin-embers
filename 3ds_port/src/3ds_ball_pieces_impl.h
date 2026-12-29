@@ -205,7 +205,7 @@ static void BallMailScreen(const CtrPokeTouchView *v)
     BmFrame(NULL, CTR_TR("Tap to close", "Toca para cerrar", "Tippen zum Schlie\xC3\x9F" "en", "Touchez pour fermer"), "", CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK", "RETOUR"), v->backPressed,
             v->backEnabled);
     BmCard(8, 8, 232, 148);                             /* inside the viewport's rectangle (4, 4, 240, 160): a touch of it closes the letter */
-    BmStrip(10, 10, 228, CTR_TR("MAIL", "CORREO", "BRIEF", "LETTRE"));
+    BmStrip(10, 10, 228, CTR_TR("MAIL", "CARTA", "BRIEF", "LETTRE"));
     TsDisc(cx, 66, 26, UI_RGB(244, 238, 238));
     ItemArt(ICON_MAIL, m->item, cx - 10, 54, 1);
     if (nw > 216)

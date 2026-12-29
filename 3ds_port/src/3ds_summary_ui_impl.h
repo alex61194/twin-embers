@@ -124,8 +124,8 @@ static void SGender(char gender, int x, int y)
 /* The status badge: the bridge's code (English in every language, so it is
  * the key), the label drawn for it in this build's language and its colour. */
 static const struct { const char *code, *label; uint16_t color; } sSStatus[] = {
-    {"PSN", CTR_TR("Psn", "Env", "Gft", "Poi"), UI_RGB(170, 80, 190)}, {"PRZ", CTR_TR("Prz", "Par", "Par", "Par"), UI_RGB(214, 170, 30)}, {"SLP", CTR_TR("Slp", "Dor", "Slf", "Dor"), UI_RGB(120, 128, 150)},
-    {"FRZ", CTR_TR("Frz", "Con", "Efr", "Gel"), UI_RGB(80, 170, 220)}, {"BRN", CTR_TR("Brn", "Que", "Vbr", "Br\xC3\xBB"), UI_RGB(226, 96, 48)}, {"PKR", "PKR", UI_RGB(200, 90, 160)}, {"FNT", CTR_TR("Fnt", "Deb", "Bes", "K.O."), UI_DANGER},
+    {"PSN", CTR_TR("Psn", "Env", "Gif", "Psn"), UI_RGB(170, 80, 190)}, {"PRZ", CTR_TR("Prz", "Par", "Par", "Par"), UI_RGB(214, 170, 30)}, {"SLP", CTR_TR("Slp", "Dor", "Slf", "Som"), UI_RGB(120, 128, 150)},
+    {"FRZ", CTR_TR("Frz", "Con", "Gfr", "Gel"), UI_RGB(80, 170, 220)}, {"BRN", CTR_TR("Brn", "Que", "Brt", "Br\xC3\xBB"), UI_RGB(226, 96, 48)}, {"PKR", "PKR", UI_RGB(200, 90, 160)}, {"FNT", CTR_TR("Fnt", "Deb", "Bes", "K.O."), UI_DANGER},
 };
 
 /* The badge's row for the bridge's `status`, or -1 when it shows none. */
@@ -267,7 +267,7 @@ static void SHeader(const CtrSummaryUiView *v)
         if (!d->egg)
             SGender(d->gender[0], 46 + w + 4, 8);
         if (d->egg)
-            snprintf(line, sizeof(line), CTR_TR("Egg", "Huevo", "EI", "Oeuf"));
+            snprintf(line, sizeof(line), CTR_TR("Egg", "Huevo", "Ei", "Oeuf"));
         else
             snprintf(line, sizeof(line), "No.%s  %s", d->dex, d->species);
         Em2Text(line, 46, 23, S_LABEL, EM_DARK_SH, 200);
@@ -481,7 +481,7 @@ static void SStats(const CtrSummaryUiView *v)
         if (v->ivView) {
             SIvEv(v);
         } else {
-            Em2Text(CTR_TR("EXP. points", "Puntos EXP.", "Exp. Punkte", "Points EXP"), 172, 84, S_LABEL, EM_DARK_SH, 250);
+            Em2Text(CTR_TR("EXP. points", "Puntos EXP.", "EP gesamt", "Points EXP"), 172, 84, S_LABEL, EM_DARK_SH, 250);
             UiTextRight(d->exp, 303, 99, S_INK, EM_DARK_SH, 1);
             SRule(172, 116, 131);
             Em2Text(CTR_TR("To next Lv.", "Para subir", "N\xC3\xA4" "chst. Lv.", "Prochain Nv."), 172, 122, S_LABEL, EM_DARK_SH, 303);

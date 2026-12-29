@@ -1868,8 +1868,8 @@ static void HomeStatus(const CtrPokeTouchView *v)
     }
     if (v->homeRepelSteps) {
         /* What is in force: the Repel in use, the steps it has left and a bar of how much is left of its length. */
-        static const char *const kName[3] = {CTR_TR("Repel", "Repelente", "Schutz", "Repousse"), CTR_TR("Super Repel", "Superrep.", "Superschutz", "Superepousse"),
-                                              CTR_TR("Max Repel", "Máx. Rep.", "Top-Schutz", "Repousse Max")};
+        static const char *const kName[3] = {CTR_TR("Repel", "Repelente", "Schutz", "Repousse"), CTR_TR("Super Repel", "Superrepel", "Superschutz", "Superepousse"),
+                                              CTR_TR("Max Repel", "M\xC3\xA1x. Repel", "Top-Schutz", "Max Repousse")};
         int kind = v->homeRepelKind > 2 ? 0 : v->homeRepelKind, barW = r->w - 36;
         int total = v->homeRepelTotal ? v->homeRepelTotal : v->homeRepelSteps, fill;
 
@@ -1924,8 +1924,8 @@ static void HomeStatusWide(const CtrPokeTouchView *v)
     SmallText(CTR_TR("Money", "Dinero", "Geld", "Argent"), r->x + 7, r->y + 1, EM_DIM, EM_DARK_SH, moneyRight);
     Em2Text(money, r->x + 7, r->y + 18, EM_DARK, EM_DARK_SH, moneyRight);
     if (v->homeRepelSteps) {
-        static const char *const kName[3] = {CTR_TR("Repel", "Repelente", "Schutz", "Repousse"), CTR_TR("Super Repel", "Superrep.", "Superschutz", "Superepousse"),
-                                              CTR_TR("Max Repel", "M\xC3\xA1x. Rep.", "Top-Schutz", "Repousse Max")};
+        static const char *const kName[3] = {CTR_TR("Repel", "Repelente", "Schutz", "Repousse"), CTR_TR("Super Repel", "Superrepel", "Superschutz", "Superepousse"),
+                                              CTR_TR("Max Repel", "M\xC3\xA1x. Repel", "Top-Schutz", "Max Repousse")};
         int kind = v->homeRepelKind > 2 ? 0 : v->homeRepelKind, x = r->x + 68, textX = x + 24, barW = chipX - 4 - textX;
         int total = v->homeRepelTotal ? v->homeRepelTotal : v->homeRepelSteps, fill;
 
@@ -2054,15 +2054,15 @@ static void HomeNote(const CtrPokeTouchView *v)
     char safari[72];
 
     if (v->homeSafari) {
-        snprintf(safari, sizeof(safari), CTR_TR("Steps left %u   Balls %u", "Pasos %u   Bolas %u", "Schritte %u   B\xC3\xA4" "lle %u", "Pas %u   Balls %u"), (unsigned)v->homeSafariSteps, (unsigned)v->homeSafariBalls);
+        snprintf(safari, sizeof(safari), CTR_TR("Steps left %u   Balls %u", "Pasos %u   Balls %u", "Schritte %u   B\xC3\xA4" "lle %u", "Pas %u   Balls %u"), (unsigned)v->homeSafariSteps, (unsigned)v->homeSafariBalls);
         line = safari;
     }
     if (!zones && !v->flyOk && v->homeStage && v->bar[1][0]) {
         /* Nothing wild here: after the League, the next step of the Sevii postgame, and once the gems are restored the national Pokedex. */
         static const char *const kHint[3] = {
-            CTR_TR("Postgame: explore the Sevii Islands", "Postgame: explora las Islas Sete", "Postgame: erkunde die Sevii-Inseln", "Apr\xC3\xA8s la Ligue : les \xC3\xAEles Sevii"),
+            CTR_TR("Postgame: explore the Sevii Islands", "Postgame: explora las Islas Sete", "Postgame: erkunde die Sevii Eilande", "Apr\xC3\xA8s la Ligue : les \xC3\xAEles Sevii"),
             CTR_TR("You have the Ruby: find the Sapphire", "Tienes el Rubí: busca el Zafiro", "Du hast den Rubin: finde den Saphir", "Rubis en poche : trouvez le Saphir"),
-            CTR_TR("Both gems: go and see Celio", "Las dos gemas: ve a ver a Celio", "Beide Edelsteine: besuche Celio", "Les deux gemmes : allez voir C\xC3\xA9lio")};
+            CTR_TR("Both gems: go and see Celio", "Las dos gemas: ve a ver a Celio", "Beide Edelsteine: besuche Celio", "Les deux gemmes : allez voir Cil\xC3\xA9o")};
 
         if (v->homeStage < 4) {
             line = kHint[v->homeStage - 1];
@@ -2141,8 +2141,8 @@ int CtrPokeTouch_HomePanelHit(int x, int y)
 
 static void HomePanel(const CtrPokeTouchView *v)
 {
-    static const char *const kName[3] = {CTR_TR("Repel", "Repelente", "Schutz", "Repousse"), CTR_TR("Super Repel", "Superrep.", "Superschutz", "Superepousse"),
-                                          CTR_TR("Max Repel", "Máx. Rep.", "Top-Schutz", "Repousse Max")};
+    static const char *const kName[3] = {CTR_TR("Repel", "Repelente", "Schutz", "Repousse"), CTR_TR("Super Repel", "Superrepel", "Superschutz", "Superepousse"),
+                                          CTR_TR("Max Repel", "M\xC3\xA1x. Repel", "Top-Schutz", "Max Repousse")};
     static const unsigned kSteps[3] = {100, 200, 250};
     char text[24];
     unsigned m = v->homeMoney;

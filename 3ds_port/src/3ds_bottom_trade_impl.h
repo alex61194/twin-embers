@@ -49,7 +49,7 @@ static void TradeFill(CtrPokeTouchView *v)
     memset(t->partner, 0xff, sizeof(t->partner));
     CtrTrade_PartnerName(t->partner);
     snprintf(v->choice.prompt, sizeof(v->choice.prompt), "%s",
-             CTR_TR("Choose a Pokemon to trade.", "Elige un Pok\xC3\xA9mon para el intercambio.", "W\xC3\xA4hle ein Pok\xC3\xA9mon zum Tauschen.", "Choisissez un Pok\xC3\xA9mon \xC3\xA0 \xC3\xA9" "changer."));
+             CTR_TR("Choose a Pok\xC3\xA9mon to trade.", "Elige un Pok\xC3\xA9mon para el intercambio.", "W\xC3\xA4hle ein Pok\xC3\xA9mon zum Tauschen.", "Choisissez un Pok\xC3\xA9mon \xC3\xA0 \xC3\xA9" "changer."));
     v->choice.count = 0;
 }
 

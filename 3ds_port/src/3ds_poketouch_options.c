@@ -17,7 +17,7 @@ static const char *const sBattleStyle[] = {CTR_TR("Shift", "Cambio", "Wechsel", 
 static const char *const sSound[] = {CTR_TR("Mono", "Mono", "Mono", "Mono"), CTR_TR("Stereo", "Est\xC3\xA9reo", "Stereo", "St\xC3\xA9r\xC3\xA9o")};
 static const char *const sButtonMode[] = {CTR_TR("Help", "Ayuda", "Hilfe", "Aide"), "LR", "L=A"};
 static const char *const sFps[] = {CTR_TR("On", "S\xC3\xAD", "Ein", "Oui"), CTR_TR("Off", "No", "Aus", "Non")};
-static const char *const sDayNight[] = {CTR_TR("Clock", "Reloj", "Uhrzeit", "Horloge"), CTR_TR("Fixed", "Fija", "Fest", "Fixe"), CTR_TR("Off", "Off", "Aus", "Non")};
+static const char *const sDayNight[] = {CTR_TR("Clock", "Reloj", "Uhrzeit", "Horloge"), CTR_TR("Fixed", "Fija", "Fest", "Fixe"), CTR_TR("Off", "No", "Aus", "Non")};
 enum { DAY_NIGHT_CLOCK, DAY_NIGHT_FIXED, DAY_NIGHT_OFF, DAY_NIGHT_COUNT };
 /* FIXED's hour, picked on the HOUR row: any half hour of the 24, 00:00 to 23:30. */
 #define HOUR_STEP_SECONDS 1800
@@ -41,12 +41,12 @@ static const char *const sExpShare[] = {CTR_TR("Off", "No", "Aus", "Non"), CTR_T
 /* MULTIPLAYER: online through the relay, or the console's own radio with someone nearby. */
 static const char *const sMultiplayer[] = {CTR_TR("Online", "Online", "Online", "En ligne"), CTR_TR("Local", "Local", "Lokal", "Local")};
 /* ONLINE ROOM: the relay's public room, or the private room of a six-digit code (typed on the keypad). */
-static const char *const sRoomKind[] = {CTR_TR("Public", "P\xC3\xBA" "blica", "\xC3\x96" "ffentlich", "Publique"), CTR_TR("Private", "Privada", "Privat", "Priv\xC3\xA9" "e")};
-static const char *const sCompanion[] ={CTR_TR("Off", "No", "Aus", "Non"), CTR_TR("Follow", "Sigue", "Folgt", "\xC3\x8Atre suivi"), CTR_TR("Be it", "Ser", "Selbst", "Incarner")};
+static const char *const sRoomKind[] = {CTR_TR("Public", "P\xC3\xBA" "blica", "\xC3\x96" "ffentlich", "Public"), CTR_TR("Private", "Privada", "Privat", "Priv\xC3\xA9")};
+static const char *const sCompanion[] ={CTR_TR("Off", "No", "Aus", "Non"), CTR_TR("Follow", "Sigue", "Folgt", "Suivi"), CTR_TR("Be it", "Ser", "Selbst", "\xC3\x8Atre")};
 
 /* WILD POKEMON, WILD DISPLAY and AGGRESSIVE (the Wilds page): the visible wild Pokemon of the overworld (3ds_wilds_core.h). */
 static const char *const sWildDensity[] = {CTR_TR("Off", "No", "Aus", "Non"), CTR_TR("Few", "Pocos", "Wenig", "Peu"), CTR_TR("Normal", "Normal", "Normal", "Normal"), CTR_TR("Many", "Muchos", "Viele", "Beaucoup")};
-static const char *const sWildDisplay[] = {CTR_TR("Pokemon", "Pok\xC3\xA9mon", "Pok\xC3\xA9mon", "Pok\xC3\xA9mon"), CTR_TR("Silhouette", "Silueta", "Schatten", "Silhouette")};
+static const char *const sWildDisplay[] = {CTR_TR("Pok\xC3\xA9mon", "Pok\xC3\xA9mon", "Pok\xC3\xA9mon", "Pok\xC3\xA9mon"), CTR_TR("Silhouette", "Silueta", "Schatten", "Silhouette")};
 static const char *const sWildAggro[] = {CTR_TR("Off", "No", "Aus", "Non"), CTR_TR("Rare", "Raro", "Selten", "Rare"), CTR_TR("Low", "Bajo", "Wenig", "Faible"), CTR_TR("Moderate", "Medio", "Mittel", "Mod\xC3\xA9r\xC3\xA9"),
                                          CTR_TR("High", "Alto", "Viel", "\xC3\x89lev\xC3\xA9")};
 
@@ -410,32 +410,32 @@ static const CtrOptionRow sRows[] = {
      NULL, NULL, NULL},
     {CTR_TR("Multiplayer", "Multijugador", "Mehrspieler", "Multijoueur"), {CTR_TR("Online: on the internet.", "Online: por internet.", "Online: \xC3\xBC" "bers Internet.", "En ligne : internet."),
      CTR_TR("Local: someone nearby.", "Local: alguien cerca.", "Lokal: jemand nahebei.", "Local : pr\xC3\xA8s de vous.")}, 0, sMultiplayer, NULL, GetLocalPlay, TwoCount, SetLocalPlay},
-    {CTR_TR("Online room", "Sala online", "Online-Raum", "Salon en ligne"), {CTR_TR("Public: everyone online.", "P\xC3\xBA" "blica: todos online.", "\xC3\x96" "ffentlich: alle online.", "Publique : pour tous."),
-     CTR_TR("Private: a shared code.", "Privada: con un c\xC3\xB3" "digo.", "Privat: mit einem Code.", "Priv\xC3\xA9" "e : code partag\xC3\xA9.")}, 0, sRoomKind, NULL, GetRoomKind, TwoCount, SetRoomKind},
+    {CTR_TR("Online room", "Sala online", "Online-Raum", "Salon en ligne"), {CTR_TR("Public: everyone online.", "P\xC3\xBA" "blica: todos online.", "\xC3\x96" "ffentlich: alle online.", "Public : pour tous."),
+     CTR_TR("Private: a shared code.", "Privada: con un c\xC3\xB3" "digo.", "Privat: mit einem Code.", "Priv\xC3\xA9 : code partag\xC3\xA9.")}, 0, sRoomKind, NULL, GetRoomKind, TwoCount, SetRoomKind},
     /* Graphics, page 1: the screen and what moves on it (the Poke Ball style is the only one: no STYLE row, and no EMBERS, which only it had). */
     {CTR_TR("Frame", "Marco", "Fenster", "Cadre"), {CTR_TR("Menus, Yes/No", "Men\xC3\xBAs y S\xC3\xAD/No", "Men\xC3\xBC-Rahmen", "Cadre"), CTR_TR("box frame.", "su marco.", "und JA/NEIN.", "des menus.")}, PT_OPT_FRAME, NULL, CTR_TR("Type", "Tipo", "Typ", "Type"), NULL, NULL, NULL},
     {CTR_TR("FPS counter", "Contador FPS", "FPS-Anzeige", "Cadence vid\xC3\xA9o"), {CTR_TR("Show the frames per", "Muestra las im\xC3\xA1genes por", "Bilder pro Sekunde", "Images par seconde"), CTR_TR("second up top.", "segundo arriba.", "oben anzeigen.", "en haut de l'\xC3\xA9" "cran.")}, PT_OPT_FPS, sFps, NULL, NULL, NULL, NULL},
-    {CTR_TR("Day/Night", "D\xC3\xAD" "a/Noche", "Tag/Nacht", "Jour/Nuit"), {CTR_TR("The 3DS clock, the Hour", "Hora de la 3DS, la Hora", "3DS-Uhrzeit, die Stunde", "Utilise l'horloge 3DS,"), CTR_TR("below, or Off.", "de abajo, u Off.", "unten, oder Aus.", "une heure fixe ou Non.")}, 0, sDayNight, NULL,
+    {CTR_TR("Day/Night", "D\xC3\xAD" "a/Noche", "Tag/Nacht", "Jour/Nuit"), {CTR_TR("The 3DS clock, the Hour", "Hora de la 3DS, la Hora", "3DS-Uhrzeit, die Stunde", "Utilise l'horloge 3DS,"), CTR_TR("below, or Off.", "de abajo, o No.", "unten, oder Aus.", "une heure fixe ou Non.")}, 0, sDayNight, NULL,
      GetDayNight, DayNightCount, SetDayNight},
-    {CTR_TR("Hour", "Hora", "Stunde", "Heure"), {CTR_TR("The hour outdoors when", "La hora fuera si", "Uhrzeit in der Oberwelt,", "Heure en ext\xC3\xA9rieur"), CTR_TR("Day/Night is Fixed.", "D\xC3\xAD" "a/Noche est\xC3\xA1 en Fija.", "bei TAG/NACHT FEST.", "si Jour/Nuit est fixe.")}, 0, sHourName, NULL,
+    {CTR_TR("Hour", "Hora", "Stunde", "Heure"), {CTR_TR("The hour outdoors when", "La hora fuera si", "Uhrzeit in der Oberwelt,", "Heure en ext\xC3\xA9rieur"), CTR_TR("Day/Night is Fixed.", "D\xC3\xAD" "a/Noche est\xC3\xA1 en Fija.", "wenn Tag/Nacht Fest ist.", "si Jour/Nuit est fixe.")}, 0, sHourName, NULL,
      GetHour, HourCount, SetHour},
-    {CTR_TR("Companion", "Acompa\xC3\xB1" "ante", "Begleiter", "Compagnon"), {CTR_TR("A Pokemon follows you,", "Un Pok\xC3\xA9mon te sigue,", "Ein Pok\xC3\xA9mon folgt dir,", "Un Pok\xC3\xA9mon vous suit,"), CTR_TR("or you become one.", "o t\xC3\xBA eres ese Pok\xC3\xA9mon.", "oder du bist es selbst.", "ou vous l'incarnez.")}, 0, sCompanion, NULL,
+    {CTR_TR("Companion", "Acompa\xC3\xB1" "ante", "Begleiter", "Compagnon"), {CTR_TR("A Pok\xC3\xA9mon follows you,", "Un Pok\xC3\xA9mon te sigue,", "Ein Pok\xC3\xA9mon folgt dir,", "Un Pok\xC3\xA9mon vous suit,"), CTR_TR("or you become one.", "o t\xC3\xBA eres ese Pok\xC3\xA9mon.", "oder du bist es selbst.", "ou vous l'incarnez.")}, 0, sCompanion, NULL,
      GetCompanion, ThreeCount, SetCompanion},
     /* Graphics, page 2: the looks (a preview card takes the rows it does not use). */
-    {CTR_TR("Red look", "Aspecto rojo", "Rot-Look", "Style de Red"), {CTR_TR("Red's look, from the", "El aspecto de Rojo, de", "Rots Aussehen, aus", "Choisir l'apparence"), CTR_TR("alternative looks.", "los aspectos extra.", "den Builder-Looks.", "de Red.")}, 0, sLookNames, NULL,
+    {CTR_TR("Red look", "Aspecto Rojo", "Rot-Look", "Style de Red"), {CTR_TR("Red's look, from the", "El aspecto de Rojo, de", "Rots Aussehen, aus", "Choisir l'apparence"), CTR_TR("alternative looks.", "los aspectos extra.", "den Builder-Looks.", "de Red.")}, 0, sLookNames, NULL,
      GetLookRed, LookCount, SetLookRed},
-    {CTR_TR("Leaf look", "Aspecto hoja", "Blatt-Look", "Style de Leaf"), {CTR_TR("Leaf's look, from the", "El aspecto de Hoja, de", "Aussehen von Blatt, aus", "Choisir l'apparence"), CTR_TR("alternative looks.", "los aspectos extra.", "den Builder-Looks.", "de Leaf.")}, 0, sLookNames, NULL,
+    {CTR_TR("Leaf look", "Aspecto Hoja", "Blatt-Look", "Style de Leaf"), {CTR_TR("Leaf's look, from the", "El aspecto de Hoja, de", "Blatts Aussehen, aus", "Choisir l'apparence"), CTR_TR("alternative looks.", "los aspectos extra.", "den Builder-Looks.", "de Leaf.")}, 0, sLookNames, NULL,
      GetLookLeaf, LookCount, SetLookLeaf},
-    {CTR_TR("Rival look", "Aspecto rival", "Rivalen-Look", "Style de Blue"), {CTR_TR("Blue's look, from the", "El aspecto de Azul, de", "Blaus Aussehen, aus", "Choisir l'apparence"), CTR_TR("alternative looks.", "los aspectos extra.", "aus den Builder-Looks.", "de Blue.")}, 0, sLookNames, NULL,
+    {CTR_TR("Rival look", "Aspecto rival", "Rivalen-Look", "Style de Blue"), {CTR_TR("Blue's look, from the", "El aspecto de Azul, de", "Blaus Aussehen, aus", "Choisir l'apparence"), CTR_TR("alternative looks.", "los aspectos extra.", "den Builder-Looks.", "de Blue.")}, 0, sLookNames, NULL,
      GetLookBlue, LookCount, SetLookBlue},
-    {CTR_TR("Surf Pokemon", "Pok\xC3\xA9mon surf", "Surf-Pok\xC3\xA9mon", "Monture"), {CTR_TR("The Pokemon you surf on,", "El Pok\xC3\xA9mon sobre el que", "Das Pok\xC3\xA9mon, auf dem du", "Choisir le Pok\xC3\xA9mon"), CTR_TR("from the extra ones.", "surfeas, de los extra.", "surfst, aus den Extras.", "parmi les autres.")}, 0, sSurfNames, NULL,
+    {CTR_TR("Surf Pok\xC3\xA9mon", "Pok\xC3\xA9mon surf", "Surf-Pok\xC3\xA9mon", "Monture"), {CTR_TR("The Pok\xC3\xA9mon you surf on,", "El Pok\xC3\xA9mon sobre el que", "Das Pok\xC3\xA9mon, auf dem du", "Choisir le Pok\xC3\xA9mon"), CTR_TR("from the extra ones.", "surfeas, de los extra.", "surfst, aus den Extras.", "parmi les autres.")}, 0, sSurfNames, NULL,
      GetSurf, SurfCount, SetSurf},
     /* Graphics, page 3: the wild Pokemon that are seen in the overworld. */
-    {CTR_TR("Wild Pokemon", "Salvajes", "Wilde Pok\xC3\xA9mon", "Sauvages"), {CTR_TR("How many wild Pokemon", "Cu\xC3\xA1ntos Pok\xC3\xA9mon salvajes", "Wie viele wilde Pok\xC3\xA9mon", "Nombre de Pok\xC3\xA9mon"), CTR_TR("walk about the map.", "andan por el mapa.", "auf der Karte laufen.", "sauvages sur la carte.")}, 0,
+    {CTR_TR("Wild Pok\xC3\xA9mon", "Salvajes", "Wilde Pok\xC3\xA9mon", "Sauvages"), {CTR_TR("How many wild Pok\xC3\xA9mon", "Cu\xC3\xA1ntos Pok\xC3\xA9mon salvajes", "Wie viele wilde Pok\xC3\xA9mon", "Nombre de Pok\xC3\xA9mon"), CTR_TR("walk about the map.", "andan por el mapa.", "auf der Karte laufen.", "sauvages sur la carte.")}, 0,
      sWildDensity, NULL, GetWildDensity, WildDensityCount, SetWildDensity},
-    {CTR_TR("Wild display", "Ver salvajes", "Anzeige", "Affichage"), {CTR_TR("Show them as Pokemon", "Se ven como Pok\xC3\xA9mon", "Als Pok\xC3\xA9mon oder", "Afficher les Pok\xC3\xA9mon"), CTR_TR("or as silhouettes.", "o como siluetas.", "als Schatten zeigen.", "ou des silhouettes.")}, 0,
+    {CTR_TR("Wild display", "Ver salvajes", "Anzeige", "Affichage"), {CTR_TR("Show them as Pok\xC3\xA9mon", "Se ven como Pok\xC3\xA9mon", "Als Pok\xC3\xA9mon oder", "Afficher les Pok\xC3\xA9mon"), CTR_TR("or as silhouettes.", "o como siluetas.", "als Schatten zeigen.", "ou des silhouettes.")}, 0,
      sWildDisplay, NULL, GetWildDisplay, TwoCount, SetWildDisplay},
-    {CTR_TR("Aggressive", "Agresivos", "Aggressiv", "Agressifs"), {CTR_TR("Share of wild Pokemon", "La parte de salvajes que", "Anteil wilder Pok\xC3\xA9mon,", "Part de Pok\xC3\xA9mon"), CTR_TR("that chase you.", "te ve y te persigue.", "die dich jagen.", "qui vous poursuivent.")}, 0,
+    {CTR_TR("Aggressive", "Agresivos", "Aggressiv", "Agressifs"), {CTR_TR("Share of wild Pok\xC3\xA9mon", "La parte de salvajes que", "Anteil wilder Pok\xC3\xA9mon,", "Part de Pok\xC3\xA9mon"), CTR_TR("that chase you.", "te ve y te persigue.", "die dich jagen.", "qui vous poursuivent.")}, 0,
      sWildAggro, NULL, GetWildAggro, WildAggroCount, SetWildAggro},
     /* QoL: conveniences. */
     {CTR_TR("Type matchup", "Eficacia tipos", "Typ-Effekt.", "Efficacit\xC3\xA9"), {CTR_TR("Show type effectiveness", "Muestra la eficacia de", "Typenvor-/nachteile bei", "Afficher l'efficacit\xC3\xA9"), CTR_TR("on battle move cards.", "tipos en los ataques.", "Attacken zeigen.", "sur les cartes.")}, 0, sFps, NULL,
@@ -444,7 +444,7 @@ static const CtrOptionRow sRows[] = {
      GetMoveDetails, TwoCount, SetMoveDetails},
     {CTR_TR("Repel again", "Repelente", "Schutz erneut", "Repousse auto"), {CTR_TR("When a repel wears off,", "Al acabar un repelente,", "Wenn ein Schutz endet,", "Proposer un Repousse"), CTR_TR("offer to use another.", "pregunta si usar otro.", "einen weiteren anbieten.", "\xC3\xA0 la fin de l'effet.")}, 0, sFps, NULL,
      GetRepelAgain, TwoCount, SetRepelAgain},
-    {CTR_TR("EXP share", "Repartir EXP", "EP-Teiler", "Partage d'EXP"), {CTR_TR("Share EXP with your", "Reparte la EXP con el", "EP an das ganze Team:", "Moiti\xC3\xA9 ou totalit\xC3\xA9"), CTR_TR("team: Half or Full.", "equipo: Mitad o Toda.", "Halb oder Voll.", "de l'EXP \xC3\xA0 l'\xC3\xA9quipe.")}, 0, sExpShare, NULL,
+    {CTR_TR("EXP share", "Repartir EXP", "EP-Teiler", "Multi Exp"), {CTR_TR("Share EXP with your", "Reparte la EXP con el", "EP an das ganze Team:", "Moiti\xC3\xA9 ou totalit\xC3\xA9"), CTR_TR("team: Half or Full.", "equipo: Mitad o Toda.", "Halb oder Voll.", "de l'EXP \xC3\xA0 l'\xC3\xA9quipe.")}, 0, sExpShare, NULL,
      GetExpShare, ThreeCount, SetExpShare},
     {CTR_TR("Reusable TMs", "MT infinitas", "TMs mehrfach", "CT illimit\xC3\xA9" "es"), {CTR_TR("A TM is not used up", "Una MT no se gasta al", "Eine TM wird beim Lehren", "Conserver les CT"), CTR_TR("by teaching a move.", "ense\xC3\xB1" "ar un ataque.", "nicht verbraucht.", "apr\xC3\xA8s usage.")}, 0, sFps, NULL,
      GetTmReuse, TwoCount, SetTmReuse},
@@ -455,24 +455,24 @@ static const CtrOptionRow sRows[] = {
      GetNuzlocke, TwoCount, SetNuzlocke},
     {CTR_TR("Duplicates", "Repetidos", "Duplikate", "Doublons"), {CTR_TR("A species you caught", "Una especie capturada", "Eine gefangene Art", "Une esp\xC3\xA8" "ce captur\xC3\xA9" "e"), CTR_TR("does not use the area.", "no gasta la zona.", "z\xC3\xA4hlt nicht f\xC3\xBCrs Gebiet.", "ne compte pas.")}, 0, sFps, NULL,
      GetNuzDupes, TwoCount, SetNuzDupes},
-    {CTR_TR("Shiny clause", "Cl\xC3\xA1usula shiny", "Shiny-Regel", "Chromatique"), {CTR_TR("A shiny Pokemon does not", "Un Pok\xC3\xA9mon shiny no", "Ein Shiny-Pok\xC3\xA9mon z\xC3\xA4hlt", "Un Pok\xC3\xA9mon chromatique"), CTR_TR("use up the area.", "gasta la zona.", "nicht f\xC3\xBCr das Gebiet.", "ne compte pas.")}, 0, sFps, NULL,
+    {CTR_TR("Shiny clause", "Cl\xC3\xA1usula shiny", "Shiny-Regel", "Chromatique"), {CTR_TR("A shiny Pok\xC3\xA9mon does not", "Un Pok\xC3\xA9mon shiny no", "Ein Shiny-Pok\xC3\xA9mon z\xC3\xA4hlt", "Un Pok\xC3\xA9mon chromatique"), CTR_TR("use up the area.", "gasta la zona.", "nicht f\xC3\xBCr das Gebiet.", "ne compte pas.")}, 0, sFps, NULL,
      GetNuzShiny, TwoCount, SetNuzShiny},
     {CTR_TR("Level caps", "Nivel m\xC3\xA1ximo", "Level-Limit", "Niveau max"), {CTR_TR("No EXP at or above the", "Sin EXP al nivel del", "Keine EP ab dem Level", "Pas d'exp\xC3\xA9rience d\xC3\xA8s"), CTR_TR("next Gym Leader's level.", "pr\xC3\xB3ximo l\xC3\xAD" "der.", "des n\xC3\xA4" "chsten Leiters.", "le niveau du Champion.")}, 0, sFps, NULL,
      GetNuzCap, TwoCount, SetNuzCap},
-    {CTR_TR("Set mode", "Modo fijo", "Folgen-Modus", "Mode d\xC3\xA9" "fini"), {CTR_TR("The battle style is Set:", "El estilo es Fijo: no", "Kampfstil FEST: kein", "Pas d'\xC3\xA9" "change propos\xC3\xA9"), CTR_TR("no free switch.", "hay cambio gratis.", "freier Wechsel.", "apr\xC3\xA8s un K.O. adverse.")}, 0, sFps, NULL,
+    {CTR_TR("Set mode", "Modo fijo", "Folgen-Modus", "Mode d\xC3\xA9" "fini"), {CTR_TR("The battle style is Set:", "El estilo es Fijo: no", "Kampfstil Folge: kein", "Pas d'\xC3\xA9" "change propos\xC3\xA9"), CTR_TR("no free switch.", "hay cambio gratis.", "freier Wechsel.", "apr\xC3\xA8s un K.O. adverse.")}, 0, sFps, NULL,
      GetNuzSet, TwoCount, SetNuzSet},
-    {CTR_TR("Randomlocke", "Randomlocke", "Randomlocke", "Randomlocke"), {CTR_TR("Wild and trainer Pokemon", "Salvajes y entrenadores", "Wilde und gegnerische", "Pok\xC3\xA9mon sauvages"), CTR_TR("are random species.", "con especies al azar.", "Pok\xC3\xA9mon sind zuf\xC3\xA4llig.", "et adverses au hasard.")}, 0, sFps, NULL,
+    {CTR_TR("Randomlocke", "Randomlocke", "Randomlocke", "Randomlocke"), {CTR_TR("Wild and trainer Pok\xC3\xA9mon", "Salvajes y entrenadores", "Wilde und gegnerische", "Pok\xC3\xA9mon sauvages"), CTR_TR("are random species.", "con especies al azar.", "Pok\xC3\xA9mon sind zuf\xC3\xA4llig.", "et adverses au hasard.")}, 0, sFps, NULL,
      GetRandomlocke, TwoCount, SetRandomlocke},
     {CTR_TR("Random for", "Azar en", "Zufall f\xC3\xBCr", "Au hasard"), {CTR_TR("Who is random: both,", "Qui\xC3\xA9n es aleatorio:", "Wer zuf\xC3\xA4llig ist: beide,", "Sauvages, dresseurs"), CTR_TR("wild or trainers.", "ambos, salvajes, rivales", "Wilde oder Trainer.", "ou les deux.")}, 0, sRandTargetName, NULL,
      GetRandTarget, ThreeCount, SetRandTarget},
     {CTR_TR("Legendaries", "Legendarios", "Legend\xC3\xA4re", "L\xC3\xA9gendaires"), {CTR_TR("Allow legendary species", "Permite especies", "Legend\xC3\xA4re Arten sind", "Pok\xC3\xA9mon l\xC3\xA9gendaires"), CTR_TR("among the random ones.", "legendarias al azar.", "unter den zuf\xC3\xA4lligen.", "admis au tirage.")}, 0, sFps, NULL,
      GetRandLegend, TwoCount, SetRandLegend},
     /* Cheats: a page of its own, off until chosen. */
-    {CTR_TR("Sure catch", "Captura segura", "Sicherer Fang", "Capture s\xC3\xBBre"), {CTR_TR("Every Poke Ball catches", "Toda bola captura al", "Jeder Ball f\xC3\xA4ngt das", "Toute Ball capture"), CTR_TR("the wild Pokemon.", "Pok\xC3\xA9mon salvaje.", "wilde Pok\xC3\xA9mon.", "le Pok\xC3\xA9mon sauvage.")}, 0, sFps, NULL,
+    {CTR_TR("Sure catch", "Captura segura", "Sicherer Fang", "Capture s\xC3\xBBre"), {CTR_TR("Every Pok\xC3\xA9 Ball catches", "Toda Ball captura al", "Jeder Ball f\xC3\xA4ngt das", "Toute Ball capture"), CTR_TR("the wild Pok\xC3\xA9mon.", "Pok\xC3\xA9mon salvaje.", "wilde Pok\xC3\xA9mon.", "le Pok\xC3\xA9mon sauvage.")}, 0, sFps, NULL,
      GetCheatCatch, CheatCatchCount, SetCheatCatch},
-    {CTR_TR("Shiny odds", "Prob. shiny", "Shiny-Chance", "Taux chroma."), {CTR_TR("The chance that a new", "La probabilidad de que", "Chance, dass ein neues", "La chance d'un nouveau"), CTR_TR("Pokemon is shiny.", "un Pok\xC3\xA9mon sea shiny.", "Pok\xC3\xA9mon schillert.", "Pok\xC3\xA9mon chromatique.")}, 0, sShinyOdds, NULL,
+    {CTR_TR("Shiny odds", "Prob. shiny", "Shiny-Chance", "Taux chroma."), {CTR_TR("The chance that a new", "La probabilidad de que", "Chance, dass ein neues", "La chance d'un nouveau"), CTR_TR("Pok\xC3\xA9mon is shiny.", "un Pok\xC3\xA9mon sea shiny.", "Pok\xC3\xA9mon schillert.", "Pok\xC3\xA9mon chromatique.")}, 0, sShinyOdds, NULL,
      GetCheatShiny, CheatShinyCount, SetCheatShiny},
-    {CTR_TR("No encounters", "Sin encuentros", "Keine Begegn.", "Sans sauvages"), {CTR_TR("No wild Pokemon appear", "No aparecen Pok\xC3\xA9mon", "Keine wilden Pok\xC3\xA9mon", "Rien dans l'herbe"), CTR_TR("in grass or caves.", "en hierba ni cuevas.", "in Gras und H\xC3\xB6hlen.", "ni dans les grottes.")}, 0, sFps, NULL,
+    {CTR_TR("No encounters", "Sin encuentros", "Keine Begegn.", "Sans sauvages"), {CTR_TR("No wild Pok\xC3\xA9mon appear", "No aparecen Pok\xC3\xA9mon", "Keine wilden Pok\xC3\xA9mon", "Rien dans l'herbe"), CTR_TR("in grass or caves.", "en hierba ni cuevas.", "in Gras und H\xC3\xB6hlen.", "ni dans les grottes.")}, 0, sFps, NULL,
      GetCheatNoEnc, CheatNoEncCount, SetCheatNoEnc},
     {CTR_TR("Through walls", "Atrav. paredes", "Durch W\xC3\xA4nde", "Traverser"), {CTR_TR("Walk through walls and", "Camina a trav\xC3\xA9s de", "Durch W\xC3\xA4nde und", "Traverser les murs et"), CTR_TR("objects, not the edge.", "paredes y objetos.", "Objekte laufen.", "objets, pas le bord.")}, 0, sFps, NULL,
      GetCheatWalls, CheatWallsCount, SetCheatWalls},
@@ -480,7 +480,7 @@ static const CtrOptionRow sRows[] = {
      GetCheatExp, CheatExpCount, SetCheatExp},
     {CTR_TR("Infinite PP", "PP infinitos", "Unendl. PP", "PP infinis"), {CTR_TR("Your moves never lose", "Tus ataques nunca", "Deine Attacken verlieren", "Vos capacit\xC3\xA9s gardent"), CTR_TR("PP in battle.", "pierden PP.", "keine AP.", "leur PP en combat.")}, 0, sFps, NULL,
      GetCheatPp, CheatPpCount, SetCheatPp},
-    {CTR_TR("Always flee", "Huida segura", "Immer fliehen", "Fuite assur\xC3\xA9" "e"), {CTR_TR("Running away from a wild", "Huir de un Pok\xC3\xA9mon", "Die Flucht vor einem", "Fuir un sauvage"), CTR_TR("Pokemon always works.", "salvaje siempre sale.", "wilden Pok\xC3\xA9mon klappt.", "r\xC3\xA9ussit toujours.")}, 0, sFps, NULL,
+    {CTR_TR("Always flee", "Huida segura", "Immer fliehen", "Fuite assur\xC3\xA9" "e"), {CTR_TR("Running away from a wild", "Huir de un Pok\xC3\xA9mon", "Die Flucht vor einem", "Fuir un sauvage"), CTR_TR("Pok\xC3\xA9mon always works.", "salvaje siempre sale.", "wilden Pok\xC3\xA9mon klappt.", "r\xC3\xA9ussit toujours.")}, 0, sFps, NULL,
      GetCheatFlee, CheatFleeCount, SetCheatFlee},
 };
 
@@ -756,7 +756,7 @@ void CtrOptions_Fill(CtrPokeTouchView *v, int selected)
     /* ONLINE ROOM after an older build's code was dropped: say so, so that the public room is never entered without the player knowing. */
     if (sRows[selected].get == GetRoomKind && !CtrSettings_PrivateRoom() && CtrSettings_RoomCodeDropped()) {
         snprintf(v->bar[1], PT_BAR_LEN, "%s", CTR_TR("Old code removed: now PUBLIC.", "C\xC3\xB3" "digo viejo quitado: P\xC3\x9A" "BLICA.", "Alter Code entfernt: \xC3\x96" "FFENTLICH.", "Code retir\xC3\xA9 : PUBLIC."));
-        snprintf(v->bar[2], PT_BAR_LEN, "%s", CTR_TR("Pick PRIVATE for a new code.", "Elige PRIVADA: c\xC3\xB3" "digo nuevo.", "PRIVAT w\xC3\xA4" "hlen: neuer Code.", "Choisissez PRIV\xC3\x89" "E."));
+        snprintf(v->bar[2], PT_BAR_LEN, "%s", CTR_TR("Pick PRIVATE for a new code.", "Elige PRIVADA: c\xC3\xB3" "digo nuevo.", "PRIVAT w\xC3\xA4" "hlen: neuer Code.", "Choisissez PRIV\xC3\x89."));
     }
     memset(&v->optPad, 0, sizeof(v->optPad));
     if (sPad.on) {
