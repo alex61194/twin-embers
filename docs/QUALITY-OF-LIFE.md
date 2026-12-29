@@ -225,6 +225,11 @@ the game's "what stands on this tile" question, gives its object event to a pers
 the link rooms and is not written in the save. The decisions are in `3ds_port/include/3ds_follower_trail.h`, run by
 `3ds_port/tests/follower_trail_test.c`; the glue is checked by `tools/test_companion_recipe.py`. Not yet played.
 
+Recipe 0410 gives it something to say. A on it opens a message box (the player is held until it closes, as with a person): a status
+condition first, then a quarter of its HP or less, else its friendship: below 50 wary, below 120 calm, below 180 friendly, below 220
+happy, then devoted; it smiles from 120. The choice is in `3ds_port/include/3ds_follower_mood.h`, run by `3ds_port/tests/follower_mood_test.c`;
+the 27 messages in each of the four languages are in `src/data/ctr_companion_moods.h` of the recipe. Not yet played.
+
 ## Visible wild Pokémon
 
 Optional wild Pokémon seen walking in the grass and on the water of the overworld, one system for all of them

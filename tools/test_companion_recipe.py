@@ -1,15 +1,17 @@
 """The game glue of the companion and the visible wilds' review (recipe 0391), checked by its text: the decisions are the port's, run by
 the host tests (follower_trail_test.c, wilds_core_test.c); this keeps the lines that call them, and their order."""
 import json
+import re
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RECIPE = ROOT / 'patches/pokefirered/0391-companion-and-visible-wilds-review.json'
+MOODS = ROOT / 'patches/pokefirered/0410-companion-says-its-mood.json'
 
 
-def added(path):
-    doc = json.loads(RECIPE.read_text(encoding='utf-8'))
+def added(path, recipe=RECIPE):
+    doc = json.loads(recipe.read_text(encoding='utf-8'))
     row = next(f for f in doc['files'] if f['path'] == path)
     return ''.join(line['port'] for line in row['lines'] if 'port' in line)
 
@@ -54,14 +56,51 @@ class CompanionRecipeTest(unittest.TestCase):
         self.assertEqual(self.move.count('sCtrWildCarry = FALSE;'), 1)       # every update, so a later warp never finds it set
         self.assertIn('if (carry)\n', self.move)
 
-    def test_talking_never_stops_the_player(self):
-        control = added('src/field_control_avatar.c')
-        self.assertIn('CtrFollower_Talk(position.x, position.y);', control)
-        self.assertNotIn('return', control)
-
     def test_shiny_pictures(self):
         self.assertIn('IsMonShiny(mon) ? gfx + CTR_NPC_FOLLOWER_SHINY : gfx', self.move)
         self.assertIn('*gfx += CTR_NPC_FOLLOWER_SHINY;', added('src/wild_encounter.c'))
+
+
+class CompanionMoodTest(unittest.TestCase):
+    """What it says when talked to (recipe 0410): the choice is follower_mood_test.c's; the words of the four languages are here."""
+    LANGS = ('ES', 'DE', 'FR', 'EN')
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = added('src/data/ctr_companion_moods.h', MOODS)
+        parts = re.split(r'^#(?:if|elif|else|endif).*$', cls.text, flags=re.M)[1:5]
+        cls.lines = {lang: dict(re.findall(r'sCtrMood_(\w+)\[\] = _\("(.*)"\);', part)) for lang, part in zip(cls.LANGS, parts)}
+
+    def test_every_language_has_every_line(self):
+        table = re.findall(r'\[CTRM_(\w+)\] = \{(.*)\}', self.text)
+        self.assertEqual(len(table), 11)
+        names = [name for _, row in table for name in re.findall(r'sCtrMood_(\w+)', row)]
+        for index, (mood, row) in enumerate(table):
+            self.assertEqual(re.findall(r'sCtrMood_(\w+)', row), [f'{mood}{n + 1}' for n in range(3 if index < 5 else 2)])
+        for lang in self.LANGS:
+            self.assertEqual(sorted(self.lines[lang]), sorted(names), lang)
+
+    def test_the_order_is_the_headers(self):
+        header = (ROOT / '3ds_port/include/3ds_follower_mood.h').read_text(encoding='utf-8')
+        enum = header[header.index('enum'):header.index('CTRM_MOODS')]
+        self.assertEqual(re.findall(r'CTRM_(\w+)', enum), re.findall(r'\[CTRM_(\w+)\] = \{', self.text)[1:])
+
+    def test_each_fits_the_message_box(self):
+        for lang in self.LANGS:
+            for name, text in self.lines[lang].items():
+                self.assertEqual(text.count('{STR_VAR_1}'), 1, (lang, name))
+                rows = text.split('\\n')
+                self.assertLessEqual(len(rows), 2, (lang, name))
+                for row in rows:            # 208 pixels at 6 each at most; the name has up to ten letters
+                    self.assertLessEqual(len(row.replace('{STR_VAR_1}', 'W' * 10)), 34, (lang, name))
+
+    def test_the_words_are_the_languages(self):
+        for name in self.lines['EN']:
+            self.assertEqual(len({self.lines[lang][name] for lang in self.LANGS}), 4, name)
+
+    def test_talking_holds_the_player_until_the_box_closes(self):
+        self.assertIn('CtrFollower_Talk(position.x, position.y) == TRUE)', added('src/field_control_avatar.c', MOODS))
+        self.assertIn('{0x69, 0x67, 0, 0, 0, 0, 0x66, 0x6D, 0x68, 0x6B, 0x02}', added('src/event_object_movement.c', MOODS))
 
 
 if __name__ == '__main__':
