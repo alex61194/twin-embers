@@ -97,6 +97,7 @@ int CtrUnionLeader_Active(void);
 int CtrTrade_Active(void) { return 0; }
 int CtrChat_Active(void) { return 0; }
 int CtrLinkup_Active(void) { return 0; }
+const u8 *CtrPlayerPc_ItemStorageNote(void) { return NULL; }
 int CtrTrade_InMenu(void) { return 0; }
 int CtrOak_ChoiceHost(void) { return 0; }
 int CtrMainMenu_Rows(void) { return 0; }

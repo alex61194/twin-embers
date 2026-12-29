@@ -10,10 +10,11 @@
  *   - ASCII letters; "\xC3\xXX" Latin-1 letters; FireRed's own codes for the European letters ("\x01" + code, the
  *     lower screen draws them as they are); a Japanese name ("\x02" + code) is left alone.
  *   - Only a string with no lowercase letter at all is changed (the e acute of POKe does not count: the game's caps
- *     keep it small). Mixed text (a German name, a nickname, a sentence) is never touched, so it is idempotent.
+ *     keep it small, nor the small "de" and "del" the Spanish game itself writes between words: "CENTRO de CAMBIO"). Mixed text (a German name, a nickname, a sentence) is never touched, so it is idempotent.
  *   - Each word (split at space, hyphen, period, slash): first letter upper, the rest lower. HP, PP, PC, TM, HM and
- *     TM01 / HM01 style codes, OK and CC (the Spanish POKeMON CENTER) stay as they are; a letter after a digit ("1F", "B1F") stays upper.
- *   - Between two words, the Spanish and French "de", "del", "al", "du", "des", "et" are all lower ("Hacer de Líder").
+ *     TM01 / HM01 style codes (MT, MO, CT, CS, VM; PS, PV, KP, AP), OK, CC (the Spanish POKeMON CENTER) and the ground floor (PB, EG) stay
+ *     as they are; a letter after a digit ("1F", "B1F") stays upper.
+ *   - Between two words, the Spanish and French "de", "del", "al", "la", "a", "por", "du", "des", "et" are all lower ("Hacer de Líder").
  * The text keeps its length: the change is in place and never writes past the terminating NUL.
  */
 
@@ -88,7 +89,7 @@ static inline int CtrTextCase_IsSep(unsigned char c)
 /* A word is kept as it is when it is one of the short codes, alone or followed by digits. */
 static inline int CtrTextCase_IsCode(const char *w, size_t n)
 {
-    static const char *const codes[] = {"HP", "PP", "PC", "TM", "HM", "OK", "CC"};
+    static const char *const codes[] = {"HP", "PP", "PC", "TM", "HM", "OK", "CC", "MT", "MO", "CT", "CS", "VM", "PB", "PS", "PV", "KP", "AP", "EG"};
     size_t k = 0;
 
     while (k < n && w[k] >= 'A' && w[k] <= 'Z')
@@ -105,7 +106,7 @@ static inline int CtrTextCase_IsCode(const char *w, size_t n)
 /* A short word that joins two others: its first letter goes lower too. */
 static inline int CtrTextCase_IsJoin(const char *s, size_t start, size_t end)
 {
-    static const char *const joins[] = {"DE", "DEL", "AL", "DU", "DES", "ET"};
+    static const char *const joins[] = {"DE", "DEL", "AL", "LA", "A", "POR", "DU", "DES", "ET"};
 
     if (start == 0 || s[start - 1] != ' ' || s[end] != ' ')
         return 0;
@@ -113,6 +114,14 @@ static inline int CtrTextCase_IsJoin(const char *s, size_t start, size_t end)
         if (strlen(joins[i]) == end - start && !memcmp(s + start, joins[i], end - start))
             return 1;
     return 0;
+}
+
+/* Bytes of a "de" or "del" already lower at s + i, a whole word between two others; else 0. */
+static inline size_t CtrTextCase_LowerJoin(const char *s, size_t i)
+{
+    size_t n = !strncmp(s + i, "del ", 4) ? 3 : !strncmp(s + i, "de ", 3) ? 2 : 0;
+
+    return n != 0 && i > 0 && s[i - 1] == ' ' ? n : 0;
 }
 
 static inline void CtrTextCase(char *s)
@@ -125,7 +134,12 @@ static inline void CtrTextCase(char *s)
     /* Only a string that is all upper case: one lower letter (e acute aside), or kana, leaves it alone. */
     for (i = 0; p[i]; ++i) {
         unsigned char o;
+        size_t join = CtrTextCase_LowerJoin(s, i);
 
+        if (join) {
+            i += join - 1;
+            continue;
+        }
         if (p[i] == 0x02)
             return;
         if (p[i] == 0x01 && p[i + 1]) {
@@ -162,7 +176,7 @@ static inline void CtrTextCase(char *s)
             ++end;
         if (CtrTextCase_IsJoin(s, start, end))
             first = 0;
-        if (!CtrTextCase_IsCode(s + start, end - start)) {
+        if (!CtrTextCase_IsCode(s + start, end - start) && !CtrTextCase_LowerJoin(s, start)) {
             for (i = start; i < end; ++i) {
                 unsigned char o;
 
