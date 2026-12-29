@@ -81,7 +81,7 @@
   },
   {
    "path": "3ds_port/Makefile",
-   "sha256": "406636df42864451375cc650b24d1a48e85d47050f5410b7277dd046b84665d3",
+   "sha256": "540de4ebff5b347d6240899c5645ad7a073fe28c9a95d21451b0ee4e231c82f5",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -409,7 +409,7 @@
   },
   {
    "path": "3ds_port/include/3ds_day_night_lights.h",
-   "sha256": "8231c4b94afc75329b9c7836249f938f92a2b85cbace0e8bcbd3ebbb3caf02fb",
+   "sha256": "c66c0d4541f7f43d82dd6ed197d57e63f0d92a27205e573201dcce4deb5b54a9",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -836,7 +836,7 @@
   },
   {
    "path": "3ds_port/include/3ds_video.h",
-   "sha256": "2b66b411cf05852e0125f5b5ab4d550a86a7c4a08f3aca067b04230607aab2dc",
+   "sha256": "49cb3b26ed53f878184483081400b99d0e040658e1d813cbfb0d5bf23a2c830d",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1490,7 +1490,7 @@
   },
   {
    "path": "3ds_port/src/3ds_game_bridge.c",
-   "sha256": "7f0a4fe4694521d034bba07c41a7a9bcb58a3b7acaa668f514c043e27ef2a05f",
+   "sha256": "52535b559879b9adcbe7e12dc97b20421e456baa5b2a4c19fcc55ae88b745da3",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1850,7 +1850,7 @@
   },
   {
    "path": "3ds_port/src/3ds_video.c",
-   "sha256": "7e4a0ffcff88db15eeec4cb618d74d4e6eedf941d7cecc513750b2e8deeca288",
+   "sha256": "bc9d7ee124a539dec584ec2a11001064bc1c69c7e0558b428f5bd889990bb984",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2186,7 +2186,7 @@
   },
   {
    "path": "3ds_port/tests/day_night_test.c",
-   "sha256": "e5f80e3220e2653e889fa2f6a1223939549972efc4173c7b7780636bcf6ec0d4",
+   "sha256": "8b55e96eafeffaaa17edbb5dd6af371e7d464d3de16af2ede87a80915942d74a",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "5c1fc574e3e00aa87473cc5dd48b78acbec68aef21d89054c1d740fbcd420d62",
+   "sha256": "7e92d21ec1dc0ac3202e54a6cb451d22088ac69c956bcf377e157c1d680306c2",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3817,7 +3817,7 @@
   },
   {
    "path": "docs/QUALITY-OF-LIFE.md",
-   "sha256": "07f72ff52cea222f08f2c767a508989e39a2de5150f9768516aaa1ddff026bde",
+   "sha256": "afac49f83c524bf24d372f98f0ce6ff23a47e1f496f620cefbc1be73e0864da1",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8794,6 +8794,38 @@
   {
    "path": "patches/pokefirered/0410-companion-says-its-mood.json",
    "sha256": "956b5a998b3dcefbc9f4a6683eceae6f24657cf471b356c3d8ff87c85400e31c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/include/3ds_street_lamps.h",
+   "sha256": "61bc8b888ce189926730a5cb0aa013f3e113076400eb507b2cf0cc65e1e182d6",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/src/3ds_street_lamps_impl.h",
+   "sha256": "1b917378c5da01e30fb6cba943a8fe00ce691a130dcf9282fa11e667a77417e8",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/tests/street_lamps_test.c",
+   "sha256": "e7bffc423dbda4e82bc7a90228c1e671330c5d018bc2076c821e4fbe40af6028",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/test_street_lamps.py",
+   "sha256": "cef64b314bac632515da514b97d771304cfabea290ea2481fb19f8aea1109570",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
