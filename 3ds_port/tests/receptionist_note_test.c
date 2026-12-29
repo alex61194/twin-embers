@@ -1,11 +1,15 @@
 /* The receptionist's note on the lower screen (recipes 0351 and 0382) goes away with her message box. The note's code (union_room.c), the
- * field's message box (field_message_box.c) and the box's drawing and clearing (new_menu_helpers.c, bg.c) are the workspace's own, cut out by
+ * field's message box (field_message_box.c), the menu's rows (menu.c, recipe 0383) and the box's drawing and clearing (new_menu_helpers.c, bg.c) are the workspace's own, cut out by
  * tools/test_receptionist_note.py into receptionist_note.inc; the script played is the exit from the Union Room. */
 #include <limits.h>
 #include <stdio.h>
 #include <string.h>
 #include "global.h"
 #include "gflib.h"
+#include "list_menu.h"
+#include "menu.h"
+#include "palette.h"
+#include "strings.h"
 #include "task.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -28,13 +32,13 @@ u8 gStringVar4[1000];
 u16 gSpecialVar_LastTalked;
 u8 gQuestLogState;
 static u16 sMap[32 * 32];
-static int sField = 1, sPrinting, failures;
+static int sField = 1, sPrinting, sMenuWindow = WINDOW_NONE, sWaitsA, failures;
 static const u8 *sPos;
 
 #define CHECK(c, m) do { if (!(c)) { printf("FAIL: %s\n", m); failures++; } } while (0)
 
 int CtrBottom_IsFieldCallback(void) { return sField; }
-int CtrText_WaitsForButton(void) { return 0; }
+int CtrText_WaitsForButton(void) { return sWaitsA; }
 const u8 *CtrTextPrinter_Position(u8 id) { (void)id; return sPrinting ? sPos : NULL; }
 void CtrBattle_FireRedText(const u8 *t, char *out, int size) { int i; for (i = 0; i < size - 1 && t[i] != EOS; i++) out[i] = t[i]; out[i] = 0; }
 u16 StringLength(const u8 *s) { u16 n = 0; while (s[n] != EOS) n++; return n; }
@@ -42,7 +46,8 @@ u8 *StringExpandPlaceholders(u8 *d, const u8 *s) { while ((*d = *s++) != EOS) d+
 void *GetBgTilemapBuffer(u8 bg) { (void)bg; return sMap; }
 u32 GetWindowAttribute(u8 id, u8 attr)
 {
-    (void)id;
+    if (id != 0)
+        return attr == WINDOW_BG ? (id == sMenuWindow ? 0 : 0xFF) : 1;
     return attr == WINDOW_TILEMAP_LEFT ? 2 : attr == WINDOW_TILEMAP_TOP ? 15 : attr == WINDOW_WIDTH ? 26 : attr == WINDOW_HEIGHT ? 4 : 0;
 }
 u8 GetObjectEventIdByLocalIdAndMap(u8 l, u8 n, u8 g) { (void)l; (void)n; (void)g; return 1; }
@@ -74,6 +79,31 @@ void FillBgTilemapBufferRect(u8 bg, u16 tile, u8 x, u8 y, u8 w, u8 h, u8 pal)
         for (int i = x; i < x + w; i++)
             CopyTileMapEntry(&tile, &sMap[j * 32 + i], pal, 0, 0);
 }
+
+/* menu.c's cursor, and the screens that are not up here. */
+static struct { u8 left, top; s8 cursorPos, minCursorPos, maxCursorPos; u8 windowId, fontId, optionWidth, optionHeight, columns, rows; bool8 APressMuted; } sMenu;
+static u8 sCtrMenuGrid;
+struct PaletteFadeControl gPaletteFade;
+static struct SaveBlock2 sSave2;
+struct SaveBlock2 *gSaveBlock2Ptr = &sSave2;
+u8 gStringVar1[1], gStringVar2[1], gStringVar3[1];
+const u8 gText_SelectorArrow2[] = {EOS};
+bool32 InUnionRoom(void) { return FALSE; }
+u8 GetFontAttribute(u8 f, u8 a) { (void)f; (void)a; return 14; }
+u8 Menu_RedrawCursorStub(u8 a, u8 b) { (void)a; (void)b; return 0; }
+#define Menu_RedrawCursor Menu_RedrawCursorStub
+static void MultichoiceGrid_RedrawCursor(u8 a, u8 b) { (void)a; (void)b; }
+int CtrUnionLeader_Active(void) { return 0; }
+int CtrTrade_Active(void) { return 0; }
+int CtrChat_Active(void) { return 0; }
+int CtrLinkup_Active(void) { return 0; }
+int CtrTrade_InMenu(void) { return 0; }
+int CtrOak_ChoiceHost(void) { return 0; }
+int CtrMainMenu_Rows(void) { return 0; }
+int CtrMainMenu_Cursor(void) { return 0; }
+const u8 *CtrMainMenu_LabelText(int r) { (void)r; return gStringVar1; }
+void CtrMainMenu_Ask(int r) { (void)r; }
+void CtrListMenu_Ask(int r) { (void)r; }
 
 #include "receptionist_note.inc"
 #include "src/field_message_box.c"
@@ -112,6 +142,54 @@ static void Conversation(const char *when)
         CHECK(!Frame(), "and does not come back");
 }
 
+/* Her question, then the menu: `delay` frames before it reads its first input (12 for TRADE CENTER / COLOSSEUM), 300 frames of waiting,
+ * some without a read, the answer, and her next words. */
+static void Choice(int delay)
+{
+    static const u8 question[] = {'W', EOS}, trade[] = {'T', EOS}, battle[] = {'C', EOS}, bye[] = {'B', EOS};
+    char out[32];
+
+    ShowFieldMessage(question);
+    while (!IsFieldMessageBoxHidden())
+        Frame();
+    CHECK(CtrFieldChoice_IsOpen() && CtrFieldChoice_Count() == 0, "her question alone has no rows");
+    sWaitsA = 1;
+    CHECK(CtrFieldChoice_Ready(), "a message that waits for A takes a tap");
+    sWaitsA = 0;
+    CHECK(!CtrFieldChoice_Ready(), "one that does not wait takes none");
+    sMenuWindow = 1;
+    CtrMenu_NoteText(1, 8, 2, trade);
+    CtrMenu_NoteText(1, 8, 16, battle);
+    sMenu.windowId = 1;
+    sMenu.maxCursorPos = 1;
+    CtrMenu_TakeLabels(1, 0, 2, 0, 14, 0, 2);
+    for (int i = 0; i < 300; i++)
+    {
+        Frame();
+        if (i >= delay && (i < 100 || i >= 120))
+            CtrMenu_TakeAsk();
+        if (i < 100 || i >= 120)
+            CHECK(CtrFieldChoice_Count() == 2, "the menu keeps its rows while it is up");
+        if (i != 0)                                    /* the frame it is set up counts as a read */
+            CHECK(CtrFieldChoice_Ready() == ((i >= delay && i <= 100) || i >= 120), "a row is taken when the menu reads, not before");
+        CHECK(CtrFieldChoice_Prompt(out, sizeof(out)) && !strcmp(out, "W"), "with her question as the note");
+    }
+    CtrFieldChoice_Label(0, out, sizeof(out));
+    CHECK(!strcmp(out, "T"), "the first row's label");
+    CtrFieldChoice_Label(1, out, sizeof(out));
+    CHECK(!strcmp(out, "C"), "the second row's label");
+    sMenuWindow = WINDOW_NONE;                         /* chosen: the script destroys the window */
+    Frame();
+    CHECK(CtrFieldChoice_Count() == 0, "the rows go with the menu");
+    ShowFieldMessage(bye);
+    while (!IsFieldMessageBoxHidden())
+        Frame();
+    CHECK(CtrFieldChoice_Count() == 0, "and are not under her next words");
+    HideFieldMessageBox();
+    Frame();
+    CHECK(!CtrFieldChoice_IsOpen(), "nothing is open once the box is gone");
+}
+
 int main(void)
 {
     gObjectEvents[1].graphicsId = OBJ_EVENT_GFX_CABLE_CLUB_RECEPTIONIST;
@@ -119,6 +197,9 @@ int main(void)
     Conversation("the first words on a map just loaded (an empty BG0) are the note");
     CHECK((sMap[14 * 32] & 0x3FF) == 0 && sMap[14 * 32] != 0, "a cleared box leaves tile 0 with a palette");
     Conversation("so are those of the next conversation");
+
+    Choice(12);
+    Choice(0);
 
     CtrUnionMsg_NoteText(gStringVar4);                 /* a text whose box never comes */
     for (int i = 0; i < 9; i++)
