@@ -81,7 +81,7 @@
   },
   {
    "path": "3ds_port/Makefile",
-   "sha256": "b707866f8b80daeacb62c612059da98e685bc7eb030bd10084919629fe71584a",
+   "sha256": "337c256a73ba147463c53ebeb0a4fe0691750404f5da55562df08afa42a1cf9f",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -97,7 +97,8 @@
    "fly_followup_review": "Reviewed actual BG walker width and phase-synchronized boarding/dismount, with production-function regressions for the recorded remaining faults",
    "data_error_layout_review": "Data-error screen word-wraps messages to 39 columns with an empty row between text rows (3ds_data_error_text.h); no message text, pack checks or exit behaviour changed",
    "rng_review": "Reviewed owned entropy adapter, tests and documentation; only shared initialization sampling changes; hash-pinned context-free recipe; original RNG, save/pack ABI, audio, PokeTouch and blocked binary policy unchanged; no game payload or copied upstream context.",
-   "stability_review": "Reviewed owned stability work: visible fatal/save error screen until A, persistent SD flush failure stops on that screen, startup save backup via temporary file, flash closed at exit, tile cache index reset instead of a fatal stop, Pokedex route gated on the Pokedex flag, touch wording for the MENU tips (context-free hash-pinned recipe, no upstream context), host map-edge test built with the fill on and run in CI; save layout, pack ABI, audio and binary release policy unchanged."
+   "stability_review": "Reviewed owned stability work: visible fatal/save error screen until A, persistent SD flush failure stops on that screen, startup save backup via temporary file, flash closed at exit, tile cache index reset instead of a fatal stop, Pokedex route gated on the Pokedex flag, touch wording for the MENU tips (context-free hash-pinned recipe, no upstream context), host map-edge test built with the fill on and run in CI; save layout, pack ABI, audio and binary release policy unchanged.",
+   "old_3ds_perf_review": "Reviewed atlas tile decoding a pixel pair at a time (3ds_tile_decode.h), same texels, and the tile cache entry's state within one cache line."
   },
   {
    "path": "3ds_port/compat/ctr_gba_battle.h",
@@ -1031,7 +1032,7 @@
   },
   {
    "path": "3ds_port/src/3ds_audio.c",
-   "sha256": "931ec914a716c3554bc712d52e18c08534c89e00b5c8193ee3e49ec059898edb",
+   "sha256": "ae39c91baa77683ea479f123002b86852d5d9596b9a241849a1d784943586f4f",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1042,11 +1043,11 @@
    "source_sha256": "310e8941d695a416846e1a0c763399139423f97ad5cbf4baf82d076d4965212f",
    "modified_for_distribution": true,
    "audio_review": "Native sound-mode bandwidth only; unchanged gain, channels, data/ABI and GBA defaults; synthetic spectrum and cadence regressions",
-   "old_3ds_perf_review": "Reviewed Old 3DS PSG choice: APT_CheckNew3DS at audio init keeps the band-limited PSG on a New 3DS only (CTR_AUDIO_PSG_BLEP still forces it off everywhere); an Old 3DS point-samples, logged once."
+   "old_3ds_perf_review": "Reviewed Old 3DS PSG choice: APT_CheckNew3DS at audio init keeps the band-limited PSG on a New 3DS only (CTR_AUDIO_PSG_BLEP still forces it off everywhere); an Old 3DS point-samples, logged once. Reviewed cheaper Old 3DS sound frame: point-sampled PSG rendered a channel at a time and FireRed's routing mixed in its own loop, output bit-identical to the previous code (golden hash and routing tests); PSG peak scanned only while port.log is on. Reviewed the sound buffer's cache flush through 3ds_gpu_flush.c's kernel call (same clean and invalidate, falls back to the GSP service)."
   },
   {
    "path": "3ds_port/src/3ds_audio_mix.c",
-   "sha256": "810fa5baf53de3928aa260aeb85b20cd1f93e7674020645e0aa0a2e2570d42e6",
+   "sha256": "b27a8d8cca8c9dd025cfdaf1d5e8f374c15f4405dba0bac2d67dab7ff021fa26",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1055,7 +1056,8 @@
    "source_commit": "96f95e015af9f5f38e4a8aefca7cab29a78b030d",
    "source_blob": "e7fb3433b01c24482c65f98957ac7253a9b610d0",
    "source_sha256": "810fa5baf53de3928aa260aeb85b20cd1f93e7674020645e0aa0a2e2570d42e6",
-   "modified_for_distribution": false
+   "modified_for_distribution": false,
+   "old_3ds_perf_review": "Reviewed cheaper Old 3DS sound frame: point-sampled PSG rendered a channel at a time and FireRed's routing mixed in its own loop, output bit-identical to the previous code (golden hash and routing tests); PSG peak scanned only while port.log is on."
   },
   {
    "path": "3ds_port/src/3ds_ball_learn_impl.h",
@@ -1296,7 +1298,7 @@
   },
   {
    "path": "3ds_port/src/3ds_cgb_audio.c",
-   "sha256": "92ff379bfc5bc6a0a567804a1ca8a6b5bc0b380db04fcc2d51bc3ff9e45e0dac",
+   "sha256": "0fa9d6f7a83b56ccbaad14f700da27e81a7198c0c598b4563698f21ea8b6aa02",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1305,7 +1307,8 @@
    "source_commit": "96f95e015af9f5f38e4a8aefca7cab29a78b030d",
    "source_blob": "d0354cf9bc7aaba91c51b0e22b550f9583251e39",
    "source_sha256": "92ff379bfc5bc6a0a567804a1ca8a6b5bc0b380db04fcc2d51bc3ff9e45e0dac",
-   "modified_for_distribution": false
+   "modified_for_distribution": false,
+   "old_3ds_perf_review": "Reviewed cheaper Old 3DS sound frame: point-sampled PSG rendered a channel at a time and FireRed's routing mixed in its own loop, output bit-identical to the previous code (golden hash and routing tests); PSG peak scanned only while port.log is on."
   },
   {
    "path": "3ds_port/src/3ds_data.c",
@@ -1847,7 +1850,7 @@
   },
   {
    "path": "3ds_port/src/3ds_video.c",
-   "sha256": "e2403a0f2c14b791aa6e1b156c75ee86a5f54bb15e7ef303241f59a1faaf4ad5",
+   "sha256": "4c8e23e9ab02861054599a85e53b0da7128f47feea25c430472afa027624621d",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1862,7 +1865,7 @@
    "fly_followup_review": "Reviewed actual BG walker width and phase-synchronized boarding/dismount, with production-function regressions for the recorded remaining faults",
    "stability_review": "Reviewed owned stability work: visible fatal/save error screen until A, persistent SD flush failure stops on that screen, startup save backup via temporary file, flash closed at exit, tile cache index reset instead of a fatal stop, Pokedex route gated on the Pokedex flag, touch wording for the MENU tips (context-free hash-pinned recipe, no upstream context), host map-edge test built with the fill on and run in CI; save layout, pack ABI, audio and binary release policy unchanged.",
    "title_version_review": "Reviewed build label on the title screen: the version alone (v + TWIN_EMBERS_VERSION from 3ds_port/Makefile), drawn in the game's small font read from the user's pack at run time, faded with FireRed's own palette fade; the commit stays in the boot log; no game payload, save layout or pack ABI change.",
-   "old_3ds_perf_review": "Reviewed field layer walk skip: a windowed or fade-tinted field layer skips its per-frame cell walk while its scroll, tint, fade base, palette stamp, cache generation and map/tile VRAM blocks equal its last walk's; no change to what is drawn. Reviewed tile-animation walk: the walk records which 1 KiB tile-VRAM blocks its cells show; a swap in a block the layer does not show (the flowers every 8 frames, the water every 16, on a layer that has none) skips the walk, one it shows re-reads only the cells whose tile is in a changed block and redraws those; the cell signatures decide what is redrawn as before. Reviewed night glow loop: wrap by mask on power-of-two map sides instead of two modulos per cell, x computed only for lit cells; same positions (checked for -600..600 on 256/512).",
+   "old_3ds_perf_review": "Reviewed field layer walk skip: a windowed or fade-tinted field layer skips its per-frame cell walk while its scroll, tint, fade base, palette stamp, cache generation and map/tile VRAM blocks equal its last walk's; no change to what is drawn. Reviewed tile-animation walk: the walk records which 1 KiB tile-VRAM blocks its cells show; a swap in a block the layer does not show (the flowers every 8 frames, the water every 16, on a layer that has none) skips the walk, one it shows re-reads only the cells whose tile is in a changed block and redraws those; the cell signatures decide what is redrawn as before. Reviewed night glow loop: wrap by mask on power-of-two map sides instead of two modulos per cell, x computed only for lit cells; same positions (checked for -600..600 on 256/512). Reviewed atlas tile decoding a pixel pair at a time (3ds_tile_decode.h), same texels, and the tile cache entry's state within one cache line.",
    "night_gpu_review": "Reviewed GPU night tint: field BG1-3 and sprites drawn through texture combiner stages 4 (towards green) and 5 (multiply) set in Blend, off while filling layer textures and after the layers; texels and fade base are the plain palette, so a new hour re-decodes nothing; lit glass is an untinted lamplight overlay per window cell after its layer (alpha by Lights, faded with the layer), from a 64x64 nearest texture next to the glow; glow and glass walk a per-walk list of lit cells; GlowSlot memoised per walk; backdrop through CtrDayNight_Graded."
   },
   {
@@ -2040,7 +2043,7 @@
   },
   {
    "path": "3ds_port/tests/audio_mix_test.c",
-   "sha256": "4cc229760e435baea997997106537dd44436634e59c72f709daa0b2d40df20d0",
+   "sha256": "09d501cd87b9e9b3cfeee04fb9be0d9be86ef3109354d4a9474951c464c14c68",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2049,7 +2052,8 @@
    "source_commit": "96f95e015af9f5f38e4a8aefca7cab29a78b030d",
    "source_blob": "f4f5d84bd40047ea0561ae487defcf69ee6ad043",
    "source_sha256": "4cc229760e435baea997997106537dd44436634e59c72f709daa0b2d40df20d0",
-   "modified_for_distribution": false
+   "modified_for_distribution": false,
+   "old_3ds_perf_review": "Reviewed cheaper Old 3DS sound frame: point-sampled PSG rendered a channel at a time and FireRed's routing mixed in its own loop, output bit-identical to the previous code (golden hash and routing tests); PSG peak scanned only while port.log is on."
   },
   {
    "path": "3ds_port/tests/audio_quality_test.c",
@@ -2133,7 +2137,7 @@
   },
   {
    "path": "3ds_port/tests/cgb_audio_test.c",
-   "sha256": "4a20b5ce68a49d7ff959d2f8d8a150c3b74ced54511bad271649c61978dfe0ee",
+   "sha256": "f32704f834d6063ac5f6731df457c7768b65eb7e4ccc5d54b948f0f66c05ec16",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2142,7 +2146,8 @@
    "source_commit": "96f95e015af9f5f38e4a8aefca7cab29a78b030d",
    "source_blob": "995d967519cdd6dab02af57bff74ed5592bc2d5e",
    "source_sha256": "4a20b5ce68a49d7ff959d2f8d8a150c3b74ced54511bad271649c61978dfe0ee",
-   "modified_for_distribution": false
+   "modified_for_distribution": false,
+   "old_3ds_perf_review": "Reviewed cheaper Old 3DS sound frame: point-sampled PSG rendered a channel at a time and FireRed's routing mixed in its own loop, output bit-identical to the previous code (golden hash and routing tests); PSG peak scanned only while port.log is on."
   },
   {
    "path": "3ds_port/tests/cgb_blep_test.c",
@@ -2568,7 +2573,7 @@
   },
   {
    "path": "3ds_port/tests/video_decode_test.c",
-   "sha256": "28e990fe41912374ae14e0b2b172c8bc2c2fc32ea6bab1e54304b546ae9f3fd2",
+   "sha256": "0781ea76022a38b7011f04b6e86a08343727cf8836a276531b92ee7ee3e756bd",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2577,7 +2582,8 @@
    "source_commit": "96f95e015af9f5f38e4a8aefca7cab29a78b030d",
    "source_blob": "2c68a0a924d1cad20c4ca63ba075d58220776ff9",
    "source_sha256": "28e990fe41912374ae14e0b2b172c8bc2c2fc32ea6bab1e54304b546ae9f3fd2",
-   "modified_for_distribution": false
+   "modified_for_distribution": false,
+   "old_3ds_perf_review": "Reviewed atlas tile decoding a pixel pair at a time (3ds_tile_decode.h), same texels, and the tile cache entry's state within one cache line."
   },
   {
    "path": "3ds_port/tests/vram_track_test.c",
@@ -8503,6 +8509,15 @@
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
    "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/include/3ds_tile_decode.h",
+   "sha256": "805962f663c9e6b224e3aea20be42e1f70ab8605e99a6990f5b2b42812d8e3cd",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source; original port code, no ROM/game payloads or generated media",
+   "old_3ds_perf_review": "Reviewed atlas tile decoding a pixel pair at a time (3ds_tile_decode.h), same texels, and the tile cache entry's state within one cache line."
   }
  ],
  "historical_reviews": [
