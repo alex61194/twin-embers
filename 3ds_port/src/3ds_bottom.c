@@ -284,6 +284,7 @@ extern int CtrSave_IsDifferentFile(void);
 extern int CtrSave_Run(void);
 extern unsigned CtrSave_BadgeCount(void);
 extern int CtrSave_HasPokedex(void);
+extern unsigned char CtrStartMenu_Has(unsigned char entry);
 extern unsigned CtrSave_DexCaught(void);
 extern unsigned CtrSave_PlayHours(void);
 extern unsigned CtrSave_PlayMinutes(void);
@@ -3292,8 +3293,8 @@ static int CanRouteDestination(int target, int mode)
         return 0;
     if (!sSession.active || sPendingScreen != PT_NONE || target == sScreen)
         return 0;
-    /* The Pokédex is a destination only once the game has given it (as its START entry). */
-    if (target == PT_POKEDEX && !CtrSave_HasPokedex())
+    /* The Pokédex and SAVE are destinations only where START lists them. */
+    if ((target == PT_POKEDEX || target == PT_SAVE) && !CtrStartMenu_Has((unsigned char)target))
         return 0;
     return RouteScreenReady(mode, 0);
 }
