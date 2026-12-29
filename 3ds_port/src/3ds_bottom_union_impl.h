@@ -13,18 +13,18 @@ static void UnionLeaderFill(CtrPokeTouchChoice *c)
 
     memset(c->label, 0, sizeof(c->label));
     if (CtrUnionLeader_CanStart())
-        snprintf(c->label[rows++], sizeof(c->label[0]), "%s", CTR_TR("START", "EMPEZAR", "START"));
-    snprintf(c->label[rows++], sizeof(c->label[0]), "%s", CTR_TR("CANCEL", "CANCELAR", "ABBRECHEN"));
+        snprintf(c->label[rows++], sizeof(c->label[0]), "%s", CTR_TR("START", "EMPEZAR", "START", "LANCER"));
+    snprintf(c->label[rows++], sizeof(c->label[0]), "%s", CTR_TR("CANCEL", "CANCELAR", "ABBRECHEN", "ANNULER"));
     c->count = (uint8_t)rows;
     c->cols = 1;
     c->cursor = 0;
     if (needed > 1)
-        snprintf(c->prompt, sizeof(c->prompt), CTR_TR("%d players are missing.", "Faltan %d jugadores.", "Es fehlen %d Spieler."), needed);
+        snprintf(c->prompt, sizeof(c->prompt), CTR_TR("%d players are missing.", "Faltan %d jugadores.", "Es fehlen %d Spieler.", "Il manque %d joueurs."), needed);
     else if (needed == 1)
-        snprintf(c->prompt, sizeof(c->prompt), "%s", CTR_TR("1 player is missing.", "Falta 1 jugador.", "Es fehlt 1 Spieler."));
+        snprintf(c->prompt, sizeof(c->prompt), "%s", CTR_TR("1 player is missing.", "Falta 1 jugador.", "Es fehlt 1 Spieler.", "Il manque 1 joueur."));
     else
         snprintf(c->prompt, sizeof(c->prompt), "%s", CTR_TR("Everyone is here. START begins.", "Ya est\xC3\xA1n todos. EMPEZAR comienza.",
-                                                            "Alle sind da. START beginnt."));
+                                                            "Alle sind da. START beginnt.", "Tout le monde est l\xC3\xA0. Touchez LANCER."));
 }
 
 /* The key a row sends: START for the first row while the game takes it, B (the game's own CANCEL) for the last. */
@@ -46,7 +46,7 @@ static int UnionMsgFill(CtrPokeTouchChoice *c)
     c->cursor = 0;
     c->cols = 1;
     if (CtrText_WaitsForButton()) {
-        snprintf(c->label[0], sizeof(c->label[0]), "%s", CTR_TR("OK", "OK", "OK"));
+        snprintf(c->label[0], sizeof(c->label[0]), "%s", CTR_TR("OK", "OK", "OK", "OK"));
         c->count = 1;
     }
     return 1;

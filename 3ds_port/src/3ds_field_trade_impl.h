@@ -62,9 +62,9 @@ static void FTradeFrame(const CtrPokeTouchView *v)
         int fy = BxFace(r.x, r.y, r.w, r.h, p, 2, v->choice.pressed == PT_CHOICE_HIT_ROW + PT_TRADE_TAB_YOURS + s);
 
         if (s == 0)
-            snprintf(label, sizeof(label), "%s", CTR_TR("Your team", "Tu equipo", "Dein Team"));
+            snprintf(label, sizeof(label), "%s", CTR_TR("Your team", "Tu equipo", "Dein Team", "Votre \xC3\xA9quipe"));
         else
-            snprintf(label, sizeof(label), CTR_TR("%s's team", "Equipo de %s", "Team von %s"), partner);
+            snprintf(label, sizeof(label), CTR_TR("%s's team", "Equipo de %s", "Team von %s", "\xC3\x89quipe de %s"), partner);
         BxLabel(label, r.x, r.w, fy, r.h - 2, p);
     }
     for (int k = 0; k < 6; ++k) {
@@ -85,7 +85,7 @@ static void FTradeFrame(const CtrPokeTouchView *v)
         FXIcon(m, r.x + 18, fy + 20);
         FXText(t->name[side][k], (int)sizeof(t->name[side][k]), r.x + 38, fy + 2, BxInkW(p), BxInkSh(p), r.x + r.w - 4, 0);
         if (!m->egg) {
-            snprintf(level, sizeof(level), "%s%u", CTR_TR("Lv", "Nv", "Lv"), (unsigned)t->level[side][k]);
+            snprintf(level, sizeof(level), "%s%u", CTR_TR("Lv", "Nv", "Lv", "Nv"), (unsigned)t->level[side][k]);
             UiText(level, r.x + 38, fy + 12, BxInkW(p), BxInkSh(p), 1, r.x + r.w - 4);
             LlHpBar(r.x + 38, fy + 22, r.w - 44, t->hp[side][k], 100);
         }
@@ -96,7 +96,7 @@ static void FTradeFrame(const CtrPokeTouchView *v)
 
         if (t->cursor == 12)
             BxRing(r.x, r.y, r.w, r.h);
-        BxLabel(CTR_TR("CANCEL", "CANCELAR", "ABBRECHEN"), r.x, r.w, fy, r.h - 2, LlPick(t->cursor == 12, &kEmSlate));
+        BxLabel(CTR_TR("CANCEL", "CANCELAR", "ABBRECHEN", "ANNULER"), r.x, r.w, fy, r.h - 2, LlPick(t->cursor == 12, &kEmSlate));
     }
     sUiS = &sUiNavy;
 }

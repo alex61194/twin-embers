@@ -91,12 +91,12 @@ static void BallSaveScreen(const CtrPokeTouchView *v)
     char text[24];
     const char *hint = v->bar[1][0] ? v->bar[1]
                      : confirm ? CTR_TR("It is saved to the SD card. Don't turn off the console.", "Se guarda en la tarjeta SD. No apagues la consola.",
-                                        "Wird auf der SD-Karte gespeichert. Nicht ausschalten.")
-                     : v->saveState == SAVE_SUCCESS ? CTR_TR("Your progress is safe.", "Tu progreso est\xC3\xA1 a salvo.", "Dein Fortschritt ist gesichert.") : "";
+                                        "Wird auf der SD-Karte gespeichert. Nicht ausschalten.", "Sauvegarde sur la carte SD. N'\xC3\xA9teignez pas la console.")
+                     : v->saveState == SAVE_SUCCESS ? CTR_TR("Your progress is safe.", "Tu progreso est\xC3\xA1 a salvo.", "Dein Fortschritt ist gesichert.", "Votre progression est en s\xC3\xA9" "curit\xC3\xA9.") : "";
 
-    BmFrame(NULL, CTR_TR("Save", "Guardar", "Sichern"), hint, NULL, 0, 0);   /* SAVE has no BACK: NO, B and the sidebar leave */
+    BmFrame(NULL, CTR_TR("Save", "Guardar", "Sichern", "Sauvegarder"), hint, NULL, 0, 0);   /* SAVE has no BACK: NO, B and the sidebar leave */
     BmCard(8, 8, 226, 102);
-    BmStrip(10, 10, 222, CTR_TR("SAVE GAME", "GUARDAR PARTIDA", "SPIEL SICHERN"));
+    BmStrip(10, 10, 222, CTR_TR("SAVE GAME", "GUARDAR PARTIDA", "SPIEL SICHERN", "SAUVEGARDER"));
     for (int f = 0; f < SF_COUNT; ++f) {
         SaveValueText(f, v, text, sizeof(text));
         BmRow(sSaveLabel[f], text, 20, 222, 34 + f * 18);
@@ -129,8 +129,8 @@ static void BallSaveScreen(const CtrPokeTouchView *v)
                     Fill(px0 + px * scale - 3, py0 + py * scale - 2, scale, scale, sPlayer.pal[index]);
             }
     if (confirm) {
-        BmPill(&sBallSaveYes, CTR_TR("Yes", "S\xC3\xAD", "Ja"), v->saveSel == 0, v->savePressed == PT_SAVE_FIRST, 1);
-        BmPill(&sBallSaveNo, CTR_TR("No", "No", "Nein"), v->saveSel == 1, v->savePressed == PT_SAVE_SECOND, 1);
+        BmPill(&sBallSaveYes, CTR_TR("Yes", "S\xC3\xAD", "Ja", "Oui"), v->saveSel == 0, v->savePressed == PT_SAVE_FIRST, 1);
+        BmPill(&sBallSaveNo, CTR_TR("No", "No", "Nein", "Non"), v->saveSel == 1, v->savePressed == PT_SAVE_SECOND, 1);
     } else if (!writing)
         BmPill(&sBallSaveYes, "OK", 1, v->savePressed == PT_SAVE_FIRST, 0);
     sUiS = &sUiNavy;
@@ -174,7 +174,7 @@ static void BallCardScreen(const CtrPokeTouchView *v)
     char text[24], label[24];
     int stars = c->stars < 5 ? c->stars : 5;
 
-    BmFrame(NULL, CtrUiText(UIS_CARD_TITLE), CardNoteText(c), CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK"), v->backPressed, v->backEnabled);
+    BmFrame(NULL, CtrUiText(UIS_CARD_TITLE), CardNoteText(c), CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK", "RETOUR"), v->backPressed, v->backEnabled);
     BmCard(sBallCardR.x, sBallCardR.y, sBallCardR.w, sBallCardR.h);
     if (c->pressed) {                                   /* held: the edge turns white */
         UiRoundFill(sBallCardR.x, sBallCardR.y, sBallCardR.w, sBallCardR.h, 6, BL_WHITE);
@@ -222,7 +222,7 @@ static void BallDexScreen(const CtrPokeTouchView *v)
     const char *entry;
 
     FDexNoteWords(d, title, sizeof(title), body, sizeof(body), &entry);
-    BmFrame(NULL, entry ? d->sel.name : title, entry ? entry : body, CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK"), v->backPressed, v->backEnabled);
+    BmFrame(NULL, entry ? d->sel.name : title, entry ? entry : body, CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK", "RETOUR"), v->backPressed, v->backEnabled);
     if (d->state == PT_DEX_STATE_MENU)
         FDMenu(d, d->pressed);
     else if (d->state == PT_DEX_STATE_LIST)

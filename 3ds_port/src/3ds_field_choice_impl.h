@@ -68,7 +68,7 @@ static void BallChoiceScreen(const CtrPokeTouchView *v)
     }
     {
         static const CtrPokeTouchRect exitR = {238, 146, 76, 38};
-        const char *label = CTR_TR("BACK", "VOLVER", "ZUR\xC3\x9C" "CK");
+        const char *label = CTR_TR("BACK", "VOLVER", "ZUR\xC3\x9C" "CK", "RETOUR");
         int tw = UiTextWidth(label, 1);
 
         UiRoundFill(exitR.x, exitR.y, exitR.w, exitR.h, 5, BL_BAND);

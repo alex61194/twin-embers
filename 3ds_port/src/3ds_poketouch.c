@@ -1658,7 +1658,7 @@ static void Button(int id, const CtrPokeTouchView *v)
         }
         if (sLayoutHome && id == PT_CARD && v->homeSafari) {
             /* In the Safari Zone the card's key is RETIRE (the START menu's entry): its word, centred, in place of the icon. */
-            const char *retire = CTR_TR("Retire", "Salir", "Ende");
+            const char *retire = CTR_TR("Retire", "Salir", "Ende", "Sortir");
 
             SmallText(retire, r->x + (r->w - SmallWidth(retire)) / 2, fy + (fh - 8) / 2, pal->ink, pal->inkSh, r->x + r->w - 1);
             break;
@@ -2054,7 +2054,7 @@ static void HomeNote(const CtrPokeTouchView *v)
     char safari[72];
 
     if (v->homeSafari) {
-        snprintf(safari, sizeof(safari), CTR_TR("Steps left %u   Balls %u", "Pasos %u   Bolas %u", "Schritte %u   B\xC3\xA4" "lle %u"), (unsigned)v->homeSafariSteps, (unsigned)v->homeSafariBalls);
+        snprintf(safari, sizeof(safari), CTR_TR("Steps left %u   Balls %u", "Pasos %u   Bolas %u", "Schritte %u   B\xC3\xA4" "lle %u", "Pas %u   Balls %u"), (unsigned)v->homeSafariSteps, (unsigned)v->homeSafariBalls);
         line = safari;
     }
     if (!zones && !v->flyOk && v->homeStage && v->bar[1][0]) {

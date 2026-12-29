@@ -213,12 +213,12 @@ static void FDNumber(unsigned n, char *out, int size)
 }
 
 /* FireRed's own conversions: feet and inches, pounds to the tenth. The
- * Spanish and German releases print the raw metric data instead (height in
+ * Spanish, German and French releases print the raw metric data instead (height in
  * decimetres, weight in hectograms) with a decimal comma, and their label
  * already reads "kg", so a pound value would be shown 2.2 times too heavy. */
 static void FDHeight(const CtrPokeTouchDex *d, char *out, int size)
 {
-#if CTR_LANG_ES || CTR_LANG_DE
+#if CTR_LANG_ES || CTR_LANG_DE || CTR_LANG_FR
     if (!(d->sel.flags & 2))
         snprintf(out, (size_t)size, "??,? m");
     else
@@ -241,7 +241,7 @@ static void FDHeight(const CtrPokeTouchDex *d, char *out, int size)
 
 static void FDWeight(const CtrPokeTouchDex *d, char *out, int size)
 {
-#if CTR_LANG_ES || CTR_LANG_DE
+#if CTR_LANG_ES || CTR_LANG_DE || CTR_LANG_FR
     if (!(d->sel.flags & 2))
         snprintf(out, (size_t)size, "???,? %s", CtrUiText(UIS_DEX_LBS));
     else

@@ -89,11 +89,11 @@ void CtrPokeTouch_DrawSaveCard(uint16_t *canvas, const CtrSaveCard *c)
         y += 26;
     }
     if (c->place[0]) {
-        ScRow(CTR_TR("LOCATION", "LUGAR", "ORT"), c->place, y);
+        ScRow(CTR_TR("LOCATION", "LUGAR", "ORT", "LIEU"), c->place, y);
         y += 26;
     }
     ScBadges(c, y + 2);
-    UiText(CTR_TR("TEAM", "EQUIPO", "TEAM"), SC_X, y + 53, BM_DIM, BM_CARD_FACE, 1, SC_RIGHT);
+    UiText(CTR_TR("TEAM", "EQUIPO", "TEAM", "\xC3\x89QUIPE"), SC_X, y + 53, BM_DIM, BM_CARD_FACE, 1, SC_RIGHT);
     ScTeam(c, y + 70);
     sCanvas = keep;
     sUiS = keepS;

@@ -424,9 +424,9 @@ static const CtrOptionRow sRows[] = {
     /* Graphics, page 2: the looks (a preview card takes the rows it does not use). */
     {CTR_TR("Red look", "Aspecto rojo", "Rot-Look", "Style de Red"), {CTR_TR("Red's look, from the", "El aspecto de Rojo, de", "Rots Aussehen, aus", "Choisir l'apparence"), CTR_TR("alternative looks.", "los aspectos extra.", "den Builder-Looks.", "de Red.")}, 0, sLookNames, NULL,
      GetLookRed, LookCount, SetLookRed},
-    {CTR_TR("Leaf look", "Aspecto hoja", "Blatt-Look", "Style de Leaf"), {CTR_TR("Leaf's look, from the", "El aspecto de Hoja, de", "Aussehen von Blatt, aus", "Choisir l'apparence"), CTR_TR("alternative looks.", "los aspectos extra.", "den Builder-Looks.", "de Red.")}, 0, sLookNames, NULL,
+    {CTR_TR("Leaf look", "Aspecto hoja", "Blatt-Look", "Style de Leaf"), {CTR_TR("Leaf's look, from the", "El aspecto de Hoja, de", "Aussehen von Blatt, aus", "Choisir l'apparence"), CTR_TR("alternative looks.", "los aspectos extra.", "den Builder-Looks.", "de Leaf.")}, 0, sLookNames, NULL,
      GetLookLeaf, LookCount, SetLookLeaf},
-    {CTR_TR("Rival look", "Aspecto rival", "Rivalen-Look", "Style de Blue"), {CTR_TR("Blue's look, from the", "El aspecto de Azul, de", "Blaus Aussehen, aus", "Choisir l'apparence"), CTR_TR("alternative looks.", "los aspectos extra.", "aus den Builder-Looks.", "de Red.")}, 0, sLookNames, NULL,
+    {CTR_TR("Rival look", "Aspecto rival", "Rivalen-Look", "Style de Blue"), {CTR_TR("Blue's look, from the", "El aspecto de Azul, de", "Blaus Aussehen, aus", "Choisir l'apparence"), CTR_TR("alternative looks.", "los aspectos extra.", "aus den Builder-Looks.", "de Blue.")}, 0, sLookNames, NULL,
      GetLookBlue, LookCount, SetLookBlue},
     {CTR_TR("Surf Pokemon", "Pok\xC3\xA9mon surf", "Surf-Pok\xC3\xA9mon", "Monture"), {CTR_TR("The Pokemon you surf on,", "El Pok\xC3\xA9mon sobre el que", "Das Pok\xC3\xA9mon, auf dem du", "Choisir le Pok\xC3\xA9mon"), CTR_TR("from the extra ones.", "surfeas, de los extra.", "surfst, aus den Extras.", "parmi les autres.")}, 0, sSurfNames, NULL,
      GetSurf, SurfCount, SetSurf},
