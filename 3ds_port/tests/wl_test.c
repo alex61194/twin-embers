@@ -428,7 +428,7 @@ static void TestLink(unsigned children, unsigned loss)
         const uint8_t *got;
 
         memset(body, 0xD7, sizeof(body));
-        p[0] = 3;
+        p[0] = 3u << (8 + 5 * 1);                           /* the header: slot 1's size in bytes */
         memcpy(&p[1], body, 12);
         CHECK(Cmd(&kid[1].rfu, WLC_DATA_TX, p, 4, ack) == 1, "the last child sends its last frame");
         CHECK(Cmd(&kid[1].rfu, WLC_DISCONNECT, NULL, 0, ack) == 1, "and leaves at once");

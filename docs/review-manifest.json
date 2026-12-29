@@ -54,7 +54,7 @@
   },
   {
    "path": ".github/workflows/source-audit.yml",
-   "sha256": "0fbf82e6400793e7e5fb10980b8701e0ae67354bf9a1afb70a05d84c816ebbe7",
+   "sha256": "1dc9f74b21de39450dd50d95f77c9e6646a098bddc87ba2af3fb769d1aed0e4b",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2423,7 +2423,7 @@
    "credit": "alex61194 with disclosed AI assistance",
    "license": "MIT for original port/test contributions; external game rights unchanged",
    "basis": "Original chrome rendering and synthetic fixtures; runtime pack assets remain external; geometry and viewport preserved",
-   "sha256": "d7c26cf2f9082901841ab47f9b4a39ca9ae1a7993f353953edcd259512341cfb"
+   "sha256": "d6beb4d23eec63e1a1a1f9d16ac7ce17fef341482913c084e9d676669ddd0ef5"
   },
   {
    "path": "3ds_port/tests/rex_test.c",
@@ -2634,7 +2634,7 @@
   },
   {
    "path": "3ds_port/tests/wl_test.c",
-   "sha256": "f130b9480cc64ace45eaadacd6618de06c27c7854ea5d1cd188f2bf59721a91d",
+   "sha256": "0fbfba4c48e9548b1aaf3e9cef865a41cdb44f99e1e4bb266d5252199d2642c7",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -7953,7 +7953,7 @@
   },
   {
    "path": "tools/test_bag_pockets.py",
-   "sha256": "d0f8a30368f06801957d302048a4e3073b4793f7cedc476d01cd35ee9f8c3fac",
+   "sha256": "2d63758d3ca060ad9df8733894caa35b3bf8d980314926b6fceac9356358f24f",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8042,7 +8042,7 @@
   },
   {
    "path": "tools/test_flash_migration.py",
-   "sha256": "016c866724a33405d46d9b28fce50f54d3bef5f40ea73df0cf6db2c336e49245",
+   "sha256": "a67c9f082fbfd4fb5ee599a677b5e6426c90043f9e3e66870d61db3cd106ffb0",
    "review_status": "reviewed",
    "credit": "Twin Embers Port contributors",
    "license": "Owned port contributions MIT; external game/dependency rights excluded",
@@ -8281,7 +8281,7 @@
   },
   {
    "path": "tools/test_wl_e2e.py",
-   "sha256": "a9fe53d800b766d29b88675253cd7d703690b2bafce0fcf62ad07d2a61e6b146",
+   "sha256": "dac1a63354384d31b246ac97a5ea1c852df6cff594d3f94b8a7021808333aa6b",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8289,7 +8289,7 @@
   },
   {
    "path": "tools/test_wl_inet.py",
-   "sha256": "67e607707e57a73831a3926b6e332401aba1c31563cb81dfc44939967396e784",
+   "sha256": "70ab32d16dd75a2b75944ce857f46da58eb0d8dcf44cbaaf8bda850480d854b5",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
