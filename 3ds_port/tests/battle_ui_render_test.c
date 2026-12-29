@@ -116,6 +116,27 @@ int CtrPokeTouch_Wallpaper(unsigned id, unsigned short *rgb555)
 static uint16_t canvas[W * H], reference[W * H];
 static uint16_t at(int x, int y) { return canvas[x * H + H - 1 - y]; }
 
+#ifndef BATTLE_UI_BEFORE
+/* The battle and the Summary look the same whatever screen was up before them: HOME (its layout on) or a view of the whole lower screen. */
+static void same_after_any_screen(void (*draw)(const void *), const void *v)
+{
+    static uint16_t kept[W * H];
+    int home = sLayoutHome, full = sBallFull;
+
+    memcpy(kept, canvas, sizeof(canvas));
+    for (int i = 0; i < 4; ++i) {
+        SetLayout(i & 1);
+        sBallFull = i >> 1;
+        draw(v);
+        assert(memcmp(kept, canvas, sizeof(canvas)) == 0);
+    }
+    SetLayout(home);
+    sBallFull = full;
+}
+static void draw_battle(const void *v) { CtrBattleUi_Draw(canvas, v); }
+static void draw_summary(const void *v) { CtrSummaryUi_Draw(canvas, v); }
+#endif
+
 /* The state last drawn: the action menu and the Bag were redrawn for the quick ball (issue #16), so their geometry
  * is checked by the assertions on them below, not against the renderer before the restyle. */
 static int sState;
@@ -143,6 +164,9 @@ static void settle(const CtrBattleView *oldRaw, const CtrBattleView *vRaw)
                     assert(0);
                 }
     }
+#ifndef BATTLE_UI_BEFORE
+    same_after_any_screen(draw_battle, v);
+#endif
 }
 
 /* The silhouette of a drawn state: which pixels are not the backdrop's. Restyling must not move an edge. */
@@ -172,6 +196,22 @@ static double contrast(uint16_t a, uint16_t b)
     double la = lum(a), lb = lum(b);
 
     return la > lb ? (la + 0.05) / (lb + 0.05) : (lb + 0.05) / (la + 0.05);
+}
+
+/* The flat pills of the Poke Ball style: the word of a button, and what stands on a cream (dark red) card, read on the face really drawn. */
+static void flat_legibility(void)
+{
+    const EmPal *pal[7] = {&kEmCream, &kEmFlame, &kEmSlate, &kEmPartyBlue, &kEmPartyRed, &kEmGreen, &kEmGrey};
+
+    if (!sStyleBall)
+        return;
+    sFlatPieces = 1;
+    for (int i = 0; i < 7; ++i)                          /* the last one is a disabled piece: it only has to be there */
+        assert(contrast(EmInkOn(pal[i]), BxFaceColour(pal[i])) >= (pal[i] == &kEmGrey ? 2.5 : 4.0));
+    assert(contrast(EM_CREAM_DIM, BxFaceColour(&kEmCream)) >= 4.5 && contrast(EM_ARROW_ON, BxFaceColour(&kEmCream)) >= 4.5);
+    assert(contrast(EM_CHOSEN_CURSOR, BxFaceColour(&kEmFlame)) >= 4.5);
+    assert(contrast(SPpColor(5, 15), BxFaceColour(&kEmCream)) >= 3.0 && contrast(SPpColor(0, 15), BxFaceColour(&kEmCream)) >= 3.0);
+    sFlatPieces = 0;
 }
 
 /* Recommendations for text on a game UI (WCAG 2.x): 4.5:1 for small text, 3:1 for large (2x and 3x labels and
@@ -260,6 +300,9 @@ static void settle_summary(const CtrSummaryUiView *oldRaw, const CtrSummaryUiVie
                     assert(0);
                 }
     }
+#ifndef BATTLE_UI_BEFORE
+    same_after_any_screen(draw_summary, v);
+#endif
 }
 
 static void summary_hits(const CtrSummaryUiView *v)
@@ -384,6 +427,7 @@ int main(int argc, char **argv)
     }
 #ifndef BATTLE_UI_BEFORE
     legibility();
+    flat_legibility();
 #endif
     memset(&v, 0, sizeof(v));
     v.pressed = -1;

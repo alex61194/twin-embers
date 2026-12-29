@@ -71,7 +71,7 @@ static void FLRowDraw(const CtrPokeTouchLearn *l, int i)
         LlSelectRing(r.x, r.y, r.w, r.h);
     fy = EmButton(r.x, r.y, r.w, r.h, p, FB_DEPTH, l->pressed == PT_LEARN_HIT_ROW + i);
     if (chosen)
-        LlCursor(r.x + 8, fy + (r.h - FB_DEPTH - 10) / 2, EM_WHITE);
+        LlCursor(r.x + 8, fy + (r.h - FB_DEPTH - 10) / 2, EM_CHOSEN_CURSOR);
     if (l->row[i].type >= 0 && UiTextWidth(l->row[i].name, 1) + 18 + UiTextWidth(l->row[i].typeName, 1) + 12 + 14 <= r.w) {   /* the type's badge only where the name stays whole */
         bw = UiTextWidth(l->row[i].typeName, 1) + 12;
         LlTypeBadge(r.x + r.w - 5 - bw, fy + (r.h - FB_DEPTH - 13) / 2, l->row[i].typeName, UiTypeColor(l->row[i].type));

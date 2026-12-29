@@ -57,10 +57,10 @@ static void FEBallRail(int x, int y, int w, int h, int top, int thumb)
     }
 }
 
-/* HOME's layout in the Poke Ball style (and every other screen drawn in it that is not a whole-screen view): EmButton draws a flat pill (BallHomeButton). */
+/* HOME's layout in the Poke Ball style (and every other screen drawn in it that is not a whole-screen view), the battle and the Summary: EmButton draws a flat pill (BallHomeButton). */
 static int BallHomeSkin(void)
 {
-    return sStyleBall && sLayoutHome && !sBallFull;
+    return sStyleBall && (sFlatPieces || (sLayoutHome && !sBallFull));
 }
 
 static int BallHomeButton(int x, int y, int w, int h, const EmPal *p, int depth, int pressed)

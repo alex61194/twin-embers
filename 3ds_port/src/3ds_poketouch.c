@@ -1055,7 +1055,7 @@ static void OptRow(int row, const CtrPokeTouchView *v)
     wy = fy + 2;
     UiRoundFill(r.x + 4, fy + 4, 3, 12, 1, selected ? EM_WHITE : OptPageColor(v->optSection));
     if (selected)
-        LlCursor(r.x + 10, fy + 5, EM_WHITE);
+        LlCursor(r.x + 10, fy + 5, EM_CHOSEN_CURSOR);
     Em2Text(v->optLabel[row], r.x + (selected ? 19 : 12), fy + 5, pal->ink, pal->inkSh, boxX - 2);
     if (v->optSegCount[row]) {
         const char *names[PT_OPT_SEGS];
@@ -2178,10 +2178,10 @@ static void HomePanel(const CtrPokeTouchView *v)
         fy = EmButton(r.x, r.y, r.w, r.h, pal, 2, 0);
         ItemArt(ICON_REPEL + k, v->homeRepelItem[k], r.x + 4, fy + 3, can);
         snprintf(text, sizeof(text), "x%u", (unsigned)v->homeRepelHave[k]);
-        SmallText(text, r.x + 27, fy - 1, pal->ink, pal->inkSh, r.x + r.w - 2);
+        SmallText(text, r.x + 27, fy - 1, EmInkOn(pal), EmInkShOn(pal), r.x + r.w - 2);
         snprintf(text, sizeof(text), CTR_TR("%u st.", "%u p.", "%u S.", "%u p."), kSteps[k]);
-        SmallText(text, r.x + 27, fy + 10, EM_DIM, pal->inkSh, r.x + r.w - 2);
-        SmallText(kName[k], r.x + 4, fy + 24, pal->ink, pal->inkSh, r.x + r.w - 2);
+        SmallText(text, r.x + 27, fy + 10, can ? EM_CREAM_DIM : EM_DIM, EmInkShOn(pal), r.x + r.w - 2);
+        SmallText(kName[k], r.x + 4, fy + 24, EmInkOn(pal), EmInkShOn(pal), r.x + r.w - 2);
     }
     Fill(PN_X + 8, PN_Y + 112, PN_W - 16, 1, UI_RGB(214, 206, 190));
     SmallText(CTR_TR("Money", "Dinero", "Geld", "Argent"), PN_X + 10, PN_Y + 112, EM_DIM, EM_DARK_SH, PN_X + PN_W);
@@ -2362,8 +2362,8 @@ static void BackTop(const CtrPokeTouchView *v)
 
     Em2CardShadow(r->x, r->y, r->w, r->h);
     fy = EmButton(r->x, r->y, r->w, r->h, pal, BTN_DEPTH, v->backEnabled && v->backPressed);
-    LlArrow(r->x + 8, fy + (fh - 10) / 2, 6, 10, 2, v->backEnabled ? EM_WHITE : pal->ink);
-    UiText(CTR_TR("Back", "Atrás", "Zurück", "Retour"), r->x + 18, fy + (fh - UI_TEXT_H) / 2, pal->ink, pal->inkSh, 1, r->x + r->w - 2);
+    LlArrow(r->x + 8, fy + (fh - 10) / 2, 6, 10, 2, v->backEnabled ? EM_WHITE : EmInkOn(pal));
+    UiText(CTR_TR("Back", "Atrás", "Zurück", "Retour"), r->x + 18, fy + (fh - UI_TEXT_H) / 2, EmInkOn(pal), EmInkShOn(pal), 1, r->x + r->w - 2);
 }
 
 bool CtrPokeTouch_HitBack(int x, int y)

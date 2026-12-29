@@ -17,6 +17,8 @@ class Renderer(unittest.TestCase):
             subprocess.run(command+['-o',str(current)],check=True)
             synthetic_env=dict(os.environ); synthetic_env.pop('FIRERED_TEST_PAK',None)
             subprocess.run([str(current),str(folder/'current.ppm'),str(folder/'current.bin')],check=True,env=synthetic_env)
+            # The Poke Ball style, the one the game draws in: its own rectangles and incremental redraws.
+            subprocess.run([str(current)],check=True,env=dict(synthetic_env,PT_STYLE='1'))
             if os.environ.get('FIRERED_TEST_PAK'):
                 subprocess.run([str(current)],check=True)
             # Baseline header and renderer from the exact authorized commit, when this

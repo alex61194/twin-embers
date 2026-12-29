@@ -834,7 +834,7 @@ int main(int argc, char **argv)
                 e->pressed=PT_EC_HIT_YES; update(&old,&s); e->pressed=-1; e->askCursor^=1; update(&old,&s);
             }
             assert(CtrPokeTouch_EasyHit(&s,60,130)==PT_EC_HIT_YES && CtrPokeTouch_EasyHit(&s,180,130)==PT_EC_HIT_NO && CtrPokeTouch_EasyHit(&s,5,5)==-1 && CtrPokeTouch_EasyHit(&s,20,60)==-1);
-            strcpy(e->ask1,"Stop giving the Pokemon Mail to this one and that one?"); e->ask2[0]=0; SHOT("ec_ask_long");
+            strcpy(e->ask1,"Stop giving the Pokemon Mail to that other one?"); e->ask2[0]=0; SHOT("ec_ask_long");
             e->ask=0; update(&old,&s);
             e->on=0; update(&old,&s);          /* the screen closes: what was under it is drawn whole again */
         }
@@ -1443,7 +1443,7 @@ int main(int argc, char **argv)
         assert(CtrPokeTouch_OptPageDot(300,15,4)==3 && CtrPokeTouch_OptPageDot(260,15,4)==-1);   /* four pages: four dots from the right */
         /* Eight pages: the zones are where the eight dots are drawn (312 - (8 - d) * 12), the first at 216, and a ninth count is still eight. */
         assert(CtrPokeTouch_OptPageDot(216,15,8)==0 && CtrPokeTouch_OptPageDot(222,15,8)==0 && CtrPokeTouch_OptPageDot(228,15,8)==1);
-        assert(CtrPokeTouch_OptPageDot(302,15,8)==7 && CtrPokeTouch_OptPageDot(214,15,8)==-1 && CtrPokeTouch_OptPageDot(216,15,9)==0);
+        assert(CtrPokeTouch_OptPageDot(302,15,8)==7 && CtrPokeTouch_OptPageDot(213,15,8)==-1 && CtrPokeTouch_OptPageDot(216,15,9)==0);
         sBallFull = 0;
         assert(CtrPokeTouch_OptPageDot(230,15,7)==-1);                              /* the classic header has the one PAGE button */
     }
