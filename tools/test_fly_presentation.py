@@ -158,7 +158,7 @@ int main(void) {
         video = (ROOT / '3ds_port/src/3ds_video.c').read_text()
         draw = function(video, 'DrawObjects')
         start = draw.index('        int x = attr1 & 511, y = attr0 & 255;')
-        end = draw.index('        if (x >= sClipX1', start)
+        end = draw.index('        if (!Field3dObject(', start)
         self.run_c('''
 #include <assert.h>
 #include "3ds_effect_oam.h"

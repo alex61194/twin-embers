@@ -1158,6 +1158,7 @@ static int sSpanShiftX;
 
 /* The base transform of everything composed: the current zoom. */
 static bool sMoveBgStretch;     /* see DrawBattleBg */
+#include "3ds_field3d_impl.h"
 static void ViewBase(void)
 {
     C2D_ViewReset();
@@ -1171,6 +1172,7 @@ static void ViewBase(void)
         C2D_ViewTranslate(120 * (1 - CTR_MOVE_BG_SX), 112 * (1 - CTR_MOVE_BG_SY));
         C2D_ViewScale(CTR_MOVE_BG_SX, CTR_MOVE_BG_SY);
     }
+    Field3dView();
 }
 
 /* An affine layer's or sprite's own matrix, on top of the zoom. */
@@ -1180,6 +1182,7 @@ static void ViewAffine(C3D_Mtx *matrix)
         matrix->r[r] = FVec4_Scale(matrix->r[r], sZoom);
     matrix->r[0].w += sOffX;
     matrix->r[1].w += sOffY;
+    Field3dMatrix(matrix);
     C2D_ViewRestore(matrix);
 }
 
@@ -3391,8 +3394,8 @@ static void DrawObjects(unsigned priority, bool effects)
         }
         if (priority == 3)
             DrawTitleFlameCopies(attr0, attr1, attr2, x, y, effects);
-        if (x >= sClipX1 || x + (int)boxW <= sClipX0
-         || y >= sClipY1 || y + (int)boxH <= sClipY0) continue;
+        if (!Field3dObject((unsigned)i, attr0, attr1) && (x >= sClipX1 || x + (int)boxW <= sClipX0
+         || y >= sClipY1 || y + (int)boxH <= sClipY0)) continue;
         if (sBattle && sHudMatch)
         {
             /* A healthbox the port draws: its box in place of the main sprite, nothing for its other sprites, and
@@ -3449,6 +3452,7 @@ static void DrawObjects(unsigned priority, bool effects)
                  * picture pixel is split between two screen pixels. */
                 matrix.r[0] = FVec4_New(1, 0, 0, roundf((x + CTR_VIEW_X + sLayerShift + boxW / 2.0f) * sZoom + sOffX - cx));
                 matrix.r[1] = FVec4_New(0, 1, 0, roundf((y + CTR_VIEW_Y + boxH / 2.0f) * sZoom + sOffY - cy));
+                Field3dMatrix(&matrix);
                 C2D_ViewRestore(&matrix);
             }
             else
@@ -3492,6 +3496,7 @@ static void DrawObjects(unsigned priority, bool effects)
             }
         CtrPerf_End(PERF_OBJ_AFFINE,perfAffine);
     }
+    Field3dObjectsEnd();
     ViewBase();
 }
 
@@ -4022,6 +4027,7 @@ static void Layers(unsigned mask)
     unsigned display = Reg(0), mode = display & 7;
     mask &= ~sLayerExclude;
     if (mode > 2) { Error(10, "bitmap display modes are not part of baseline"); return; }
+    mask = Field3dLayers(mask);
     for (int priority = 3; priority >= 0; --priority)
     {
         /* One depth plane at a time while composing them separately. */
@@ -5899,6 +5905,7 @@ void CtrVideo_Present(void)
     sVramToken = sStats.frames + 1;
     LayersPrepare();
     ScenePrepare();
+    Field3dPrepare();
     ObjWindowPrepare();
     CtrPerf_End(PERF_PREPARE,perfPrepare);
     uint64_t waitStart = svcGetSystemTick();
@@ -5934,7 +5941,7 @@ void CtrVideo_Present(void)
      * composed at all: with 3D off this is the same single pass as before.
      * Whole pixels only, so every layer stays on the pixel grid in both eyes.
      */
-    const bool voxel = false, overworld = false, blank = false;
+    const bool voxel = false, overworld = Field3dOn(), blank = false;
     float slider = osGet3DSliderState();
     /* Real stereoscopy for the voxel world is V8; the layer parallax of the
      * 2D path means nothing for a 3D scene, so it stays off there. */
@@ -6110,6 +6117,7 @@ void CtrVideo_Shutdown(void)
     NativeIntroRelease();
     SceneRelease();
     ObjWindowRelease();
+    CtrField3d_Exit();
     /* Target deletion waits for queued GPU work before buffers are freed. */
     if (sLogical) C3D_RenderTargetDelete(sLogical);
     if (sTop) C3D_RenderTargetDelete(sTop);
