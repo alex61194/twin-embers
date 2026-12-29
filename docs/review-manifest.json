@@ -1826,7 +1826,7 @@
   },
   {
    "path": "3ds_port/src/3ds_touch_text.c",
-   "sha256": "83831344a8c95f45def6f7c6299cbb607def33de292b7d2d0960f2c081628c8b",
+   "sha256": "3983528009dfd1084efecc9f162ea0cc16171737c9de877ccdedb0fdffa341ba",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -7257,6 +7257,14 @@
   {
    "path": "patches/pokefirered/0360-main-menu-save-card-on-the-upper-screen.json",
    "sha256": "13ecb8eb54b81c2fdd49c3d93d3040d006e3ecdc10d94312bc63857d3f140e21",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0371-key-item-labels-per-language.json",
+   "sha256": "689e4b2028230f613414ef2497a5f2d9d2871b54fedb1b5e9dc7848fd43f953f",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
