@@ -79,9 +79,9 @@ async function chooseRom(file) {
   }
   if (file.size !== ROM_SIZE) {
     setPill(L('Not a 16 MiB FireRed ROM', 'No es una ROM de FireRed de 16 MiB', 'Kein 16-MiB-Feuerrot-ROM', 'Pas une ROM Rouge Feu de 16 Mio'), 'bad');
-    showError(L(`${file.name} is ${file.size} bytes. The Builder needs the exact 16 MiB dump of Pokémon FireRed Version (USA), Edición Rojo Fuego (Spain) or Feuerrote Edition (Germany), revision 0; trimmed files are not supported.`,
-      `${file.name} ocupa ${file.size} bytes. El Builder necesita el volcado exacto de 16 MiB de Pokémon Edición Rojo Fuego (España), FireRed Version (USA) o Feuerrote Edition (Alemania), revisión 0; los archivos recortados no sirven.`,
-      `${file.name} ist ${file.size} Bytes groß. Der Builder braucht den genauen 16-MiB-Dump von Pokémon Feuerrote Edition (Deutschland), FireRed Version (USA) oder Edición Rojo Fuego (Spanien), Revision 0; gekürzte Dateien gehen nicht.`,
+    showError(L(`${file.name} is ${file.size} bytes. The Builder needs the exact 16 MiB dump of Pokémon FireRed Version (USA), Edición Rojo Fuego (Spain), Feuerrote Edition (Germany) or Version Rouge Feu (France), revision 0; trimmed files are not supported.`,
+      `${file.name} ocupa ${file.size} bytes. El Builder necesita el volcado exacto de 16 MiB de Pokémon Edición Rojo Fuego (España), FireRed Version (USA), Feuerrote Edition (Alemania) o Version Rouge Feu (Francia), revisión 0; los archivos recortados no sirven.`,
+      `${file.name} ist ${file.size} Bytes groß. Der Builder braucht den genauen 16-MiB-Dump von Pokémon Feuerrote Edition (Deutschland), FireRed Version (USA), Edición Rojo Fuego (Spanien) oder Version Rouge Feu (Frankreich), Revision 0; gekürzte Dateien gehen nicht.`,
       `${file.name} fait ${file.size} octets. Le Builder a besoin du dump exact de 16 Mio de Pokémon Version Rouge Feu (France), FireRed Version (USA), Edición Rojo Fuego (Espagne) ou Feuerrote Edition (Allemagne), révision 0 ; les fichiers tronqués ne conviennent pas.`));
     return;
   }
@@ -94,9 +94,9 @@ async function chooseRom(file) {
     const rom = ROMS[sha1];
     if (!rom) {
       setPill(L('Unsupported ROM', 'ROM no compatible', 'ROM nicht unterstützt', 'ROM non prise en charge'), 'bad');
-      showError(L(`SHA-1 ${sha1} is not FireRed (USA), Rojo Fuego (Spain) or Feuerrote Edition (Germany), revision 0. Revision 1, LeafGreen and other languages are not supported.`,
-        `El SHA-1 ${sha1} no es de Rojo Fuego (España), FireRed (USA) ni Feuerrote Edition (Alemania), revisión 0. La revisión 1, Verde Hoja y otros idiomas no son compatibles.`,
-        `SHA-1 ${sha1} ist weder Feuerrote Edition (Deutschland), FireRed (USA) noch Rojo Fuego (Spanien), Revision 0. Revision 1, Blattgrün und andere Sprachen werden nicht unterstützt.`,
+      showError(L(`SHA-1 ${sha1} is not FireRed (USA), Rojo Fuego (Spain), Feuerrote Edition (Germany) or Version Rouge Feu (France), revision 0. Revision 1, LeafGreen and other languages are not supported.`,
+        `El SHA-1 ${sha1} no es de Rojo Fuego (España), FireRed (USA), Feuerrote Edition (Alemania) ni Version Rouge Feu (Francia), revisión 0. La revisión 1, Verde Hoja y otros idiomas no son compatibles.`,
+        `SHA-1 ${sha1} ist weder Feuerrote Edition (Deutschland), FireRed (USA), Rojo Fuego (Spanien) noch Version Rouge Feu (Frankreich), Revision 0. Revision 1, Blattgrün und andere Sprachen werden nicht unterstützt.`,
         `Le SHA-1 ${sha1} n’est ni celui de Version Rouge Feu (France), ni FireRed (USA), Rojo Fuego (Espagne) ou Feuerrote Edition (Allemagne), révision 0. La révision 1, Vert Feuille et les autres langues ne sont pas prises en charge.`));
       return;
     }

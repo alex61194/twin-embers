@@ -54,7 +54,7 @@
   },
   {
    "path": ".github/workflows/source-audit.yml",
-   "sha256": "0fbf82e6400793e7e5fb10980b8701e0ae67354bf9a1afb70a05d84c816ebbe7",
+   "sha256": "813e6f7588d870d98b71bc414eae92cf5e7ef2dac22be4c102d013a11978abdf",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -195,7 +195,7 @@
   },
   {
    "path": "3ds_port/forwarder/Makefile",
-   "sha256": "5472f0d0238da8ba6f4f09c26de759e6c5febfde3717bd0faf83717570e5fa7b",
+   "sha256": "19746189d4612afa53a8fd22e6ed23962e2bb8f6f98cd44c5f4caf1c3f70b829",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2423,7 +2423,7 @@
    "credit": "alex61194 with disclosed AI assistance",
    "license": "MIT for original port/test contributions; external game rights unchanged",
    "basis": "Original chrome rendering and synthetic fixtures; runtime pack assets remain external; geometry and viewport preserved",
-   "sha256": "d7c26cf2f9082901841ab47f9b4a39ca9ae1a7993f353953edcd259512341cfb"
+   "sha256": "d6beb4d23eec63e1a1a1f9d16ac7ce17fef341482913c084e9d676669ddd0ef5"
   },
   {
    "path": "3ds_port/tests/rex_test.c",
@@ -2634,7 +2634,7 @@
   },
   {
    "path": "3ds_port/tests/wl_test.c",
-   "sha256": "f130b9480cc64ace45eaadacd6618de06c27c7854ea5d1cd188f2bf59721a91d",
+   "sha256": "0fbfba4c48e9548b1aaf3e9cef865a41cdb44f99e1e4bb266d5252199d2642c7",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2660,7 +2660,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "8429a8455fd4e515a1be3e46f48c17a4240b6ef2924c86cd9df3770e57416692",
+   "sha256": "4a31d39185c083e80d62bf46daf3b84735952b18249a9d2057ad7a673107f592",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2719,7 +2719,7 @@
   },
   {
    "path": "README.md",
-   "sha256": "53e37d563d258790159a4039bcbe5f4c804134deb2c8b7a2702b1ba81ae22b51",
+   "sha256": "e2493df3b0351446ce0607b736170a7e142491d303daa0f194241825198f10c6",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2747,7 +2747,7 @@
   },
   {
    "path": "builder/README.md",
-   "sha256": "1ce6b11c79c84641787f2b812f2468f77b4de17be59d9528a617325e420103a1",
+   "sha256": "e01aded839947b89fc8c2f83459cf73fd664081e8448eef929ac5a55c0333c86",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2818,7 +2818,7 @@
   },
   {
    "path": "builder/firered3ds_builder/cli.py",
-   "sha256": "ea64af84a2239e340b840e2472f73bc485b0802333f9f3623fbf9f4c25a60a5a",
+   "sha256": "0501d4f1779c2c0957bc16cf81ef20e159534e8f407368a6d737e5fc7a6470c7",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2876,7 +2876,7 @@
    "credit": "alex61194 (original source-only offline GUI with disclosed AI assistance)",
    "license": "MIT for owned GUI contributions only; inherited game content and dependencies excluded",
    "basis": "Reviewed original Tk/ttk presentation, synthetic GUI regressions and Windows builder-only packaging; no game assets, ROM, pak or game binary; CLI, SHA-1, ABI, file safety and binary release gate unchanged.",
-   "sha256": "eb11a9bb1b53e6ae76fa1f148be1671a1939c93babb81261a938d967251e0e32",
+   "sha256": "5c29e4e49ce69dbf98e4f97950dcaafe8b70e84bb94a112c88406f4245b10f07",
    "modified_for_distribution": true,
    "gui_review": "Remove the standalone Verify ROM GUI action and shortcut; automatic ROM validation, CLI, pack safety and data/ABI remain unchanged",
    "sd_layout_review": "Reviewed Twin Embers SD paths, output names, safe save migration and regression coverage",
@@ -3531,7 +3531,7 @@
   },
   {
    "path": "builder/firered3ds_builder/rom.py",
-   "sha256": "a7a2a05dbdfa0b5affcda98ae5455ac62e2be6edd6d4a833d689bf00cbd5e7b5",
+   "sha256": "f6c517bc2be45d70b547017954dca19e090f79ef7e13781a253c4b236fa1ab25",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -3618,7 +3618,7 @@
    "review_status": "reviewed",
    "credit": "alex61194 (original builder UI and synthetic tests with AI assistance)",
    "license": "MIT for owned contributions; external game and runtime rights unchanged",
-   "sha256": "becc639960c6bce24d1cb7a18e31cdf9a8e7a6a656055820cab8e29b5e79c110",
+   "sha256": "d1d5b36f753d9aa9bed8aea6792afd5d9e43577ef76cbfa89805b59ee13b0765",
    "basis": "Reviewed original Tk/ttk presentation, synthetic GUI regressions and Windows builder-only packaging; no game assets, ROM, pak or game binary; CLI, SHA-1, ABI, file safety and binary release gate unchanged.",
    "gui_review": "Remove the standalone Verify ROM GUI action and shortcut; automatic ROM validation, CLI, pack safety and data/ABI remain unchanged",
    "modified_for_distribution": true,
@@ -3695,7 +3695,7 @@
   },
   {
    "path": "docs/BUILDING.md",
-   "sha256": "19222232e37f3c67eebb61a70dbd7b8ab1cfe43a6d835eb8e2c88d4f8d9bee32",
+   "sha256": "23ba598c7389b0fded2a2003e0be1d19b1a41bf5a5b4b75852686c77bde95944",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3704,7 +3704,7 @@
   },
   {
    "path": "docs/DISTRIBUTION.md",
-   "sha256": "02bf284ddddf82679ccbfb3a9f575160ee2dd82a6829cb951e92d1c5cf850d25",
+   "sha256": "e4cf6e62df8afead52cf32b5b338b6576d0af989dc04c934a66441144b68e290",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3759,7 +3759,7 @@
   },
   {
    "path": "docs/FORWARDER.md",
-   "sha256": "9da5945e75f13717137ed9b373502a491927ca087c770f656ae15497deccb8b6",
+   "sha256": "ace9a0c12b3fd7e9e4d3f5f98b8298368ce38ea39448150fa7a0db19249ee150",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3886,7 +3886,7 @@
   },
   {
    "path": "docs/WEB-BUILDER.md",
-   "sha256": "e690540f6e278709e81879970e7ac3ece41f90f3d3a4fdd36916d256d3bdcab6",
+   "sha256": "185ed5c5031637460bcfed5b51c103680e8d08effb81fc6994fb0a7bbe2af946",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -7337,6 +7337,30 @@
    "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
   },
   {
+   "path": "3ds_port/forwarder/make_smdh.py",
+   "sha256": "8676a718cb01f950ed86e425f47fc7413180622f296eb4e113905b2f1db2818c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/check_forwarder.py",
+   "sha256": "a791420668f9a050e64cf14687d07ed0144316be4eb36c837e4449645be66cef",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/test_forwarder.py",
+   "sha256": "f45906cb62c2ac11731ef2c0256d6846091a84ddc9b6c545cd57e031b398886b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
    "path": "tools/dev_hd_battlefields.py",
    "sha256": "6f9710e3d0f53d5cffbe7aa67a529e9173e0389db0f809c6deae80ca11bd5845",
    "review_status": "reviewed",
@@ -7886,7 +7910,7 @@
   },
   {
    "path": "tools/source_audit.py",
-   "sha256": "efd5d5aadd41968c3bda22a8760995d2a6b08012253abcc8dca0247a692531ed",
+   "sha256": "a691023d0089592b3cac5461f35ccbe44bbd1a19d5db5270492d4d656e90bb5c",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -7953,7 +7977,7 @@
   },
   {
    "path": "tools/test_bag_pockets.py",
-   "sha256": "d0f8a30368f06801957d302048a4e3073b4793f7cedc476d01cd35ee9f8c3fac",
+   "sha256": "2d63758d3ca060ad9df8733894caa35b3bf8d980314926b6fceac9356358f24f",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8042,7 +8066,7 @@
   },
   {
    "path": "tools/test_flash_migration.py",
-   "sha256": "016c866724a33405d46d9b28fce50f54d3bef5f40ea73df0cf6db2c336e49245",
+   "sha256": "a67c9f082fbfd4fb5ee599a677b5e6426c90043f9e3e66870d61db3cd106ffb0",
    "review_status": "reviewed",
    "credit": "Twin Embers Port contributors",
    "license": "Owned port contributions MIT; external game/dependency rights excluded",
@@ -8210,7 +8234,7 @@
   },
   {
    "path": "tools/test_source_audit.py",
-   "sha256": "f76718f55dcaa68b79b962ad45623e400461cac760c4a1663992dd6dc786e740",
+   "sha256": "fc19d527aa69ec92c54bd13894b3f9b1c81ea24ae682e4dbd8c6f000dafcefba",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8257,7 +8281,7 @@
   },
   {
    "path": "tools/test_web_builder.py",
-   "sha256": "217d72e43ca86ab4a029614b8508b99eeae01dd034e2a264c6f75c6821833f40",
+   "sha256": "66e6a48de4d40d2c2d786ef064921f91e7cbdc0896c3fb6e13467b137e0780ef",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8281,7 +8305,7 @@
   },
   {
    "path": "tools/test_wl_e2e.py",
-   "sha256": "a9fe53d800b766d29b88675253cd7d703690b2bafce0fcf62ad07d2a61e6b146",
+   "sha256": "dac1a63354384d31b246ac97a5ea1c852df6cff594d3f94b8a7021808333aa6b",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8289,7 +8313,7 @@
   },
   {
    "path": "tools/test_wl_inet.py",
-   "sha256": "67e607707e57a73831a3926b6e332401aba1c31563cb81dfc44939967396e784",
+   "sha256": "70ab32d16dd75a2b75944ce857f46da58eb0d8dcf44cbaaf8bda850480d854b5",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8418,7 +8442,7 @@
   },
   {
    "path": "web/app.js",
-   "sha256": "e429135d97055c62365bb9ae1e8d4155aee88fed06882b00c0b68678b1938791",
+   "sha256": "648af68009617234fa384ab92ab3232049b2802511cb96004cbf0f45aaaf6fd5",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8426,7 +8450,7 @@
   },
   {
    "path": "web/de.html",
-   "sha256": "076088cbb533cca258f4b1033be5bdc93c778bceca7cd9e8f33dc2d141c838a7",
+   "sha256": "66438861104089fb70cea4009e360fd4bc5bb00564d7c5b7693cddf5a886fc7d",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8434,7 +8458,7 @@
   },
   {
    "path": "web/es.html",
-   "sha256": "23d79b7f474d90337343d93ecd0656910b12c97aa0d0ed8322a7c132869191e8",
+   "sha256": "aed600a925c67aad3160cea67221eacbfdd9e89531294b153f709ebecbe351c4",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8442,7 +8466,7 @@
   },
   {
    "path": "web/fr.html",
-   "sha256": "32c0438ff7146b0199bba0399773818648331caf00f289afc0b1350028557b1d",
+   "sha256": "7c6f77cf827b4c16ac2a0790354763f561065c494ec4c03ddd0a640df79a82fd",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8450,7 +8474,7 @@
   },
   {
    "path": "web/index.html",
-   "sha256": "b9f37a7c926e89f2eb28e2c6174c35eecf22bd51b7293128b8a68e6ff48eb26e",
+   "sha256": "f9ab984966b32d30c3f6608cdb7fc2560c5b729fb230a14778e08f94cbee998f",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8466,7 +8490,7 @@
   },
   {
    "path": "web/twinembers.unistore",
-   "sha256": "fef97a4afd65d163f0b406b553004e2e4ab8f35a39a2ef608ca3902cd7456968",
+   "sha256": "4dc4ddce739ea9406150f6208a1150eb8eb355b56d90f1ac651555cac0d5b1a2",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -17906,6 +17930,16 @@
    "path": "docs/media/_23.10.26_01.59.17.662.png",
    "sha256": "e0cfed1a8a66c16962834f26f69a521890930e0171534018e4b1a6777248a986",
    "basis": "Owner decision 2026-10-25 (alex61194): raw AzaharPlus screenshot of Twin Embers v0.1.4 (3600x4320) uploaded through the GitHub web editor without review and removed in PR #13, which added reduced, reviewed copies. Kept in history rather than rewriting main; only the size cap and manifest record are waived for this one snapshot, the image must still be a single well-formed PNG with no ROM fragment."
+  }
+ ],
+ "historical_missing_licenses": [
+  {
+   "commit": "0ea6d3aeb38093005e1011a493413a67636ec65e",
+   "manifest_sha256": "1dbef221fe892cd528875270231826c183edae4fd6a9f592986b9729c9db168d",
+   "path": "patches/pokefirered/0287-trade-on-the-lower-screen-over-the-room.json",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "decided_by": "alex61194",
+   "basis": "Decided by the owner on 2026-12-29. The merge added this row without its license; the next commit (ee2d04f) added the one given here. The row's own hash still proves the file's bytes and nothing else in the snapshot changes. tools/source_audit.py complete_license; docs/DISTRIBUTION.md."
   }
  ],
  "historical_manifest_repairs": [

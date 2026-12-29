@@ -10,69 +10,13 @@ permissions:
 jobs:
   source-audit:
     runs-on: ubuntu-latest
-    env:
-      DEVKITARM: /usr
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Reviewed source and every reachable commit
+      - name: Reviewed source and every commit of this history
         run: python3 tools/source_audit.py --history
-      - name: Synthetic ARM object toolchain, and libpng for pret's gbagfx
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi binutils-arm-none-eabi libpng-dev
-      - name: Builder, pack reader/writer and partition integrity
-        run: python3 -m unittest discover -s builder/tests -v
-      - name: Web Builder site and UniStore
-        run: python3 -m unittest discover -s tools -p test_web_builder.py -v
-      - name: Source and binary audit rejection tests
-        run: |
-          python3 -m unittest discover -s tools -p test_source_audit.py -v
-          python3 -m unittest discover -s tools -p test_audit_clean_release.py -v
-      - name: Release gate refuses a build without its relay (nine cases, the Makefile ones need make)
-        run: python3 -m unittest discover -s tools -p test_release_relay.py -v
-      - name: REX transformation, actual ARM link and C runtime
-        run: python3 -m unittest discover -s tools -p test_rex_pipeline.py -v
-      - name: Synthetic save migration and injected I/O failures
-        run: python3 tools/test_flash_migration.py
-      - name: Controlled entropy, original RNG and Trainer ID save compatibility
-        run: |
-          python3 tools/bootstrap.py --dir build/rng-test-upstream
-          python3 tools/test_rng_initialization.py --tree build/rng-test-upstream -v
-      - name: Host unit tests of the port (make verify-host, gcc only)
-        run: |
-          python3 tools/bootstrap.py --dir build/host-tests
-          make -C build/host-tests/3ds_port verify-host
-      - name: Visible wilds glue text (recipe 0249) and OPTIONS label fit
-        run: |
-          python3 -m unittest discover -s tools -p test_wilds_recipe.py -v
-          python3 -m unittest discover -s tools -p test_option_labels.py -v
-          python3 -m unittest discover -s tools -p test_column_labels.py -v
-          python3 -m unittest discover -s tools -p test_m4a_reverse_block.py -v
-          python3 -m unittest discover -s tools -p test_bag_pockets.py -v
-      - name: Field menus, Flash masks and cave transition geometry
-        run: python3 -m unittest discover -s tools -p test_field_presentation.py -v
-      - name: Fly actors, exact OAM publication and invocation strip
-        run: python3 -m unittest discover -s tools -p test_fly_presentation.py -v
-      - name: Graphics externalization and runtime boundaries
-        run: |
-          python3 tools/test_asset_bundle.py
-          python3 tools/test_assets_runtime.py --cc gcc
-          python3 tools/test_data_runtime.py --cc gcc
-      - name: Synthetic PokeTouch icons, geometry and unchanged viewports
-        run: python3 -m unittest discover -s tools -p test_poketouch_render.py -v
-      - name: Oak presentation sampling and GPU geometry
-        run: python3 -m unittest discover -s tools -p test_oak_presentation.py -v
-      - name: Storage touch geometry and route tests (no emulator)
-        run: |
-          python3 tools/test_storage_touch.py
-          python3 tools/test_storage_controller.py
-          python3 tools/test_mail_wait.py
-          python3 tools/test_item_pc_wait.py
-      - name: Native audio rate, ring cadence and treble bandwidth (synthetic)
-        run: python3 tools/test_audio_quality.py
-      - name: First rival lower-screen controller and field portrait geometry
-        run: python3 -m unittest discover -s tools -p test_first_battle.py -v
       - name: Confirm the release gate follows the owner decision record
         run: |
           python3 tools/source_audit.py --release | tee /tmp/release-gate.txt
@@ -88,3 +32,41 @@ jobs:
       - name: Reject release events
         if: github.event_name == 'release'
         run: python3 tools/source_audit.py --release
+  # Its own job: a refused history (one old commit is enough) must not hide a broken test.
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DEVKITARM: /usr
+      # libctru's headers only (nothing is linked): libctru/include in a checkout of its repository, as in devkitPro.
+      DEVKITPRO: ${{ github.workspace }}/build/devkitpro
+      TREE: ${{ github.workspace }}/build/upstream
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0   # test_poketouch_render compares with an old commit
+          persist-credentials: false
+      - name: ARM object toolchain, and libpng for pret's gbagfx
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi binutils-arm-none-eabi libpng-dev
+      - name: libctru 2.7.0 headers (pinned commit)
+        run: |
+          git init -q "$DEVKITPRO"
+          git -C "$DEVKITPRO" fetch -q --depth 1 https://github.com/devkitPro/libctru 36fe1ada5b7ebe53ba4decda36d764a55f8fefb6
+          git -C "$DEVKITPRO" checkout -q FETCH_HEAD
+      - name: Pinned pret workspace with the port's recipes
+        run: python3 tools/bootstrap.py --dir "$TREE"
+      # Each group runs even if the one before it failed, so one run shows everything that is broken.
+      - name: Builder, pack reader/writer and partition integrity
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s builder/tests -v
+      - name: Every tools/test_*.py (synthetic data; own-ROM cases skip themselves)
+        if: ${{ !cancelled() }}
+        env:
+          SAVE_BITS_TREE: ${{ env.TREE }}
+          SAVE_PROMPT_TREE: ${{ env.TREE }}
+          MAP_EDGE_TREE: ${{ env.TREE }}
+          RNG_TEST_TREE: ${{ env.TREE }}
+        run: python3 -m unittest discover -s tools -p 'test_*.py' -v
+      - name: Host unit tests of the port (make verify-host)
+        if: ${{ !cancelled() }}
+        run: make -C "$TREE/3ds_port" verify-host

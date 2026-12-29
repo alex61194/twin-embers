@@ -203,9 +203,26 @@ def repair_manifest(files,row):
     json.loads(repaired)
     return repaired.encode('utf-8')
 
+def complete_license(files,row):
+    """The one completion of a historical manifest row that was committed without its `license` field (corrected in the next commit).
+
+    Bound like repair_manifest: the record names the commit and the SHA-256 of that snapshot's exact manifest bytes, and one path. That
+    row must be there once and lack only its license; the license is added and nothing else changes, so the row's own hash still has
+    to prove the file's bytes in check(), as every other row's does."""
+    raw=files[MANIFEST]
+    if hashlib.sha256(raw).hexdigest()!=row['manifest_sha256']: raise ValueError('License record does not match this snapshot')
+    doc=json.loads(raw)
+    rows=[r for r in doc['files'] if r.get('path')==row['path']]
+    if len(rows)!=1 or set(rows[0])!={'path','sha256','review_status','credit','basis'}:
+        raise ValueError('License record is only for a row that lacks just its license')
+    rows[0]['license']=row['license']
+    return json.dumps(doc).encode('utf-8')
+
 def history(root,windows=None):
+    """Audits every commit the checked-out one descends from. Other branches are audited by their own push, so an unreviewed commit
+    on one of them fails there and not in every other branch; it cannot be merged without entering this history."""
     if git(root,'rev-parse','--is-shallow-repository').strip()!=b'false': raise ValueError('Full history required')
-    commits=git(root,'rev-list','--all').decode().splitlines()
+    commits=git(root,'rev-list','HEAD').decode().splitlines()
     if not commits: raise ValueError('No committed history')
     current,modes=snapshot(root)
     check(current,modes,windows)
@@ -248,9 +265,20 @@ def history(root,windows=None):
         if not isinstance(res,list) or not res or not all(isinstance(r,dict) and set(r)=={'path','sha256'} for r in res):
             raise ValueError('Incomplete manifest repair')
         repairs[commit]=row
+    # The owner's record for one historical row without its license (see complete_license): same binding, at most one per commit.
+    licenses={}
+    for row in json.loads(current[MANIFEST]).get('historical_missing_licenses',[]):
+        commit=row.get('commit','')
+        if set(row)!={'commit','manifest_sha256','path','license','decided_by','basis'} or not all(isinstance(v,str) and v for v in row.values()):
+            raise ValueError('Incomplete license record')
+        if not re.fullmatch('[0-9a-f]{40}',commit) or commit not in commits:
+            raise ValueError('License record must name a reachable full commit')
+        if commit in licenses: raise ValueError('Duplicate license record')
+        licenses[commit]=row
     for commit in commits:
         files,modes=snapshot(root,commit,excluded.get(commit,{}))
         if commit in repairs: files[MANIFEST]=repair_manifest(files,repairs[commit])
+        if commit in licenses: files[MANIFEST]=complete_license(files,licenses[commit])
         for name,digest in excluded.get(commit,{}).items():
             raw=files.pop(name,None); modes.pop(name,None)
             if raw is None or hashlib.sha256(raw).hexdigest()!=digest:

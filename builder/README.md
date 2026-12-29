@@ -101,10 +101,14 @@ partial writes are removed. Existing packs are preserved on failure. Do not
 remove an SD card while writing.
 
 The supported ROMs are exactly 16 MiB: FireRed (USA) revision 0, SHA-1
-`41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc`, for `twinembers.3dsx`, and
+`41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc`, for `twinembers.3dsx`;
 Edicion Rojo Fuego (Spain) revision 0, SHA-1
 `ab8f6bfe0ccdaf41188cd015c8c74c314d02296a`, for the Spanish game
-`twinembers-es.3dsx`. The Builder picks the recipe for the ROM it is given.
+`twinembers-es.3dsx`; Feuerrote Edition (Germany) revision 0, SHA-1
+`18a3758ceeef2c77b315144be2c3910d6f1f69fe`, for the German game
+`twinembers-de.3dsx`; and Version Rouge Feu (France) revision 0, SHA-1
+`fc663907256f06a3a09e2d6b967bc9af4919f111`, for the French game
+`twinembers-fr.3dsx`. The Builder picks the recipe for the ROM it is given.
 Rev 1, other languages and modified ROMs are not supported. This is a **data pack** builder and
 does not create a `.3dsx` executable.
 
@@ -117,7 +121,9 @@ python -m firered3ds_builder build --rom /path/to/your-own.gba --output /private
 python -m firered3ds_builder verify-pak /private/twinembers.pak --abi 8f71cf3a
 ```
 
-The embedded structural recipe has 6,734 entries and 12,211 REX units,
+The `--abi` is that of the ROM's recipe: `8f71cf3a` for the USA ROM, `128811f1` for the Spanish one, `0072be2a` for the German one and `e58ee055` for the French one.
+
+The embedded structural recipe (one a ROM; the USA one has 6,734 entries and 12,211 REX units) is kept
 as hash-verified JSON partitions; it contains no game bytes. The local ROM
 and generated pack are private and MUST NOT be shared or committed.
 
@@ -146,6 +152,6 @@ exact-version license notices (Python, Tcl/Tk, PyInstaller and this project),
 failing on any unknown file; ship those notices with the EXE.
 `TwinEmbersBuilder.exe --self-test` checks the embedded recipe without a display.
 The EXE does not contain or download a game executable, ROM or `.pak`, and
-needs no administrator rights; its only download is the optional sprites above. No EXE is published yet.
+needs no administrator rights; its only download is the optional art above. The releases carry it as `TwinEmbersBuilder.exe`.
 Game-binary publication remains deliberately BLOCKED by
 `tools/source_audit.py --release`; the Builder does not change that policy.

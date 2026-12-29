@@ -123,10 +123,16 @@ int main(void) {
     close_count = 0;
     assert(!CtrFlash_InitMigrating("new.sav", "preferred.sav", "fallback.sav"));
     fault = 0;
-    FILE *racer = fopen("new.sav", "rb");
+    assert(fopen("new.sav", "rb") == NULL);
+    /* The copy is written beside its name (new.sav.new) and renamed: another writer's file there is not written over. */
+    FILE *racer = fopen("new.sav.new", "rb");
     assert(racer && fgetc(racer) == 'r' && fseek(racer, 0, SEEK_END) == 0 && ftell(racer) == 5);
     fclose(racer);
-    assert(!CtrFlash_InitMigrating("new.sav", "preferred.sav", "fallback.sav"));
+    /* At the next start it is a leftover: it is dropped and the save migrates. */
+    assert(CtrFlash_InitMigrating("new.sav", "preferred.sav", "fallback.sav"));
+    CtrFlash_Close();
+    check("new.sav", 0x33);
+    assert(fopen("new.sav.new", "rb") == NULL);
     remove("new.sav");
     fault = 9;
     assert(!CtrFlash_InitMigrating("new.sav", "preferred.sav", "fallback.sav"));

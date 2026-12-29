@@ -1,11 +1,12 @@
 # HOME Menu forwarder
 
 `3ds_port/forwarder` builds `TwinEmbers-Forwarder.cia`: a HOME Menu icon that starts
-`sdmc:/3ds/twinembers/twinembers.3dsx`. It is installed once (FBI or similar); an update of the
+`sdmc:/3ds/twinembers/twinembers.3dsx`, or `twinembers-es.3dsx`, `twinembers-de.3dsx` or
+`twinembers-fr.3dsx` (the newest when several are there). It is installed once (FBI or similar); an update of the
 game still only replaces the 3DSX. It needs Luma3DS (it uses Luma's `hb:ldr`); without Luma it
 shows a message and the game is started from the Homebrew Launcher as before.
 
-Its description reads "Twin Embers v0.4.0, a FireRed port for the 3DS (shortcut)": the game's
+Its description reads "Twin Embers vX.Y.Z, a FireRed port for the 3DS (shortcut)": the game's
 version comes from `TWIN_EMBERS_VERSION` in `3ds_port/Makefile`. The CIA's own version (shown by
 FBI) is `APP_VERSION`, 1.1.0, raised when the forwarder itself changes.
 
@@ -14,8 +15,8 @@ Twin Embers by kwak8709, received as a ZIP and reviewed before use.
 
 ## How it works
 
-1. The forwarder checks that Luma's `hb:ldr` is on and that `twinembers.3dsx` and
-   `twinembers.pak` are both in `sdmc:/3ds/twinembers/`. If any is missing it does not start
+1. The forwarder checks that Luma's `hb:ldr` is on and that one of the four games and
+   `twinembers.pak` are in `sdmc:/3ds/twinembers/`. If any is missing it does not start
    anything: the top screen shows a checklist (`[ OK ]` / `[MISS]` for Luma3DS, the game and the
    pack), what to do about the first missing one (where to download the game, how to make the pack
    with the Builder and the web page's address), and START goes back to the HOME Menu.
@@ -79,7 +80,18 @@ make -C 3ds_port/forwarder MAKEROM=/path/to/makerom BANNERTOOL=/path/to/bannerto
 `ICON_CROP=0` takes an `ICON_SRC` that already is the 48x48 icon as it is (v0.4.0's was read back
 from the v0.3.0 CIA, so the icon did not change).
 
-Needs devkitARM with libctru, Python 3, makerom (3DSGuy/Project_CTR) and bannertool. Title ID
+The name, the description and the icon are written by `make_smdh.py` (byte-identical to bannertool's
+on the released icon, but for the last bit of some pixels of its small copy), so they always carry
+this version. Without bannertool, `BANNER_BNR=banner.bnr` in place of `BANNER_SRC` takes a banner
+already made; the banner carries no version.
+
+Before publishing, check the CIA (v0.7.0 and v0.7.1 went out with v0.5.1 in the description):
+
+```
+python3 tools/check_forwarder.py 3ds_port/forwarder/dist/TwinEmbers-Forwarder.cia
+```
+
+Needs devkitARM with libctru, Python 3, Pillow, makerom (3DSGuy/Project_CTR) and bannertool. Title ID
 `0004000001086500`, product code `CTR-H-TWEM`.
 
 ## Checked here, and what needs a console

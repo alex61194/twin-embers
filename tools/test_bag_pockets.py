@@ -56,7 +56,7 @@ class BagPockets(unittest.TestCase):
     def test_the_dpad_is_still_the_routers_in_the_battle_bag(self):
         src = read('3ds_port/src/3ds_bottom.c')
         filt = src[src.index('uint16_t CtrBottom_FilterGameKeys('):]
-        filt = filt[:filt.index('/* The naming keyboard')]
+        filt = filt[:filt.index('\n}\n')]
         self.assertIn('CtrBottomBag_InBattle()', filt)
         self.assertIn('held &= ~(K_LEFT | K_RIGHT);', filt)
         self.assertIn('BattleBagVisiblePocketStep', src)             # the router is the only thing that walks the pockets there

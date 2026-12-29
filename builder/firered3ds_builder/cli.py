@@ -3,7 +3,7 @@ import hashlib
 from pathlib import Path
 from .build import build
 from . import gen4_hd, gen4_looks, gen4_sprites
-from .rom import load_rom, SUPPORTED_ROMS
+from .rom import game_file, load_rom, SUPPORTED_ROMS
 from .pak import PakReader, PakError
 
 
@@ -69,7 +69,7 @@ def main() -> None:
             digest = hashlib.sha256(args.output.read_bytes()).hexdigest()
             print(f"Wrote {args.output}: {result['entries']} entries, {args.output.stat().st_size} bytes, "
                   f"engine ABI {result['abi']:08x}, SHA-256 {digest}")
-            print('Copy it to /3ds/twinembers/twinembers.pak on the SD card.')
+            print(f'Copy it to /3ds/twinembers/twinembers.pak on the SD card, with {game_file(rom.sha1)}: the pack is for that game only.')
         else:
             with PakReader(args.pak, args.abi, None) as reader:
                 if reader.rom_sha1.hex() not in SUPPORTED_ROMS:

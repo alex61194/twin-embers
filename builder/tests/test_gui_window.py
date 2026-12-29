@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from firered3ds_builder import gui_service
+from firered3ds_builder.rom import FRENCH_SHA1, GERMAN_SHA1, SPANISH_SHA1, SUPPORTED_SHA1, game_file
 
 SOURCE = Path(__file__).resolve().parents[1] / "firered3ds_builder" / "gui.py"
 
@@ -98,7 +99,7 @@ def simulated_window():
     namespace = dict(tk=tk, ttk=ttk, queue=queue, threading=threading, Path=Path,
                      filedialog=Mock(), messagebox=Mock(),
                      BuildCancelled=gui_service.BuildCancelled,
-                     build_private_pack=Mock())
+                     build_private_pack=Mock(), game_file=game_file)
     exec(compile(tree, str(SOURCE), "exec"), namespace)
     return namespace["BuilderWindow"](), namespace
 
@@ -152,7 +153,7 @@ class GuiWindowTest(unittest.TestCase):
         self.assertNotIn("nothing was added", got)
 
     def test_every_terminal_event_hides_progress_and_restores_controls(self):
-        report = dict(entries=1, abi=0, sha256="synthetic", path="synthetic.pak")
+        report = dict(entries=1, abi=0, sha256="synthetic", path="synthetic.pak", rom_sha1=SUPPORTED_SHA1)
         for event in (("ok_build", report),
                       ("cancelled", "Cancelled"), ("error", "Synthetic failure")):
             with self.subTest(event=event[0]):
@@ -164,6 +165,15 @@ class GuiWindowTest(unittest.TestCase):
                 self.assertFalse(self.window._busy)
                 self.assertEqual(self.window.build_button.options["state"], "normal")
                 self.assertEqual(self.window.cancel_button.options["state"], "disabled")
+
+    def test_the_end_names_the_game_of_the_roms_language(self):
+        """A pack only works with the game of its own language: the Builder used to say twinembers.3dsx for every ROM."""
+        for sha1, game in ((SUPPORTED_SHA1, "twinembers.3dsx"), (SPANISH_SHA1, "twinembers-es.3dsx"),
+                           (GERMAN_SHA1, "twinembers-de.3dsx"), (FRENCH_SHA1, "twinembers-fr.3dsx")):
+            with self.subTest(game=game):
+                self.window._events.put(("ok_build", dict(entries=1, abi=0, sha256="synthetic", path="synthetic.pak", rom_sha1=sha1)))
+                self.window._poll()
+                self.assertIn(f"copy {game} into the same folder", self.namespace["messagebox"].showinfo.call_args.args[1])
 
     def test_cancel_waits_for_worker_before_hiding_progress(self):
         self.window._set_busy(True)

@@ -19,14 +19,23 @@ It is a native ARM11 program, not a GBA emulator wrapped in a launcher. It has n
 ## The short version
 
 - **Platform:** Nintendo 3DS / 2DS family through Homebrew Launcher, or from the HOME Menu with the optional shortcut (Luma3DS).
-- **Game:** Pokémon FireRed, USA, Revision 0, Pokémon Edición Rojo Fuego, Spain, Revision 0 (the Spanish game), or Pokémon Feuerrote Edition, Germany, Revision 0 (the German game), or Pokémon Version Rouge Feu, France, Revision 0 (the French game). Nothing else is accepted.
+- **Game:** Pokémon FireRed, USA, Revision 0, Pokémon Edición Rojo Fuego, Spain, Revision 0 (the Spanish game), Pokémon Feuerrote Edition, Germany, Revision 0 (the German game), or Pokémon Version Rouge Feu, France, Revision 0 (the French game). Nothing else is accepted.
 - **You provide:** your own ROM dump, an SD card, a Windows PC for a one-time setup step.
 - **You get:** a wide overworld that follows the 3DS clock from day to night, a touch-driven lower screen, native battles with optional HeartGold sprites, LeafGreen's exclusives and night-time Pokémon in the wild, optional visible wild Pokémon, Nuzlocke and Randomlocke options, turbo, and a save file that lives next to the game.
-- **Status:** alpha (v0.7.0). Author-tested on a New 3DS-family console and in the Azahar emulator. Other models are untested. Online play is a **test** feature: checked on a computer and in two Azahar emulators, not yet on two real consoles.
+- **Status:** alpha (v0.7.1). Author-tested on a New 3DS-family console and in the Azahar emulator. Other models are untested. Online play is a **test** feature: checked on a computer and in two Azahar emulators, not yet on two real consoles.
 
 ---
 
 ## What's new
+
+**In v0.7.1 (most of it has not been played in the game yet; the [CHANGELOG](CHANGELOG.md) says what was checked):**
+
+- **Twin Embers in French**, by andyst-dev. `twinembers-fr.3dsx` is the French game, built from your own Pokémon Version Rouge Feu (France). Every Builder takes the French ROM, and the HOME Menu shortcut starts the French game too.
+- **More of online play on the lower screen (test).** The whole trade, the Union Room's messages and chat, the other player's Trainer Card and the Cable Club are drawn below, while the upper screen keeps the room with both players.
+- **Your save as a card.** The main menu shows your name, play time, Pokédex, place, badges and team on the upper screen.
+- **Battle pictures for Hilbert, Hilda, Nate and Rosa** (Emerald Lens 1.3.1): make your pack again with *More characters to be* to get them.
+- **Safari Zone:** RETIRE is on the lower screen.
+- **Wireless:** a player who leaves no longer takes the link's last message with them.
 
 **In v0.7.0 (online play and the Poke Ball look; what was and was not tested is in the [CHANGELOG](CHANGELOG.md)):**
 
@@ -173,7 +182,7 @@ Setup is a one-time job of about five minutes. You need three things on the SD c
 
 **1. Get the downloads** from the [latest release](https://github.com/alex61194/twin-embers/releases/latest). They are separate files:
 
-- `twinembers.3dsx`, the game itself (English, from the USA ROM), `twinembers-es.3dsx` for the Spanish game (Spanish ROM) `twinembers-de.3dsx` for the German game (German ROM) or `twinembers-fr.3dsx` for the French game (French ROM). The HOME Menu shortcut starts whichever is on the card (the newest when several are).
+- `twinembers.3dsx`, the game itself (English, from the USA ROM), `twinembers-es.3dsx` for the Spanish game (Spanish ROM), `twinembers-de.3dsx` for the German game (German ROM) or `twinembers-fr.3dsx` for the French game (French ROM). The HOME Menu shortcut starts whichever is on the card (the newest when several are).
 - `TwinEmbersBuilder.exe`, the Windows tool that makes `twinembers.pak` from your own ROM.
 - `TwinEmbers-Forwarder.cia`, optional: a HOME Menu shortcut (see below).
 - `SHA256SUMS.txt`, the checksums of the files above; compare them before running anything.
@@ -184,7 +193,7 @@ No ROM, game data or `twinembers.pak` is distributed: you build the pack yoursel
 
 No Windows PC? The **[web Builder](https://alex61194.github.io/twin-embers/)** does the same in any recent browser, phones included: choose the ROM, press **Build twinembers.pak**, and copy the downloaded file to `3ds/twinembers/`. It runs the same Builder code on your device (Pyodide), writes the same pack byte for byte, and never uploads your ROM. Both Builders can add the optional HeartGold battle sprites, downloaded from GitHub and checked file by file.
 
-**3. Copy the game next to it.** Place `twinembers.3dsx` in `3ds/twinembers/`.
+**3. Copy the game next to it.** Place `twinembers.3dsx` (or the `-es`, `-de` or `-fr` file of your ROM's language, under its own name) in `3ds/twinembers/`.
 
 Put the card back in the console and launch **Twin Embers** from Homebrew Launcher. The first run creates the save. When you are done the card looks like this:
 
@@ -205,15 +214,13 @@ SD:/3ds/
 
 The game and the forwarder can be downloaded straight to the console; the pack still has to be built from your ROM (above). The QR codes are on the [web Builder page](https://alex61194.github.io/twin-embers/).
 
-- **Universal-Updater**: add the UniStore `https://alex61194.github.io/twin-embers/twinembers.unistore` (Settings → Select UniStore → add, by QR code or typed URL). It installs `twinembers.3dsx` into `SD:/3ds/twinembers/` and, if you pick it, the HOME Menu forwarder. Both always come from the latest release, so installing again updates the game.
+- **Universal-Updater**: add the UniStore `https://alex61194.github.io/twin-embers/twinembers.unistore` (Settings → Select UniStore → add, by QR code or typed URL). It installs the game in the language you pick into `SD:/3ds/twinembers/` and, if you pick it, the HOME Menu forwarder. Both always come from the latest release, so installing again updates the game.
 - **FBI**: Remote Install → Scan QR Code with the forwarder code, or type `https://github.com/alex61194/twin-embers/releases/latest/download/TwinEmbers-Forwarder.cia`. FBI installs only the CIA; the `.3dsx` still has to reach `SD:/3ds/twinembers/`.
 
 If Windows SmartScreen warns about the Builder, compare its SHA-256 with the one in the release notes before running it. A matching hash proves it is the published file, not that the file is safe; only run what you trust.
 
 ### The ROM it accepts
 
-| | |
-|---|---|
 | | English game (`twinembers.3dsx`) | Spanish game (`twinembers-es.3dsx`) | German game (`twinembers-de.3dsx`) | French game (`twinembers-fr.3dsx`) |
 |---|---|---|---|---|
 | Game | Pokémon FireRed, USA, **Revision 0** | Pokémon Edición Rojo Fuego, Spain, **Revision 0** | Pokémon Feuerrote Edition, Germany, **Revision 0** | Pokémon Version Rouge Feu, France, **Revision 0** |
@@ -265,7 +272,7 @@ What to know:
 
 ## When something goes wrong
 
-- **Not listed in Homebrew Launcher.** The file must be exactly `SD:/3ds/twinembers/twinembers.3dsx`.
+- **Not listed in Homebrew Launcher.** The file must be in `SD:/3ds/twinembers/` with its released name: `twinembers.3dsx`, `twinembers-es.3dsx`, `twinembers-de.3dsx` or `twinembers-fr.3dsx`.
 - **"Data pack missing."** In the Builder, press **SD folder…** and choose the root of the card, not the `3ds` folder.
 - **Pack does not match the engine.** Rebuild it with the Builder from the same release as the `.3dsx`, and from the ROM of the same language: the Spanish ROM's pack only works with `twinembers-es.3dsx`, the German ROM's with `twinembers-de.3dsx`, the French ROM's with `twinembers-fr.3dsx` and the USA ROM's with `twinembers.3dsx`.
 - **"Unsupported ROM."** Check it is FireRed USA, Rojo Fuego Spain, Feuerrote Edition Germany or Version Rouge Feu France, Revision 0, against the SHA-1s above.

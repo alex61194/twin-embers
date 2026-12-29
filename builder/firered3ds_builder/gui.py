@@ -14,6 +14,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 from .gui_service import BuildCancelled, build_private_pack, describe_error
+from .rom import game_file
 
 
 class BuilderWindow(tk.Tk):
@@ -370,7 +371,8 @@ class BuilderWindow(tk.Tk):
                                             + "Entries: {0:,}\nSHA-256: {1}".format(
                                                 report["entries"], report["sha256"])
                                             + self._gen4_summary(report.get("gen4"), report.get("options"))
-                                            + "\n\nNext: copy twinembers.3dsx into the same folder.",
+                                            + "\n\nNext: copy {0} into the same folder: this pack is for that game only.".format(
+                                                game_file(report["rom_sha1"])),
                                             parent=self)
                     elif kind == "cancelled":
                         self._set_phase("CANCELLED")

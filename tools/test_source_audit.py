@@ -394,4 +394,47 @@ class ManifestRepair(unittest.TestCase):
             (root/audit.MANIFEST).write_text(json.dumps(doc))
             with self.assertRaises(ValueError): audit.history(root)
 
+class MissingLicense(unittest.TestCase):
+    """The owner's record for one historical manifest row that was committed without its license."""
+    def repo(self,tmp,records,drop=('license',),again=False):
+        root=Path(tmp); run=lambda *args: audit.git(root,*args)
+        run('init','-q'); run('config','user.name','Synthetic'); run('config','user.email','synthetic@example.invalid')
+        good=reviewed({'a.py':b'print(1)\n','b.py':b'print(2)\n'})
+        doc=json.loads(good[audit.MANIFEST]); name=doc['files'][0]['path']
+        for key in drop: del doc['files'][0][key]
+        def commit(manifest,message):
+            for path,raw in dict(good,**{audit.MANIFEST:manifest}).items():
+                (root/path).parent.mkdir(parents=True,exist_ok=True); (root/path).write_bytes(raw)
+            run('add','.'); run('commit','-qm',message); return run('rev-parse','HEAD').decode().strip()
+        broken=json.dumps(doc).encode(); first=commit(broken,'row without its license')
+        if again: commit(broken+b'\n','the same again')
+        now=json.loads(good[audit.MANIFEST])
+        now['historical_missing_licenses']=records(dict(commit=first,manifest_sha256=hashlib.sha256(broken).hexdigest(),path=name,
+                                                        license='MIT',decided_by='owner',basis='synthetic'))
+        commit(json.dumps(now).encode(),'present day')
+        return root
+
+    def test_the_record_covers_that_one_commit(self):
+        with tempfile.TemporaryDirectory() as tmp: self.assertEqual(audit.history(self.repo(tmp,lambda r:[r])),2)
+
+    def test_anything_else_still_fails(self):
+        for records in (lambda r:[],lambda r:[r,r],lambda r:[dict(r,commit='0'*40)],lambda r:[dict(r,manifest_sha256='0'*64)],
+                        lambda r:[dict(r,path='other.py')],lambda r:[dict(r,basis='')],lambda r:[dict(r,extra='x')]):
+            with tempfile.TemporaryDirectory() as tmp, self.assertRaises(ValueError): audit.history(self.repo(tmp,records))
+        for options in (dict(drop=()),dict(drop=('license','credit')),dict(again=True)):
+            with tempfile.TemporaryDirectory() as tmp, self.assertRaises(ValueError): audit.history(self.repo(tmp,lambda r:[r],**options))
+
+class HistoryScope(unittest.TestCase):
+    def test_another_branch_fails_only_in_its_own_history_and_once_merged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=MissingLicense().repo(tmp,lambda r:[r]); run=lambda *args: audit.git(root,*args)
+            main=run('rev-parse','--abbrev-ref','HEAD').decode().strip()
+            run('checkout','-qb','prototype'); (root/'unreviewed.py').write_text('x=1\n'); run('add','.'); run('commit','-qm','unreviewed')
+            with self.assertRaises(ValueError): audit.history(root)
+            run('rm','-q','unreviewed.py'); run('commit','-qm','removed again')
+            with self.assertRaises(ValueError): audit.history(root)
+            run('checkout','-q',main); self.assertEqual(audit.history(root),2)
+            run('merge','-q','--no-ff','-m','merge','prototype')
+            with self.assertRaises(ValueError): audit.history(root)
+
 if __name__=='__main__': unittest.main()
