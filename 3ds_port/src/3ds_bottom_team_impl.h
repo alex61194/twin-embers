@@ -54,6 +54,6 @@ static void TeamPartyView(const Snapshot *s, CtrBattleParty *p)
     if (!s->showcase)
         return;
     p->mode = BUI_PTY_SHOWCASE;
-    snprintf(p->caption, sizeof(p->caption), CTR_TR("Your team and %s's.", "Tu equipo y el de %s.", "Dein Team und das von %s."),
-             s->partner[0] ? s->partner : CTR_TR("your partner", "tu compa\xC3\xB1" "ero", "deinem Partner"));
+    snprintf(p->caption, sizeof(p->caption), CTR_TR("Your team and %s's.", "Tu equipo y el de %s.", "Dein Team und das von %s.", "Votre \xC3\xA9quipe et celle de %s."),
+             s->partner[0] ? s->partner : CTR_TR("your partner", "tu compa\xC3\xB1" "ero", "deinem Partner", "votre partenaire"));
 }

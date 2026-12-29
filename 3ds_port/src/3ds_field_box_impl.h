@@ -331,7 +331,7 @@ static void FXParty(const CtrPokeTouchBox *b)
                 FXItemTag(r.x + r.w - 10, fy + 32);
             FXText(b->partyName[0], (int)sizeof(b->partyName[0]), r.x + 6, fy + 44, BxInk(p), BxInkSh(p), r.x + r.w - 4, 0);
             if (!b->party[0].egg) {
-                snprintf(level, sizeof(level), "Lv%u", (unsigned)b->partyLevel[0]);
+                snprintf(level, sizeof(level), CTR_TR("Lv%u", "Nv%u", "Lv%u", "Nv%u"), (unsigned)b->partyLevel[0]);
                 UiText(level, r.x + 6, fy + 57, BxInk(p), BxInkSh(p), 1, r.x + r.w - 4);
             }
             continue;

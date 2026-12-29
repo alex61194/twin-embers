@@ -90,6 +90,8 @@ static void LocalPlayChanged(int local)
 #define CTR_LINK_LANG "de"
 #elif CTR_LANG_ES
 #define CTR_LINK_LANG "es"
+#elif CTR_LANG_FR
+#define CTR_LINK_LANG "fr"
 #else
 #define CTR_LINK_LANG "en"
 #endif

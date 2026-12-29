@@ -14,7 +14,7 @@ static void FMailFrame(const CtrPokeTouchView *v)
 
     EmSurface();
     LlWindow(PT_VIEW_X, PT_VIEW_Y, PT_VIEW_W, PT_VIEW_H);
-    LlRibbon(PT_VIEW_X + 8, PT_VIEW_Y + 8, CTR_TR("Mail", "Correo", "Brief", "Courrier"), LL_RIB_TOP, LL_RIB_BOT);
+    LlRibbon(PT_VIEW_X + 8, PT_VIEW_Y + 8, CTR_TR("Mail", "Carta", "Brief", "Lettre"), LL_RIB_TOP, LL_RIB_BOT);
     LlPlate(MAIL_CX - 22, PT_VIEW_Y + 36, 44, LL_SLATE, 0, 0);
     ItemArt(ICON_MAIL, m->item, MAIL_CX - 10, PT_VIEW_Y + 48, 1);
     if (nw > x1 - x0)

@@ -16,7 +16,7 @@ static void PartyBar(const Snapshot *s, CtrPokeTouchView *v)
         snprintf(v->bar[0], PT_BAR_LEN, BOTTOM_TR(13));
         return;
     }
-    snprintf(v->bar[0], PT_BAR_LEN, "%s  Lv%u", s->nick[slot], s->level[slot]);
+    snprintf(v->bar[0], PT_BAR_LEN, "%s  " CTR_TR("Lv", "Nv", "Lv", "Nv") "%u", s->nick[slot], s->level[slot]);
     snprintf(v->bar[1], PT_BAR_LEN, BOTTOM_TR(14), s->hp[slot], s->maxHp[slot]);
     if (s->hp[slot] == 0)
         snprintf(v->bar[2], PT_BAR_LEN, BOTTOM_TR(11));
@@ -41,7 +41,7 @@ static void SummaryBar(const CtrSummaryView *v, CtrPokeTouchView *t)
     const char *level = v->level;
     while (*level == ' ')       /* the Summary's level is right-aligned */
         ++level;
-    snprintf(t->bar[0], PT_BAR_LEN, "%s  Lv%s", v->nickname, level);
+    snprintf(t->bar[0], PT_BAR_LEN, "%s  " CTR_TR("Lv", "Nv", "Lv", "Nv") "%s", v->nickname, level);
     snprintf(t->bar[1], PT_BAR_LEN, "No.%s %s", v->dex, v->species);
     for (unsigned i = 0; i < sizeof(sCodes) / sizeof(sCodes[0]); ++i)
         if (CtrTextCase_Eq(v->status, sCodes[i]))

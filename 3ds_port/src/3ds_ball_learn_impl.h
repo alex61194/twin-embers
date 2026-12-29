@@ -117,7 +117,7 @@ static void BallLearnScreen(const CtrPokeTouchView *v)
     const CtrPokeTouchLearn *l = &v->learn;
     int c = l->cursor >= 0 && l->cursor < PT_LEARN_ROWS ? l->cursor : 0, have = l->row[c].move != 0;
 
-    BmFrame(l->question, have ? l->row[c].name : "", have ? l->desc : "", CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK"), v->backPressed, v->backEnabled);
+    BmFrame(l->question, have ? l->row[c].name : "", have ? l->desc : "", CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK", "RETOUR"), v->backPressed, v->backEnabled);
     BlSidePanel(l->species, l->nickname, l->level, have, l->row[c].pp, l->row[c].power, l->row[c].accuracy);
     for (int i = 0; i < PT_LEARN_ROWS; ++i)
         if (l->row[i].move)
@@ -147,7 +147,7 @@ static void BallRelearnScreen(const CtrPokeTouchView *v)
     CtrPokeTouchRect ground = {0, 0, 320, BO_BAND_Y};
 
     BmFrame(l->panel == PT_RL_PANEL_BLANK ? "" : l->question, have ? l->row[c].name : "", have ? l->desc : "",
-            CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK"), v->backPressed, v->backEnabled);
+            CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK", "RETOUR"), v->backPressed, v->backEnabled);
     if (l->panel == PT_RL_PANEL_BLANK) {                /* being set up: the ground, nothing of FireRed's */
         sUiS = &sUiNavy;
         return;

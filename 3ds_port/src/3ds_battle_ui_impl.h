@@ -417,7 +417,7 @@ static int BPartyBarred(const CtrBattleParty *p, int i)
  * the HP capsule, a status badge and the numbers, a "1st" ribbon on the first and FireRed's ring of light behind the plate. An empty slot is a hollow. */
 static void BPartyPanel(int i, const CtrBattleView *v)
 {
-    static const char *const code[7] = {"", CTR_TR("Psn", "Env", "Gft", "Poi"), CTR_TR("Par", "Par", "Par", "Par"), CTR_TR("Slp", "Dor", "Slf", "Dor"), CTR_TR("Frz", "Con", "Efr", "Gel"), CTR_TR("Brn", "Que", "Vbr", "Br\xC3\xBB"), CTR_TR("PKRS", "PKRS", "PKRS", "PKRS")};
+    static const char *const code[7] = {"", CTR_TR("Psn", "Env", "Gif", "Psn"), CTR_TR("Par", "Par", "Par", "Par"), CTR_TR("Slp", "Dor", "Slf", "Som"), CTR_TR("Frz", "Con", "Gfr", "Gel"), CTR_TR("Brn", "Que", "Brt", "Br\xC3\xBB"), CTR_TR("PKRS", "PKRS", "PKRS", "PKRS")};
     static const uint16_t tint[7] = {0, UI_RGB(170, 80, 190), UI_RGB(216, 168, 24), UI_RGB(120, 128, 150),
                                      UI_RGB(80, 170, 220), UI_RGB(226, 96, 48), UI_RGB(200, 90, 160)};
     const CtrBattleParty *p = &v->pty;
@@ -1486,7 +1486,7 @@ static void BSafariCard(int i, const CtrBattleView *v)
 {
     static const EmPal *const pal[4] = {&kEmFlame, &kEmGreen, &kEmBlue, &kEmPurple};
     static const int icon[4] = {BX_BALL, BX_BAIT, BX_ROCK, BX_SHOE};
-    static const char *const label[4] = {CTR_TR("Ball", "Ball", "Ball", "Ball"), CTR_TR("Bait", "Cebo", "K\xC3\xB6" "der", "App\xC3\xA2t"), CTR_TR("Rock", "Roca", "Stein", "Roche"), CTR_TR("Run", "Huir", "Flucht", "Fuite")};
+    static const char *const label[4] = {CTR_TR("Ball", "Ball", "Ball", "Ball"), CTR_TR("Bait", "Cebo", "K\xC3\xB6" "der", "App\xC3\xA2t"), CTR_TR("Rock", "Roca", "Stein", "Caillou"), CTR_TR("Run", "Huir", "Flucht", "Fuite")};
     const CtrPokeTouchRect *r = &sBSafari[i];
     const EmPal *p = pal[i];
     int fy = BLCard(r, r->h, p, v->showCursor && v->cursor == i, v->pressed == i, 1);
