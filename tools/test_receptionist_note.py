@@ -31,6 +31,9 @@ class ReceptionistNote(unittest.TestCase):
                                                  'ClearDialogWindowAndFrame')]
             start = room.index('#define CTR_UNION_MSG_LEN')
             parts.append(room[start:room.index('\n#endif', start) + 1])
+            script = (tree / 'src/scrcmd.c').read_text(encoding='utf-8')
+            start = script.index('static u32 sCtrButtonWaitFrame;')
+            parts.append(script[start:script.index('#endif', start)])
             start = menu.index('static s16 sCtrMenuAsk = -1;')
             parts.append(menu[start:menu.index('#define CTR_MENU_TAKE_ASK()', start)])
             (Path(tmp) / 'receptionist_note.inc').write_text(''.join(parts), encoding='utf-8')

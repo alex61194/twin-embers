@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "686ac1e9e7a002b55b85b0f306a417a52c74af2c4f78d86a04472b549effc9c6",
+   "sha256": "76f4351a8b8641938e1a7e8288bba4510f37ffe2a34f8f6ff6ac3cf9ccf17416",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8585,7 +8585,7 @@
   },
   {
    "path": "3ds_port/tests/receptionist_note_test.c",
-   "sha256": "0e5f3e5424df98e922c0630be71bd6eb887b9f26cbe6f22ee14657675bfc7d65",
+   "sha256": "c301e1a1dfb4ce8e0a46b5aef844a9d9b63d2ee63459ba1d7daab9857650b337",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8649,7 +8649,7 @@
   },
   {
    "path": "tools/test_receptionist_note.py",
-   "sha256": "a355484538504ed8d11791482248a5045513de91a14d4c90934b541cf743e99f",
+   "sha256": "303d78094da9e37b95547bd6a33f3aff62adfda381f23b4088b35c7d9ae72e22",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8698,6 +8698,14 @@
   {
    "path": "tools/test_script_layouts.py",
    "sha256": "29b144db7be50fc981f9c0c9b6479f8600af916a54febaa74c5c74d667f19c1d",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0385-ok-on-the-last-page.json",
+   "sha256": "77d1265ac73a874a58bfdae0b6350c7e5ea0aa6c001d5e4fa036d816445ad270",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
