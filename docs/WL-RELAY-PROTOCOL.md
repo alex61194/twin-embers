@@ -45,7 +45,7 @@ A message on the stream is a 16-bit length `L` (1 to 2048) followed by `L` bytes
 REJECT reasons: 1 malformed HELLO or room code, 2 version not supported, 3 room full, 4 build id differs from the
 room's, 5 the relay is full.
 
-DATA carries 1 to 1500 bytes; `WlNet` sends at most 160 (`WL_MAX_PAYLOAD`) plus its 8-byte header. A frame for a node
+DATA carries 1 to 1500 bytes; `WlNet` sends at most 160 (`WL_MAX_PAYLOAD`) plus its 14-byte header. A frame for a node
 that is not in the room is dropped without a word (a radio frame to nobody is lost the same way). A console never
 receives its own frames.
 

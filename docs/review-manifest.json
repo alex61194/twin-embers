@@ -2634,7 +2634,7 @@
   },
   {
    "path": "3ds_port/tests/wl_test.c",
-   "sha256": "8075be607fba7a347668c91594d184adedcfb5fc946068219186bd23f02da985",
+   "sha256": "a34f80f25886de8ee67ac43f56428a5ef3e5a1e244286a1c1b6463d1b1c288fa",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2660,7 +2660,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "8429a8455fd4e515a1be3e46f48c17a4240b6ef2924c86cd9df3770e57416692",
+   "sha256": "b18c95fe469df72f02098c91c5e29a154715cc4437556c1964efe359aed1926f",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3894,7 +3894,7 @@
   },
   {
    "path": "docs/WL-RELAY-PROTOCOL.md",
-   "sha256": "465d91f26cd18804c9a4d7b0dc5b66dfaa76c2a0d210edbfaa0ec4aa17eb11e8",
+   "sha256": "11641d02c2fcde20221cf58df160145104069b8bc331bbf3e07c77551fcc3f41",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -7257,6 +7257,14 @@
   {
    "path": "patches/pokefirered/0360-main-menu-save-card-on-the-upper-screen.json",
    "sha256": "13ecb8eb54b81c2fdd49c3d93d3040d006e3ecdc10d94312bc63857d3f140e21",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0361-writes-past-the-end-of-memory.json",
+   "sha256": "13dba75f4421f672f00a0970ee3ed7ce776b1074c5e7eced4d1365169df53120",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
