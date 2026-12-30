@@ -307,6 +307,9 @@ Where this differs from the text above, this is what the code does now:
 - **No reaction in mid-step**: the "!" and the charge wait for the wild's step to end, and it turns to the player before its battle.
 - **The wild stays in sight during the battle's transition**; its object event is taken when the field is rebuilt.
 - One that wanders does not walk into the companion. A shiny one has its shiny colours. At rest they move in place.
+- **A shiny one is announced** (recipe 0411): `CtrWildsCore_Sparkle` says so once, the first time its whole picture is on the screen;
+  the glue plays `SE_SHINY` and turns the battle's gold stars (`ANIM_TAG_GOLD_STARS`) around it. If there is no room for their tiles or
+  palette, only the sound and the later twinkles are left. Not with silhouettes, nor in Pokemon Tower without the Silph Scope.
 - **The save's copy of the object events** has neither the wilds nor the companion (`CtrObjects_StripSaved`). The sweep of orphans stays, for
   older saves.
 - With all 16 object events taken, a map's own object takes the farthest wild's at once (`CtrObjects_MakeRoom`), not at the next 30-frame pass.

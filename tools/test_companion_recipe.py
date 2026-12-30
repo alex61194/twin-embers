@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RECIPE = ROOT / 'patches/pokefirered/0391-companion-and-visible-wilds-review.json'
 MOODS = ROOT / 'patches/pokefirered/0410-companion-says-its-mood.json'
 
+SHINY = ROOT / 'patches/pokefirered/0411-shiny-wilds-show-themselves.json'
+
 
 def added(path, recipe=RECIPE):
     doc = json.loads(recipe.read_text(encoding='utf-8'))
@@ -101,6 +103,27 @@ class CompanionMoodTest(unittest.TestCase):
     def test_talking_holds_the_player_until_the_box_closes(self):
         self.assertIn('CtrFollower_Talk(position.x, position.y) == TRUE)', added('src/field_control_avatar.c', MOODS))
         self.assertIn('{0x69, 0x67, 0, 0, 0, 0, 0x66, 0x6D, 0x68, 0x6B, 0x02}', added('src/event_object_movement.c', MOODS))
+
+
+class ShinyWildsTest(unittest.TestCase):
+    def test_the_core_decides_and_a_silhouette_keeps_its_secret(self):
+        move = added('src/event_object_movement.c', SHINY)
+        guard = 'if (w->shiny && !CtrOptions_WildSilhouette() && !CtrWild_InDarkTower())'
+        self.assertLess(move.index(guard), move.index('CtrWildsCore_Sparkle(&gCtrWilds, slot, sense.dx, sense.dy)'))
+        self.assertEqual(move.count('PlaySE(SE_SHINY);'), 1)
+
+    def test_the_stars_give_back_what_they_take(self):
+        move = added('src/event_object_movement.c', SHINY)
+        self.assertEqual(move.count('FreeSpritePaletteByTag(ANIM_TAG_GOLD_STARS);'), 2)
+        self.assertEqual(move.count('FreeSpriteTilesByTag(ANIM_TAG_GOLD_STARS);'), 3)
+
+    def test_what_is_seen_is_what_is_fought(self):
+        wild = added('src/wild_encounter.c', SHINY)
+        self.assertIn('if (!out->roamer)', wild)
+        self.assertIn('CtrOptions_ShinyPersonality(out->personality, T1_READ_32(gSaveBlock2Ptr->playerTrainerId), CtrWildsCore_Seed(&gCtrWilds))', wild)
+        self.assertEqual(wild.count('gCtrShinyDecided = TRUE;'), 2)
+        self.assertEqual(wild.count('gCtrShinyDecided = FALSE;'), 2)
+        self.assertIn('!gCtrShinyDecided && CtrOptions_ShinyOdds()', added('src/pokemon.c', SHINY))
 
 
 if __name__ == '__main__':
