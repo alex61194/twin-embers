@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RECIPE = ROOT / 'patches/pokefirered/0391-companion-and-visible-wilds-review.json'
 MOODS = ROOT / 'patches/pokefirered/0410-companion-says-its-mood.json'
 
+MENUS = ROOT / 'patches/pokefirered/0412-shiny-star-and-colours-in-the-menus.json'
 SHINY = ROOT / 'patches/pokefirered/0411-shiny-wilds-show-themselves.json'
 
 
@@ -124,6 +125,22 @@ class ShinyWildsTest(unittest.TestCase):
         self.assertEqual(wild.count('gCtrShinyDecided = TRUE;'), 2)
         self.assertEqual(wild.count('gCtrShinyDecided = FALSE;'), 2)
         self.assertIn('!gCtrShinyDecided && CtrOptions_ShinyOdds()', added('src/pokemon.c', SHINY))
+
+
+class ShinyMenusTest(unittest.TestCase):
+    def test_an_egg_never_tells(self):
+        self.assertIn("m->shiny = species != SPECIES_NONE && !egg && GET_SHINY_VALUE(otId, personality) < SHINY_ODDS;",
+                      added('src/pokemon_storage_system_tasks.c', MENUS))
+        self.assertIn('out->shiny = !screen->isEgg && IsMonShiny(&screen->currentMon);', added('src/pokemon_summary_screen.c', MENUS))
+        self.assertIn('return !GetMonData(mon, MON_DATA_IS_EGG) && IsMonShiny(mon);', added('src/trade.c', MENUS))
+
+    def test_the_pairs_are_nibbles_for_every_icon(self):
+        text = (ROOT / '3ds_port/include/3ds_shiny_icon_map.h').read_text(encoding='utf-8')
+        rows = re.findall(r'^    \{(.*)\},$', text, re.M)
+        self.assertEqual(len(rows), 414)
+        self.assertTrue(all(len(re.findall(r'0x[0-9a-f]{2}\b', row)) == 8 for row in rows))
+        self.assertNotRegex(rows[0], '[1-9a-f][,}]|0x[1-9a-f]')        # the egg has none
+        self.assertTrue(all(re.search('0x(0[1-9a-f]|[1-9a-f])', row) for key, row in enumerate(rows[:387]) if key not in (0, 327)))     # Spinda's shiny colours are nearly its own
 
 
 if __name__ == '__main__':

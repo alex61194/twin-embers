@@ -88,6 +88,8 @@ int CtrPokeTouch_MonIcon(unsigned species, unsigned personality, int egg, unsign
     (void)species; (void)personality; (void)egg; (void)tiles; (void)palette;
     return 0;
 }
+void CtrPokeTouch_MonIconShiny(unsigned species, unsigned personality, unsigned short *palette)
+{ (void)species; (void)personality; (void)palette; }
 int CtrPokeTouch_ItemIcon(unsigned item, unsigned char *tiles, unsigned short *palette)
 {
     memset(tiles, 0x11, 288); memset(palette, 0, 32);
@@ -475,6 +477,16 @@ int main(int argc, char **argv)
             for(int i=0;i<PT_BOX_SLOTS;i+=3) b2.box.slot[i].species=1+i;
             memset(b2.box.boxName,0xff,sizeof(b2.box.boxName)); memcpy(b2.box.boxName,"»¼½",3);
             update(&old,&b2); if(dir) ppm(dir,"box_cursor");
+            { /* A shiny one's star: in its cell of the box, and after its name in the note and in the party. */
+              CtrPokeTouchView sh=b2; int gold=0;
+              sh.box.slot[9].shiny=1; update(&b2,&sh);
+              for(int y=0;y<H;++y) for(int x=0;x<W;++x) gold+=at(x,y)==UI_RGB(255,213,82);
+              assert(gold>=23);
+              sh.box.mon=sh.box.slot[9]; memset(sh.box.monText,0xff,sizeof(sh.box.monText)); memset(sh.box.monText[0],0xbb,10);
+              update(&b2,&sh); if(dir) ppm(dir,"box_shiny");
+              CtrPokeTouchView pt=sh; pt.box.area=ST_AREA_PARTY; pt.box.pos=2;
+              for(int i=0;i<6;++i) { pt.box.party[i].species=(uint16_t)(1+i); pt.box.party[i].shiny=1; memset(pt.box.partyName[i],0xff,12); memset(pt.box.partyName[i],0xbb,(size_t)(i<2?10:5)); }
+              update(&sh,&pt); if(dir) ppm(dir,"box_party_shiny"); update(&pt,&b2); }
             b2.box.pos=8; update(&old,&b2); b2.box.area=ST_AREA_TITLE; update(&old,&b2);
             b2.box.area=ST_AREA_BUTTONS; b2.box.pos=1; update(&old,&b2); b2.box.pos=0; b2.box.pressed=ST_HIT_BUTTON_PARTY; update(&old,&b2); b2.box.pressed=-1;
             b2.box.area=ST_AREA_PARTY; b2.box.pos=2; for(int i=0;i<6;++i) b2.box.party[i].species=1+i; update(&old,&b2); if(dir) ppm(dir,"box_party");

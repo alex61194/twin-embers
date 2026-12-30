@@ -175,9 +175,22 @@ static void FXIcon(const CtrPokeTouchBoxMon *m, int cx, int cy)
 
     if (!m->species || !CtrPokeTouch_MonIcon(m->species, m->personality, m->egg, tiles, pal))
         return;
+    if (m->shiny)
+        CtrPokeTouch_MonIconShiny(m->species, m->personality, pal);
     FDTiles(tiles, 32, 32, px);
     FDPal(pal, pal565);
     UiImage(px, pal565, 32, 32, 32, cx - 16, cy - 18, 1, 1);
+}
+
+/* The star of a shiny one after its name (FXText at the same place), or on its icon's corner (UiNameStar). */
+static void FXStar(const CtrPokeTouchBoxMon *m, const uint8_t *raw, int n, int x, int y, int right, int cx, int cy)
+{
+    char name[40];
+
+    if (!m->species || !m->shiny)
+        return;
+    FNText(raw, n, name, (int)sizeof(name));
+    UiNameStar(name, x, y, right, cx, cy);
 }
 
 /* MOVE ITEMS: the tag of a Pokemon that holds an item, centred on (cx, cy). */
@@ -274,6 +287,12 @@ static void FXGrid(const CtrPokeTouchBox *b)
     for (int i = 0; i < PT_BOX_SLOTS; ++i) {
         CtrPokeTouchRect r = FXCell(i);
         FXIcon(&b->slot[i], r.x + r.w / 2, r.y + r.h / 2 + 2);
+    }
+    for (int i = 0; i < PT_BOX_SLOTS; ++i) {        /* after all the icons: they are wider than their cells */
+        CtrPokeTouchRect r = FXCell(i);
+
+        if (b->slot[i].species && b->slot[i].shiny)
+            UiShinyStar(r.x + r.w - 10, r.y + 3);
         if (b->items && b->slot[i].species && b->slotItem[i])
             FXItemTag(r.x + r.w - 6, r.y + r.h - 6);
     }
@@ -307,7 +326,11 @@ static void FXSide(const CtrPokeTouchBox *b)
         ItemArt(ICON_BOX_HAND, b->handItem, h->x + h->w / 2 - 10, h->y + 8, 1);
         UiTextCentered(CtrUiText(UIS_BOX_IN_HAND), &line, h->y + h->h - 15, sStyleBall ? BM_DIM : UI_RGB(240, 200, 170), sStyleBall ? BM_CARD_FACE : UI_RGB(30, 8, 8), 1);
     } else if (b->holding)
+    {
         FXIcon(&b->held, h->x + h->w / 2, h->y + h->h / 2 + 2);
+        if (b->held.shiny)
+            UiShinyStar(h->x + h->w - 14, h->y + 6);
+    }
 }
 
 static void FXParty(const CtrPokeTouchBox *b)
@@ -330,6 +353,7 @@ static void FXParty(const CtrPokeTouchBox *b)
             if (b->items && b->partyItem[0])
                 FXItemTag(r.x + r.w - 10, fy + 32);
             FXText(b->partyName[0], (int)sizeof(b->partyName[0]), r.x + 6, fy + 44, BxInk(p), BxInkSh(p), r.x + r.w - 4, 0);
+            FXStar(&b->party[0], b->partyName[0], (int)sizeof(b->partyName[0]), r.x + 6, fy + 44, r.x + r.w - 2, r.x + r.w - 14, fy + 6);
             if (!b->party[0].egg) {
                 snprintf(level, sizeof(level), CTR_TR("Lv%u", "Nv%u", "Lv%u", "Nv%u"), (unsigned)b->partyLevel[0]);
                 UiText(level, r.x + 6, fy + 57, BxInk(p), BxInkSh(p), 1, r.x + r.w - 4);
@@ -340,6 +364,7 @@ static void FXParty(const CtrPokeTouchBox *b)
         if (b->items && b->partyItem[i])
             FXItemTag(r.x + 24, fy + 15);
         FXText(b->partyName[i], (int)sizeof(b->partyName[i]), r.x + 30, fy + 6, BxInk(p), BxInkSh(p), r.x + r.w - 4, 0);
+        FXStar(&b->party[i], b->partyName[i], (int)sizeof(b->partyName[i]), r.x + 30, fy + 6, r.x + r.w - 2, r.x + 20, fy + 3);
     }
     FXButton(&sFXCancel, CtrUiText(UIS_CANCEL), LlPick(b->pos == 6, &kEmSlate), b->pressed == ST_HIT_PARTY_BASE + 6);
     /* The chosen piece's ring, after the others so that no neighbour covers it. */
@@ -524,6 +549,7 @@ static void FBoxNote(const CtrPokeTouchView *v, int w)
         int right = HN_X + HN_W - 10;
 
         FXText(b->monText[0], (int)sizeof(b->monText[0]), HN_X + 12, HN_Y + 2, EM_DARK, EM_DARK_SH, HN_X + 190, 0);
+        FXStar(&b->mon, b->monText[0], (int)sizeof(b->monText[0]), HN_X + 12, HN_Y + 2, HN_X + 190, HN_X + 182, HN_Y + 3);
         FXGenderLevel(b->monText[2], (int)sizeof(b->monText[2]), HN_X + 198, HN_Y + 2, right);
         FXText(b->monText[1], (int)sizeof(b->monText[1]), HN_X + 12, HN_Y + 17, EM_DIM, EM_DARK_SH, HN_X + 190, 1);
         if (!b->mon.egg)

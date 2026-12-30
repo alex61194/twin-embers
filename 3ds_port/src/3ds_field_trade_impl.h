@@ -84,6 +84,7 @@ static void FTradeFrame(const CtrPokeTouchView *v)
         fy = BxFace(r.x, r.y, r.w, r.h, p, 3, v->choice.pressed == PT_CHOICE_HIT_ROW + k);
         FXIcon(m, r.x + 18, fy + 20);
         FXText(t->name[side][k], (int)sizeof(t->name[side][k]), r.x + 38, fy + 2, BxInkW(p), BxInkSh(p), r.x + r.w - 4, 0);
+        FXStar(m, t->name[side][k], (int)sizeof(t->name[side][k]), r.x + 38, fy + 2, r.x + r.w - 2, r.x + 26, fy + 3);
         if (!m->egg) {
             snprintf(level, sizeof(level), "%s%u", CTR_TR("Lv", "Nv", "Lv", "Nv"), (unsigned)t->level[side][k]);
             UiText(level, r.x + 38, fy + 12, BxInkW(p), BxInkSh(p), 1, r.x + r.w - 4);

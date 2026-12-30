@@ -82,6 +82,9 @@ extern unsigned CtrBottomParty_Gender(int slot);
 extern unsigned CtrBottomParty_IsEgg(int slot);
 extern void CtrBottomParty_Nickname(int slot, char *out);
 extern unsigned CtrBottomParty_IconSpecies(int slot);
+extern int CtrBottomParty_Shiny(int slot);
+#define ICON_SHINY 0x8000u          /* with an icon's species: its shiny colours, another picture for the drawn icons' caches */
+#define PartyIconKey(slot) (uint16_t)(CtrBottomParty_IconSpecies(slot) | (CtrBottomParty_Shiny(slot) ? ICON_SHINY : 0u))
 extern int CtrBottomParty_Icon(int slot, unsigned char *tilesOut, unsigned short *palOut);
 extern int CtrField_TryOpenParty(void);
 extern int CtrBottomParty_IsPartyCallback(void);
@@ -1815,7 +1818,7 @@ static void BattleCommon(CtrBattleView *v)
         for (int k = 0; k < 6; ++k)
             if (k != active && (v->party[k] == 1 || v->party[k] == 3) && !CtrBottomParty_IsEgg(k)) {
                 v->nextSlot = (uint8_t)k;
-                v->nextIcon = (uint16_t)CtrBottomParty_IconSpecies(k);
+                v->nextIcon = PartyIconKey(k);
                 break;
             }
     }
@@ -1829,7 +1832,7 @@ static void BattleCommon(CtrBattleView *v)
             v->activeName[sizeof(v->activeName) - 1] = 0;
             v->activeLevel = (uint8_t)(level > 255 ? 255 : level);
             v->activeSlot = (uint8_t)slot;
-            v->activeIcon = (uint16_t)CtrBottomParty_IconSpecies(slot);
+            v->activeIcon = PartyIconKey(slot);
             v->activeFrame = (uint8_t)((sBatAnim++ / 15) & 1);
             v->activeHp = (uint16_t)CtrBottomParty_HP(slot);
             {
@@ -1990,6 +1993,7 @@ static void BattlePartyFill(Snapshot *s)
         if (!p->present[i])
             continue;
         p->egg[i] = s->isEgg[i];
+        p->shiny[i] = (s->icon[i] & ICON_SHINY) != 0;
         p->status[i] = s->status[i];
         p->level[i] = s->level[i];
         p->hp[i] = s->hp[i];
@@ -2404,7 +2408,7 @@ static void SnapshotState(Snapshot *s, int mode, int pressed)
             s->level[i] = (unsigned char)CtrBottomParty_Level(i);
             s->gender[i] = (unsigned char)CtrBottomParty_Gender(i);
             s->isEgg[i] = (unsigned char)CtrBottomParty_IsEgg(i);
-            s->icon[i] = (uint16_t)CtrBottomParty_IconSpecies(i);
+            s->icon[i] = PartyIconKey(i);
             CtrBottomParty_Nickname(i, s->nick[i]);
             s->nick[i][12] = 0;
             CtrBottomParty_Description(i, s->description[i]);
@@ -3010,7 +3014,7 @@ static void SummaryFill(CtrSummaryUiView *v)
         sSum.trainer = 0;
     v->trainer = (uint8_t)(sSum.trainer && v->data.page == SUI_PAGE_INFO);
     v->ivView = (uint8_t)sSum.ivView;
-    v->icon = (uint16_t)(v->loading ? 0 : CtrBottomSummary_IconSpecies());
+    v->icon = (uint16_t)(v->loading ? 0 : CtrBottomSummary_IconSpecies() | (v->data.shiny ? ICON_SHINY : 0u));
     v->pressed = (int16_t)(sSum.down && sSum.inside ? sSum.btn : -1);
 }
 

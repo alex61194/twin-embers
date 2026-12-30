@@ -265,6 +265,35 @@ static uint16_t BPpColor(unsigned pp, unsigned max)
 
 
 /* The battle Party: a header, the six Pokemon in two columns of three, CANCEL. */
+/* A shiny Pokemon's star: FireRed's own (the Summary's shiny_star, 7 x 7) with a dark edge, to be seen on white and on red alike. (x, y)
+ * is the star's corner; the edge takes 1 px more all round. */
+static void UiShinyStar(int x, int y)
+{
+    static const uint8_t star[9] = {0x00, 0x10, 0x10, 0xFE, 0x7C, 0x38, 0x6C, 0x44, 0x00};      /* bit 7: column 0 */
+
+    for (int j = -1; j < 8; ++j)
+        for (int k = -1; k < 8; ++k) {
+            unsigned row = (unsigned)star[j + 1] << 1, bit = 0x200u >> (k + 1);     /* bit 8: column 0 */
+            unsigned above = j >= 0 ? (unsigned)star[j] << 1 : 0, below = j < 7 ? (unsigned)star[j + 2] << 1 : 0;
+
+            if (row & bit)
+                Px(x + k, y + j, UI_RGB(255, 213, 82));
+            else if ((row & (bit << 1 | bit >> 1)) || ((above | below) & bit))
+                Px(x + k, y + j, UI_RGB(120, 66, 8));
+        }
+}
+
+/* The star after a name drawn at (x, y), as tall as its capitals; on the icon's corner (cx, cy) when it would pass `right`. */
+static void UiNameStar(const char *name, int x, int y, int right, int cx, int cy)
+{
+    int at = x + UiTextWidth(name, 1) + 3;
+
+    if (at + 8 <= right)
+        UiShinyStar(at, y + 1);
+    else
+        UiShinyStar(cx, cy);
+}
+
 extern int CtrBottomParty_Icon(int slot, unsigned char *tilesOut, unsigned short *palOut);
 extern int CtrBottomParty_ShowcaseIcon(int card, unsigned char *tilesOut, unsigned short *palOut);   /* a multi battle's showcase: the card's own Pokemon */
 /* Party icons: FireRed's 32x32 icon of a slot with both its frames (the second under the first), decoded once per
@@ -452,6 +481,8 @@ static void BPartyPanel(int i, const CtrBattleView *v)
         UiTextRight(text, right, fy + 5, ink, inkSh, 1);
     }
     Em2Text(p->name[i], r.x + 52, fy + 5, ink, inkSh, levelLeft - 4);
+    if (p->shiny[i])
+        UiNameStar(p->name[i], r.x + 52, fy + 5, levelLeft - 1, r.x + 36, fy + 6);
     if (p->egg[i])
         return;
     LlHpBar(r.x + 52, fy + 19, 92, p->hp[i], p->maxHp[i]);

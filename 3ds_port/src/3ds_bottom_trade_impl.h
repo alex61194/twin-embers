@@ -10,6 +10,7 @@ extern int CtrTrade_Count(int side);
 extern void CtrTrade_Ask(int position);
 extern int CtrTrade_Mon(int side, int index, uint16_t *species, uint8_t *level, uint8_t *hpPercent, uint8_t *egg, uint32_t *personality,
                         uint8_t *nickname);
+extern int CtrTrade_Shiny(int side, int index);
 extern void CtrTrade_PartnerName(uint8_t *out);
 extern int CtrTrade_Session(void);   /* a new number for each trade menu (recipe 0291) */
 
@@ -42,7 +43,10 @@ static void TradeFill(CtrPokeTouchView *v)
 
             memset(t->name[s][i], 0xff, sizeof(t->name[s][i]));
             if (CtrTrade_Mon(s, i, &m->species, &t->level[s][i], &t->hp[s][i], &egg, &m->personality, t->name[s][i]))
+            {
                 m->egg = egg;
+                m->shiny = (uint8_t)CtrTrade_Shiny(s, i);
+            }
             else
                 m->species = 0;
         }

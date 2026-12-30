@@ -505,6 +505,30 @@ int main(void)
     assert(CtrGen4_IconPalette(1) == 1 && CtrGen4_IconPalette(3) == -1);
     assert(CtrGen4_IconPaletteData(0)[0] == 0x34 && CtrGen4_IconPaletteData(1)[1] == 0x56);
     assert(!CtrGen4_IconPaletteData(2));
+    {   /* A shiny one's: every colour the pairs name comes from the picture's shiny palette, the others stay; none for the egg, a key
+         * past the icons, or without the picture. */
+        uint16_t icon[16], again[16];
+
+        memset(sEntry, 0, sizeof(sEntry));
+        memcpy(sEntry, "G4B1", 4);
+        for (int i = 0; i < 16; ++i)
+        {
+            sEntry[8 + i * 2] = 0;              /* normal: black, as nearly all of the icon's: nothing is lighter or darker */
+            sEntry[40 + i * 2] = 0x1f;          /* shiny: red */
+        }
+        sEntrySize = 72 + 2 * CTR_GEN4_PICTURE;
+        memset(icon, 0x11, sizeof(icon));
+        assert(!CtrGen4_IconShiny(0, icon) && !CtrGen4_IconShiny(-1, icon) && !CtrGen4_IconShiny(3, icon) && icon[1] == 0x1111);
+        assert(CtrGen4_IconShiny(2, icon));
+        int changed = 0;
+        for (int i = 2; i < 16; ++i)
+        {
+            assert(icon[i] == 0 || icon[i] == 0x1f);
+            changed += icon[i] == 0x1f;
+        }
+        assert(changed > 0 && changed < 14 && icon[1] == 0x56);
+        assert(CtrGen4_IconShiny(2, again) && !memcmp(icon, again, sizeof(icon)));
+    }
     sIconsEntry[0] = 'X';                  /* already read: still there */
     assert(CtrGen4_IconTiles(1));
 
