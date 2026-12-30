@@ -81,7 +81,7 @@
   },
   {
    "path": "3ds_port/Makefile",
-   "sha256": "540de4ebff5b347d6240899c5645ad7a073fe28c9a95d21451b0ee4e231c82f5",
+   "sha256": "7ca9a542fa80a1d08233e9200042fe536ef3c5290fd8047191ba1bf6a2880333",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "1316ea9cd7d03ab23d988b246397cdb61b60c35bcd1a9f0a9e69791288f501fb",
+   "sha256": "02043c6e3b2fb9398fba98c8277d65483a91c67fb714613f7d533bc49ee68674",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2725,7 +2725,7 @@
   },
   {
    "path": "README.md",
-   "sha256": "e2493df3b0351446ce0607b736170a7e142491d303daa0f194241825198f10c6",
+   "sha256": "4d25dbc155ec34e23866314721ab4b85c7d727acb472c8877ee4f1fbd1eeab79",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",

@@ -4,6 +4,10 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 
 ## Unreleased
 
+## v0.8.0
+
+Not published yet. Most of this has been checked on a computer or in an emulator, not played on a console; each entry says what was checked.
+
 ### Added
 
 - **Text speed: Instant**, a fourth value of OPTIONS' *Text speed*: a message appears whole, up to the point where it waits for you. Pauses, prompts and text that runs by itself (link battles, the replay at the start) keep their time. The save still says Fast, so it stays readable by any other build; Instant is kept in `settings.cfg`. Checked on a computer; not yet played.

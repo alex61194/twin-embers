@@ -22,11 +22,20 @@ It is a native ARM11 program, not a GBA emulator wrapped in a launcher. It has n
 - **Game:** Pokémon FireRed, USA, Revision 0, Pokémon Edición Rojo Fuego, Spain, Revision 0 (the Spanish game), Pokémon Feuerrote Edition, Germany, Revision 0 (the German game), or Pokémon Version Rouge Feu, France, Revision 0 (the French game). Nothing else is accepted.
 - **You provide:** your own ROM dump, an SD card, a Windows PC for a one-time setup step.
 - **You get:** a wide overworld that follows the 3DS clock from day to night, a touch-driven lower screen, native battles with optional HeartGold sprites, LeafGreen's exclusives and night-time Pokémon in the wild, optional visible wild Pokémon, Nuzlocke and Randomlocke options, turbo, and a save file that lives next to the game.
-- **Status:** alpha (v0.7.1). Author-tested on a New 3DS-family console and in the Azahar emulator. Other models are untested. Online play is a **test** feature: checked on a computer and in two Azahar emulators, not yet on two real consoles.
+- **Status:** alpha (v0.8.0). Author-tested on a New 3DS-family console and in the Azahar emulator. Other models are untested. Online play is a **test** feature: checked on a computer and in two Azahar emulators, not yet on two real consoles.
 
 ---
 
 ## What's new
+
+**In v0.8.0 (most of it has not been played in the game yet; the [CHANGELOG](CHANGELOG.md) says what was checked):**
+
+- **Shiny Pokémon in their own colours** on the map, in the menus and in the boxes. Make your pack again with the Builder to get them.
+- **The companion answers.** Press A facing it and a message says how it is.
+- **Street lamps at night** in the seven fenced cities.
+- **Text speed: Instant**, and the Mystic and Aurora Tickets (Lugia, Ho-Oh, Deoxys) once you have beaten the League.
+- **More of the game on the lower screen:** the counter's lists, the choices of shops and prize lists, HEAL's question and long texts.
+- **Fixes:** the wireless link and online rooms at full speed, the Union Room's exit, the intro on the whole 400x240 screen, a review of every dialogue in the four languages and of the whole code.
 
 **In v0.7.1 (most of it has not been played in the game yet; the [CHANGELOG](CHANGELOG.md) says what was checked):**
 
