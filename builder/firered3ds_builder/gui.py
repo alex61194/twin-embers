@@ -348,47 +348,59 @@ class BuilderWindow(tk.Tk):
             self.status.set("Cancellation requested; waiting for the current build stage…")
 
     def _poll(self) -> None:
+        # A handler that raises (a dialog, a summary) must not end the polling: the next build's progress and result would never show.
         try:
             while True:
                 msg = self._events.get_nowait()
-                kind = msg[0]
-                if kind == "progress":
-                    if not self._cancel.is_set():
-                        self.status.set(msg[2])
-                        self.details.set("Stage: " + msg[1]
-                                         + "  |  Nothing is uploaded.")
-                else:
-                    self._set_busy(False)
-                    if kind == "ok_build":
-                        self._set_phase("PACK VERIFIED", "#28613b")
-                        report = msg[1]
-                        self.status.set("Build complete. Data pack verified.")
-                        self.details.set("Entries: {0:,}  |  ABI: {1:08x}  |  SHA-256: {2}".format(
-                            report["entries"], report["abi"], report["sha256"]))
-                        messagebox.showinfo("Build complete",
-                                            "Verified data pack saved to:\n"
-                                            + report["path"] + "\n\n"
-                                            + "Entries: {0:,}\nSHA-256: {1}".format(
-                                                report["entries"], report["sha256"])
-                                            + self._gen4_summary(report.get("gen4"), report.get("options"))
-                                            + "\n\nNext: copy {0} into the same folder: this pack is for that game only.".format(
-                                                game_file(report["rom_sha1"])),
-                                            parent=self)
-                    elif kind == "cancelled":
-                        self._set_phase("CANCELLED")
-                        self.status.set("Cancelled safely. No new pack was installed.")
-                        self.details.set(msg[1])
-                    else:
-                        self._set_phase("CHECK REQUIRED", "#a31d26")
-                        self.status.set("Operation failed. Check the details before trying again.")
-                        self.details.set(msg[1])
-                        messagebox.showerror("Builder error", msg[1], parent=self)
-                    if self._closing:
-                        self.destroy()
+                try:
+                    if self._handle_event(msg):
                         return
+                except Exception as exc:  # noqa: BLE001 - keep the GUI alive
+                    self._set_busy(False)
+                    self.status.set("Operation failed. Check the details before trying again.")
+                    self.details.set("Unexpected error while showing a result: {0}".format(exc))
         except queue.Empty:
             pass
         self.after(80, self._poll)
+
+    def _handle_event(self, msg) -> bool:
+        """Show one worker message. True when the window was closed (stop polling)."""
+        kind = msg[0]
+        if kind == "progress":
+            if not self._cancel.is_set():
+                self.status.set(msg[2])
+                self.details.set("Stage: " + msg[1]
+                                 + "  |  Nothing is uploaded.")
+        else:
+            self._set_busy(False)
+            if kind == "ok_build":
+                self._set_phase("PACK VERIFIED", "#28613b")
+                report = msg[1]
+                self.status.set("Build complete. Data pack verified.")
+                self.details.set("Entries: {0:,}  |  ABI: {1:08x}  |  SHA-256: {2}".format(
+                    report["entries"], report["abi"], report["sha256"]))
+                messagebox.showinfo("Build complete",
+                                    "Verified data pack saved to:\n"
+                                    + report["path"] + "\n\n"
+                                    + "Entries: {0:,}\nSHA-256: {1}".format(
+                                        report["entries"], report["sha256"])
+                                    + self._gen4_summary(report.get("gen4"), report.get("options"))
+                                    + "\n\nNext: copy {0} into the same folder: this pack is for that game only.".format(
+                                        game_file(report["rom_sha1"])),
+                                    parent=self)
+            elif kind == "cancelled":
+                self._set_phase("CANCELLED")
+                self.status.set("Cancelled safely. No new pack was installed.")
+                self.details.set(msg[1])
+            else:
+                self._set_phase("CHECK REQUIRED", "#a31d26")
+                self.status.set("Operation failed. Check the details before trying again.")
+                self.details.set(msg[1])
+                messagebox.showerror("Builder error", msg[1], parent=self)
+            if self._closing:
+                self.destroy()
+                return True
+        return False
 
     def _close(self) -> None:
         if not self._busy:

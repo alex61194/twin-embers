@@ -1698,10 +1698,12 @@ static void HomeMapState(Snapshot *s)
         /* The map the player is on: the Pokemon its zone can give, with what the Pokedex knows of each. Read twice a second (and when the
          * map changes), not every frame: the game's tables and the Pokedex are scanned. */
         static struct { int map; unsigned age; uint8_t n, water, stage; uint16_t dex, species[PT_ZONE_MAX]; uint8_t flags[PT_ZONE_MAX]; } zone = {-1, 0, 0, 0, 0, 0, {0}, {0}};
-        int map = 1;
+        unsigned hash = 1;
+        int map;
 
         for (const char *c = s->touch.bar[0]; *c; ++c)
-            map = map * 31 + (unsigned char)*c;      /* the place's name changes with the map */
+            hash = hash * 31u + (unsigned char)*c;      /* the place's name changes with the map (unsigned: it wraps) */
+        map = (int)(hash & 0x7fffffffu);
 
         if (zone.map != map || ++zone.age >= 30) {
             uint16_t species[16];
@@ -3733,7 +3735,7 @@ static void ProcessOptionsTouch(const CtrInput *in)
         int pageInside = sOpt.pageInside;
         sOpt.pageDown = sOpt.pageInside = 0;
         if (pageInside) {
-            sOpt.sel = CtrOptions_PageBase(sOpt.pageTarget >= 0 && sOpt.pageTarget < pageCount ? sOpt.pageTarget : (page + 1) % pageCount);
+            sOpt.sel = CtrOptions_PageBase(sOpt.pageTarget >= 0 && sOpt.pageTarget < pageCount ? sOpt.pageTarget : pageCount > 0 ? (page + 1) % pageCount : 0);
         }
         return;
     }

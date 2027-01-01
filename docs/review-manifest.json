@@ -1180,7 +1180,7 @@
   },
   {
    "path": "3ds_port/src/3ds_bottom.c",
-   "sha256": "fcb8db3d5e925e6340b6ac6adaeef5c9c1c69dfe4e5fff969f114f0b5088458d",
+   "sha256": "31f5145a31195206b2162964e30a0d883b4776574f9c3301f929abdf1e4c7251",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1939,7 +1939,7 @@
   },
   {
    "path": "3ds_port/src/3ds_wl_uds.c",
-   "sha256": "cec56e90b8572cf376149cd4fdd6b5b49f3463636155b9651d9e235d428273ea",
+   "sha256": "2da71ab709ee4a1e9f42ebef831507422b2796c6cb04e9e7837cea4cbf3dad81",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2882,7 +2882,7 @@
    "credit": "alex61194 (original source-only offline GUI with disclosed AI assistance)",
    "license": "MIT for owned GUI contributions only; inherited game content and dependencies excluded",
    "basis": "Reviewed original Tk/ttk presentation, synthetic GUI regressions and Windows builder-only packaging; no game assets, ROM, pak or game binary; CLI, SHA-1, ABI, file safety and binary release gate unchanged.",
-   "sha256": "5c29e4e49ce69dbf98e4f97950dcaafe8b70e84bb94a112c88406f4245b10f07",
+   "sha256": "2e13961ddb932ee2eddd2311c61a4caa80c5f54f899cfe8a25d88556d1a5999f",
    "modified_for_distribution": true,
    "gui_review": "Remove the standalone Verify ROM GUI action and shortcut; automatic ROM validation, CLI, pack safety and data/ABI remain unchanged",
    "sd_layout_review": "Reviewed Twin Embers SD paths, output names, safe save migration and regression coverage",

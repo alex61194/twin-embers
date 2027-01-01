@@ -142,7 +142,14 @@ bool WlUds_Host(WlUds *uds, uint8_t maxNodes, uint32_t token)
     uds->active = true;
     uds->hosting = true;
     Refresh(uds);
-    return uds->active;
+    if (!uds->active)       /* the status could not be read: do not leave the network up, or the next Host finds it still there */
+    {
+        udsUnbind(&uds->bind);
+        udsDestroyNetwork();
+        uds->hosting = false;
+        return false;
+    }
+    return true;
 }
 
 int WlUds_Scan(WlUds *uds, WlUdsHost *out, int max)
@@ -189,7 +196,13 @@ bool WlUds_Join(WlUds *uds, const WlUdsHost *host)
         return false;
     uds->active = true;
     Refresh(uds);
-    return uds->active;
+    if (!uds->active)       /* as in Host: no half-joined network left behind */
+    {
+        udsUnbind(&uds->bind);
+        udsDisconnectNetwork();
+        return false;
+    }
+    return true;
 }
 
 void WlUds_Leave(WlUds *uds)
