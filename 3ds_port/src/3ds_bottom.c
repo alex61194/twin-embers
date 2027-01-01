@@ -113,6 +113,8 @@ extern void CtrBattle_QuickBallStep(int dir);
 extern unsigned CtrBattle_BerryPouch(void);
 extern int CtrBattle_CanRun(void);
 extern int CtrBattle_BagBlocked(void);
+extern unsigned CtrBattle_CatchPercent(unsigned item);
+extern int CtrBattle_MoveDamage(unsigned move, unsigned *low, unsigned *high);
 extern int CtrBattle_MoveCursor(void);
 extern int CtrBattle_TargetCursor(void);
 extern void CtrBattle_AskCursor(int slot);
@@ -2103,8 +2105,10 @@ static void BattleFill(CtrBattleView *v)
         v->ball = (uint8_t)CtrBattle_QuickBall(&item, &qty, &place, &count);
         v->runBlocked = (uint8_t)!CtrBattle_CanRun();
         v->bagBlocked = (uint8_t)(CtrBattle_BagBlocked() != 0);
+        v->ballCatch = 255;
         if (v->ball != CTR_QUICK_BALL_NONE) {
             v->ballItem = (uint16_t)item;
+            v->ballCatch = CtrOptions_ExtraCatchrate() ? (uint8_t)CtrBattle_CatchPercent(item) : 255;
             v->ballQty = (uint16_t)(qty > 999 ? 999 : qty);
             v->ballPlace = (uint8_t)place;
             v->ballCount = (uint8_t)count;
@@ -2146,6 +2150,15 @@ static void BattleFill(CtrBattleView *v)
         m->stab = (uint8_t)(CtrBattle_MoveStab(move) != 0);
         m->effectChance = (uint8_t)CtrBattle_MoveEffectChance(move);
         m->special = (uint8_t)CtrMoveSplit_IsSpecial(move, m->type);
+        m->dmgLow = m->dmgHigh = 0;
+        if (CtrOptions_ExtraDamage()) {
+            unsigned low, high;
+
+            if (CtrBattle_MoveDamage(move, &low, &high) && high > 0) {
+                m->dmgLow = (uint8_t)low;
+                m->dmgHigh = (uint8_t)high;
+            }
+        }
         m->priority = (int8_t)CtrBattle_MovePriority(move);
         power = CtrBattle_MovePower(move);
         if (power)

@@ -1223,7 +1223,7 @@ static void BBallCard(const CtrBattleView *v)
     EmPal q;
     int fy;
     int cx = r->x + r->w / 2;
-    char qty[8];
+    char qty[16];
 
     BActFace(CTR_ACTION_BALL, v->showCursor && v->cursor == CTR_ACTION_BALL, !ready, p, &q);
     fy = BLCard(r, BL_ROW_H, p, v->showCursor && v->cursor == CTR_ACTION_BALL, ready && v->pressed == BUI_ACT_BALL, 1);
@@ -1261,7 +1261,10 @@ static void BBallCard(const CtrBattleView *v)
             UiDisc(x0 + gap * k, fy + BACT_DOTS_Y, gap >= 6 ? 2 : 1,
                    k == v->ballPlace ? EM_WHITE : UiMix(p->f1, p->lip, 4));
     }
-    snprintf(qty, sizeof(qty), "x%u", (unsigned)v->ballQty);
+    if (v->ballCatch <= 100)
+        snprintf(qty, sizeof(qty), "x%u %u%%", (unsigned)v->ballQty, (unsigned)v->ballCatch);     /* CATCH CHANCE: the chance with this ball, beside how many are left */
+    else
+        snprintf(qty, sizeof(qty), "x%u", (unsigned)v->ballQty);
     BSubPill(r, fy, qty, p);
     if (v->ballCount > 1) {
         BBallArrowDraw(v, 0, p, fy);
@@ -1465,7 +1468,9 @@ static void BMoveNote(const CtrBattleView *v)
         LlWindow(n->x, n->y, n->w, n->h);
         return;
     }
-    if (m->effectChance)
+    if (m->dmgHigh)
+        snprintf(chance, sizeof(chance), m->effectChance ? "%u-%u%% + %u%%" : "%u-%u%%", (unsigned)m->dmgLow, (unsigned)m->dmgHigh, (unsigned)m->effectChance);      /* DAMAGE RANGE: of the foe's HP, then the effect's chance */
+    else if (m->effectChance)
         snprintf(chance, sizeof(chance), "%s %u%%", CTR_TR("Effect", "Efecto", "Effekt", "Effet"), m->effectChance);
     /* With move details off there is no description, so the note names the category; a move with
        no power is a status move whatever its type, as the card beside it says. */
@@ -1775,7 +1780,7 @@ static int BScreenChanged(const CtrBattleView *a, const CtrBattleView *b)
             || memcmp(a->activeType, b->activeType, sizeof(b->activeType)) || memcmp(a->activeTypeName, b->activeTypeName, sizeof(b->activeTypeName))
             || a->activeHp != b->activeHp || a->activeMaxHp != b->activeMaxHp
             || a->activeSlot != b->activeSlot || a->ball != b->ball || a->ballItem != b->ballItem
-            || a->ballQty != b->ballQty || a->runBlocked != b->runBlocked || a->bagBlocked != b->bagBlocked || a->ballPlace != b->ballPlace || a->ballCount != b->ballCount
+            || a->ballQty != b->ballQty || a->runBlocked != b->runBlocked || a->bagBlocked != b->bagBlocked || a->ballCatch != b->ballCatch || a->ballPlace != b->ballPlace || a->ballCount != b->ballCount
             || strcmp(a->ballName, b->ballName);
     if (b->state == BUI_MOVE)
         return memcmp(a->move, b->move, sizeof(b->move)) != 0;
