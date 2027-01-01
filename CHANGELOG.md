@@ -4,6 +4,10 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 
 ## Unreleased
 
+## v0.8.0
+
+Not published yet. Most of this has been checked on a computer or in an emulator, not played on a console; each entry says what was checked.
+
 ### Added
 
 - **Text speed: Instant**, a fourth value of OPTIONS' *Text speed*: a message appears whole, up to the point where it waits for you. Pauses, prompts and text that runs by itself (link battles, the replay at the start) keep their time. The save still says Fast, so it stays readable by any other build; Instant is kept in `settings.cfg`. Checked on a computer; not yet played.
@@ -12,6 +16,7 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 - **A shiny wild Pokémon makes an entrance on the map**: the first time it is on the screen you hear the battle's shiny sound and its gold stars turn around it; after that it twinkles now and then (recipe 0411). With *Wild display* on Silhouette nothing gives it away. Checked on a computer; not yet played.
 - **Shiny Pokémon in the menus**: a gold star after the name (FireRed's own, from its Summary) and the icon in its shiny colours, in the party, the PC box, the Summary, the trade menu and the battle's buttons (recipe 0412). HeartGold has no shiny icons: their colours come from its shiny battle pictures, already in the pack, so no new pack is needed. In a multi battle the partner's are not marked, because the game does not send what tells them. Checked on a computer; not yet played.
 - **The companion answers**: press A facing it and it turns to you, cries, and a message says how it is, in the language of the game: asleep, poisoned, burned, frozen, paralyzed or worn out if it is; if it is well, how fond it is of you, from wary to devoted, with a smile when it is fond. Each mood has two or three messages and none comes twice running (recipe 0410). It never gets in the way of a sign, an item or a person on the same tile. Checked on a computer; not yet played.
+- **Street lamps at night** in Viridian, Pewter, Cerulean, Vermilion, Celadon, Fuchsia and Saffron: wrought iron lanterns that light the ground around them from dusk to dawn, and Vermilion's harbour beacons are lit too. They are there with OPTIONS' *Day/Night* on. Checked on a computer; not yet played.
 
 ### Changed
 

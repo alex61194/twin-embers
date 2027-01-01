@@ -66,7 +66,7 @@ build/%.o: src/%.c Makefile
 	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
 # The version this checkout builds, shown on the title screen as v$(TWIN_EMBERS_VERSION). Change it here when a release starts.
-TWIN_EMBERS_VERSION := 0.7.1
+TWIN_EMBERS_VERSION := 0.8.0
 .PHONY: force-git-version
 build/git_version.h: force-git-version ../tools/gen_git_version.py
 	$(PYTHON) ../tools/gen_git_version.py ../../.. $@ --version $(TWIN_EMBERS_VERSION)
@@ -90,7 +90,7 @@ verify: all verify-host verify-game-core build/gpu_regs_probe.o build/main_game_
 	$(DEVKITARM)/bin/arm-none-eabi-readelf -h $(TARGET).elf | grep -q 'Machine:.*ARM'
 	@test -s $(TARGET).3dsx
 
-verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_alias_test.exe build/input_test.exe build/bios_test.exe build/bios_semantics_test.exe build/bios_math_test.exe build/dma_test.exe build/flash_test.exe build/rex_test.exe build/obj_window_test.exe build/map_edge_test.exe build/poketouch_options_test.exe build/forwarder_test.exe build/type_chart_test.exe build/text_case_test.exe build/dirty_rect_test.exe build/leafgreen_test.exe build/night_wild_test.exe build/audio_cadence_test.exe build/audio_catchup_test.exe build/vram_track_test.exe build/fast_forward_test.exe build/settings_test.exe build/settings_reload_test.exe build/looks_test.exe build/wl_test.exe build/wl_crypto_test.exe build/wl_uds_test.exe build/wl_glue_test.exe build/palette_fade_test.exe build/day_night_test.exe build/data_error_text_test.exe build/cgb_audio_test.exe build/cgb_blep_test.exe build/audio_mix_test.exe build/battle_gen4_test.exe build/battle_hud_test.exe build/shake_pointer_test.exe build/wilds_core_test.exe build/wilds_settings_test.exe build/party_grid_test.exe build/follower_trail_test.exe build/follower_mood_test.exe build/bag_pockets_test.exe
+verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_alias_test.exe build/input_test.exe build/bios_test.exe build/bios_semantics_test.exe build/bios_math_test.exe build/dma_test.exe build/flash_test.exe build/rex_test.exe build/obj_window_test.exe build/map_edge_test.exe build/poketouch_options_test.exe build/forwarder_test.exe build/type_chart_test.exe build/text_case_test.exe build/dirty_rect_test.exe build/leafgreen_test.exe build/night_wild_test.exe build/audio_cadence_test.exe build/audio_catchup_test.exe build/vram_track_test.exe build/fast_forward_test.exe build/settings_test.exe build/settings_reload_test.exe build/looks_test.exe build/wl_test.exe build/wl_crypto_test.exe build/wl_uds_test.exe build/wl_glue_test.exe build/palette_fade_test.exe build/day_night_test.exe build/street_lamps_test.exe build/data_error_text_test.exe build/cgb_audio_test.exe build/cgb_blep_test.exe build/audio_mix_test.exe build/battle_gen4_test.exe build/battle_hud_test.exe build/shake_pointer_test.exe build/wilds_core_test.exe build/wilds_settings_test.exe build/party_grid_test.exe build/follower_trail_test.exe build/follower_mood_test.exe build/bag_pockets_test.exe
 	./build/gba_shadow_test.exe
 	./build/video_decode_test.exe
 	./build/gba_alias_test.exe
@@ -132,6 +132,7 @@ verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_ali
 	./build/wl_glue_test.exe
 	./build/palette_fade_test.exe
 	./build/day_night_test.exe
+	./build/street_lamps_test.exe
 	./build/data_error_text_test.exe
 	./build/cgb_audio_test.exe
 	./build/cgb_blep_test.exe
@@ -428,6 +429,10 @@ build/day_night_test.exe: tests/day_night_test.c include/3ds_day_night.h include
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/day_night_test.c -o $@
 
+build/street_lamps_test.exe: tests/street_lamps_test.c include/3ds_street_lamps.h
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/street_lamps_test.c -o $@
+
 build/data_error_text_test.exe: tests/data_error_text_test.c include/3ds_data_error_text.h
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/data_error_text_test.c -o $@
@@ -586,7 +591,7 @@ build/main_game_probe.o: ../src/main.c ../include/gba/defines.h ../include/gba/i
 	@mkdir -p build
 	$(CC) $(ARCH) -std=gnu11 -DPLATFORM_3DS -DMODERN=1 -DFIRERED -DENGLISH -DREVISION=0 -iquote include -iquote ../include -iquote ../include/constants -iquote .. -c $< -o $@
 
-build/game_bridge_probe.o: src/3ds_game_bridge.c include/3ds_fast_forward.h ../include/gba/defines.h include/gba_shadow.h include/3ds_input.h include/3ds_audio.h include/3ds_cgb_audio.h
+build/game_bridge_probe.o: src/3ds_game_bridge.c include/3ds_fast_forward.h include/3ds_street_lamps.h build/game_sources.stamp ../include/gba/defines.h include/gba_shadow.h include/3ds_input.h include/3ds_audio.h include/3ds_cgb_audio.h
 	@mkdir -p build
 	$(CC) $(ARCH) -std=gnu11 -DPLATFORM_3DS -DMODERN=1 -DFIRERED -DENGLISH -DREVISION=0 -I$(CTRULIB)/include -iquote include -iquote ../include -iquote ../include/constants -iquote .. -c $< -o $@
 
@@ -813,7 +818,7 @@ clean:
 $(GAME_C_OBJS) $(GAME_DATA_OBJS): build/game_sources.stamp
 $(GAME_DATA_OBJS) $(GAME_M4A_OBJS) $(GAME_SOUND_OBJS): ../asm/macros/music_voice.inc
 
-build/3ds_video.o: include/3ds_fast_cells.h include/3ds_vram_track.h include/3ds_tile_decode.h src/3ds_intro_fallback.h src/3ds_intro_layers_impl.h src/3ds_intro_title_impl.h include/3ds_intro_native.h src/3ds_field_trail_impl.h src/3ds_line_brightness_impl.h src/3ds_obj_window_impl.h
+build/3ds_video.o: include/3ds_fast_cells.h include/3ds_vram_track.h include/3ds_tile_decode.h src/3ds_intro_fallback.h src/3ds_intro_layers_impl.h src/3ds_intro_title_impl.h include/3ds_intro_native.h src/3ds_field_trail_impl.h src/3ds_line_brightness_impl.h src/3ds_obj_window_impl.h include/3ds_street_lamps.h src/3ds_street_lamps_impl.h
 build/3ds_fast_cells.o: include/3ds_fast_cells.h
 build/3ds_poketouch.o: include/poketouch_assets.h include/3ds_poketouch.h
 build/3ds_bottom.o: include/3ds_storage_touch.h include/3ds_storage_bridge.h

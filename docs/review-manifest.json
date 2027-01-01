@@ -81,7 +81,7 @@
   },
   {
    "path": "3ds_port/Makefile",
-   "sha256": "a56de29f5d86e1fa690775eeaf4c7c91a6d920c477eba2fec54712a312937f45",
+   "sha256": "293ecafbf139c4a7d07dc7077a9ee15ff619eb6843cba9981d239c29b522d9be",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -836,7 +836,7 @@
   },
   {
    "path": "3ds_port/include/3ds_video.h",
-   "sha256": "2b66b411cf05852e0125f5b5ab4d550a86a7c4a08f3aca067b04230607aab2dc",
+   "sha256": "49cb3b26ed53f878184483081400b99d0e040658e1d813cbfb0d5bf23a2c830d",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1180,7 +1180,7 @@
   },
   {
    "path": "3ds_port/src/3ds_bottom.c",
-   "sha256": "8b8a17260b74f0c32cd187450427e7ce0db2f57ce0dfe6c3514dd22cdd584f6d",
+   "sha256": "ff3bc4c93d3c13f4739955a52487452771885d5ade26a1d3a9663ab68d1db0d0",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1290,7 +1290,7 @@
   },
   {
    "path": "3ds_port/src/3ds_bottom_union_impl.h",
-   "sha256": "9480499c09576f6105664f3e9c927ffe9ab973043692d3f2e2d4d423d2dc9db6",
+   "sha256": "37ce28b5fd7ddea56b9a90ec60cd772bda38049e2f5cd6296ba1624055622035",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1490,7 +1490,7 @@
   },
   {
    "path": "3ds_port/src/3ds_game_bridge.c",
-   "sha256": "7f0a4fe4694521d034bba07c41a7a9bcb58a3b7acaa668f514c043e27ef2a05f",
+   "sha256": "58e82087fdd62607dfe87eab07d9c54f2aee6519147a8f40e02e09ed4ebc1ebf",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1850,7 +1850,7 @@
   },
   {
    "path": "3ds_port/src/3ds_video.c",
-   "sha256": "7e4a0ffcff88db15eeec4cb618d74d4e6eedf941d7cecc513750b2e8deeca288",
+   "sha256": "74155a8857bc57e1c4c1e179ea8d22e3b051d5f91f64934a81e4b882044b65e6",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2347,7 +2347,7 @@
   },
   {
    "path": "3ds_port/tests/map_edge_draw_test.c",
-   "sha256": "d1f24973bea605cdec0168fd98515c78d4f579e138679f59958f68b7e27dc4d6",
+   "sha256": "cf561471d67cf67222a258d11b4462ba143a4ccda971b0dfcb627bb5845c7e8f",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "dce942eea3b8d3afe4dbf99f4ee117e9c1238df1b9eb907f3d948fbf71e76d6d",
+   "sha256": "620f718f1402ccc4a03b09806e11d68315c460f63586258a8b03d152a253ad4c",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2725,7 +2725,7 @@
   },
   {
    "path": "README.md",
-   "sha256": "e2493df3b0351446ce0607b736170a7e142491d303daa0f194241825198f10c6",
+   "sha256": "4d25dbc155ec34e23866314721ab4b85c7d727acb472c8877ee4f1fbd1eeab79",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -3817,7 +3817,7 @@
   },
   {
    "path": "docs/QUALITY-OF-LIFE.md",
-   "sha256": "de7330a28dcc7db06441a2a81b44c2c79f050fef67e7f90764ee8cc5eb0a28ef",
+   "sha256": "23098863f71e7a26121ad353ceead1207ba16af91751d396656116d408f84dd3",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8800,8 +8800,40 @@
    "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
   },
   {
-   "path": "patches/pokefirered/0411-shiny-wilds-show-themselves.json",
-   "sha256": "8d5b1ba7107a8f7aa1d2fd8fa7b290dc11157709816468166f7d0d9f0328206d",
+   "path": "3ds_port/include/3ds_street_lamps.h",
+   "sha256": "b460a80e9d5c76255d3aff9cd51bed10f9b59b3f0a7516f377cc7fa412f467d2",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/src/3ds_street_lamps_impl.h",
+   "sha256": "59326586d1ccbf2bae4fdd1eac8095d53fc4dce1da96d7397fdef030c040e74c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/tests/street_lamps_test.c",
+   "sha256": "ec5e8ccd6e8e9bdd2750c4e26e680b8da2c27926ceacf8c87f4b3ef945cc9515",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "tools/test_street_lamps.py",
+   "sha256": "219734633db9eabbc4893e165d285d30fdb890e261fc7edf62e20ef8a1961982",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0405-street-lamps-are-solid.json",
+   "sha256": "b4475b8af718d800e2321ff679cdd1ebccf676fed3e1d87a440c7dee82fe17b7",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8810,6 +8842,14 @@
   {
    "path": "3ds_port/include/3ds_shiny_icon_map.h",
    "sha256": "9a142c33bbdef2cae91fbe1fa9be1f8aa3750bf388163836ae6dbdd58599a54f",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0411-shiny-wilds-show-themselves.json",
+   "sha256": "8d5b1ba7107a8f7aa1d2fd8fa7b290dc11157709816468166f7d0d9f0328206d",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",

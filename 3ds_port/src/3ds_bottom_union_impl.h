@@ -63,3 +63,10 @@ static int UnionMsgTap(void)
 {
     return CtrUnionMsg_Active() && CtrFieldChoice_Count() == 0;
 }
+
+/* The Union Room's own screens that the upper screen keeps drawing, as in the game: the list of groups to join (its numbered places) and a
+ * message alone (no rows under it). The lower screen shows them too, to touch. */
+static int UnionTopLive(void)
+{
+    return CtrUnionGroups_Active() || (CtrUnionMsg_Active() && CtrFieldChoice_Count() == 0);
+}
