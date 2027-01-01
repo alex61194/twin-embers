@@ -1028,6 +1028,8 @@ static uint16_t OptPageColor(int page)
         return UI_RGB(168, 112, 208);
     if (page == 4)
         return EM2_PAGE_E;
+    if (page == 5)
+        return UI_RGB(48, 176, 184);
     return UI_RGB(216, 90, 80);
 }
 
@@ -1371,23 +1373,23 @@ static void Back(const CtrPokeTouchView *v)
  * the page is in: Settings blue, Graphics green, QoL purple, Nuzlocke red, Cheats gold. More than six dots are packed 8 px apart to fit the button. */
 static int OptDotCount(const CtrPokeTouchView *v)
 {
-    return v->optPageCount > 8 ? 8 : (v->optPageCount > 0 ? v->optPageCount : v->optSectionCount);
+    return v->optPageCount > 10 ? 10 : (v->optPageCount > 0 ? v->optPageCount : v->optSectionCount);
 }
 
 static uint16_t OptDotColour(const CtrPokeTouchView *v, int dot)
 {
-    static const uint16_t sections[] = {EM2_PAGE_A, EM2_PAGE_B, EM2_PAGE_C, EM2_PAGE_D, EM2_PAGE_E};
+    static const uint16_t sections[] = {EM2_PAGE_A, EM2_PAGE_B, EM2_PAGE_C, EM2_PAGE_D, EM2_PAGE_E, UI_RGB(48, 176, 184)};
 
     if (v->optPageCount > 0)
-        return sections[v->optDotSection[dot] < 5 ? v->optDotSection[dot] : 3];
-    return sections[dot < 5 ? dot : 3];                     /* no page list: one dot for each section, in order */
+        return sections[v->optDotSection[dot] < 6 ? v->optDotSection[dot] : 3];
+    return sections[dot < 6 ? dot : 3];                     /* no page list: one dot for each section, in order */
 }
 
 /* PAGE: switches between OPTIONS pages (PAGE 2/4) right above BACK: a dot for each page in that page's colour, the shown one larger with a ring. */
 static void OptPageButton(const CtrPokeTouchView *v)
 {
     const CtrPokeTouchRect *r = &gCtrPokeTouchOptPage;
-    int dots = OptDotCount(v), step = dots > 6 ? 8 : 10;
+    int dots = OptDotCount(v), step = dots > 8 ? 6 : dots > 6 ? 8 : 10;
     int fy, x0;
     char label[40];
 
@@ -2377,7 +2379,7 @@ bool CtrPokeTouch_HitBack(int x, int y)
 static void OptPageTop(const CtrPokeTouchView *v)
 {
     const CtrPokeTouchRect *r = &sHomeStatus;
-    int dots = OptDotCount(v), step = dots > 6 ? 8 : 10;
+    int dots = OptDotCount(v), step = dots > 8 ? 6 : dots > 6 ? 8 : 10;
     int fy, x0;
 
     Em2CardShadow(r->x, r->y, r->w, r->h);

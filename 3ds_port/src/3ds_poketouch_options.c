@@ -247,6 +247,36 @@ void CtrOptions_PadTouch(int touchDown, int touchActive, int key)
     sPad.key = -1;
 }
 
+static int GetExtraSPLIT(void) { return !CtrSettings_Extra(CTR_EXTRA_SPLIT); }
+static void SetExtraSPLIT(int v) { CtrSettings_SetExtra(CTR_EXTRA_SPLIT, !(v & 1)); }
+int CtrOptions_ExtraSplit(void) { return CtrSettings_Extra(CTR_EXTRA_SPLIT); }
+static int GetExtraSORT(void) { return !CtrSettings_Extra(CTR_EXTRA_SORT); }
+static void SetExtraSORT(int v) { CtrSettings_SetExtra(CTR_EXTRA_SORT, !(v & 1)); }
+int CtrOptions_ExtraSort(void) { return CtrSettings_Extra(CTR_EXTRA_SORT); }
+static int GetExtraREMATCH(void) { return !CtrSettings_Extra(CTR_EXTRA_REMATCH); }
+static void SetExtraREMATCH(int v) { CtrSettings_SetExtra(CTR_EXTRA_REMATCH, !(v & 1)); }
+int CtrOptions_ExtraRematch(void) { return CtrSettings_Extra(CTR_EXTRA_REMATCH); }
+static int GetExtraHARD(void) { return !CtrSettings_Extra(CTR_EXTRA_HARD); }
+static void SetExtraHARD(int v) { CtrSettings_SetExtra(CTR_EXTRA_HARD, !(v & 1)); }
+int CtrOptions_ExtraHard(void) { return CtrSettings_Extra(CTR_EXTRA_HARD); }
+static int GetExtraSTATS(void) { return !CtrSettings_Extra(CTR_EXTRA_STATS); }
+static void SetExtraSTATS(int v) { CtrSettings_SetExtra(CTR_EXTRA_STATS, !(v & 1)); }
+int CtrOptions_ExtraStats(void) { return CtrSettings_Extra(CTR_EXTRA_STATS); }
+static int GetExtraAUTOSAVE(void) { return !CtrSettings_Extra(CTR_EXTRA_AUTOSAVE); }
+static void SetExtraAUTOSAVE(int v) { CtrSettings_SetExtra(CTR_EXTRA_AUTOSAVE, !(v & 1)); }
+int CtrOptions_ExtraAutosave(void) { return CtrSettings_Extra(CTR_EXTRA_AUTOSAVE); }
+static int GetExtraSHOT(void) { return !CtrSettings_Extra(CTR_EXTRA_SHOT); }
+static void SetExtraSHOT(int v) { CtrSettings_SetExtra(CTR_EXTRA_SHOT, !(v & 1)); }
+int CtrOptions_ExtraShot(void) { return CtrSettings_Extra(CTR_EXTRA_SHOT); }
+static int GetExtraCATCHRATE(void) { return !CtrSettings_Extra(CTR_EXTRA_CATCHRATE); }
+static void SetExtraCATCHRATE(int v) { CtrSettings_SetExtra(CTR_EXTRA_CATCHRATE, !(v & 1)); }
+int CtrOptions_ExtraCatchrate(void) { return CtrSettings_Extra(CTR_EXTRA_CATCHRATE); }
+static int GetExtraDAMAGE(void) { return !CtrSettings_Extra(CTR_EXTRA_DAMAGE); }
+static void SetExtraDAMAGE(int v) { CtrSettings_SetExtra(CTR_EXTRA_DAMAGE, !(v & 1)); }
+int CtrOptions_ExtraDamage(void) { return CtrSettings_Extra(CTR_EXTRA_DAMAGE); }
+static int GetExtraCHARM(void) { return !CtrSettings_Extra(CTR_EXTRA_CHARM); }
+static void SetExtraCHARM(int v) { CtrSettings_SetExtra(CTR_EXTRA_CHARM, !(v & 1)); }
+int CtrOptions_ExtraCharm(void) { return CtrSettings_Extra(CTR_EXTRA_CHARM); }
 static int GetFreeHm(void) { return !CtrSettings_FreeHm(); }
 static void SetFreeHm(int v) { CtrSettings_SetFreeHm(!(v & 1)); }
 static int GetRandomlocke(void) { return !CtrSettings_Randomlocke(); }
@@ -483,21 +513,42 @@ static const CtrOptionRow sRows[] = {
      GetCheatPp, CheatPpCount, SetCheatPp},
     {CTR_TR("Always flee", "Huida segura", "Immer fliehen", "Fuite assur\xC3\xA9" "e"), {CTR_TR("Running away from a wild", "Huir de un Pok\xC3\xA9mon", "Die Flucht vor einem", "Fuir un sauvage"), CTR_TR("Pok\xC3\xA9mon always works.", "salvaje siempre sale.", "wilden Pok\xC3\xA9mon klappt.", "r\xC3\xA9ussit toujours.")}, 0, sFps, NULL,
      GetCheatFlee, CheatFleeCount, SetCheatFlee},
+    /* Extras: switches for features added to the game, each off until chosen. */
+    {CTR_TR("Phys/Special", "F\xC3\xADs/Especial", "Phys/Spez.", "Phys/Sp\xC3\xA9c."), {CTR_TR("Physical or special by", "Clase f\xC3\xADsica o especial", "Schadensklasse nach", "Physique ou sp\xC3\xA9ciale"), CTR_TR("move, as in Gen 4.", "por ataque, como en Gen 4.", "Attacke, wie in Gen 4.", "par capacit\xC3\xA9, comme en G4.")}, 0, sFps, NULL,
+     GetExtraSPLIT, TwoCount, SetExtraSPLIT},
+    {CTR_TR("Sort", "Ordenar", "Sortieren", "Trier"), {CTR_TR("SORT buttons in the Bag", "Botones ORDENAR en la", "SORTIEREN-Tasten in Beutel", "Boutons TRIER dans le"), CTR_TR("and the PC boxes.", "Mochila y las cajas.", "und PC-Boxen.", "Sac et les bo\xC3\xAEtes PC.")}, 0, sFps, NULL,
+     GetExtraSORT, TwoCount, SetExtraSORT},
+    {CTR_TR("Rematches", "Revanchas", "Rematches", "Rev. combats"), {CTR_TR("Leaders and trainers can", "Los l\xC3\xADderes y entrenadores", "Arenaleiter und Trainer", "Ar\xC3\xA8nes et dresseurs"), CTR_TR("be fought again.", "se pueden retar otra vez.", "kann man erneut fordern.", "rejouables.")}, 0, sFps, NULL,
+     GetExtraREMATCH, TwoCount, SetExtraREMATCH},
+    {CTR_TR("Hard mode", "Modo dif\xC3\xADcil", "Schwer-Modus", "Mode difficile"), {CTR_TR("Stronger trainers and no", "Entrenadores m\xC3\xA1s fuertes y", "St\xC3\xA4rkere Trainer, keine", "Dresseurs plus forts,"), CTR_TR("items in their battles.", "sin objetos en combate.", "Items im Trainerkampf.", "sans objets en combat.")}, 0, sFps, NULL,
+     GetExtraHARD, TwoCount, SetExtraHARD},
+    {CTR_TR("Statistics", "Estad\xC3\xADsticas", "Statistik", "Statistiques"), {CTR_TR("Count steps, battles,", "Cuenta pasos, combates,", "Z\xC3\xA4hlt Schritte, K\xC3\xA4mpfe,", "Compte pas, combats,"), CTR_TR("catches and play time.", "capturas y tiempo.", "F\xC3\xA4nge und Spielzeit.", "captures et temps.")}, 0, sFps, NULL,
+     GetExtraSTATS, TwoCount, SetExtraSTATS},
+    {CTR_TR("Autosave", "Autoguardado", "Autospeichern", "Sauvegarde auto"), {CTR_TR("Saves by itself every few", "Guarda solo cada pocos", "Speichert selbst alle paar", "Sauvegarde seule toutes"), CTR_TR("minutes and at a Center.", "minutos y en el Centro.", "Minuten und im Center.", "les minutes et au Centre.")}, 0, sFps, NULL,
+     GetExtraAUTOSAVE, TwoCount, SetExtraAUTOSAVE},
+    {CTR_TR("Screenshot", "Captura", "Screenshot", "Capture"), {CTR_TR("Save both screens to the", "Guarda las dos pantallas", "Beide Bildschirme auf die", "Enregistre les deux"), CTR_TR("SD card (L+R+SELECT).", "en la SD (L+R+SELECT).", "SD-Karte (L+R+SELECT).", "\xC3\xA9crans (L+R+SELECT).")}, 0, sFps, NULL,
+     GetExtraSHOT, TwoCount, SetExtraSHOT},
+    {CTR_TR("Catch chance", "Prob. captura", "Fangchance", "Chance capture"), {CTR_TR("Show the chance of a", "Muestra la probabilidad", "Zeigt die Fangchance", "Affiche la chance de"), CTR_TR("catch on the ball button.", "de captura en la bola.", "am Ball-Knopf.", "capture sur la Ball.")}, 0, sFps, NULL,
+     GetExtraCATCHRATE, TwoCount, SetExtraCATCHRATE},
+    {CTR_TR("Damage range", "Rango de da\xC3\xB1o", "Schadensbereich", "Plage de d\xC3\xA9g\xC3\xA2ts"), {CTR_TR("Estimated damage range", "Rango de da\xC3\xB1o estimado en", "Gesch\xC3\xA4tzter Schaden auf", "D\xC3\xA9g\xC3\xA2ts estim\xC3\xA9s sur"), CTR_TR("on the move cards.", "las cartas de ataque.", "den Attackenkarten.", "les cartes de capacit\xC3\xA9.")}, 0, sFps, NULL,
+     GetExtraDAMAGE, TwoCount, SetExtraDAMAGE},
+    {CTR_TR("Shiny Charm", "Amuleto Iris", "Schillerpin", "Charme Chroma"), {CTR_TR("Better shiny odds, as the", "Mejor probabilidad shiny,", "Bessere Shiny-Chance, wie", "Meilleures chances chroma,"), CTR_TR("charm of later games.", "como en juegos posteriores.", "in sp\xC3\xA4teren Spielen.", "comme dans les jeux suivants.")}, 0, sFps, NULL,
+     GetExtraCHARM, TwoCount, SetExtraCHARM},
 };
 
 #define ROWS ((int)(sizeof(sRows) / sizeof(sRows[0])))
 
 /* The pages: the first row of each, then the end. The looks page is short on purpose: the look preview is a card in the rows a page
  * does not use. Four sections hold them: Settings, Graphics (three pages: the screen, the looks, the wild Pokemon), QoL and Nuzlocke (two pages: the rules and the Randomlocke). */
-enum { PAGE1 = 0, PAGE2 = 7, PAGE3 = 12, PAGE4 = 16, PAGE5 = 19, PAGE6 = 25, PAGE7 = 30, PAGE8 = 33 };
-static const uint8_t sPageStart[] = {PAGE1, PAGE2, PAGE3, PAGE4, PAGE5, PAGE6, PAGE7, PAGE8, ROWS};
-static const uint8_t sPageSection[] = {0, 1, 1, 1, 2, 3, 3, 4};
+enum { PAGE1 = 0, PAGE2 = 7, PAGE3 = 12, PAGE4 = 16, PAGE5 = 19, PAGE6 = 25, PAGE7 = 30, PAGE8 = 33, PAGE9 = 40, PAGE10 = 45 };
+static const uint8_t sPageStart[] = {PAGE1, PAGE2, PAGE3, PAGE4, PAGE5, PAGE6, PAGE7, PAGE8, PAGE9, PAGE10, ROWS};
+static const uint8_t sPageSection[] = {0, 1, 1, 1, 2, 3, 3, 4, 5, 5};
 #define PAGES ((int)(sizeof(sPageStart) / sizeof(sPageStart[0])) - 1)
-#define SECTIONS 5
-_Static_assert(PAGE8 < ROWS, "the last page has rows");
+#define SECTIONS 6
+_Static_assert(PAGE10 < ROWS, "the last page has rows");
 _Static_assert(sizeof(sPageSection) == PAGES, "a section for each page");
 _Static_assert(PAGE2 - PAGE1 <= PT_OPT_MAX && PAGE3 - PAGE2 <= PT_OPT_MAX && PAGE4 - PAGE3 <= PT_OPT_MAX && PAGE5 - PAGE4 <= PT_OPT_MAX
-               && PAGE6 - PAGE5 <= PT_OPT_MAX && PAGE7 - PAGE6 <= PT_OPT_MAX && PAGE8 - PAGE7 <= PT_OPT_MAX && ROWS - PAGE8 <= PT_OPT_MAX,
+               && PAGE6 - PAGE5 <= PT_OPT_MAX && PAGE7 - PAGE6 <= PT_OPT_MAX && PAGE8 - PAGE7 <= PT_OPT_MAX && PAGE9 - PAGE8 <= PT_OPT_MAX && PAGE10 - PAGE9 <= PT_OPT_MAX && ROWS - PAGE10 <= PT_OPT_MAX,
                "a page holds up to PT_OPT_MAX rows");
 
 int CtrOptions_PageCount(void) { return PAGES; }
@@ -507,7 +558,8 @@ const char *CtrOptions_PageName(int page)
     /* A page's own short name (it has to fit the PAGE button's 64 px): the looks page is a page of the Graphics section, and says so with its dot. */
     static const char *const names[] = {CTR_TR("Settings", "Ajustes", "Optionen", "R\xC3\xA9glages"), CTR_TR("Graphics", "Gr\xC3\xA1" "ficos", "Grafik", "Graphismes"),
                                         CTR_TR("Looks", "Aspectos", "Looks", "Apparences"), CTR_TR("Wilds", "Salvajes", "Wilde", "Sauvages"), CTR_TR("QoL", "QoL", "QoL", "Confort"),
-                                        CTR_TR("Nuzlocke", "Nuzlocke", "Nuzlocke", "Nuzlocke"), CTR_TR("Random", "Azar", "Zufall", "Al\xC3\xA9" "atoire"), CTR_TR("Cheats", "Trucos", "Cheats", "Triches")};
+                                        CTR_TR("Nuzlocke", "Nuzlocke", "Nuzlocke", "Nuzlocke"), CTR_TR("Random", "Azar", "Zufall", "Al\xC3\xA9" "atoire"), CTR_TR("Cheats", "Trucos", "Cheats", "Triches"),
+                                        CTR_TR("Extras 1", "Extras 1", "Extras 1", "Extras 1"), CTR_TR("Extras 2", "Extras 2", "Extras 2", "Extras 2")};
 
     _Static_assert(sizeof(names) / sizeof(names[0]) == PAGES, "one name for each page");
     return page >= 0 && page < PAGES ? names[page] : "";

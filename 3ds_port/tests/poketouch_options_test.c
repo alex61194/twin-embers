@@ -166,7 +166,7 @@ int main(void)
     }
     remove(CTR_SETTINGS_PATH);      /* no EMBERS choice kept from an earlier run */
 
-    CHECK(CtrOptions_RowCount() == 40, "the OPTIONS screen has %d rows", CtrOptions_RowCount());
+    CHECK(CtrOptions_RowCount() == 50, "the OPTIONS screen has %d rows", CtrOptions_RowCount());
     CHECK(CtrOptions_RowCount() <= PT_OPT_MAX * CtrOptions_PageCount(), "more rows than the pages hold");
     /* The rows' English labels name them; the other languages have their own words, so only the English build compares them. */
 #if !CTR_LANG_ES && !CTR_LANG_DE && !CTR_LANG_FR
@@ -393,10 +393,10 @@ int main(void)
     CHECK(CtrOptions_ExpShare() == 0, "EXP SHARE wraps to OFF");
     memset(&view, 0, sizeof(view));
     CtrOptions_Fill(&view, 22);
-    CHECK(view.optPage == 4 && view.optPageCount == 8 && view.optCount == 6 && view.optSection == 2 && view.optSectionCount == 5,
+    CHECK(view.optPage == 4 && view.optPageCount == 10 && view.optCount == 6 && view.optSection == 2 && view.optSectionCount == 6,
           "the QoL page holds six rows and is the third section of five");
     /* The pages: Settings (7 rows), Graphics (6: the screen; 4: the looks; 3: the wild Pokemon), QoL (6) and Nuzlocke (6), Randomlocke (3), Cheats (7), in five sections. */
-    CHECK(CtrOptions_PageCount() == 8 && CtrOptions_SectionCount() == 5
+    CHECK(CtrOptions_PageCount() == 10 && CtrOptions_SectionCount() == 6
           && CtrOptions_PageBase(0) == 0 && CtrOptions_PageRows(0) == 7 && CtrOptions_PageBase(1) == 7 && CtrOptions_PageRows(1) == 5
           && CtrOptions_PageBase(2) == 12 && CtrOptions_PageRows(2) == 4 && CtrOptions_PageBase(3) == 16 && CtrOptions_PageRows(3) == 3
           && CtrOptions_PageBase(4) == 19 && CtrOptions_PageRows(4) == 6 && CtrOptions_PageBase(5) == 25 && CtrOptions_PageRows(5) == 5
@@ -404,7 +404,7 @@ int main(void)
           "eight pages in five sections");
     for (int page = 0; page < CtrOptions_PageCount(); ++page)
         CHECK(CtrOptions_PageName(page)[0] != 0, "page %d has a name", page);
-    CHECK(CtrOptions_PageName(-1)[0] == 0 && CtrOptions_PageName(8)[0] == 0, "no page name past the last");
+    CHECK(CtrOptions_PageName(-1)[0] == 0 && CtrOptions_PageName(10)[0] == 0, "no page name past the last");
 #if !CTR_LANG_ES && !CTR_LANG_DE && !CTR_LANG_FR
     CHECK(strcmp(CtrOptions_PageName(0), "Settings") == 0 && strcmp(CtrOptions_PageName(1), "Graphics") == 0
           && strcmp(CtrOptions_PageName(2), "Looks") == 0 && strcmp(CtrOptions_PageName(3), "Wilds") == 0 && strcmp(CtrOptions_PageName(4), "QoL") == 0
@@ -430,7 +430,7 @@ int main(void)
     /* TRUCOS: the Cheats page holds seven rows, all off at first; each is kept and read by the game's accessors. */
     memset(&view, 0, sizeof(view));
     CtrOptions_Fill(&view, 33);
-    CHECK(view.optPage == 7 && view.optPageCount == 8 && view.optCount == 7 && view.optSection == 4 && view.optSectionCount == 5,
+    CHECK(view.optPage == 7 && view.optPageCount == 10 && view.optCount == 7 && view.optSection == 4 && view.optSectionCount == 6,
           "the Cheats page: seven rows, the fifth section");
 #if !CTR_LANG_ES && !CTR_LANG_DE && !CTR_LANG_FR
     CHECK(strcmp(view.optPageName, "Cheats") == 0 && strcmp(view.optLabel[0], "Sure catch") == 0 && strcmp(view.optLabel[1], "Shiny odds") == 0,
@@ -517,7 +517,7 @@ int main(void)
 #endif
     CtrOptions_Fill(&view, 25);
     CHECK(strcmp(view.optPageName, "Nuzlocke") == 0 && view.optPage == 5 && view.optSection == 3, "the Nuzlocke page is named alone");
-    CHECK(CtrOptions_PageBase(-1) == 0 && CtrOptions_PageBase(8) == 0 && CtrOptions_PageRows(-1) == 0 && CtrOptions_PageRows(8) == 0,
+    CHECK(CtrOptions_PageBase(-1) == 0 && CtrOptions_PageBase(10) == 0 && CtrOptions_PageRows(-1) == 0 && CtrOptions_PageRows(10) == 0,
           "a page that does not exist has no rows");
     {
         int total = 0;
@@ -532,12 +532,12 @@ int main(void)
     }
     memset(&view, 0, sizeof(view));
     CtrOptions_Fill(&view, CtrOptions_RowCount() - 2);
-    CHECK(view.optPage == 7 && view.optCount == 7 && view.optSelected == 5,
-          "the last page: its seven rows, the sixth selected");
+    CHECK(view.optPage == 9 && view.optCount == 5 && view.optSelected == 3,
+          "the last page: its five rows, the fourth selected");
     CHECK(CtrOptions_PageOf(0) == 0 && CtrOptions_PageOf(4) == 0 && CtrOptions_PageOf(7) == 1 && CtrOptions_PageOf(11) == 1
           && CtrOptions_PageOf(12) == 2 && CtrOptions_PageOf(15) == 2 && CtrOptions_PageOf(16) == 3 && CtrOptions_PageOf(18) == 3
           && CtrOptions_PageOf(19) == 4 && CtrOptions_PageOf(24) == 4 && CtrOptions_PageOf(25) == 5 && CtrOptions_PageOf(29) == 5
-          && CtrOptions_PageOf(30) == 6 && CtrOptions_PageOf(32) == 6 && CtrOptions_PageOf(33) == 7 && CtrOptions_PageOf(98) == 7, "a row's page");
+          && CtrOptions_PageOf(30) == 6 && CtrOptions_PageOf(32) == 6 && CtrOptions_PageOf(33) == 7 && CtrOptions_PageOf(40) == 8 && CtrOptions_PageOf(45) == 9 && CtrOptions_PageOf(98) == 9, "a row's page");
     /* FREE HMS: off by default, a switch that is kept in the settings. */
     CHECK(CtrOptions_FreeHm() == 0 && CtrSettings_FreeHm() == 0 && CtrOptions_Count(24) == 2, "FREE HMS starts off");
     TextWord(24, "Off");
@@ -695,7 +695,7 @@ int main(void)
     CtrOptions_Set(18, 0);
     memset(&view, 0, sizeof(view));
     CtrOptions_Fill(&view, 17);
-    CHECK(view.optPage == 3 && view.optPageCount == 8 && view.optCount == 3 && view.optSelected == 1 && view.optSection == 1 && view.optSectionCount == 5
+    CHECK(view.optPage == 3 && view.optPageCount == 10 && view.optCount == 3 && view.optSelected == 1 && view.optSection == 1 && view.optSectionCount == 6
           && view.optLabel[0][0] && view.optLabel[3][0] == 0,
           "the Wilds page: three rows, the third page of Graphics");
 #if !CTR_LANG_ES && !CTR_LANG_DE && !CTR_LANG_FR
@@ -786,7 +786,7 @@ int main(void)
     CtrOptions_Fill(&view, 0);
     CHECK(view.optFrameShow == 0, "no sample on other rows");
     CtrOptions_Fill(&view, 20);
-    CHECK(view.optPage == 4 && view.optPageCount == 8 && view.optCount == 6 && view.optSelected == 1 && view.optLabel[1][0], "QoL Fill");
+    CHECK(view.optPage == 4 && view.optPageCount == 10 && view.optCount == 6 && view.optSelected == 1 && view.optLabel[1][0], "QoL Fill");
 #if !CTR_LANG_ES && !CTR_LANG_DE && !CTR_LANG_FR
     CHECK(strcmp(view.optLabel[1], "Move details") == 0, "QoL Fill: MOVE DETAILS is its second row");
 #endif
@@ -879,7 +879,7 @@ int main(void)
     CHECK(strcmp(small, "Shi") == 0, "a short buffer holds \"%s\"", small);
 #endif
     memset(&view, 0, sizeof(view));
-    CtrOptions_Fill(&view, 44);
+    CtrOptions_Fill(&view, 99);
     CHECK(view.optSelected == 0 && view.optCount == 7, "Fill with a bad selection");
     CtrOptions_Fill(NULL, 0);
 

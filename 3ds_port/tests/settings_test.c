@@ -203,6 +203,28 @@ int main(void)
     fclose(file);
     assert(strstr(text, "freehm") == NULL);
 
+    /* EXTRAS: ten switches, off until chosen, each written as extraN=1 only while on; an id out of range is ignored. */
+    for (int i = 0; i < CTR_EXTRA_COUNT; ++i)
+        assert(CtrSettings_Extra(i) == 0);
+    CtrSettings_SetExtra(CTR_EXTRA_SPLIT, 1);
+    CtrSettings_SetExtra(CTR_EXTRA_CHARM, 1);
+    CtrSettings_SetExtra(CTR_EXTRA_COUNT, 1);
+    CtrSettings_SetExtra(-1, 1);
+    assert(CtrSettings_Extra(CTR_EXTRA_SPLIT) == 1 && CtrSettings_Extra(CTR_EXTRA_CHARM) == 1 && CtrSettings_Extra(CTR_EXTRA_SORT) == 0);
+    assert(CtrSettings_Extra(CTR_EXTRA_COUNT) == 0 && CtrSettings_Extra(-1) == 0);
+    file = fopen(CTR_SETTINGS_PATH, "rb");
+    memset(text, 0, sizeof(text));
+    assert(file != NULL && fread(text, 1, sizeof(text) - 1, file) > 0);
+    fclose(file);
+    assert(strstr(text, "extra0=1\n") != NULL && strstr(text, "extra9=1\n") != NULL && strstr(text, "extra1=") == NULL);
+    CtrSettings_SetExtra(CTR_EXTRA_SPLIT, 0);
+    CtrSettings_SetExtra(CTR_EXTRA_CHARM, 0);
+    file = fopen(CTR_SETTINGS_PATH, "rb");
+    memset(text, 0, sizeof(text));
+    assert(file != NULL && fread(text, 1, sizeof(text) - 1, file) > 0);
+    fclose(file);
+    assert(strstr(text, "extra") == NULL);
+
     /* DAY/NIGHT, HOUR, TYPE MATCHUP and MOVE DETAILS: CLOCK, 12:00 and both shown until chosen, written only when not the default,
      * and a value out of range is the default. */
     assert(CtrSettings_DayNight() == 0 && CtrSettings_Hour() == 24 && CtrSettings_TypeMatchup() == 0 && CtrSettings_MoveDetails() == 0);
