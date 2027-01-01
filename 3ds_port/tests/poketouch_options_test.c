@@ -462,6 +462,13 @@ int main(void)
 
         CtrOptions_Row(34)->set(0);
         CHECK(CtrOptions_ShinyPersonality(0x89ABCDEFu, otId, 0) == 0x89ABCDEFu, "Normal odds keep the personality");
+        /* SHINY CHARM: about 1 in 2731 with the cheat at Normal; roll 0 is a hit, a roll past the denominator is a miss. */
+        CtrSettings_SetExtra(CTR_EXTRA_CHARM, 1);
+        CHECK(CtrOptions_ShinyOdds() != 0, "the charm asks the game for a shiny roll");
+        CHECK(CtrOptions_ShinyPersonality(0x89ABCDEFu, otId, 0) != 0x89ABCDEFu, "the charm can make a shiny");
+        CHECK(CtrOptions_ShinyPersonality(0x89ABCDEFu, otId, 1u << 16) == 0x89ABCDEFu, "the charm keeps most personalities");
+        CtrSettings_SetExtra(CTR_EXTRA_CHARM, 0);
+        CHECK(CtrOptions_ShinyOdds() == 0, "without the charm the roll is not asked for");
         CtrOptions_Row(34)->set(6);
         for (uint32_t pid = 0x01010101u, n = 0; n < 2000; ++n, pid = pid * 1664525u + 1013904223u) {
             uint32_t made = CtrOptions_ShinyPersonality(pid, otId, pid * 2654435761u);

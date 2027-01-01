@@ -357,7 +357,9 @@ int CtrOptions_NoEncounters(void) { return CtrSettings_Cheat(CTR_CHEAT_NOENC); }
 int CtrOptions_WalkThroughWalls(void) { return CtrSettings_Cheat(CTR_CHEAT_WALLS); }
 int CtrOptions_InfinitePp(void) { return CtrSettings_Cheat(CTR_CHEAT_PP); }
 int CtrOptions_AlwaysFlee(void) { return CtrSettings_Cheat(CTR_CHEAT_FLEE); }
-int CtrOptions_ShinyOdds(void) { return CtrSettings_Cheat(CTR_CHEAT_SHINY); }
+/* SHINY CHARM (Extras): three more tries at the game's own 1 in 8192, about 1 in 2731. The SHINY ODDS cheat, when it is set, wins: it is never worse. */
+#define CHARM_DENOMINATOR 2731u
+int CtrOptions_ShinyOdds(void) { return CtrSettings_Cheat(CTR_CHEAT_SHINY) ? CtrSettings_Cheat(CTR_CHEAT_SHINY) : CtrSettings_Extra(CTR_EXTRA_CHARM) ? 1 : 0; }
 
 unsigned CtrOptions_ScaleExp(unsigned exp)
 {
@@ -373,13 +375,16 @@ unsigned CtrOptions_ScaleExp(unsigned exp)
 uint32_t CtrOptions_ShinyPersonality(uint32_t personality, uint32_t otId, uint32_t roll)
 {
     int odds = CtrSettings_Cheat(CTR_CHEAT_SHINY);
+    uint32_t denominator = odds >= 1 && odds < (int)(sizeof(kShinyDenominator) / sizeof(kShinyDenominator[0])) ? kShinyDenominator[odds] : CHARM_DENOMINATOR;
     uint32_t ids = ((otId >> 16) ^ otId) & 0xFFFFu;
 
-    if (odds < 1 || odds >= (int)(sizeof(kShinyDenominator) / sizeof(kShinyDenominator[0])))
+    if (odds == 0 && !CtrSettings_Extra(CTR_EXTRA_CHARM))
+        return personality;
+    if (odds < 0 || odds >= (int)(sizeof(kShinyDenominator) / sizeof(kShinyDenominator[0])))
         return personality;
     if (((((personality >> 16) ^ personality) & 0xFFFFu) ^ ids) < 8)
         return personality;                         /* already shiny */
-    if ((roll >> 16) % kShinyDenominator[odds] != 0)
+    if ((roll >> 16) % denominator != 0)
         return personality;
     for (uint32_t n = 0; n < 0x10000u; ++n) {
         uint32_t high = ((roll & 0xFFFFu) + n) & 0xFFFFu;
