@@ -29,13 +29,14 @@
 #include "3ds_dma.h"
 #include "3ds_flash.h"
 #include "3ds_log.h"
+#include "3ds_poketouch_options.h"
+#include "3ds_screenshot.h"
 #include "3ds_platform.h"
 #include "3ds_video.h"
 #include "gba_shadow.h"
 #include "3ds_perf.h"
 #include "3ds_fast_forward.h"
 #include "3ds_settings.h"
-#include "3ds_poketouch_options.h"
 #include "3ds_save_card.h"
 #include "3ds_day_night_lights.h"
 #include "3ds_street_lamps.h"
@@ -1037,6 +1038,10 @@ void VBlankIntrWait(void)
         sFastForward.turbo = sTurboRequest == 0 || (sTurboRequest >= CTR_TURBO_MIN && sTurboRequest <= CTR_TURBO_MAX) ? sTurboRequest : 0;
         sTurboRequest = 0xFFFFu;
     }
+    /* SCREENSHOT (Extras): L + R held and SELECT pressed writes both screens to the card. */
+    if (CtrOptions_ExtraShot() && (CtrInput_Get()->physicalHeld & (CTR_KEY_L | CTR_KEY_R)) == (CTR_KEY_L | CTR_KEY_R)
+        && (CtrInput_Get()->physicalDown & CTR_KEY_SELECT))
+        CtrLog_Write(CTR_LOG_VIDEO, "screenshot: %s", CtrShot_Capture() ? "written" : "FAILED");
     CtrFastForward_Turbo(&sFastForward, (CtrInput_Get()->physicalDown & CTR_KEY_START) != 0,
                          CtrBottom_TurboCanCycle() != 0, CtrBottom_TurboApplies() != 0, CtrBottom_MenuChangingOver() != 0);
     {
