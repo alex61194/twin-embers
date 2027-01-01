@@ -137,6 +137,40 @@ int main(void)
     remove(backup);
     remove("build/flash-test.sav.bak.prev");
 
+    /* A refused save (cut short) is replaced by the last good copy; the refused file is kept as .bad. */
+    remove(path);
+    assert(CtrFlash_Init(path));
+    assert(ProgramFlashSectorAndVerify(5, sector) == 0);
+    assert(CtrFlash_Flush());
+    CtrFlash_Close();
+    assert(CtrFlash_Init(path));
+    assert(CtrFlash_Backup(backup));
+    CtrFlash_Close();
+    file = fopen(path, "wb");
+    assert(file && fputs("truncated", file) >= 0 && fclose(file) == 0);
+    assert(!CtrFlash_Init(path));
+    assert(CtrFlash_InitFromBackup(path, backup));
+    ReadFlash(5, 0, readback, sizeof(readback));
+    assert(readback[0] == 0x42);
+    CtrFlash_Close();
+    file = fopen("build/flash-test.sav.bad", "rb");
+    assert(file && fseek(file, 0, SEEK_END) == 0 && ftell(file) == 9);
+    fclose(file);
+    /* A copy that is not a whole image is never used; a missing save is not a recovery. */
+    file = fopen(path, "wb");
+    assert(file && fputs("truncated", file) >= 0 && fclose(file) == 0);
+    file = fopen(backup, "wb");
+    assert(file && fputs("also short", file) >= 0 && fclose(file) == 0);
+    assert(!CtrFlash_InitFromBackup(path, backup));
+    file = fopen(path, "rb");
+    assert(file && fseek(file, 0, SEEK_END) == 0 && ftell(file) == 9);
+    fclose(file);
+    remove(path);
+    assert(!CtrFlash_InitFromBackup(path, backup));
+    remove(backup);
+    remove("build/flash-test.sav.bak.prev");
+    remove("build/flash-test.sav.bad");
+
     /* A new save is written beside its name and renamed into place: a cut in the middle leaves a .new file, never a short save under the
      * real name, and the next start goes on from there (creating a blank card, or migrating the old save again). */
     const char *cut = "build/flash-test-cut.sav";
