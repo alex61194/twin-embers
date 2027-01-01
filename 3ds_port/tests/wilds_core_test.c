@@ -2428,6 +2428,47 @@ static void TestGlueSupport(void)
 }
 
 /* What a player would see go wrong: a wild that appears or vanishes on the screen, one that starts its battle or turns in mid-step. */
+/* A shiny one is announced once, the first time its whole picture is on the screen, and twinkles after that. */
+static void TestShinyShow(void)
+{
+    CtrWildsCore c;
+    CtrWildMon mon = {16, 5, 0, 0, 1, 100};
+    int twinkles = 0;
+
+    for (int dx = -20; dx <= 20; ++dx)
+        for (int dy = -20; dy <= 20; ++dy)
+        {
+            int left = 200 - dx * 16 - 16, bottom = 120 - dy * 16 + 8, whole = left >= 0 && left + 32 <= 400 && bottom - 32 >= 0 && bottom <= 240;
+
+            CtrWildsCore_Init(&c, 5);
+            CtrWildsCore_Commit(&c, 2, &mon, 0, 1, 7);
+            CHECK(CtrWildsCore_Sparkle(&c, 2, dx, dy) != CTRW_SP_ENTER || whole, "(%d, %d) is announced half out of the screen", dx, dy);
+        }
+    CtrWildsCore_Init(&c, 5);
+    CHECK(CtrWildsCore_Sparkle(&c, 2, 0, 1) == CTRW_SP_NONE && CtrWildsCore_Sparkle(&c, -1, 0, 1) == CTRW_SP_NONE
+          && CtrWildsCore_Sparkle(&c, CTRW_SLOTS, 0, 1) == CTRW_SP_NONE, "nobody there");
+    CtrWildsCore_Commit(&c, 2, &mon, 0, 1, 7);
+    CtrWildsCore_Commit(&c, 3, &mon, 0, 0, 7);
+    CHECK(CtrWildsCore_Sparkle(&c, 2, 14, 0) == CTRW_SP_NONE && !c.wild[2].shown, "out of sight it waits");
+    CHECK(CtrWildsCore_Sparkle(&c, 2, -5, 3) == CTRW_SP_ENTER, "announced");
+    for (int i = 0; i < 750; ++i)
+    {
+        int what;
+
+        c.wild[2].age = c.wild[3].age = (uint16_t)i;
+        what = CtrWildsCore_Sparkle(&c, 2, -5, 3);
+        CHECK(what != CTRW_SP_ENTER, "once only");
+        twinkles += what == CTRW_SP_TWINKLE;
+        CHECK(CtrWildsCore_Sparkle(&c, 3, 1, 1) == CTRW_SP_NONE, "a common one shows nothing");
+    }
+    CHECK(twinkles == 10, "%d twinkles in 750 frames", twinkles);
+    CtrWildsCore_Sparkle(&c, 2, 14, 0);
+    CHECK(CtrWildsCore_Sparkle(&c, 2, 0, 1) != CTRW_SP_ENTER, "coming back into sight does not repeat it");
+    c.wild[2].state = CTRW_S_FREE;
+    CtrWildsCore_Commit(&c, 2, &mon, 0, 1, 7);
+    CHECK(CtrWildsCore_Sparkle(&c, 2, 0, 1) == CTRW_SP_ENTER, "the next shiny in the same slot is announced");
+}
+
 static void TestInPlainSight(void)
 {
     CtrWildsCore c;
@@ -2972,6 +3013,7 @@ int main(void)
     TestCharge();
     TestWanderDirections();
     TestInPlainSight();
+    TestShinyShow();
     printf("wilds_core_test: %d checks, %d failures\n", checks, failures);
     if (failures == 0)
         Bench();

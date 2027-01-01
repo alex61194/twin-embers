@@ -66,6 +66,9 @@ void CtrGen4_SpindaPersonality(uint32_t personality);
 const uint8_t *CtrGen4_IconTiles(int key);           /* 1024 bytes: two 32x32 frames, as FireRed's */
 int CtrGen4_IconPalette(int key);                    /* which of the palettes below */
 const uint16_t *CtrGen4_IconPaletteData(unsigned index);
+/* The icon's 16 colours for a shiny one. HeartGold has none: they are made from its battle picture's normal and shiny palettes and
+ * the pairs of 3ds_shiny_icon_map.h. False, `palette` untouched, for the egg, without HeartGold's icons or without that picture. */
+bool CtrGen4_IconShiny(int key, uint16_t palette[16]);
 
 /* Trainers (battle_gfx_sfx_util.c's DecompressTrainerFrontPic, recipe 0206): after FireRed's front picture
  * `trainerPic` (TRAINER_PIC_*) of the trainer standing for `battler` is in `firePic` (64x64, frame 0) and its

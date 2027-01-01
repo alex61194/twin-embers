@@ -330,6 +330,7 @@ enum { PT_BOX_HIT_MESSAGE = 300 };  /* besides the ST_HIT_* codes: a message tha
 typedef struct {
     uint16_t species;               /* 0: empty */
     uint8_t egg;
+    uint8_t shiny;                  /* never for an egg: FireRed does not tell either */
     uint32_t personality;
 } CtrPokeTouchBoxMon;
 
@@ -595,6 +596,8 @@ int CtrPokeTouch_BoxHit(const CtrPokeTouchView *view, int x, int y);
 /* The game's side: a Pokemon's icon (its first frame, 4bpp 32x32) and palette; and the box as it is now (0 while the
  * port should show FireRed's own picture). */
 int CtrPokeTouch_MonIcon(unsigned species, unsigned personality, int egg, unsigned char *tiles, unsigned short *palette);
+/* That icon's palette, given its shiny colours when they can be had. */
+void CtrPokeTouch_MonIconShiny(unsigned species, unsigned personality, unsigned short *palette);
 /* A box wallpaper's 160x144 picture, as FireRed draws it: BGR555, 0 when there is none. */
 int CtrPokeTouch_Wallpaper(unsigned id, unsigned short *rgb555);
 /* A mark's 8x8 shape (0 circle .. 3 heart) from FireRed's marking sheet: 0 none, 3 the mark, 4 its edge. */
@@ -708,6 +711,7 @@ enum { BUI_PTY_NONE = 0, BUI_PTY_ACTIONS, BUI_PTY_TEXT, BUI_PTY_YESNO, BUI_PTY_L
 typedef struct {
     uint8_t present[6];             /* a Pokemon in the slot */
     uint8_t egg[6];
+    uint8_t shiny[6];               /* a gold star after its name (its icon has the shiny colours: CtrBottomParty_Icon) */
     uint8_t status[6];              /* GetMonAilment: 1 PSN, 2 PAR, 3 SLP, 4 FRZ, 5 BRN, 6 PKRS */
     uint8_t level[6];
     uint16_t hp[6], maxHp[6];

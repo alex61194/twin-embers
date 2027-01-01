@@ -532,6 +532,23 @@ int CtrWildsCore_Shiny(uint32_t otId, uint32_t personality)
     return v < 8;
 }
 
+int CtrWildsCore_Sparkle(CtrWildsCore *c, int slot, int dx, int dy)
+{
+    CtrWild *w;
+
+    if (slot < 0 || slot >= CTRW_SLOTS)
+        return CTRW_SP_NONE;
+    w = &c->wild[slot];
+    if (w->state == CTRW_S_FREE || !w->shiny || Abs(dx) > CTRW_SEEN_X || Abs(dy) > CTRW_SEEN_Y)
+        return CTRW_SP_NONE;
+    if (!w->shown)
+    {
+        w->shown = 1;
+        return CTRW_SP_ENTER;
+    }
+    return w->age % 75 == 15 ? CTRW_SP_TWINKLE : CTRW_SP_NONE;
+}
+
 uint32_t CtrWildsCore_Power(int level, int baseStatSum)
 {
     return (uint32_t)level * (uint32_t)baseStatSum;

@@ -277,7 +277,7 @@ never touch the save. Each asks one accessor of `3ds_poketouch_options.c` from a
 | Cheat | Values | Where it acts |
 | --- | --- | --- |
 | Sure catch | off, on | `Cmd_handleballthrow`: the caught branch is taken when the option is on, whatever the odds |
-| Shiny odds | Normal, 1/4096, 1/1024, 1/256, 1/64, 1/16, Always | `CreateBoxMon`, after the Trainer ID is known: for a Pokémon the player will own (not a trainer's, not Unown) that is not already shiny, with the chance chosen a new personality is searched that is shiny and keeps the low byte (gender, ability) and the nature; the game's own 1/8192 stays |
+| Shiny odds | Normal, 1/4096, 1/1024, 1/256, 1/64, 1/16, Always | `CreateBoxMon`, after the Trainer ID is known: for a Pokémon the player will own (not a trainer's, not Unown) that is not already shiny, with the chance chosen a new personality is searched that is shiny and keeps the low byte (gender, ability) and the nature; the game's own 1/8192 stays. A visible wild rolls it when it appears (`CtrWilds_Roll`), not again when its battle starts |
 | No encounters | off, on | `DoWildEncounterRateTest`: steps in grass, caves, water and Rock Smash give no encounter (the Safari Zone's too); fishing and scripted battles are not touched |
 | Through walls | off, on | `GetCollisionAtCoords`: for the player only, nothing blocks except the edge of the map |
 | EXP rate | x1, x2, x4, x8 | `Cmd_getexp`: the experience and the EXP. SHARE experience of a won battle, at most 65535 |

@@ -87,6 +87,8 @@ int CtrPokeTouch_MapArt(int group, uint16_t *map, uint8_t *tiles, uint16_t *pal,
 int CtrPokeTouch_MapPlayerIcon(uint8_t *tiles, uint16_t *pal) { (void)tiles; (void)pal; return 0; }
 int CtrPokeTouch_MarkShape(int mark, unsigned char *indexes) { (void)mark; (void)indexes; return 0; }
 int CtrPokeTouch_MapCursorIcon(uint8_t *tiles, uint16_t *pal) { (void)tiles; (void)pal; return 0; }
+void CtrPokeTouch_MonIconShiny(unsigned species, unsigned personality, unsigned short *palette)
+{ (void)species; (void)personality; (void)palette; }
 int CtrBottomParty_Icon(int slot, unsigned char *tiles, unsigned short *pal)
 {
     /* A flat 32x32 icon in the slot's own colour, so the plate and the faint tone are visible. */
@@ -739,6 +741,30 @@ int main(int argc, char **argv)
         p->status[1] = 2; p->status[4] = 5; p->hp[3] = 0; p->cursor = 2; p->mode = BUI_PTY_SWITCH;
     }
     settle(&old, &v); old = v; put(out, "11_party"); hits(&v);
+#ifndef BATTLE_UI_BEFORE
+    {   /* A shiny one's star: after the name, or on the icon's corner when the name leaves no room; only on its own card. */
+        enum { GOLD = UI_RGB(255, 213, 82) };
+        static uint8_t plain[W * H];
+        CtrBattleView shiny = v;
+        int after = 0, corner = 0, elsewhere = 0;
+
+        for (int y = 0; y < H; ++y)
+            for (int x = 0; x < W; ++x)
+                plain[y * W + x] = TsGet(x, y) == GOLD;
+        shiny.pty.shiny[1] = shiny.pty.shiny[2] = 1;
+        names(shiny.pty.name[2], sizeof(shiny.pty.name[2]), "WWWWWWWWWW"); shiny.pty.level[2] = 100;
+        settle(&old, &shiny); put(out, "11_party_shiny");
+        for (int y = 0; y < H; ++y)
+            for (int x = 0; x < W; ++x)
+                if (TsGet(x, y) == GOLD && !plain[y * W + x]) {
+                    if (y < 59 && x >= 162 + 52) ++after;
+                    else if (y >= 59 && y < 112 && x < 8 + 48) ++corner;
+                    else ++elsewhere;
+                }
+        assert(after == 23 && corner == 23 && elsewhere == 0);
+        settle(&shiny, &v);
+    }
+#endif
 #ifndef BATTLE_UI_BEFORE
     /* Llama: the six cards are 150 x 51 at x 8 and 162, y 6, 59 and 112, two px apart down the columns; the text window answers nothing. */
     assert(CtrBattleUi_Hit(&v, 8 + 75, 6 + 25) == BUI_PTY_SLOT && CtrBattleUi_Hit(&v, 162 + 75, 6 + 25) == BUI_PTY_SLOT + 1);
