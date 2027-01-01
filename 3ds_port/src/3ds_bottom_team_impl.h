@@ -13,6 +13,7 @@ extern unsigned CtrBottomParty_ShowcaseHP(int card);
 extern unsigned CtrBottomParty_ShowcaseMaxHP(int card);
 extern unsigned CtrBottomParty_ShowcaseStatus(int card);
 extern unsigned CtrBottomParty_ShowcaseIconSpecies(int card);
+extern int CtrBottomParty_ShowcaseShiny(int card);
 extern void CtrBottomParty_ShowcaseName(int card, char *out);
 extern void CtrBottomParty_ShowcasePartner(char *out);
 
@@ -40,7 +41,7 @@ static void TeamFill(Snapshot *s)
         s->maxHp[i] = (uint16_t)CtrBottomParty_ShowcaseMaxHP(i);
         s->status[i] = (unsigned char)CtrBottomParty_ShowcaseStatus(i);
         s->level[i] = (unsigned char)CtrBottomParty_ShowcaseLevel(i);
-        s->icon[i] = (uint16_t)CtrBottomParty_ShowcaseIconSpecies(i);
+        s->icon[i] = (uint16_t)(CtrBottomParty_ShowcaseIconSpecies(i) | (CtrBottomParty_ShowcaseShiny(i) ? ICON_SHINY : 0u));
         CtrBottomParty_ShowcaseName(i, s->nick[i]);
         s->nick[i][12] = 0;
     }

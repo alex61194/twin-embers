@@ -557,6 +557,8 @@ bool CtrGen4_GbaPicture(unsigned battler, uint8_t out[0x800])
 #define ICONS_HEADER 200
 #define ICON_BYTES 1024
 #define ICON_PALETTES 6
+#include "3ds_shiny_icon_map.h"
+
 static uint8_t *sIcons;
 static unsigned sIconCount, sIconPalettes, sIconTiles;
 static bool sIconsTried;
@@ -613,6 +615,47 @@ const uint16_t *CtrGen4_IconPaletteData(unsigned index)
     if (!LoadIcons() || index >= sIconPalettes)
         return NULL;
     return (const uint16_t *)(sIcons + 8 + index * 32);
+}
+
+/* A colour's lightness as the eye weighs its channels, 0-248. */
+static int Luma(uint16_t c)
+{
+    return (c & 31) * 2 + (c >> 5 & 31) * 5 + (c >> 10 & 31);
+}
+
+bool CtrGen4_IconShiny(int key, uint16_t palette[16])
+{
+    static struct { int key; uint16_t palette[16]; } kept[32];      /* a box asks for the same ones again and again */
+    uint16_t normal[16], shiny[16];
+
+    if (key < 1 || key >= (int)(sizeof(kShinyIconMap) / sizeof(kShinyIconMap[0])) || CtrGen4_IconPalette(key) < 0)
+        return false;                       /* FireRed's icons are drawn otherwise: they keep their colours */
+    unsigned slot = (unsigned)key % 32;
+    if (kept[slot].key != key)
+    {
+        unsigned entry = key > 386 ? 201u | (unsigned)(key - 386) << 9 : (unsigned)key;
+
+        if (!CtrGen4_Palette(entry, false, normal) || !CtrGen4_Palette(entry, true, shiny))
+            return false;
+        memcpy(kept[slot].palette, CtrGen4_IconPaletteData((unsigned)CtrGen4_IconPalette(key)), 32);
+        for (int i = 1; i < 16; ++i)
+        {
+            unsigned from = kShinyIconMap[key][i / 2] >> (i & 1) * 4 & 15;
+            if (!from)
+                continue;
+            /* The shiny colour, as much lighter or darker as the icon's was than the picture's. */
+            int shade = (Luma(kept[slot].palette[i]) - Luma(normal[from])) / 10, out = 0;
+            for (int bit = 0; bit < 15; bit += 5)
+            {
+                int c = (shiny[from] >> bit & 31) + shade;
+                out |= (c < 0 ? 0 : c > 31 ? 31 : c) << bit;
+            }
+            kept[slot].palette[i] = (uint16_t)out;
+        }
+        kept[slot].key = key;
+    }
+    memcpy(palette, kept[slot].palette, 32);
+    return true;
 }
 
 void CtrGen4_Drop(unsigned battler)

@@ -272,6 +272,8 @@ static void SHeader(const CtrSummaryUiView *v)
         w = UiTextWidth(d->nickname, 1);
         if (!d->egg)
             SGender(d->gender[0], 46 + w + 4, 8);
+        if (d->shiny)
+            UiShinyStar(46 + w + (d->gender[0] == 'M' || d->gender[0] == 'F' ? 15 : 5), 9);
         if (d->egg)
             snprintf(line, sizeof(line), CTR_TR("Egg", "Huevo", "Ei", "Oeuf"));
         else
@@ -680,7 +682,7 @@ static int SHeaderChanged(const CtrSummaryUiView *a, const CtrSummaryUiView *b)
     int pb = b->pressed == SUI_HIT_PREV || b->pressed == SUI_HIT_NEXT ? b->pressed : -1;
 
     return a->loading != b->loading || a->icon != b->icon || pa != pb || SSwitchEnabled(a) != SSwitchEnabled(b)
-        || x->mon != y->mon || x->egg != y->egg || strcmp(x->nickname, y->nickname) || strcmp(x->species, y->species)
+        || x->mon != y->mon || x->egg != y->egg || x->shiny != y->shiny || strcmp(x->nickname, y->nickname) || strcmp(x->species, y->species)
         || strcmp(x->level, y->level) || strcmp(x->gender, y->gender) || strcmp(x->status, y->status) || strcmp(x->dex, y->dex);
 }
 
