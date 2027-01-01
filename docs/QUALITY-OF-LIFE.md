@@ -307,6 +307,26 @@ in Vermilion City offers the two islands once he takes the Rainbow Pass, as in F
 
 Checked: `tools/test_event_tickets.py` (the recipe's own code). NEEDS VALIDATION in the game (a save past the League, the ferry, both islands).
 
+## Extras (OPTIONS, two pages)
+
+Ten switches, each off until chosen and kept as `extraN=1` in `settings.cfg` (`CtrSettings_Extra`, ids in `3ds_settings.h`). Nothing changes the save.
+
+| Switch | What it does | Where |
+|---|---|---|
+| Phys/Special | `CtrMoveSplit_IsPhysical` decides a move's class for damage, Hustle's accuracy and Counter/Mirror Coat; Hidden Power and Weather Ball keep their type's class | recipe 0420, `3ds_move_split.c` |
+| Hard mode | trainer levels +2 and a tenth (`CtrOptions_HardLevel`); the action menu refuses BAG in trainer battles (`CtrBattle_BagBlocked`) | recipe 0421 |
+| Catch chance | `CtrBattle_CatchPercent` works the game's own odds for the shown ball: no wild Pokemon, no number | recipe 0422 |
+| Damage range | `CtrBattle_MoveDamage`: `CalculateBaseDamage`, the same-type bonus and the type chart, rolls 85 to 100; not for double battles, multi-hit moves or moves with fixed or variable damage | recipe 0422 |
+| Autosave | five minutes of frames, or a heal; waits until the player is free (no script, no Quest Log, no link, a starter, not a new game over another file) and then runs `CtrSave_Run` | recipe 0423 |
+| Rematches | a Pokemon Center heal clears the trainer flags of the ordinary classes; the Party menu's HEAL does not | recipe 0424 |
+| Screenshot | L + R + SELECT; `3ds_screenshot.c` | port only |
+| Shiny Charm | `CtrOptions_ShinyPersonality` with 1 in 2731 when the cheat is at Normal | port only |
+
+Sort and Statistics have a switch and nothing behind it yet: both are new screens, for which the owner wants a mockup first.
+
+Checked: `move_split_test.c`, `screenshot_test.c`, `poketouch_options_test.c`, `settings_test.c`; the recipes apply on top of the others (`tools/bootstrap.py`). Not compiled for the console, not played.
+NEEDS VALIDATION in the game: a physical Bite and a special Swift; a Pokemon Center heal and a rematch; five minutes of play; the screenshot file; the pill of the ball in a wild battle.
+
 ## Not added, and why
 
 - ZL/ZR for the turbo: the port removed it on purpose (`3ds_fast_forward.h`).
