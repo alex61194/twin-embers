@@ -4,6 +4,10 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 
 ## Unreleased
 
+### Fixed
+
+- **A damaged save no longer stops the game from starting.** If `twinembers.sav` is cut short or unreadable, the game now restores the copy it keeps from the previous start (`twinembers.sav.bak`, or `.bak.prev`), and keeps the damaged file as `twinembers.sav.bad`; before, it stopped with an error. Progress since that start is lost. Checked on a computer; not yet played.
+
 ## v0.8.0
 
 Not published yet. Most of this has been checked on a computer or in an emulator, not played on a console; each entry says what was checked.

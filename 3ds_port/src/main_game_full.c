@@ -213,7 +213,9 @@ int main(void)
     CtrLog_Write(CTR_LOG_BOOT, "embers: %s", !CtrOptions_Embers() ? "OFF" : CtrOptions_EmbersLow() ? "LOW" : "HIGH");
     if (!CtrFlash_InitMigrating("sdmc:/3ds/twinembers/twinembers.sav",
                                   "sdmc:/3ds/pokefirered/twinembers.sav",
-                                  "sdmc:/3ds/pokefirered/firered.sav"))
+                                  "sdmc:/3ds/pokefirered/firered.sav")
+        && !CtrFlash_InitFromBackup("sdmc:/3ds/twinembers/twinembers.sav",
+                                    "sdmc:/3ds/twinembers/twinembers.sav.bak"))
         CtrPlatform_Fatal("Twin Embers save could not be opened or migrated. Original saves preserved; check SD space and permissions.");
     CtrLog_Write(CTR_LOG_FS, "flash initialized");
     atexit(ExitFlash);

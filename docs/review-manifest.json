@@ -480,7 +480,7 @@
   },
   {
    "path": "3ds_port/include/3ds_flash.h",
-   "sha256": "2178be40052c2aa17b23695ce88fa0f37d8561920d2ef9715161e5bc4c62588e",
+   "sha256": "f819ec2d4ac98b0e9452f9b2ecb591ff201d016360de28f116c21c8f9cc1175a",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1475,7 +1475,7 @@
   },
   {
    "path": "3ds_port/src/3ds_flash.c",
-   "sha256": "568faa2a6916f7ba8233fd25d69771b186c0df34e30e3befd9ebb78e3c3cbbf4",
+   "sha256": "91226e2f7c6be2ca5f57aaf5931f434b1f2c98b94103b931fb15f48a57e68a37",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1974,7 +1974,7 @@
   },
   {
    "path": "3ds_port/src/main_game_full.c",
-   "sha256": "c30065c20411b3a6c38740cf7bf2725e12cc593fec884bc27049362e4a2d00ed",
+   "sha256": "a982d2c96969dafd9509ce32059f9ef0786cc54ef535b400d443536a3264a195",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2245,7 +2245,7 @@
   },
   {
    "path": "3ds_port/tests/flash_test.c",
-   "sha256": "4b4e7e92f85ff9138cc243f982a7980592c381382aac3491242f477ecf3cc7b6",
+   "sha256": "730987ae196f4ecb368e676ff460105697e00689acaea46b563a0eb1def462ff",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "620f718f1402ccc4a03b09806e11d68315c460f63586258a8b03d152a253ad4c",
+   "sha256": "2d6a1bae14f84ec4c8318146e84ce084a4ef298624273a50739afed30945986d",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",

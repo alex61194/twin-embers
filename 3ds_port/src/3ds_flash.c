@@ -373,6 +373,65 @@ bool CtrFlash_Backup(const char *backupPath)
     return true;
 }
 
+/* The save at path is there but refused (truncated, oversized, unreadable): put the last good
+ * copy in its place, trying backupPath and then backupPath.prev. The refused file is kept as
+ * path.bad, never deleted, and a copy that is not a whole flash image is never used. Call only
+ * after CtrFlash_Init(path) failed; returns what CtrFlash_Init(path) returns afterwards. */
+bool CtrFlash_InitFromBackup(const char *path, const char *backupPath)
+{
+    char previous[256], bad[256], fresh[256];
+    const char *sources[2];
+    unsigned i;
+
+    if (!path || !backupPath || !NewPath(path, fresh, sizeof(fresh))
+        || snprintf(bad, sizeof(bad), "%s.bad", path) >= (int)sizeof(bad)
+        || snprintf(previous, sizeof(previous), "%s.prev", backupPath) >= (int)sizeof(previous))
+        return false;
+    FILE *present = fopen(path, "rb");
+    if (!present)
+        return false;                       /* a missing save is a new game, not a recovery */
+    fclose(present);
+    sources[0] = backupPath;
+    sources[1] = previous;
+    for (i = 0; i < 2; ++i)
+    {
+        size_t trailer;
+        FILE *in = fopen(sources[i], "rb");
+        bool good;
+
+        if (!in)
+            continue;
+        good = ReadSave(in, sImage, &trailer);
+        fclose(in);
+        if (!good)
+            continue;
+        remove(fresh);
+        FILE *out = CreateExclusive(fresh);
+        if (!out)
+            return false;
+        good = fwrite(sImage, 1, sizeof(sImage), out) == sizeof(sImage)
+            && (trailer == 0 || fwrite(sTrailer, 1, trailer, out) == trailer);
+        if (fflush(out) != 0)
+            good = false;
+        if (fclose(out) != 0)
+            good = false;
+        remove(bad);
+        if (!good || rename(path, bad) != 0)
+        {
+            remove(fresh);
+            return false;
+        }
+        if (rename(fresh, path) != 0)
+        {
+            rename(bad, path);              /* put the refused file back */
+            return false;
+        }
+        HW_SAVE_TRACE("HW SAVE restored %s from %s (refused file kept as %s)", path, sources[i], bad);
+        return CtrFlash_Init(path);
+    }
+    return false;
+}
+
 u16 IdentifyFlash(void)
 {
     gFlash = &sFlashType;
