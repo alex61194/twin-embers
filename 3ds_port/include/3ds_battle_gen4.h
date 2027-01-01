@@ -156,9 +156,13 @@ bool CtrNpc_Match(unsigned attr0, unsigned attr1, unsigned attr2, unsigned width
 #define CTR_NPC_SURFBLOB 252
 /* The Pokemon that walks behind the player (the Builder's "Pokemon that walk behind you"): an object event whose
  * graphics id is CTR_NPC_FOLLOWER + its national dex number (+ CTR_NPC_FOLLOWER_FEMALE for a female picture of its
- * own) is drawn from graphics/gen4/follower/NNN.bin (NNN_f.bin), the same entry as a person (nine 32x32 frames). */
+ * own) is drawn from graphics/gen4/follower/NNN.bin (NNN_f.bin), the same entry as a person (nine 32x32 frames).
+ * + CTR_NPC_FOLLOWER_SHINY: in its shiny colours, from graphics/gen4/follower/shiny.bin ("G4S1", four zero bytes, then 16 BGR555 colours
+ * for each picture, row dex * 2 + female; an all-zero row: none). A pack without them shows the normal ones. */
 #define CTR_NPC_FOLLOWER 1024
 #define CTR_NPC_FOLLOWER_FEMALE 512
+#define CTR_NPC_FOLLOWER_SHINY 1024
+#define CTR_NPC_IDS (CTR_NPC_FOLLOWER + 2 * CTR_NPC_FOLLOWER_SHINY)
 #define CTR_FOLLOWER_SPECIES 386
 /* Or'd into CtrNpc_Sprite's result: the picture is drawn as a silhouette. */
 #define CTR_NPC_SILHOUETTE 0x100

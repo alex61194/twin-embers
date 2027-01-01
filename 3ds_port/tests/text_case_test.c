@@ -50,6 +50,26 @@ int main(void)
     is("HM05", "HM05");
     is("TM CASE", "TM Case");
     is("TM01 FOCUS PUNCH", "TM01 Focus Punch");
+    is("OK", "OK");
+    is("CC AZULONA", "CC Azulona");
+    /* Short joining words, only between two others. */
+    is("UNIRSE AL GRUPO", "Unirse al Grupo");
+    is("HACER DE L\x01\x5A" "DER", "Hacer de L\x01\x6F" "der");
+    is("CENTRE DU VILLAGE", "Centre du Village");
+    is("AL", "Al");
+    is("DE LA", "De La");
+    is("CENTRO de CAMBIO", "Centro de Cambio");
+    is("PC del PROF. OAK", "PC del Prof. Oak");
+    is("PC de ALGUIEN", "PC de Alguien");
+    is("PC de Rick", "PC de Rick");                 /* a name with small letters: left alone */
+    is("de", "de");
+    is("A LA MOCHILA", "A la Mochila");
+    is("MT13 4.000 FICHAS", "MT13 4.000 Fichas");
+    is("PB", "PB");
+    is("GRUPO AL", "Grupo Al");
+    is("ALTO DELTA NORTE", "Alto Delta Norte");
+    /* The small "er" of "1er" is no letter. */
+    is("1.\x01\x2C PISO", "1.\x01\x2C Piso");
     is("B1F", "B1F");
     is("5F", "5F");
     /* The e acute of POKe is small in the game's caps: it neither blocks nor starts a word. */

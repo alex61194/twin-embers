@@ -198,7 +198,15 @@ kept in the save and is CLOCK again after a restart.
 - Where: `3ds_game_bridge.c` asks for it each frame only while the field's own main callback runs
   (`CB1_Overworld`), outside a battle, on map types 1, 2, 3 and 6, passing the light lists of the map's
   primary and secondary tilesets. No game patch.
-- Not yet: street lamps, fireflies and other night effects.
+- Street lamps (`3ds_street_lamps.h`, `3ds_street_lamps_impl.h`): 77 in seven cities (Viridian, Pewter, Cerulean,
+  Vermilion, Celadon, Fuchsia, Saffron). FireRed's maps have no lamps, so these are the port's own: wrought iron
+  lanterns on open ground, away from fences, doors, signs and people. They are solid (recipe 0405) and close no way; the
+  save and the maps are untouched. By day they are off; they light with the windows, with a halo and a pool of light on
+  the ground. You walk in front of the post and behind the head. With DAY/NIGHT off there are none, and nothing blocks.
+- The two beacons of Vermilion's harbour are lit all night, with the same light around them.
+- Checked: `tests/street_lamps_test.c`, `tools/test_street_lamps.py` (every place against the maps). NEEDS VALIDATION in
+  the game: the lamps while walking, at a city's edge, under the 3D slider, and the frame rate on an Old 3DS.
+- Not yet: fireflies and other night effects.
 
 Checked: `tests/day_night_test.c` (in `verify-host`: the day is exactly white, the keys land at their hours,
 no hour is darker than the night, no channel moves more than one step per second, the day wraps; the
@@ -217,6 +225,18 @@ HeartGold follower pictures (all 386, the Builder's follower option), or lets th
 computer: the Builder's follower data (`builder/tests/test_gen4_sprites.py`) and the game side's guards for a follower asked
 before the pack opens or read from a truncated file. No hardware result is recorded in this repository; the companion's local id
 (0xF7) is kept apart from the visible wilds by their own tests.
+
+Recipe 0391 reviewed it: it jumps ledges (it waits before one until the player leaves the tile they landed on), walks faster than the player
+while it is behind, moves in place at rest, shows its shiny colours (`graphics/gen4/follower/shiny.bin`, made by the Builder; a pack
+without it shows the normal ones), and turns and cries when the player presses A facing it and nothing else is there. It is left out of
+the game's "what stands on this tile" question, gives its object event to a person of the map when all 16 are taken, is absent from
+the link rooms and is not written in the save. The decisions are in `3ds_port/include/3ds_follower_trail.h`, run by
+`3ds_port/tests/follower_trail_test.c`; the glue is checked by `tools/test_companion_recipe.py`. Not yet played.
+
+Recipe 0410 gives it something to say. A on it opens a message box (the player is held until it closes, as with a person): a status
+condition first, then a quarter of its HP or less, else its friendship: below 50 wary, below 120 calm, below 180 friendly, below 220
+happy, then devoted; it smiles from 120. The choice is in `3ds_port/include/3ds_follower_mood.h`, run by `3ds_port/tests/follower_mood_test.c`;
+the 27 messages in each of the four languages are in `src/data/ctr_companion_moods.h` of the recipe. Not yet played.
 
 ## Visible wild Pokémon
 

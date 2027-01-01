@@ -38,9 +38,16 @@ static uint16_t UnionLeaderKey(int row)
  * Only when no row of a menu is up: a YES/NO or a list keeps its rows. */
 extern int CtrUnionMsg_Active(void);
 extern int CtrText_WaitsForButton(void);
+extern int CtrUnionGroups_Active(void);
+extern int CtrUnionGroups_Count(void);
 
 static int UnionMsgFill(CtrPokeTouchChoice *c)
 {
+    if (CtrUnionGroups_Active() && CtrUnionGroups_Count() == 0) {      /* the list of groups to join (recipe 0384), still empty */
+        snprintf(c->prompt, sizeof(c->prompt), "%s", CTR_TR("No group yet. Wait for one, or touch BACK.", "Todav\xC3\xAD" "a no hay ning\xC3\xBAn grupo. Espera o toca VOLVER.",
+                                                            "Noch keine Gruppe. Warte oder tippe auf ZUR\xC3\x9C" "CK.", "Aucun groupe. Attendez ou touchez RETOUR."));
+        return 1;
+    }
     if (!CtrUnionMsg_Active() || c->count != 0)
         return 0;
     c->cursor = 0;
@@ -55,4 +62,11 @@ static int UnionMsgFill(CtrPokeTouchChoice *c)
 static int UnionMsgTap(void)
 {
     return CtrUnionMsg_Active() && CtrFieldChoice_Count() == 0;
+}
+
+/* The Union Room's own screens that the upper screen keeps drawing, as in the game: the list of groups to join (its numbered places) and a
+ * message alone (no rows under it). The lower screen shows them too, to touch. */
+static int UnionTopLive(void)
+{
+    return CtrUnionGroups_Active() || (CtrUnionMsg_Active() && CtrFieldChoice_Count() == 0);
 }

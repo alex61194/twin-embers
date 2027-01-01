@@ -284,6 +284,7 @@ extern int CtrSave_IsDifferentFile(void);
 extern int CtrSave_Run(void);
 extern unsigned CtrSave_BadgeCount(void);
 extern int CtrSave_HasPokedex(void);
+extern unsigned char CtrStartMenu_Has(unsigned char entry);
 extern unsigned CtrSave_DexCaught(void);
 extern unsigned CtrSave_PlayHours(void);
 extern unsigned CtrSave_PlayMinutes(void);
@@ -3292,8 +3293,8 @@ static int CanRouteDestination(int target, int mode)
         return 0;
     if (!sSession.active || sPendingScreen != PT_NONE || target == sScreen)
         return 0;
-    /* The Pokédex is a destination only once the game has given it (as its START entry). */
-    if (target == PT_POKEDEX && !CtrSave_HasPokedex())
+    /* The Pokédex and SAVE are destinations only where START lists them. */
+    if ((target == PT_POKEDEX || target == PT_SAVE) && !CtrStartMenu_Has((unsigned char)target))
         return 0;
     return RouteScreenReady(mode, 0);
 }
@@ -5838,7 +5839,8 @@ void CtrBottom_Frame(void)
     {
         int x, y, w, h;
 
-        if (mode != MODE_OFF && (CtrBattle_ChoiceIsOpen() ? CtrBattle_ChoiceWindowRect(&x, &y, &w, &h) : CtrFieldChoice_WindowRect(&x, &y, &w, &h)))
+        if (mode != MODE_OFF && !UnionTopLive()   /* the counter's list of groups and the room's messages stay up above too, as in the game */
+            && (CtrBattle_ChoiceIsOpen() ? CtrBattle_ChoiceWindowRect(&x, &y, &w, &h) : CtrFieldChoice_WindowRect(&x, &y, &w, &h)))
             CtrVideo_HideBg0Rect(x, y, w, h);
         else
             CtrVideo_HideBg0Rect(0, 0, 0, 0);
@@ -5846,7 +5848,7 @@ void CtrBottom_Frame(void)
     /* Between two choices (ITEM STORAGE to WITHDRAW / DEPOSIT) neither is open for a few frames: the hold outlasts a
      * choice by CHOICE_HOLD_GRACE frames, or TOP froze on the field with the first menu's window up. */
     if (mode == MODE_CHOICE)
-        sChoiceGrace = CtrBattle_InBattle() || CtrChoice_TopLive() ? 0 : CHOICE_HOLD_GRACE;
+        sChoiceGrace = CtrBattle_InBattle() || CtrChoice_TopLive() || UnionTopLive() ? 0 : CHOICE_HOLD_GRACE;
     else if (sChoiceGrace)
         --sChoiceGrace;
     /* The battle Bag's Berry Pouch: the upper screen keeps the battle it had under the Bag, through the Pouch, its
@@ -5867,7 +5869,7 @@ void CtrBottom_Frame(void)
     }
     teamHold = CtrLinkTeam_Hold();      /* asked every frame: it counts the frames since the Party last was up */
     hold = UpdateSession(mode, sPlan.kind != PLAN_NONE) || teamHold || SaveActive() || sBatHold || sPouchHold || StorageHoldTop() || CtrBottomShop_HoldsTop() || CtrBottomItemPc_HoldsTop() || CtrBottomMailbox_HoldsTop()
-        || CtrBottomHof_HoldsTop() || CtrPlayerPc_ItemStorageReturnHoldsTop() || CtrBottomBag_ShopOrPCHoldsTop() || (mode == MODE_CHOICE && !CtrBattle_InBattle() && !CtrChoice_TopLive()) || sChoiceGrace || mode == MODE_GBAVIEW || mode == MODE_MAILBOX
+        || CtrBottomHof_HoldsTop() || CtrPlayerPc_ItemStorageReturnHoldsTop() || CtrBottomBag_ShopOrPCHoldsTop() || (mode == MODE_CHOICE && !CtrBattle_InBattle() && !CtrChoice_TopLive() && !UnionTopLive()) || sChoiceGrace || mode == MODE_GBAVIEW || mode == MODE_MAILBOX
         /* The naming screen is its keyboard below, wherever it comes from (a catch, the Name Rater, an egg, a new
          * game): TOP keeps the frame it had when the keyboard opened, after FireRed's fade, not FireRed's GBA screen. */
         || CtrTrade_Hold() || CtrBottomCard_LinkHold() || mode == MODE_NAMING || CtrBattle_NickHold() || CtrBattle_DexHold() || CtrOak_NamingHold() || CtrNaming_Hold();   /* SAVE keeps TOP on the frozen frame */

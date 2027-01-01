@@ -23,6 +23,7 @@
 #include "3ds_intro_native.h"
 #include "3ds_palette_fade.h"
 #include "3ds_day_night.h"
+#include "3ds_street_lamps.h"
 #include "3ds_poketouch.h"
 #include "3ds_battle_gen4.h"
 #include "3ds_battle_hud.h"
@@ -3898,6 +3899,8 @@ static void DrawDayNightGlow(unsigned mask)
     BlendForget();
 }
 
+#include "3ds_street_lamps_impl.h"
+
 static void Layers(unsigned mask)
 {
     unsigned display = Reg(0), mode = display & 7;
@@ -3936,7 +3939,7 @@ static void Layers(unsigned mask)
                 else if (DrawTitleBand(bg)) {}
                 else if (!DrawLineBg(bg) && !DrawIntroBgTex(bg) && !DrawFieldBgTex(bg) && !DrawStageBgTex(bg)) DrawTextBg(bg);
                 /* The windows' lit glass over the layer, before anything in front of it. */
-                if (sFieldLayers && bg) DrawDayNightGlass(bg);
+                if (sFieldLayers && bg) { DrawDayNightGlass(bg); DrawStreetLamps(bg, mask & 32); }
             }
             if (clipped)
             {
@@ -3971,6 +3974,7 @@ static void Layers(unsigned mask)
             sObjTicks += elapsed;
             if (gCtrPerf.enabled) gCtrPerf.ticks[PERF_OBJ] += elapsed;
         }
+        DrawStreetLampLights(mask, (unsigned)priority);
     }
     /* Whatever is drawn after the layers is not under the hour. */
     DayNightEnvOff();
