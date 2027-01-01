@@ -357,6 +357,16 @@ int CtrOptions_NoEncounters(void) { return CtrSettings_Cheat(CTR_CHEAT_NOENC); }
 int CtrOptions_WalkThroughWalls(void) { return CtrSettings_Cheat(CTR_CHEAT_WALLS); }
 int CtrOptions_InfinitePp(void) { return CtrSettings_Cheat(CTR_CHEAT_PP); }
 int CtrOptions_AlwaysFlee(void) { return CtrSettings_Cheat(CTR_CHEAT_FLEE); }
+/* HARD MODE (Extras): a trainer's Pokemon are 2 levels and a tenth of their level higher (FireRed's own party data is kept), never past 100. */
+unsigned CtrOptions_HardLevel(unsigned level)
+{
+    unsigned hard = level + 2 + level / 10;
+
+    if (!CtrSettings_Extra(CTR_EXTRA_HARD) || level == 0)
+        return level;
+    return hard > 100 ? 100 : hard;
+}
+
 /* SHINY CHARM (Extras): three more tries at the game's own 1 in 8192, about 1 in 2731. The SHINY ODDS cheat, when it is set, wins: it is never worse. */
 #define CHARM_DENOMINATOR 2731u
 int CtrOptions_ShinyOdds(void) { return CtrSettings_Cheat(CTR_CHEAT_SHINY) ? CtrSettings_Cheat(CTR_CHEAT_SHINY) : CtrSettings_Extra(CTR_EXTRA_CHARM) ? 1 : 0; }

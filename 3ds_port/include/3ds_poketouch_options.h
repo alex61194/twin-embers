@@ -61,6 +61,7 @@ int CtrOptions_ExtraShot(void);
 int CtrOptions_ExtraCatchrate(void);
 int CtrOptions_ExtraDamage(void);
 int CtrOptions_ExtraCharm(void);
+unsigned CtrOptions_HardLevel(unsigned level);   /* a trainer's Pokemon level with HARD MODE: level + 2 + level / 10, at most 100; the level itself when it is off */
 int CtrOptions_FreeHm(void);         /* FREE HMS: an HM in the Bag works in the field (with its badge) with no Pokemon that knows the move */
 /* TRUCOS (the Cheats page): what the game code asks. Each is off until chosen. */
 int CtrOptions_SureCatch(void);          /* every ball catches */

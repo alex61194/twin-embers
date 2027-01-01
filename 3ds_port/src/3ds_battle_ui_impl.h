@@ -138,7 +138,7 @@ int CtrBattleUi_Hit(const CtrBattleView *v, int x, int y)
     if (v->state == BUI_ACTION) {
         for (int i = 0; i < 4; ++i)
             if (BIn(BActRect(v, i), x, y))
-                return i == BUI_ACT_RUN && v->runBlocked ? -1 : i;
+                return (i == BUI_ACT_RUN && v->runBlocked) || (i == BUI_ACT_BAG && v->bagBlocked) ? -1 : i;
         if (v->ball != CTR_QUICK_BALL_NONE && BIn(BActRect(v, CTR_ACTION_BALL), x, y)) {
             CtrPokeTouchRect prev = BBallArrow(v, 0), next = BBallArrow(v, 1);
 
@@ -1139,7 +1139,7 @@ static void BActCard(int i, const CtrBattleView *v)
     static const char *const label[4] = {CTR_TR("Fight", "Luchar", "Kampf", "Combat"), CTR_TR("Bag", "Mochila", "Beutel", "Sac"), CTR_TR("Pok\xC3\xA9mon", "Pok\xC3\xA9mon", "Pok\xC3\xA9mon", "Pok\xC3\xA9mon"), CTR_TR("Run", "Huir", "Flucht", "Fuite")};
     static const char *const sub[4] = {"", CTR_TR("Items", "Objetos", "Items", "Objets"), CTR_TR("Party", "Equipo", "Team", "\xC3\x89quipe"), CTR_TR("Escape", "Escapar", "Fliehen", "Fuite")};
     const CtrPokeTouchRect *r = BActRect(v, i);
-    int off = i == BUI_ACT_RUN && v->runBlocked;
+    int off = (i == BUI_ACT_RUN && v->runBlocked) || (i == BUI_ACT_BAG && v->bagBlocked);
     const EmPal *p = off ? &kEmBallOff : pal[i];
     EmPal q;
     int fy;
@@ -1775,7 +1775,7 @@ static int BScreenChanged(const CtrBattleView *a, const CtrBattleView *b)
             || memcmp(a->activeType, b->activeType, sizeof(b->activeType)) || memcmp(a->activeTypeName, b->activeTypeName, sizeof(b->activeTypeName))
             || a->activeHp != b->activeHp || a->activeMaxHp != b->activeMaxHp
             || a->activeSlot != b->activeSlot || a->ball != b->ball || a->ballItem != b->ballItem
-            || a->ballQty != b->ballQty || a->runBlocked != b->runBlocked || a->ballPlace != b->ballPlace || a->ballCount != b->ballCount
+            || a->ballQty != b->ballQty || a->runBlocked != b->runBlocked || a->bagBlocked != b->bagBlocked || a->ballPlace != b->ballPlace || a->ballCount != b->ballCount
             || strcmp(a->ballName, b->ballName);
     if (b->state == BUI_MOVE)
         return memcmp(a->move, b->move, sizeof(b->move)) != 0;

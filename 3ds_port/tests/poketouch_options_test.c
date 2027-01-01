@@ -462,6 +462,12 @@ int main(void)
 
         CtrOptions_Row(34)->set(0);
         CHECK(CtrOptions_ShinyPersonality(0x89ABCDEFu, otId, 0) == 0x89ABCDEFu, "Normal odds keep the personality");
+        /* HARD MODE: a trainer's Pokemon are stronger only while it is on. */
+        CHECK(CtrOptions_HardLevel(10) == 10, "hard mode off keeps the trainer's level");
+        CtrSettings_SetExtra(CTR_EXTRA_HARD, 1);
+        CHECK(CtrOptions_HardLevel(10) == 13 && CtrOptions_HardLevel(50) == 57 && CtrOptions_HardLevel(98) == 100 && CtrOptions_HardLevel(0) == 0,
+              "hard mode adds two levels and a tenth, up to 100");
+        CtrSettings_SetExtra(CTR_EXTRA_HARD, 0);
         /* SHINY CHARM: about 1 in 2731 with the cheat at Normal; roll 0 is a hit, a roll past the denominator is a miss. */
         CtrSettings_SetExtra(CTR_EXTRA_CHARM, 1);
         CHECK(CtrOptions_ShinyOdds() != 0, "the charm asks the game for a shiny roll");

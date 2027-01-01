@@ -112,6 +112,7 @@ extern int CtrBattle_QuickBall(unsigned *item, unsigned *quantity, int *place, i
 extern void CtrBattle_QuickBallStep(int dir);
 extern unsigned CtrBattle_BerryPouch(void);
 extern int CtrBattle_CanRun(void);
+extern int CtrBattle_BagBlocked(void);
 extern int CtrBattle_MoveCursor(void);
 extern int CtrBattle_TargetCursor(void);
 extern void CtrBattle_AskCursor(int slot);
@@ -2101,6 +2102,7 @@ static void BattleFill(CtrBattleView *v)
         v->showCursor = !sBatTouchLast;
         v->ball = (uint8_t)CtrBattle_QuickBall(&item, &qty, &place, &count);
         v->runBlocked = (uint8_t)!CtrBattle_CanRun();
+        v->bagBlocked = (uint8_t)(CtrBattle_BagBlocked() != 0);
         if (v->ball != CTR_QUICK_BALL_NONE) {
             v->ballItem = (uint16_t)item;
             v->ballQty = (uint16_t)(qty > 999 ? 999 : qty);
