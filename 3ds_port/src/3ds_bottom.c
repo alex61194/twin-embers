@@ -34,6 +34,7 @@
 #include <string.h>
 
 #include "3ds_bottom.h"
+#include "3ds_move_split.h"
 #include "3ds_type_chart.h"
 #include "3ds_battle_nav.h"
 #include "3ds_storage_touch.h"
@@ -2142,6 +2143,7 @@ static void BattleFill(CtrBattleView *v)
             m->matchup = CTR_FX_NONE;
         m->stab = (uint8_t)(CtrBattle_MoveStab(move) != 0);
         m->effectChance = (uint8_t)CtrBattle_MoveEffectChance(move);
+        m->special = (uint8_t)CtrMoveSplit_IsSpecial(move, m->type);
         m->priority = (int8_t)CtrBattle_MovePriority(move);
         power = CtrBattle_MovePower(move);
         if (power)

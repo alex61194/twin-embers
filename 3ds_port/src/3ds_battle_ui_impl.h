@@ -1472,7 +1472,7 @@ static void BMoveNote(const CtrBattleView *v)
     BNoteWindow(n, m->name, m->stab, chance,
                 m->desc[0] ? m->desc
                 : !m->power[0] || m->power[0] == '-' ? CTR_TR("Status move", "Movimiento de estado", "Statusattacke", "Statut")
-                : m->type < 10 ? CTR_TR("Physical move", "Ataque f\xC3\xADsico", "Physischer Angriff", "Capacit\xC3\xA9 physique")
+                : !m->special ? CTR_TR("Physical move", "Ataque f\xC3\xADsico", "Physischer Angriff", "Capacit\xC3\xA9 physique")
                 : CTR_TR("Special move", "Ataque especial", "Spezialangriff", "Capacit\xC3\xA9 sp\xC3\xA9" "ciale"));
 }
 

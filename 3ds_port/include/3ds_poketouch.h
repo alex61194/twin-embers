@@ -671,6 +671,7 @@ typedef struct {
     uint8_t matchup;                /* against the foe: a CTR_FX_* (3ds_type_chart.h), CTR_FX_NONE draws nothing */
     uint8_t stab;                   /* the move is of one of the attacker's own types (same-type attack bonus) */
     uint8_t effectChance;           /* percent chance of its extra effect, 0 for none */
+    uint8_t special;                /* the move uses Sp. Atk and Sp. Def (by its type, or by the move with the split on) */
     int8_t priority;                /* the move's priority bracket, 0 for most */
     char desc[BUI_DESC_LEN];        /* FireRed's description, wrapped when drawn */
 } CtrBattleMove;
