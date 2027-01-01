@@ -66,6 +66,8 @@ enum { CTRW_A_NONE = 0, CTRW_A_TURN, CTRW_A_STEP, CTRW_A_ALERT, CTRW_A_CHARGE, C
 #define CTRW_SIGHT_X 13
 #define CTRW_SIGHT_UP 7
 #define CTRW_SIGHT_DOWN 8
+#define CTRW_SEEN_X 11              /* ... and one this close is on it whole, also in the middle of a step */
+#define CTRW_SEEN_Y 6
 #define CTRW_CHASE_RANGE 6          /* a chase goes on up to this far */
 
 typedef struct CtrWild
@@ -75,6 +77,7 @@ typedef struct CtrWild
     uint8_t temper;
     uint8_t after;              /* what the alert turns into: CTRW_S_CHASE or CTRW_S_FLEE */
     uint8_t water, roamer, shiny, gender;
+    uint8_t shown;              /* a shiny one has been announced (CtrWildsCore_Sparkle) */
     uint8_t level;
     uint8_t steps;              /* steps left of a walk, a flight or a chase */
     uint8_t last;               /* the direction of the last wander step (0: none): the next one does not walk back over it */
@@ -291,6 +294,10 @@ uint32_t CtrWildsCore_Personality(CtrWildsCore *c, int nature);     /* a persona
 int CtrWildsCore_Nature(uint32_t personality);                      /* personality % 25, as the game */
 int CtrWildsCore_Gender(int genderRatio, uint32_t personality);     /* 0 male, 254 female, 255 none: the game's rule */
 int CtrWildsCore_Shiny(uint32_t otId, uint32_t personality);
+/* What a shiny wild shows this frame. dx, dy: the player's tile minus its own. The first time its whole picture is on the top screen it is
+ * announced (ENTER: the game's shiny sound and a ring of stars), once; after that it twinkles now and then while it is seen. */
+enum { CTRW_SP_NONE = 0, CTRW_SP_ENTER, CTRW_SP_TWINKLE };
+int CtrWildsCore_Sparkle(CtrWildsCore *c, int slot, int dx, int dy);
 uint32_t CtrWildsCore_Power(int level, int baseStatSum);
 int CtrWildsCore_RollRoamer(CtrWildsCore *c, int roamerHere, int roamerOut);    /* 1 in 4, as the game's own roamer roll */
 /* A species may be seen: it has a picture, is not an Unown (their letter depends on the chamber) and is a Pokemon. */

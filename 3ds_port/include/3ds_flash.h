@@ -13,6 +13,9 @@ bool CtrFlash_InitMigrating(const char *path, const char *legacyPath,
 bool CtrFlash_Flush(void);
 /* Right after CtrFlash_Init: a copy of the save as read, at backupPath (best effort). */
 bool CtrFlash_Backup(const char *backupPath);
+/* After CtrFlash_Init(path) refused an existing save: restores backupPath (or backupPath.prev) over it,
+ * keeping the refused file as path.bad, and opens it. False if there is no whole copy. */
+bool CtrFlash_InitFromBackup(const char *path, const char *backupPath);
 /* Flushes (one retry) and closes; false if anything pending could not be written. */
 bool CtrFlash_Close(void);
 

@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RECIPE = ROOT / 'patches/pokefirered/0391-companion-and-visible-wilds-review.json'
 MOODS = ROOT / 'patches/pokefirered/0410-companion-says-its-mood.json'
 
+MENUS = ROOT / 'patches/pokefirered/0412-shiny-star-and-colours-in-the-menus.json'
+SHINY = ROOT / 'patches/pokefirered/0411-shiny-wilds-show-themselves.json'
+
 
 def added(path, recipe=RECIPE):
     doc = json.loads(recipe.read_text(encoding='utf-8'))
@@ -101,6 +104,43 @@ class CompanionMoodTest(unittest.TestCase):
     def test_talking_holds_the_player_until_the_box_closes(self):
         self.assertIn('CtrFollower_Talk(position.x, position.y) == TRUE)', added('src/field_control_avatar.c', MOODS))
         self.assertIn('{0x69, 0x67, 0, 0, 0, 0, 0x66, 0x6D, 0x68, 0x6B, 0x02}', added('src/event_object_movement.c', MOODS))
+
+
+class ShinyWildsTest(unittest.TestCase):
+    def test_the_core_decides_and_a_silhouette_keeps_its_secret(self):
+        move = added('src/event_object_movement.c', SHINY)
+        guard = 'if (w->shiny && !CtrOptions_WildSilhouette() && !CtrWild_InDarkTower())'
+        self.assertLess(move.index(guard), move.index('CtrWildsCore_Sparkle(&gCtrWilds, slot, sense.dx, sense.dy)'))
+        self.assertEqual(move.count('PlaySE(SE_SHINY);'), 1)
+
+    def test_the_stars_give_back_what_they_take(self):
+        move = added('src/event_object_movement.c', SHINY)
+        self.assertEqual(move.count('FreeSpritePaletteByTag(ANIM_TAG_GOLD_STARS);'), 2)
+        self.assertEqual(move.count('FreeSpriteTilesByTag(ANIM_TAG_GOLD_STARS);'), 3)
+
+    def test_what_is_seen_is_what_is_fought(self):
+        wild = added('src/wild_encounter.c', SHINY)
+        self.assertIn('if (!out->roamer)', wild)
+        self.assertIn('CtrOptions_ShinyPersonality(out->personality, T1_READ_32(gSaveBlock2Ptr->playerTrainerId), CtrWildsCore_Seed(&gCtrWilds))', wild)
+        self.assertEqual(wild.count('gCtrShinyDecided = TRUE;'), 2)
+        self.assertEqual(wild.count('gCtrShinyDecided = FALSE;'), 2)
+        self.assertIn('!gCtrShinyDecided && CtrOptions_ShinyOdds()', added('src/pokemon.c', SHINY))
+
+
+class ShinyMenusTest(unittest.TestCase):
+    def test_an_egg_never_tells(self):
+        self.assertIn("m->shiny = species != SPECIES_NONE && !egg && GET_SHINY_VALUE(otId, personality) < SHINY_ODDS;",
+                      added('src/pokemon_storage_system_tasks.c', MENUS))
+        self.assertIn('out->shiny = !screen->isEgg && IsMonShiny(&screen->currentMon);', added('src/pokemon_summary_screen.c', MENUS))
+        self.assertIn('return !GetMonData(mon, MON_DATA_IS_EGG) && IsMonShiny(mon);', added('src/trade.c', MENUS))
+
+    def test_the_pairs_are_nibbles_for_every_icon(self):
+        text = (ROOT / '3ds_port/include/3ds_shiny_icon_map.h').read_text(encoding='utf-8')
+        rows = re.findall(r'^    \{(.*)\},$', text, re.M)
+        self.assertEqual(len(rows), 414)
+        self.assertTrue(all(len(re.findall(r'0x[0-9a-f]{2}\b', row)) == 8 for row in rows))
+        self.assertNotRegex(rows[0], '[1-9a-f][,}]|0x[1-9a-f]')        # the egg has none
+        self.assertTrue(all(re.search('0x(0[1-9a-f]|[1-9a-f])', row) for key, row in enumerate(rows[:387]) if key not in (0, 327)))     # Spinda's shiny colours are nearly its own
 
 
 if __name__ == '__main__':
