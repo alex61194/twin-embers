@@ -114,6 +114,7 @@ extern unsigned CtrBattle_BerryPouch(void);
 extern int CtrBattle_CanRun(void);
 extern int CtrBattle_BagBlocked(void);
 extern unsigned CtrBattle_CatchPercent(unsigned item);
+extern unsigned CtrSave_Stat(int which);
 extern int CtrBattle_MoveDamage(unsigned move, unsigned *low, unsigned *high);
 extern int CtrBattle_MoveCursor(void);
 extern int CtrBattle_TargetCursor(void);
@@ -215,6 +216,7 @@ extern int CtrBottomRepel_Kind(void);
 extern int CtrBottomRepel_Length(int kind);
 extern int CtrBottomRepel_Use(int kind);
 extern void CtrGameBridge_SetTurbo(unsigned turbo);   /* 3ds_game_bridge.c: a speed chosen on HOME's panel */
+static int sHomeStats;                          /* ... and shows the statistics page (STATISTICS, Extras) */
 static int sHomePanel;                          /* HOME's status panel is open over the map */
 extern int CtrBottomWild_Zone(uint16_t *species, uint8_t *flags, uint8_t *how, int max);   /* wild_encounter.c (recipe 0269) */
 extern int CtrPokeTouch_MapGroup(void);
@@ -1657,6 +1659,10 @@ static void HomeMapState(Snapshot *s)
     SafariFill(&s->touch);
     PlateFill(&s->touch);
     s->touch.homePanel = (uint8_t)(sHomePanel != 0);
+    s->touch.homeStatsOn = (uint8_t)(CtrOptions_ExtraStats() != 0);
+    s->touch.homeStats = (uint8_t)(sHomePanel && sHomeStats && s->touch.homeStatsOn);
+    for (int k = 0; k < 6; ++k)
+        s->touch.homeStat[k] = s->touch.homeStats ? CtrSave_Stat(k) : 0;
     for (int k = 0; k < 3; ++k)
         s->touch.homeRepelHave[k] = (uint16_t)(sHomePanel ? CtrBottomRepel_Have(k) : 0);
     s->touch.mapGroup = (uint8_t)(sHome.view - 1);
@@ -3883,7 +3889,7 @@ static void UpdateSave(void)
 static void ProcessPokeTouch(const CtrInput *in)
 {
     if (sHomePanel && (in->physicalDown & (CTR_KEY_A | CTR_KEY_B | CTR_KEY_X | CTR_KEY_Y)))
-        sHomePanel = 0;                     /* a button of the console closes HOME's panel */
+        sHomePanel = sHomeStats = 0;        /* a button of the console closes HOME's panel */
     if (OptionsActive())
         ProcessOptionsTouch(in);
     if (SaveActive())
@@ -3895,7 +3901,13 @@ static void ProcessPokeTouch(const CtrInput *in)
             if (sHomePanel) {
                 int hit = CtrPokeTouch_HomePanelHit((int)in->touchX, (int)in->touchY);
 
-                if (hit >= PT_PANEL_TURBO && hit < PT_PANEL_TURBO + 4)
+                if (sHomeStats) {
+                    if (hit == PT_PANEL_OUT)
+                        sHomePanel = 0;
+                    sHomeStats = 0;             /* a tap on the statistics page goes back to the panel */
+                } else if (hit == PT_PANEL_STATS && CtrOptions_ExtraStats())
+                    sHomeStats = 1;
+                else if (hit >= PT_PANEL_TURBO && hit < PT_PANEL_TURBO + 4)
                     CtrGameBridge_SetTurbo(hit == PT_PANEL_TURBO ? 0u : (unsigned)(hit - PT_PANEL_TURBO) + 1u);
                 else if (hit >= PT_PANEL_REPEL && hit < PT_PANEL_REPEL + 3 && CtrPokeTouch_Enabled(PT_BAG))
                     CtrBottomRepel_Use(hit - PT_PANEL_REPEL);   /* as the Bag: not in a script */
@@ -3907,6 +3919,7 @@ static void ProcessPokeTouch(const CtrInput *in)
             }
             if (CtrPokeTouch_HomeStatusHit((int)in->touchX, (int)in->touchY)) {
                 sHomePanel = 1;
+                sHomeStats = 0;
                 sPoke.id = PT_NONE;
                 sHome.down = 0;
                 return;

@@ -2136,9 +2136,41 @@ int CtrPokeTouch_HomePanelHit(int x, int y)
         if (x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h)
             return PT_PANEL_REPEL + k;
     }
+    if (x >= PN_X && y >= PN_Y + 108 && x < PN_X + PN_W && y < PN_Y + PN_H)
+        return PT_PANEL_STATS;                  /* the money block: the statistics page, when that is on (the game decides) */
     if (x >= PN_X && y >= PN_Y && x < PN_X + PN_W && y < PN_Y + PN_H)
         return PT_PANEL_NONE;               /* on the panel, on nothing */
     return PT_PANEL_OUT;
+}
+
+/* STATISTICS (Extras): the panel's second page, six of the game's own counters. */
+static void HomeStatsPage(const CtrPokeTouchView *v)
+{
+    static const char *const kLabel[6] = {CTR_TR("Steps", "Pasos", "Schritte", "Pas"), CTR_TR("Battles", "Combates", "K\xC3\xA4mpfe", "Combats"),
+                                          CTR_TR("Pok\xC3\xA9mon caught", "Pok\xC3\xA9mon capturados", "Gefangene Pok\xC3\xA9mon", "Pok\xC3\xA9mon captur\xC3\xA9s"),
+                                          CTR_TR("Trainer battles", "Combates de entrenador", "Trainerk\xC3\xA4mpfe", "Combats de dresseur"),
+                                          CTR_TR("Pok\xC3\xA9mon Center visits", "Visitas al Centro Pok\xC3\xA9mon", "Pok\xC3\xA9mon-Center-Besuche", "Visites au Centre Pok\xC3\xA9mon"),
+                                          CTR_TR("Play time", "Tiempo de juego", "Spielzeit", "Temps de jeu")};
+    char text[24];
+
+    LlWindow(PN_X, PN_Y, PN_W, PN_H);
+    SmallText(CTR_TR("Statistics", "Estad\xC3\xADsticas", "Statistik", "Statistiques"), PN_X + 10, PN_Y + 2, EM_DIM, EM_DARK_SH, PN_X + PN_W);
+    for (int i = 0; i < 6; ++i) {
+        unsigned n = v->homeStat[i];
+        int y = PN_Y + 18 + i * 21;
+
+        Fill(PN_X + 8, y + 19, PN_W - 16, 1, UI_RGB(214, 206, 190));
+        SmallText(kLabel[i], PN_X + 10, y + 4, EM_DIM, EM_DARK_SH, PN_X + PN_W - 70);
+        if (i == 5)
+            snprintf(text, sizeof(text), "%u:%02u", n / 60, n % 60);
+        else if (n >= 1000000)
+            snprintf(text, sizeof(text), "%u.%03u.%03u", n / 1000000, n / 1000 % 1000, n % 1000);
+        else if (n >= 1000)
+            snprintf(text, sizeof(text), "%u.%03u", n / 1000, n % 1000);
+        else
+            snprintf(text, sizeof(text), "%u", n);
+        Em2Text(text, PN_X + PN_W - 10 - UiTextWidth(text, 1), y + 2, EM_DARK, EM_DARK_SH, PN_X + PN_W - 8);
+    }
 }
 
 static void HomePanel(const CtrPokeTouchView *v)
@@ -2154,6 +2186,10 @@ static void HomePanel(const CtrPokeTouchView *v)
         for (int x = PT_HOME_X; x < PT_HOME_X + PT_VIEW_W; ++x)
             if (x < PN_X - 3 || x >= PN_X + PN_W + 3 || y < PN_Y - 3 || y >= PN_Y + PN_H + 3)
                 Px(x, y, UiMix(sCanvas[(size_t)x * H + (H - 1 - (size_t)y)], UI_RGB(10, 6, 20), 3));
+    if (v->homeStats) {
+        HomeStatsPage(v);
+        return;
+    }
     LlWindow(PN_X, PN_Y, PN_W, PN_H);
     SmallText(CTR_TR("Turbo", "Turbo", "Turbo", "Turbo"), PN_X + 10, PN_Y + 2, EM_DIM, EM_DARK_SH, PN_X + PN_W);
     for (int k = 0; k < 4; ++k) {
@@ -2187,6 +2223,11 @@ static void HomePanel(const CtrPokeTouchView *v)
     }
     Fill(PN_X + 8, PN_Y + 112, PN_W - 16, 1, UI_RGB(214, 206, 190));
     SmallText(CTR_TR("Money", "Dinero", "Geld", "Argent"), PN_X + 10, PN_Y + 112, EM_DIM, EM_DARK_SH, PN_X + PN_W);
+    if (v->homeStatsOn) {
+        const char *more = CTR_TR("Statistics >", "Estad\xC3\xADsticas >", "Statistik >", "Statistiques >");
+
+        SmallText(more, PN_X + PN_W - 10 - UiTextWidth(more, 1), PN_Y + 112, EM_DIM, EM_DARK_SH, PN_X + PN_W - 2);
+    }
     if (m >= 1000000)
         snprintf(text, sizeof(text), "%u.%03u.%03u", m / 1000000, m / 1000 % 1000, m % 1000);
     else if (m >= 1000)
@@ -2220,7 +2261,8 @@ static void HomeUpdate(const CtrPokeTouchView *old, const CtrPokeTouchView *v, C
 {
     if (old->homePanel || v->homePanel) {
         /* The panel is over the map: it opens, closes or changes with a full redraw; nothing under it is kept up to date meanwhile. */
-        if (old->homePanel != v->homePanel || old->homeTurbo != v->homeTurbo || old->homeMoney != v->homeMoney
+        if (old->homePanel != v->homePanel || old->homeStats != v->homeStats || old->homeStatsOn != v->homeStatsOn
+            || memcmp(old->homeStat, v->homeStat, sizeof(v->homeStat)) || old->homeTurbo != v->homeTurbo || old->homeMoney != v->homeMoney
             || old->homeRepelSteps != v->homeRepelSteps || old->homeRepelKind != v->homeRepelKind
             || memcmp(old->homeRepelHave, v->homeRepelHave, sizeof(v->homeRepelHave))) {
             HomeDraw(v);

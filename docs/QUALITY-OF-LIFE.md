@@ -322,7 +322,7 @@ Ten switches, each off until chosen and kept as `extraN=1` in `settings.cfg` (`C
 | Screenshot | L + R + SELECT; `3ds_screenshot.c` | port only |
 | Shiny Charm | `CtrOptions_ShinyPersonality` with 1 in 2731 when the cheat is at Normal | port only |
 
-Sort and Statistics have a switch and nothing behind it yet: both are new screens, for which the owner wants a mockup first.
+Sort (recipe 0426, `CtrBag_SortByName`, run by `GoToBagMenu`) sorts the Items and Poke Balls pockets by name, case-blind, each time the Bag opens outside a battle; the PC boxes have no sorting. Statistics (recipe 0425, `CtrSave_Stat`) is a second page of HOME's panel, opened by the money block: the lower screen's code is `HomeStatsPage`.
 
 Checked: `move_split_test.c`, `screenshot_test.c`, `poketouch_options_test.c`, `settings_test.c`; the recipes apply on top of the others (`tools/bootstrap.py`). Not compiled for the console, not played.
 NEEDS VALIDATION in the game: a physical Bite and a special Swift; a Pokemon Center heal and a rematch; five minutes of play; the screenshot file; the pill of the ball in a wild battle.

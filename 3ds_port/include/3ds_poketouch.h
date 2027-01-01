@@ -43,7 +43,7 @@ typedef struct { int16_t x, y, w, h; } CtrPokeTouchRect;
 #define PT_HOME_Y 40
 /* HOME's status panel: the taps it gives (CtrPokeTouch_HomePanelHit). */
 enum { PT_REPEL_PLAIN, PT_REPEL_SUPER, PT_REPEL_MAX };
-enum { PT_PANEL_NONE = -1, PT_PANEL_OUT = 0, PT_PANEL_TURBO = 10, PT_PANEL_REPEL = 20 };
+enum { PT_PANEL_NONE = -1, PT_PANEL_OUT = 0, PT_PANEL_TURBO = 10, PT_PANEL_REPEL = 20, PT_PANEL_STATS = 30 };
 bool CtrPokeTouch_HomeLayout(void);           /* HOME's layout is the one on the screen */
 bool CtrPokeTouch_HomeStatusHit(int x, int y);
 int CtrPokeTouch_HomePanelHit(int x, int y);
@@ -478,6 +478,9 @@ typedef struct {
     uint8_t homeSafari;         /* in the Safari Zone: HOME's note shows the steps left and the balls */
     uint16_t homeSafariSteps;
     uint8_t homeSafariBalls;
+    uint8_t homeStatsOn;        /* STATISTICS (Extras) is on: the money block of the panel opens the statistics page */
+    uint8_t homeStats;          /* the panel shows the statistics page */
+    uint32_t homeStat[6];       /* steps, battles, Pokemon caught, trainer battles, Pokemon Center visits, minutes played */
     uint8_t homePanel;          /* HOME's status panel is open over the map: the turbo, the Repels and the money */
     uint16_t homeRepelSteps;    /* a Repel in force: its steps left (0: none) */
     uint16_t homeRepelTotal;    /* and the length it began with */

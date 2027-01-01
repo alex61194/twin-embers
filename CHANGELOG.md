@@ -9,10 +9,10 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 Two new OPTIONS pages, Extras 1 and Extras 2, hold ten switches. All are off until chosen, and none changes the save. None of this has been played in the game or run in an emulator; each entry says what was checked.
 
 - **Phys/Special:** the class of a move (Attack or Sp. Atk) follows the move, as in Gen 4, and not its type. The move cards say Physical or Special by the move too. Recipe 0420; checked on a computer only (`move_split_test`).
-- **Sort:** reserved for SORT buttons in the Bag and the PC boxes. Not built yet.
+- **Sort:** the Bag's Items and Poké Balls pockets are put in A to Z order each time the Bag opens (not in a battle). Recipe 0426. The PC boxes are not sorted: no sorting buttons were built.
 - **Rematches:** a Pokémon Center heal makes ordinary trainers ready to fight again (not gym leaders, the Elite Four, the Champion, the rival, Giovanni, Team Rocket or the scientists). Recipe 0424.
 - **Hard mode:** trainers' Pokémon are two levels and a tenth higher, and BAG is closed in trainer battles. Recipe 0421.
-- **Statistics:** reserved for a statistics page. Not built yet.
+- **Statistics:** HOME's status panel gets a page with steps, battles, Pokémon caught, trainer battles, Pokémon Center visits and play time (tap the money block). Recipe 0425.
 - **Autosave:** saves about every five minutes and after a Pokémon Center heal, at the first moment the player stands free on the map, with the lower screen's own save. Recipe 0423.
 - **Screenshot:** L + R + SELECT writes both screens as one BMP to `sdmc:/3ds/twinembers/screenshots/`. The encoder was tested on a computer; reading the console's framebuffers was not.
 - **Catch chance:** the quick ball's pill shows the chance of a catch with that ball. Recipe 0422.
