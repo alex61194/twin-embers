@@ -81,7 +81,7 @@
   },
   {
    "path": "3ds_port/Makefile",
-   "sha256": "ccdb24acfcdef815d1dfdba87aeffa31b4e3d63cf473649095abcdb2c18ae485",
+   "sha256": "801963843cf8706b8ffea0547369c9bb63974dddf3df884ae809ae9e65a25e90",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1490,7 +1490,7 @@
   },
   {
    "path": "3ds_port/src/3ds_game_bridge.c",
-   "sha256": "88de663ef7940837da9a98caee1a6251b3ad4f39ffcf154f0d5c341b87be1168",
+   "sha256": "7feb7a73ae3c9189408098cd013ffeb9572ecb27198c68d1247a7b4549e5b97c",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1974,7 +1974,7 @@
   },
   {
    "path": "3ds_port/src/main_game_full.c",
-   "sha256": "8a68f5343a17051887451d947b113bdb0dff907297effc06aa361d7f75e63a6d",
+   "sha256": "85525cfa0768a57589a3be0bceb258c8e6284430950431fe6dac678939e8eb6c",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "c05f3db0f146e615bcd3a03245b0207a6190f1480d85c4e4a799252bd0aceeff",
+   "sha256": "329549ad26310e72fc4b0ba0bab2c1fba6f31c4eb6631213660f56aff3f0275c",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -9186,6 +9186,78 @@
   {
    "path": "patches/pokefirered/0440-summary-nature-and-egg-steps.json",
    "sha256": "0b8fb3866464e2c3a7f2d2744027de1863aa49dfcbfba146b362af29c2075e79",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/include/3ds_slots.h",
+   "sha256": "b176e64fe1f24fba8052fac2d318ccd65c2cb1b7ff993d5b56322283977f68ed",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/include/3ds_slots_screen.h",
+   "sha256": "b93ed6d44aa1aaa26b2f05b5e3a63a14903047963250981feaccdd242377d7dd",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/include/3ds_slots_ui.h",
+   "sha256": "1d74040d0c9775fbbdbe9d37e665a30731547c50a700fe23cfdc52578b608417",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/src/3ds_slots.c",
+   "sha256": "99373de1d1f45b77112d22ebef6ccefe7f0c192fbff0d94aa1bb2f7707c8fd40",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/src/3ds_slots_screen.c",
+   "sha256": "91c58cdb17b1bda7fa8a017f25d55e9eb0a857644d8e428ad711ea3d7131a61e",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/src/3ds_slots_ui.c",
+   "sha256": "3862afe3ef8a875f399ce7a275cf5c00b0e6a97285d451b2787e5621eb33b087",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/tests/slots_fixture.h",
+   "sha256": "39f28a5269d63fcf745963985960d5cd6a49d1905f4da45ea2408bae99d52fc2",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/tests/slots_screen_test.c",
+   "sha256": "22b7c14d156843a9dda542679bdbf124f6b6dd591ce82f68dc646df07f08b343",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/tests/slots_test.c",
+   "sha256": "a1f97813d7de44b37368677e314b370fbf6f00301ec5d6686ed90366748765f3",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",

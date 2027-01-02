@@ -51,6 +51,10 @@ Built on the Extras branch (it reuses the statistics page and its counters). Tap
 - **Egg steps on HOME**: the status panel shows a small Egg and how many steps the party's nearest Egg still needs to hatch, or "Hatching soon!" in its last 256 steps (recipe 0440). The game's own hatching scene is the notice when it happens. Checked on a computer; not yet played.
 - **An error report on the card**: when the game stops with an error screen, it saves `/3ds/twinembers/crash.txt` with the reason, the build and the last lines it logged (the errors, or every line with port.log on), and says so on the screen, so a tester can send one small file. It covers the errors the game reports itself (missing or mismatched pack, damaged save, fatal errors); a hard crash of the console is not caught. Checked on a computer; not yet played.
 
+### Added
+
+- **Save slots and restoring a backup copy from the game.** Hold L while launching (or, once you have two or more saves, just launch) to open a lower-screen list of five slots. A plays a slot, X copies it to a free slot (for example one per Nuzlocke run), Y puts the copy from the last start or the one before back in place. Slot 1 is the same `twinembers.sav` as before; the others are `twinembers-2.sav` to `twinembers-5.sav`, each with its own `.bak` copies. Nothing deletes a save: a restore keeps the save it replaces as `.before-restore-N`. File handling and the screen's logic are tested on a computer; the screen itself is not yet played on a console.
+
 ### Fixed
 
 - **HOME's second line of text** at the bottom was cut by the edge of the screen.
