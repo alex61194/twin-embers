@@ -1,0 +1,6 @@
+{"gifts": [
+  {"id": 1, "kind": "item", "item": 4, "amount": 5,
+   "title": {"en": "Five Poke Balls", "es": "Cinco Poke Balls", "de": "Fuenf Pokebaelle", "fr": "Cinq Poke Balls"}},
+  {"id": 2, "kind": "pokemon", "species": 25, "level": 5, "shiny": true, "held_item": 0,
+   "title": "Shiny Pikachu", "from": "2027-01-01", "until": "2027-02-01"}
+]}

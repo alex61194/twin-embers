@@ -4,6 +4,10 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 
 ## Unreleased
 
+### Added
+
+- **Mystery Gift over the internet** (relay and console side; the screen is still to come): a relay started with `--gifts gifts.json` can offer gifts, a Pokémon or an item each, with dates and a title per language (`docs/WL-RELAY-PROTOCOL.md`, *Mystery Gift*). The console reads the list, drops anything the game cannot hold and remembers which gifts were taken. A relay without the file, and the public relay as it runs now, are not changed. Checked on a computer (`tools/test_gifts.py`); not yet played.
+
 ### Fixed
 
 - **A damaged save no longer stops the game from starting.** If `twinembers.sav` is cut short or unreadable, the game now restores the copy it keeps from the previous start (`twinembers.sav.bak`, or `.bak.prev`), and keeps the damaged file as `twinembers.sav.bad`; before, it stopped with an error. Progress since that start is lost. Checked on a computer; not yet played.
