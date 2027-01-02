@@ -216,6 +216,8 @@ build/3ds_box_sort.o: include/3ds_box_sort.h build/game_sources.stamp
 GAME_PLATFORM_OBJS += build/3ds_move_split.o
 build/3ds_move_split.o: CFLAGS += -iquote ../include
 build/3ds_move_split.o: include/3ds_move_split.h include/3ds_settings.h build/game_sources.stamp
+GAME_PLATFORM_OBJS += build/3ds_jukebox.o
+build/3ds_jukebox.o: include/3ds_jukebox.h
 GAME_PLATFORM_OBJS += build/3ds_bottom.o build/3ds_bottom_screen.o build/3ds_poketouch.o build/3ds_poketouch_options.o
 # The alternative player looks the pack has, and the player's choice among them (OPTIONS).
 GAME_PLATFORM_OBJS += build/3ds_looks.o
@@ -589,9 +591,9 @@ build/move_split_test.exe: tests/move_split_test.c src/3ds_move_split.c src/3ds_
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_SETTINGS_PATH='"build/move_split_test.cfg"' -Iinclude -iquote ../include tests/move_split_test.c src/3ds_move_split.c src/3ds_settings.c -o $@
 
-build/poketouch_options_test.exe: tests/poketouch_options_test.c src/3ds_poketouch_options.c src/3ds_settings.c include/3ds_poketouch_options.h include/3ds_poketouch.h include/3ds_settings.h
+build/poketouch_options_test.exe: tests/poketouch_options_test.c src/3ds_poketouch_options.c src/3ds_settings.c src/3ds_jukebox.c include/3ds_jukebox.h include/3ds_poketouch_options.h include/3ds_poketouch.h include/3ds_settings.h
 	@mkdir -p build
-	gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_SETTINGS_PATH='"build/poketouch_options_test.cfg"' -Iinclude tests/poketouch_options_test.c src/3ds_poketouch_options.c src/3ds_settings.c -o $@
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_SETTINGS_PATH='"build/poketouch_options_test.cfg"' -Iinclude tests/poketouch_options_test.c src/3ds_poketouch_options.c src/3ds_settings.c src/3ds_jukebox.c -o $@
 
 build/rex_test.exe: tests/rex_test.c src/3ds_rex_core.c src/3ds_pak.c include/3ds_rex.h include/3ds_pak.h
 	@mkdir -p build

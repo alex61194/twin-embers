@@ -144,7 +144,7 @@ static void Load(void)
         return;
     while (fgets(line, sizeof(line), file) != NULL)
     {
-        unsigned value;
+        unsigned value, index;
 
         if (sscanf(line, "turbo=%u", &value) == 1)
             sTurbo = value == 0 || (value >= 2 && value <= 4) ? value : 0;
@@ -190,8 +190,8 @@ static void Load(void)
             sTextInstant = value != 0;
         else if (sscanf(line, "movedetails=%u", &value) == 1)
             sMoveDetails = value != 0;
-        else if (strncmp(line, "extra", 5) == 0 && line[5] >= '0' && line[5] < '0' + CTR_EXTRA_COUNT && sscanf(line + 6, "=%u", &value) == 1)
-            sExtra[line[5] - '0'] = value != 0;
+        else if (strncmp(line, "extra", 5) == 0 && sscanf(line + 5, "%u=%u", &index, &value) == 2 && index < CTR_EXTRA_COUNT)
+            sExtra[index] = value != 0;
         else if (strncmp(line, "cheat", 5) == 0 && line[5] >= '0' && line[5] < '0' + CTR_CHEAT_COUNT && sscanf(line + 6, "=%u", &value) == 1)
             sCheat[line[5] - '0'] = value <= kCheatMax[line[5] - '0'] ? (int)value : 0;
         else if (sscanf(line, "localplay=%u", &value) == 1)
