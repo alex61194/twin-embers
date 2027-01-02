@@ -515,6 +515,9 @@ int main(int argc, char **argv)
             { const CtrPokeTouchView base=b3; CtrPokeTouchView b4=b3; b4.bag.kind=PT_BAG_KIND_SHOP; strcpy(b4.bag.title,"BUY"); b4.bag.money=12400; b4.bag.use=PT_BAG_USE_FIELD; b4.bag.showOwned=1; b4.bag.owned=3;
               for(int i=0;i<PT_BAG_ROWS;++i) b4.bag.row[i].price=(uint16_t)(300+i*400);
               update(&b3,&b4); if(dir) ppm(dir,"bag_shop");
+              b4=base; b4.bag.sortOn=1; b4.bag.sortMode=2; update(&b3,&b4); if(dir) ppm(dir,"bag_sort");
+              if(getenv("PT_STYLE") && atoi(getenv("PT_STYLE"))==1) { assert(CtrPokeTouch_BagHit(&b4,284+15,34+16)==PT_BAG_HIT_SORT && CtrPokeTouch_BagHit(&b4,284+15,70+16)==PT_BAG_HIT_SORT+1 && CtrPokeTouch_BagHit(&b4,284+15,106+16)==PT_BAG_HIT_SORT+2);
+                b4.bag.sortOn=0; assert(CtrPokeTouch_BagHit(&b4,284+15,34+16)==-1); }
               b4=base; b4.bag.pocket=1; b4.bag.regX=b4.bag.row[1].item; b4.bag.cursor=2; update(&b3,&b4); if(dir) ppm(dir,"bag_keys");
               b4=base; b4.bag.state=PT_BAG_STATE_ACTIONS; b4.bag.menuCount=4; b4.bag.menuCursor=1; strcpy(b4.bag.menuName[0],"USE"); strcpy(b4.bag.menuName[1],"GIVE"); strcpy(b4.bag.menuName[2],"TOSS"); strcpy(b4.bag.menuName[3],"CANCEL");
               update(&b3,&b4); if(dir) ppm(dir,"bag_menu");

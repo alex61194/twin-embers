@@ -38,6 +38,11 @@ static CtrPokeTouchRect BLRow(int i)
 static const CtrPokeTouchRect sBLTitle = {8, 4, 304, 26};
 static const CtrPokeTouchRect sBLUp = {244, 34, 36, 24}, sBLRail = {244, 58, 36, 64}, sBLDown = {244, 122, 36, 22};
 static const CtrPokeTouchRect sBLExit = {238, 146, 76, 38};
+static CtrPokeTouchRect BLSort(int i)                    /* SORT (Extras): three small buttons right of the rail */
+{
+    CtrPokeTouchRect r = {284, (int16_t)(34 + 36 * i), 30, 32};
+    return r;
+}
 
 static CtrPokeTouchRect FBRow(int i)
 {
@@ -80,6 +85,12 @@ static int FBBallListHit(const CtrPokeTouchBag *b, int x, int y)
     }
     if (UiIn(&sBLExit, x, y))
         return PT_BAG_HIT_QTY_CANCEL;                   /* the exit piece: B, as CLOSE BAG's row did */
+    for (int i = 0; i < 3 && b->sortOn; ++i) {
+        CtrPokeTouchRect r = BLSort(i);
+
+        if (UiIn(&r, x, y))
+            return PT_BAG_HIT_SORT + i;
+    }
     if (b->count + 1 > PT_BAG_ROWS) {
         if (UiIn(&sBLUp, x, y))
             return b->first > 0 ? PT_BAG_HIT_UP : -1;
@@ -531,6 +542,20 @@ static void FBBallRail(const CtrPokeTouchBag *b)
     }
 }
 
+/* Poke Ball, SORT (Extras): "A-Z", "No." (the game's own order) and "x9" (most first), the mode in use white. */
+static void FBBallSort(const CtrPokeTouchBag *b)
+{
+    static const char *const label[3] = {"A-Z", "No.", "x9"};
+
+    for (int i = 0; i < 3 && b->sortOn; ++i) {
+        CtrPokeTouchRect r = BLSort(i);
+        int on = b->sortMode == i, pressed = b->pressed == PT_BAG_HIT_SORT + i, tw = UiTextWidth(label[i], 1);
+
+        UiRoundFill(r.x, r.y, r.w, r.h, 6, on || pressed ? BL_WHITE : BL_DEEP);
+        UiText(label[i], r.x + (r.w - tw) / 2, r.y + (r.h - UI_TEXT_H) / 2, on || pressed ? BL_REDTXT : EM_WHITE, on || pressed ? BL_WHITE : BL_DEEP, 1, r.x + r.w);
+    }
+}
+
 /* Poke Ball: the exit piece, straddling the band; white with a dark outline, the one with the cursor on it ringed in red when the Bag's cursor is on CLOSE. */
 static void FBBallExit(const CtrPokeTouchBag *b)
 {
@@ -593,6 +618,7 @@ static void BallBagScreen(const CtrPokeTouchView *v)
         FBBallRow(b, i);
     if (b->count + 1 > PT_BAG_ROWS)
         FBBallRail(b);
+    FBBallSort(b);
     FBBallNote(b);
     FBBallExit(b);
     if (b->state == PT_BAG_STATE_ACTIONS || b->state == PT_BAG_STATE_YESNO || b->state == PT_BAG_STATE_QUANTITY || b->state == PT_BAG_STATE_MESSAGE) {

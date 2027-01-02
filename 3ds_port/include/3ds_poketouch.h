@@ -127,7 +127,8 @@ enum { PT_BAG_STATE_BUSY = 0, PT_BAG_STATE_LIST, PT_BAG_STATE_ACTIONS, PT_BAG_ST
        PT_BAG_STATE_MESSAGE };
 /* Hit codes (CtrPokeTouch_BagHit). */
 enum { PT_BAG_HIT_TAB = 100, PT_BAG_HIT_ROW = 200, PT_BAG_HIT_MENU = 300, PT_BAG_HIT_MESSAGE = 500, PT_BAG_HIT_UP = 600,
-       PT_BAG_HIT_DOWN, PT_BAG_HIT_QTY_UP = 610, PT_BAG_HIT_QTY_DOWN, PT_BAG_HIT_QTY_OK, PT_BAG_HIT_QTY_CANCEL, PT_BAG_HIT_RAIL = 620 };
+       PT_BAG_HIT_DOWN, PT_BAG_HIT_QTY_UP = 610, PT_BAG_HIT_QTY_DOWN, PT_BAG_HIT_QTY_OK, PT_BAG_HIT_QTY_CANCEL, PT_BAG_HIT_RAIL = 620,
+       PT_BAG_HIT_SORT = 630 /* +0 NAME, +1 NUMBER, +2 AMOUNT (SORT, Extras) */ };
 typedef struct {
     uint8_t on;                     /* the viewport shows this Bag (no GBA picture) */
     uint8_t kind;                   /* PT_BAG_KIND_*: the Bag, or a case it opens */
@@ -157,6 +158,7 @@ typedef struct {
     uint16_t tossCount, tossMax;    /* the quantity box: how many, of how many */
     uint8_t use;                    /* PT_BAG_USE_*: what the Bag is open for */
     uint32_t sale, money;           /* selling or buying: what that many come to, and the player's money */
+    uint8_t sortOn, sortMode;       /* SORT (Extras): its three buttons are shown, and the mode the Bag is in (0 name, 1 number, 2 amount) */
     uint8_t showOwned;              /* a mart's selected item: how many the Bag holds (owned), shown */
     uint16_t owned;
     char prompt[96];                /* the Bag's question (YES/NO) or the message it waits on */

@@ -316,6 +316,9 @@ extern void CtrBottomLearn_TypeName(int type, char *out, int size);
 extern void CtrBottomLearn_Question(char *out, int size);
 extern int CtrBottomLearn_Locked(int i);
 extern int CtrBottomBag_Use(void);
+extern int CtrBottomBag_CanSort(void);      // SORT (Extras): the field's Bag, in a pocket it can sort
+extern unsigned char CtrBag_SortMode(void);
+extern void CtrBag_AskSort(int mode);
 extern int CtrBottomShop_IsOpen(void);
 extern int CtrBottomShop_HoldsTop(void);
 extern int CtrBottomBag_ShopOrPCHoldsTop(void);
@@ -1075,6 +1078,8 @@ static void FieldBagFill(CtrPokeTouchView *v, int pressed, const FieldList *f)
     } else
     {
         b->pocket = (uint8_t)CtrBottomBag_Pocket();
+        b->sortOn = (uint8_t)(CtrBottomBag_CanSort() != 0);
+        b->sortMode = CtrBag_SortMode();
         b->regX = (uint16_t)CtrPokeTouch_RegisteredItem();
         b->regY = (uint16_t)CtrPokeTouch_BikeItem();
     }
@@ -4436,6 +4441,8 @@ static void ProcessFieldBagTouch(const FieldList *f, const CtrInput *in)
             sFieldBag.pocketWait = 90;
         } else if (code >= PT_BAG_HIT_MENU && code < PT_BAG_HIT_MENU + PT_BAG_MENU_MAX)
             BagPlanStart(list, BAGPLAN_MENU, code - PT_BAG_HIT_MENU, 1, 0);
+        else if (code >= PT_BAG_HIT_SORT && code < PT_BAG_HIT_SORT + 3 && b->sortOn)
+            CtrBag_AskSort(code - PT_BAG_HIT_SORT);
         else if (code == PT_BAG_HIT_UP)
             BagPlanStart(list, BAGPLAN_LIST, b->cursor - page < 0 ? 0 : b->cursor - page, 0, 0);
         else if (code == PT_BAG_HIT_DOWN)
