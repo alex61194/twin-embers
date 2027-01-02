@@ -1645,8 +1645,8 @@ static void Button(int id, const CtrPokeTouchView *v)
         const char *key = id == PT_REGISTERED ? "X" : "Y";
 
         if (sStyleBall) {                               /* Poke Ball: the key is red; only the tab that was blue is white, its letter red */
-            LlRibbonBox(r->x + 1, fy + 1, UiTextWidth(key, 1) + 18, 11, 7, LL_TL, BL_WHITE, UI_RGB(244, 236, 236), "");
-            UiText(key, r->x + 1 + (UiTextWidth(key, 1) + 18 - UiTextWidth(key, 1)) / 2 - 2, fy + 1, BL_REDTXT, BL_WHITE, 1, r->x + r->w - 3);
+            LlRibbonBox(r->x + 1, fy + 1, UiTextWidth(key, 1) + 18, 12, 7, LL_TL, BL_WHITE, UI_RGB(244, 236, 236), "");
+            UiText(key, r->x + 7, fy + 3, BL_REDTXT, BL_WHITE, 1, r->x + r->w - 3);
         } else
             LlRibbonBox(r->x + 1, fy + 1, UiTextWidth(key, 1) + 18, 11, 7, LL_TL, LL_BLUE_TOP, LL_BLUE_BOT, key);
         {
@@ -1661,8 +1661,14 @@ static void Button(int id, const CtrPokeTouchView *v)
     case PT_RUN:
         /* The battle menu's RUN shoe, small, beside the switch. */
         if (sStyleBall) {
-            BallIcon(BALL_ICON_SHOE, r->x + 18, fy + fh / 2, on);
-            LhSwitch(r->x + 34, fy + (fh - 15) / 2, selected);
+            /* A white tile like the clock's beside it, a large shoe and OPTIONS' flat switch, red while the shoes are on. */
+            uint16_t face = pressed ? UI_RGB(222, 218, 218) : BL_WHITE, track = !on ? UI_RGB(224, 216, 216) : selected ? BL_REDTXT : UI_RGB(188, 178, 180);
+            int sx = r->x + 39, sy = fy + fh / 2 - 7;
+
+            UiRoundFill(r->x + 2, fy + 2, r->w - 4, fh - 4, 4, face);
+            BallIcon(BALL_ICON_SHOE, r->x + 20, fy + fh / 2, on);
+            UiRoundFill(sx, sy, 27, 14, 7, track);
+            TsDisc(selected ? sx + 20 : sx + 7, sy + 7, 5, EM_WHITE);
             break;
         }
         for (int v2 = 0; v2 < FLATSHOESMALL_H; ++v2)
@@ -1874,13 +1880,29 @@ static void HomeBack(void)
     }
 }
 
+/* TURBO's chip on HOME's money tile, `top` the tile's: x1 to x4. */
+static void HomeTurboChip(const char *text, int x, int top, int w, int on)
+{
+    const EmPal *p = on ? &kEmFlame : &kEmCream;
+
+    if (sStyleBall) {                                   /* flat, the digits with as much room above as below */
+        int y = top + 8;
+
+        UiRoundFill(x, y, w, 17, 5, UI_RGB(150, 22, 26));
+        UiRoundFill(x + 2, y + 2, w - 4, 13, 3, on ? BL_REDTXT : BL_WHITE);
+        UiText(text, x + (w - UiTextWidth(text, 1)) / 2, y + 4, on ? EM_WHITE : BL_REDTXT, on ? BL_REDTXT : BL_WHITE, 1, x + w);
+        return;
+    }
+    EmLabel(text, x, w, EmButton(x, top + 9, w, 17, p, 1, 0), 15, p);
+}
+
 /* The status plate: the money, and the turbo on a chip at its right. */
 static void HomeStatus(const CtrPokeTouchView *v)
 {
     const CtrPokeTouchRect *r = &sHomeStatus;
     char money[24], turbo[8];
     unsigned m = v->homeMoney;
-    int chipW = 26, chipX = r->x + r->w - chipW - 5, fy;
+    int chipW = 26, chipX = r->x + r->w - chipW - 5;
 
     TsBgRect(r->x, r->y, r->w, r->h + 2);
     LlWindow(r->x, r->y, r->w, r->h);
@@ -1919,8 +1941,7 @@ static void HomeStatus(const CtrPokeTouchView *v)
     SmallText(CTR_TR("Money", "Dinero", "Geld", "Argent"), r->x + 7, r->y + 1, EM_DIM, EM_DARK_SH, chipX - 2);
     Em2Text(money, r->x + 7, r->y + 18, EM_DARK, EM_DARK_SH, chipX - 2);
     snprintf(turbo, sizeof(turbo), "x%u", v->homeTurbo > 1 ? (unsigned)v->homeTurbo : 1u);
-    fy = EmButton(chipX, r->y + 9, chipW, 17, v->homeTurbo > 1 ? &kEmFlame : &kEmCream, 1, 0);
-    EmLabel(turbo, chipX, chipW, fy, 15, v->homeTurbo > 1 ? &kEmFlame : &kEmCream);
+    HomeTurboChip(turbo, chipX, r->y, chipW, v->homeTurbo > 1);
 }
 
 /* The Poke Ball HOME's wide plate: the money on the left, the Repel in force (its icon, the steps it has left and a bar) in the middle, the turbo's chip
@@ -1930,7 +1951,7 @@ static void HomeStatusWide(const CtrPokeTouchView *v)
     const CtrPokeTouchRect *r = &sHomeStatusWide;
     char money[24], turbo[8], steps[24];
     unsigned m = v->homeMoney;
-    int chipW = 26, chipX = r->x + r->w - chipW - 5, moneyRight = v->homeRepelSteps ? r->x + 62 : chipX - 2, fy;
+    int chipW = 26, chipX = r->x + r->w - chipW - 5, moneyRight = v->homeRepelSteps ? r->x + 62 : chipX - 2;
 
     TsBgRect(r->x, r->y, r->w, r->h + 2);
     LlWindow(r->x, r->y, r->w, r->h);
@@ -1968,8 +1989,7 @@ static void HomeStatusWide(const CtrPokeTouchView *v)
             Fill(textX + 1, r->y + 28, fill > 2 ? fill - 2 : fill, 1, UI_RGB(96, 214, 120));
     }
     snprintf(turbo, sizeof(turbo), "x%u", v->homeTurbo > 1 ? (unsigned)v->homeTurbo : 1u);
-    fy = EmButton(chipX, r->y + 9, chipW, 17, v->homeTurbo > 1 ? &kEmFlame : &kEmCream, 1, 0);
-    EmLabel(turbo, chipX, chipW, fy, 15, v->homeTurbo > 1 ? &kEmFlame : &kEmCream);
+    HomeTurboChip(turbo, chipX, r->y, chipW, v->homeTurbo > 1);
 }
 
 /* The clock plate: a small dial and the time of day. */

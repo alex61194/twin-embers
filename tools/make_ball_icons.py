@@ -195,29 +195,48 @@ def options():
     return out
 
 
-def shoe(w, h, body=(RED, RED_SH, RED_HI), stripe=WHITE):
-    """A running shoe pointing right, in a box 32 by 18 taken to w by h."""
+def shoe(w, h, body=(RED, RED_SH, RED_HI), panel=((176, 28, 44), (136, 16, 36)), stripe=WHITE, tilt=14, room=(0, 0, 0, 0), dust=(), small=False):
+    """A running shoe, its toe to the right and `tilt` degrees down, in what `room` (left, top, right, bottom) leaves of w by h;
+    `small` leaves out what would not be read at that size."""
     a = Art(w, h)
-    k = min(w / 32, h / 18)
-    ox, oy = (w - 32 * k) / 2, (h - 18 * k) / 2
-    P = lambda *p: [(ox + x * k, oy + y * k) for x, y in p]
-    upper = a.curve(*P((7.6, 3.0), (10.4, 2.0), (13.2, 3.0), (16.4, 5.0), (20.0, 7.2), (26.0, 9.0), (29.4, 11.2), (29.6, 13.4), (18, 14.2), (7.0, 13.8), (6.4, 9.0)))
-    a.shaded(upper, *body, 1.2 * k)
-    a.put((120, 24, 36), a.curve(*P((8.6, 3.3), (11.0, 2.7), (13.0, 3.9), (11.2, 4.9), (8.8, 4.7))))        # its mouth
-    a.put(stripe, ImageChops.multiply(a.curve(*P((8.6, 12.4), (13.5, 10.6), (17.4, 7.6), (18.4, 9.4), (15.0, 12.6), (10, 13.8))), upper))
-    for x, y in ((14.0, 4.6), (16.3, 5.9), (18.6, 7.2)):                                                     # laces
-        a.put(stripe, a.poly(*P((x, y - 0.5), (x + 0.9, y), (x - 0.7, y + 2.6), (x - 1.6, y + 2.1))))
-    toe = ImageChops.multiply(upper, a.disc(ox + 30.6 * k, oy + 14.6 * k, 5.4 * k))
-    a.put((250, 246, 240), toe)
-    sole = a.curve(*P((6.0, 13.0), (12, 13.5), (22, 13.5), (29.8, 12.6), (30.6, 14.4), (28.6, 16.3), (18, 16.6), (7.4, 16.4), (5.6, 15.0)))
-    a.shaded(sole, (252, 252, 255), (176, 186, 210), None, 0.9 * k)
-    for x, y, n in ((1.6, 5.4, 3.6), (0.9, 8.6, 4.2), (1.9, 11.8, 2.9)):
-        a.put((255, 224, 128), a.rect(ox + x * k, oy + y * k, ox + (x + n) * k, oy + (y + 1.2) * k, 0.5 * k))
-    return a.done(1.0 * max(1.0, k * 0.8))
+    t = math.radians(tilt)
+    turn = lambda x, y: (x * math.cos(t) - y * math.sin(t), x * math.sin(t) + y * math.cos(t))
+    corner = [turn(x, y) for x, y in ((4, 36), (13, 8), (46, 6), (96, 50), (95, 62), (80, 70), (10, 70))]
+    x0, x1 = min(p[0] for p in corner), max(p[0] for p in corner)
+    y0, y1 = min(p[1] for p in corner), max(p[1] for p in corner)
+    left, top, right, bottom = (r + 1.1 for r in room)
+    k = min((w - left - right) / (x1 - x0), (h - top - bottom) / (y1 - y0))
+    ox = left + ((w - left - right) - k * (x1 - x0)) / 2 - k * x0
+    oy = top + ((h - top - bottom) - k * (y1 - y0)) / 2 - k * y0
+    P = lambda *p: [(ox + k * turn(*q)[0], oy + k * turn(*q)[1]) for q in p]
+    for x, y, r in dust:                                # the cloud it leaves behind, in final pixels
+        a.put((190, 200, 226), a.disc(x, y, r))
+    for x, y, r in dust:
+        a.put(WHITE, a.disc(x - r * 0.1, y - r * 0.2, r * 0.82))
+    tongue = a.curve(*P((33, 24), (39, 12), (44, 9), (50, 11), (55, 24), (44, 34)))
+    a.shaded(tongue, stripe, (196, 200, 220), None, 2.2 * k)
+    upper = a.curve(*P((9, 54), (8, 42), (9, 28), (10, 16), (14, 11), (19, 12), (24, 16), (32, 19), (40, 18), (47, 17), (53, 22), (62, 33), (76, 40), (88, 45), (94, 53), (90, 60), (50, 60), (14, 60)))
+    a.shaded(upper, *body, 3.2 * k)
+    a.put(panel[0], ImageChops.multiply(upper, a.curve(*P((2, 60), (2, 26), (8, 24), (17, 30), (25, 44), (30, 62)))))      # the heel's panel
+    a.put(panel[1], ImageChops.multiply(upper, a.curve(*P((2, 64), (2, 48), (14, 50), (26, 53), (32, 64)))))
+    a.put(stripe, ImageChops.multiply(upper, a.poly(*P((9, 13), (15, 9), (19, 12), (16, 21), (8, 21)))))                     # the pull tab
+    a.put(panel[0], ImageChops.multiply(upper, a.curve(*P((70, 62), (72, 52), (80, 46), (90, 44), (100, 54), (96, 64)))))    # the toe cap
+    a.put(body[2], ImageChops.multiply(upper, a.curve(*P((80, 47.5), (86, 46.5), (91, 50), (86, 50.5)))))
+    for x in (38,) if small else (34, 45):                                  # two slanted bands on the side
+        a.put(stripe, ImageChops.multiply(upper, a.poly(*P((x + 7, 32), (x + 13.5, 34.5), (x + 4, 60), (x - 4, 60)))))
+    a.put(panel[1], ImageChops.multiply(upper, a.curve(*P((14, 14), (20, 12), (26, 16.5), (33, 19), (41, 17.5), (39, 23.5), (30, 25), (20, 22)))))  # the collar
+    for x, y in ((49, 20), (58.5, 29), (68, 36)) if small else ((46.5, 17.5), (53, 24), (60, 30.5), (67.5, 35.5)):                                                                 # the laces
+        a.put(panel[1], a.poly(*P((x - 1.5, y - 1.5), (x + 4.2, y + 0.5), (x - 1.0, y + 12), (x - 7.2, y + 9.8))))
+        a.put(stripe, a.curve(*P((x, y - 3.2), (x + 3.6, y - 1), (x - 1.4, y + 9.4), (x - 5.4, y + 8))))
+    sole = a.curve(*P((5, 51), (14, 54), (30, 55.5), (46, 53.5), (60, 54.5), (76, 57), (88, 55.5), (95, 51.5), (97, 57), (92, 64), (80, 67.5), (62, 66.5), (48, 64.5), (34, 67.5), (12, 68), (5, 63), (3, 56)))
+    a.shaded(sole, (252, 252, 255), (182, 192, 216), None, 3.0 * k)
+    a.put(panel[0], ImageChops.multiply(sole, a.curve(*P((2, 63.5), (12, 65), (34, 64.5), (48, 61.5), (62, 63.5), (80, 64.5), (98, 57), (98, 72), (2, 74)))))
+    return a.done(1.0)
 
 
 SET = [('Dex', pokedex()), ('Party', ball(24)), ('Bag', bag()), ('Card', card()), ('Save', save()), ('Options', options()),
-       ('Shoe', shoe(30, 18, ((250, 246, 244), (200, 204, 220), WHITE), RED)), ('RunShoe', shoe(44, 26)), ('BattleBall', ball(36))]
+       ('Shoe', shoe(34, 29, tilt=10, small=True)),
+       ('RunShoe', shoe(48, 40, tilt=10, room=(8, 0, 0, 2), dust=((7.5, 31, 5.2), (14.5, 34.5, 4.0), (4.6, 23.6, 2.9), (21, 36, 2.6)))), ('BattleBall', ball(36))]
 
 
 def rgb565(c):
