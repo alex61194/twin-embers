@@ -13,7 +13,7 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
   - *Pokédex*: the Pokémon standing on its ground, and Data, Area and Cry as tabs.
   - *Options*: pages with a name at the left instead of dots.
   - *YES / NO* and other questions: what is asked on a card, the answers under it.
-  - *Icons*: HOME's six keys, the running shoe and the battle menu's ball and shoe are redrawn larger (24 pixels instead of 16) and with smooth edges. The running shoes have a white tile with a flat switch, and the turbo's x1 to x4 and the X and Y of the shortcuts no longer touch the edge above.
+  - *Icons*: HOME's six keys, the running shoe and the battle menu's ball and shoe are redrawn larger (24 pixels instead of 16) and with smooth edges. The running shoes have a white tile with a flat switch, and the turbo's x1 to x4 and the X and Y of the shortcuts no longer touch the edge above. In battle the party's six balls are centred on their tray, and the lead's name, HP bar and numbers in their box.
 - **Changing screen closes and opens the Poké Ball**: the red half comes down to the band, the button flashes and the next screen opens, in about 0.3 seconds. What you touch meanwhile still counts. Checked on a computer; not yet played or measured on a console.
 
 ### Fixed

@@ -1002,16 +1002,16 @@ static void BStrip(const CtrBattleView *v)
 {
     LlBallTray(BL_TRAY_X, BL_TRAY_Y, 196, 25);
     for (int i = 0; i < 6; ++i) {
-        int kind = v->party[i], left = BL_TRAY_X + 17 + 28 * i;
+        int kind = v->party[i], cx = BL_TRAY_X + 28 + 28 * i;      /* the six are centred on the tray; ball, bar and frame on cx */
 
         if (kind && i == v->activeSlot)                      /* the Pokemon in the lead: a gold frame round its slot */
-            LlLeadFrame(BL_TRAY_X + 13 + 28 * i, BL_TRAY_Y + 1, 22, 23);
+            LlLeadFrame(cx - 11, BL_TRAY_Y, 23, 25);
         if (!kind) {
-            LlTraySlot(left, BL_TRAY_Y + 2);
+            LlTraySlot(cx - 7, BL_TRAY_Y + 5);
             continue;
         }
-        BBall(left + 7, BL_TRAY_Y + 9, kind, kind == 3 ? (v->partyStatus[i] ? v->partyStatus[i] : 7) : v->partyStatus[i]);
-        LlTrayBar(BL_TRAY_X + 15 + 28 * i, BL_TRAY_Y + 18, 18, kind == 2 ? 0 : v->partyHp[i], 100);
+        BBall(cx, BL_TRAY_Y + 9, kind, kind == 3 ? (v->partyStatus[i] ? v->partyStatus[i] : 7) : v->partyStatus[i]);
+        LlTrayBar(cx - 9, BL_TRAY_Y + 19, 19, kind == 2 ? 0 : v->partyHp[i], 100);
     }
 }
 
@@ -1105,12 +1105,12 @@ static void BFightFace(const CtrPokeTouchRect *r, int fy, const CtrBattleView *v
         return;
     LlHpBox(bx, by, 216, 36);
     snprintf(text, sizeof(text), CTR_TR("Lv%u", "Nv%u", "Lv%u", "Nv%u"), (unsigned)v->activeLevel);
-    UiTextRight(text, bx + 192, by + 4, EM_DARK, EM_DARK_SH, 1);
-    Em2Text(v->activeName, bx + 16, by + 4, EM_DARK, EM_DARK_SH, bx + 192 - UiTextWidth(text, 1) - 6);
-    LlHpBar(bx + 13, by + 20, 136, v->activeHp, v->activeMaxHp);
+    UiTextRight(text, bx + 204, by + 6, EM_DARK, EM_DARK_SH, 1);
+    Em2Text(v->activeName, bx + 16, by + 6, EM_DARK, EM_DARK_SH, bx + 204 - UiTextWidth(text, 1) - 6);
+    LlHpBar(bx + 14, by + 21, 142, v->activeHp, v->activeMaxHp);
     if (v->activeMaxHp) {
         snprintf(text, sizeof(text), "%u/%u", (unsigned)v->activeHp, (unsigned)v->activeMaxHp);
-        UiTextRight(text, bx + 196, by + 18, EM_DARK, EM_DARK_SH, 1);
+        UiTextRight(text, bx + 204, by + 21, EM_DARK, EM_DARK_SH, 1);
     }
 }
 
