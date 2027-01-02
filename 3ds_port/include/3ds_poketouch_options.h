@@ -120,5 +120,7 @@ int CtrOptions_PadOn(void);
 void CtrOptions_PadClose(void);
 void CtrOptions_PadTouch(int touchDown, int touchActive, int key);
 void CtrOptions_Activate(int row);
+/* Whether the MYSTERY GIFT row was stepped or tapped since the last ask (the bottom screen then opens 3ds_gift_screen.c). */
+int CtrOptions_GiftAsked(void);
 
 #endif

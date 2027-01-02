@@ -41,6 +41,7 @@ A message on the stream is a 16-bit length `L` (1 to 2048) followed by `L` bytes
 | 0x06 | DATA | both | console to relay: destination node `u8`, bytes. Relay to console: source node `u8`, bytes |
 | 0x07 | PING | console | (empty) |
 | 0x08 | PONG | relay | (empty) |
+| 0x09, 0x0A | GIFT_REQ, GIFT_LIST | console, relay | optional, see *Mystery Gift* |
 
 REJECT reasons: 1 malformed HELLO or room code, 2 version not supported, 3 room full, 4 build id differs from the
 room's, 5 the relay is full.
@@ -113,6 +114,42 @@ different build is simply another room.
   reconnects with the same room code gets a new node (and `WlNet` of the others forgets the old one on LEFT).
 - A relay should keep the number of rooms and connections bounded and may refuse more with reason 5.
 - Unknown types are ignored; a different version in HELLO is refused with reason 2.
+
+## Mystery Gift (optional extension)
+
+A relay may hand out **gifts** (a Pokemon or an item each) from a file its operator keeps. Two more message types, sent inside any joined room (the
+console uses its own room, `twinembers-gifts`, so it never meets players). A relay that does not know them ignores them (see *Rules*), so the
+console's request goes unanswered and it says the relay does not offer gifts; a console that does not know them never sends them. The HELLO
+version stays 1.
+
+| Type | Name | From | Body |
+|---|---|---|---|
+| 0x09 | GIFT_REQ | console | version `u8` (1), language `u8` (0 English, 1 Spanish, 2 German, 3 French: the language of the titles) |
+| 0x0A | GIFT_LIST | relay | count `u8` (0 to 8), then `count` gifts of 48 bytes |
+
+One gift (little-endian): `id u16` (1 to 65535, stays the same for the same gift: it is what the console remembers as taken), `kind u8` (1 item,
+2 Pokemon), `flags u8` (bit 0: shiny, Pokemon only), `value u16` (the game's own item or species number), `amount u8` (how many of the item, 1 to 99; or
+the Pokemon's level, 1 to 100), `0 u8`, `held u16` (the Pokemon's held item, 0 none), `0 u16`, `title[36]` (UTF-8, NUL-padded, at most 35 bytes).
+
+The relay answers a GIFT_REQ with the gifts in force now (the file's `from` and `until` dates, UTC), at most eight, in the file's order. A GIFT_REQ of
+a version it does not know, or with no body, gets no answer.
+
+**Trust.** The list is not sealed: it comes from the relay, and whoever runs the relay decides what it offers. The console therefore accepts only
+what the game can hold (species 1 to 251 and 277 to 411, items 1 to 374, amounts and levels in range, no key items, a title that is text) and
+drops anything else, gift by gift. A gift is handed over only when the player taps *Take*, and only while the player is walking the field with nothing else going on, once per id and per save. The console keeps a file per trainer id (`gifts-<trainer id>.txt` beside the save) with the gift ids and the game's save counter when each was given, so a restart without saving offers the gift again.
+
+**The file** (`python3 tools/wl_relay.py --gifts gifts.json`, read once at start; see `docs/RELAY-SERVER.md`):
+
+```json
+{"gifts": [
+  {"id": 1, "kind": "item", "item": 4, "amount": 5, "title": {"en": "Five Poke Balls", "es": "Cinco Poke Balls"}},
+  {"id": 2, "kind": "pokemon", "species": 25, "level": 5, "shiny": true, "held_item": 0, "title": "Shiny Pikachu",
+   "from": "2027-01-01", "until": "2027-02-01"}
+]}
+```
+
+`title` is a text (shown in every language) or texts by language (`en` is required; a language without one shows the English). `from` and
+`until` are optional dates (an `until` date ends at the close of that day). A mistake in the file stops the relay at start with the reason.
 
 ## What a console does with it
 

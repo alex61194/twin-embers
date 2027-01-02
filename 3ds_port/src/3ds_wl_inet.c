@@ -56,7 +56,7 @@ typedef ssize_t WlLen;
 
 #include "3ds_wl_inet.h"
 
-enum { T_HELLO = 1, T_WELCOME, T_REJECT, T_JOINED, T_LEFT, T_DATA, T_PING, T_PONG };
+enum { T_HELLO = 1, T_WELCOME, T_REJECT, T_JOINED, T_LEFT, T_DATA, T_PING, T_PONG, T_GIFT_REQ, T_GIFT_LIST };
 /* A connection that has heard nothing at all (not even a PONG, which every PING asks for) for this long is dead: Wi-Fi gone, or a relay that hung.
  * Closing it lets the game say so, where TCP alone would wait for minutes. */
 #ifndef WL_INET_DEAD_MS
@@ -137,6 +137,27 @@ static bool Queue(WlInet *net, uint8_t type, const void *body, uint16_t len)
         memcpy(net->tx + net->txLen, body, len);
     net->txLen = (uint16_t)(net->txLen + len);
     return true;
+}
+
+bool WlInet_RequestGifts(WlInet *net, uint8_t language)
+{
+    uint8_t body[2] = {1, language};            /* the GIFT_REQ version and the language */
+
+    if (net->sock < 0 || !net->welcomed)
+        return false;
+    net->giftsReady = false;
+    return Queue(net, T_GIFT_REQ, body, sizeof(body));
+}
+
+uint16_t WlInet_TakeGifts(WlInet *net, uint8_t *out, uint16_t size)
+{
+    uint16_t n = net->giftsLen;
+
+    if (!net->giftsReady || n > size)
+        return 0;
+    memcpy(out, net->gifts, n);
+    net->giftsReady = false;
+    return n;
 }
 
 static void Flush(WlInet *net)
@@ -237,6 +258,14 @@ static void HandleMessage(WlInet *net, const uint8_t *m, uint16_t len)
         }
         else if (len >= 2 + WL_INET_SEAL_BYTES)
             ++net->lostFrames;                  /* nobody was taking them: the queue of opened frames is full */
+        break;
+    case T_GIFT_LIST:
+        if (len >= 2 && (unsigned)len - 1 <= sizeof(net->gifts))
+        {
+            memcpy(net->gifts, m + 1, (size_t)len - 1);
+            net->giftsLen = (uint16_t)(len - 1);
+            net->giftsReady = true;
+        }
         break;
     default:
         break;                          /* PONG and anything unknown */

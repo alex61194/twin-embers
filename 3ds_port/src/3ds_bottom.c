@@ -47,6 +47,7 @@
 #include "3ds_text_case_views.h"
 #include "3ds_poketouch_options.h"
 #include "3ds_achievements.h"
+#include "3ds_gift_screen.h"
 #include "3ds_ui_strings.h"
 #include "3ds_perf.h"
 #include "3ds_lang.h"
@@ -2431,6 +2432,8 @@ static void SnapshotState(Snapshot *s, int mode, int pressed)
             s->touch.backEnabled = (uint8_t)BackEnabled(mode);
             s->touch.backPressed = (uint8_t)(sBack.inside != 0);
             CtrOptions_Fill(&s->touch, sOpt.sel);
+            CtrGiftScreen_Tick();
+            CtrGiftScreen_Fill(&s->touch.optGift, s->touch.bar);
             PlateFill(&s->touch);
             s->touch.optPressed = (int8_t)(sOpt.down && sOpt.inside ? (sOpt.row - CtrOptions_PageBase(CtrOptions_PageOf(sOpt.row))) : -1);
             s->touch.optZone = (uint8_t)(sOpt.down && sOpt.inside ? sOpt.zone : PT_OPT_ZONE_NONE);
@@ -3416,6 +3419,7 @@ static void OpenDestination(int target)
         sOpt.sel = 0;
         sOpt.down = sOpt.inside = sOpt.pageDown = sOpt.pageInside = 0;
         CtrOptions_PadClose();
+        CtrGiftScreen_Close();
         CtrLog_Write(CTR_LOG_VIDEO, "bottom: route reached the field: %s", RootName(target));
         return;
     }
@@ -3705,6 +3709,7 @@ static void PokeTouchActivate(int id)
             sOpt.sel = 0;
             sOpt.down = sOpt.inside = sOpt.pageDown = sOpt.pageInside = 0;
             CtrOptions_PadClose();
+            CtrGiftScreen_Close();
             CtrLog_Write(CTR_LOG_VIDEO, "bottom: %s opened", RootName(id));
         }
         break;
@@ -3766,6 +3771,15 @@ static void ProcessOptionsTouch(const CtrInput *in)
                                                        pageRows, &relRow, &zone);
     int globalRow = base + relRow;
 
+    if (CtrGiftScreen_On()) {               /* so does Mystery Gift */
+        CtrPokeTouchGift gift;
+        char bar[3][PT_BAR_LEN];
+
+        CtrGiftScreen_Fill(&gift, bar);
+        CtrGiftScreen_Touch(in->touchDown, in->touchActive, in->touchActive ? CtrPokeTouch_GiftHit(&gift, (int)in->touchX, (int)in->touchY) : -1);
+        sOpt.down = sOpt.inside = sOpt.pageDown = sOpt.pageInside = 0;
+        return;
+    }
     if (CtrOptions_PadOn()) {               /* the private room's keypad takes the touches while it is open */
         CtrOptions_PadTouch(in->touchDown, in->touchActive, in->touchActive ? CtrPokeTouch_PadHit((int)in->touchX, (int)in->touchY) : -1);
         return;
@@ -3813,6 +3827,8 @@ static void ProcessOptionsTouch(const CtrInput *in)
     else if (sOpt.inside)
         CtrOptions_Activate(sOpt.row);
     sOpt.down = sOpt.inside = 0;
+    if (CtrOptions_GiftAsked())
+        CtrGiftScreen_Open();
 }
 
 /* SAVE opens on its confirmation (YES first; NO first when it would replace another game file). */
@@ -5867,6 +5883,8 @@ void CtrBottom_Frame(void)
     if (NativeActive() && sPendingScreen == PT_NONE
         && ((mode != MODE_FIELD && !(mode == MODE_OFF && CtrBottom_IsFieldTransition())) || CtrPokeTouch_StartMenuOpen()))
         CloseNative();
+    if (sScreen != PT_OPTIONS)
+        CtrGiftScreen_Close();          /* Mystery Gift lasts as long as OPTIONS does */
     /* Hits from the last render are used; render rebuilds them. */
     storageBridge = StorageBridge(mode);
     if (storageBridge) {

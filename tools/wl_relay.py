@@ -8,13 +8,15 @@ stores nothing about people. Standard library only.
 """
 import argparse
 import asyncio
+import datetime
+import json
 import re
 import struct
 import sys
 import time
 
 VERSION = 1
-HELLO, WELCOME, REJECT, JOINED, LEFT, DATA, PING, PONG = 1, 2, 3, 4, 5, 6, 7, 8
+HELLO, WELCOME, REJECT, JOINED, LEFT, DATA, PING, PONG, GIFT_REQ, GIFT_LIST = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 BAD_HELLO, BAD_VERSION, ROOM_FULL, BUILD_DIFFERS, RELAY_FULL = 1, 2, 3, 4, 5
 MAX_NODES = 16
 MAX_MESSAGE = 2048
@@ -23,6 +25,82 @@ HELLO_TIMEOUT = 10.0
 IDLE_TIMEOUT = 60.0
 MAX_BACKLOG = 256 * 1024      # bytes queued for one console before the relay gives up on it
 ROOM_RE = re.compile(rb'^[A-Za-z0-9_-]{1,16}$')
+
+
+GIFT_BYTES = 48            # one gift on the wire (docs/WL-RELAY-PROTOCOL.md, Mystery Gift)
+GIFT_TITLE = 36            # its title, UTF-8 and a NUL
+GIFT_MAX = 8
+GIFT_ITEM, GIFT_POKEMON = 1, 2
+LANGUAGES = ('en', 'es', 'de', 'fr')
+
+
+def _day(text, end):
+    """A gift date ('2027-01-31' or a full ISO time, UTC) as a timestamp; a bare date ends at the close of that day when `end`."""
+    when = datetime.datetime.fromisoformat(text)
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=datetime.timezone.utc)
+    if end and len(text) <= 10:
+        when += datetime.timedelta(days=1)
+    return when.timestamp()
+
+
+def load_gifts(path):
+    """Read a gifts file (`{"gifts": [...]}`) and return its entries checked; raises ValueError naming the first mistake."""
+    with open(path, encoding='utf-8') as f:
+        doc = json.load(f)
+    gifts = doc.get('gifts') if isinstance(doc, dict) else None
+    if not isinstance(gifts, list):
+        raise ValueError('gifts file: "gifts" must be a list')
+    seen = set()
+    out = []
+    for g in gifts:
+        gid = g.get('id')
+        if not isinstance(gid, int) or not 1 <= gid <= 65535 or gid in seen:
+            raise ValueError('gift id must be a number from 1 to 65535 and not repeated: %r' % (gid,))
+        seen.add(gid)
+        kind = g.get('kind')
+        if kind == 'item':
+            value, amount, held = g.get('item'), g.get('amount', 1), 0
+            if not isinstance(amount, int) or not 1 <= amount <= 99:
+                raise ValueError('gift %d: amount must be 1 to 99' % gid)
+            code = GIFT_ITEM
+        elif kind == 'pokemon':
+            value, amount, held = g.get('species'), g.get('level', 5), g.get('held_item', 0)
+            if not isinstance(amount, int) or not 1 <= amount <= 100:
+                raise ValueError('gift %d: level must be 1 to 100' % gid)
+            if not isinstance(held, int) or not 0 <= held <= 65535:
+                raise ValueError('gift %d: held_item must be an item number' % gid)
+            code = GIFT_POKEMON
+        else:
+            raise ValueError('gift %d: kind must be "item" or "pokemon"' % gid)
+        if not isinstance(value, int) or not 1 <= value <= 65535:
+            raise ValueError('gift %d: item / species must be a game number' % gid)
+        title = g.get('title')
+        if isinstance(title, str):
+            title = {'en': title}
+        if not isinstance(title, dict) or not isinstance(title.get('en'), str):
+            raise ValueError('gift %d: title needs at least an "en" text' % gid)
+        for lang, text in title.items():
+            if lang not in LANGUAGES or not isinstance(text, str) or not text or len(text.encode('utf-8')) > GIFT_TITLE - 1:
+                raise ValueError('gift %d: title %r must be a 1 to %d byte text in en, es, de or fr' % (gid, lang, GIFT_TITLE - 1))
+        out.append({'id': gid, 'code': code, 'shiny': bool(g.get('shiny')) and code == GIFT_POKEMON, 'value': value, 'amount': amount, 'held': held,
+                    'title': title, 'from': _day(g['from'], False) if g.get('from') else None,
+                    'until': _day(g['until'], True) if g.get('until') else None})
+    return out
+
+
+def gift_list(gifts, language, now=None):
+    """The body of a GIFT_LIST: a count and the gifts in force now (at most GIFT_MAX), 48 bytes each, little-endian:
+    id u16, kind u8, flags u8 (bit 0 shiny), item or species u16, amount or level u8, 0, held item u16, 0 u16, title[36]."""
+    now = time.time() if now is None else now
+    lang = LANGUAGES[language] if 0 <= language < len(LANGUAGES) else 'en'
+    live = [g for g in gifts if (g['from'] is None or now >= g['from']) and (g['until'] is None or now < g['until'])][:GIFT_MAX]
+    body = bytes([len(live)])
+    for g in live:
+        title = (g['title'].get(lang) or g['title']['en']).encode('utf-8')[:GIFT_TITLE - 1]
+        body += struct.pack('<HBBHBBHH', g['id'], g['code'], 1 if g['shiny'] else 0, g['value'], g['amount'], 0, g['held'], 0)
+        body += title.ljust(GIFT_TITLE, b'\0')
+    return body
 
 
 def frame(kind, body=b''):
@@ -51,7 +129,7 @@ class Room:
 
 
 class Relay:
-    def __init__(self, max_rooms, max_connections, max_per_address=8, log=False):
+    def __init__(self, max_rooms, max_connections, max_per_address=8, log=False, gifts=None):
         self.rooms = {}
         self.connections = 0
         self.max_rooms = max_rooms
@@ -59,6 +137,7 @@ class Relay:
         self.max_per_address = max_per_address
         self.per_address = {}
         self.log = log
+        self.gifts = gifts or []      # load_gifts(): what GIFT_REQ is answered with
 
     def note(self, *what):
         """One line per room event on stderr when --log is given: rooms by their name (a hash of the code), never addresses."""
@@ -119,6 +198,10 @@ class Relay:
                 kind = message[0]
                 if kind == PING:
                     self.send(writer, frame(PONG))
+                elif kind == GIFT_REQ:
+                    # Only a relay started with --gifts answers; an older relay ignores the type and the console gives up after its wait.
+                    if self.gifts and len(message) >= 3 and message[1] == 1:
+                        self.send(writer, frame(GIFT_LIST, gift_list(self.gifts, message[2])))
                 elif kind == DATA and 2 <= len(message) <= 2 + MAX_DATA:
                     target = room.nodes.get(message[1])
                     if target is not None and message[1] != node:
@@ -177,7 +260,7 @@ class Relay:
 
 
 async def serve(args):
-    relay = Relay(args.max_rooms, args.max_connections, args.max_per_address, args.log)
+    relay = Relay(args.max_rooms, args.max_connections, args.max_per_address, args.log, args.gift_list)
     server = await asyncio.start_server(relay.handle, args.host, args.port)
     port = server.sockets[0].getsockname()[1]
     print('LISTEN %d' % port, flush=True)
@@ -193,7 +276,9 @@ def main():
     ap.add_argument('--max-connections', type=int, default=1024)
     ap.add_argument('--max-per-address', type=int, default=8, help='connections one address may hold at once')
     ap.add_argument('--log', action='store_true', help='a line on stderr per console joining or leaving (rooms by name, no addresses)')
+    ap.add_argument('--gifts', help='a JSON file of Mystery Gifts to offer (docs/WL-RELAY-PROTOCOL.md); read once at start')
     args = ap.parse_args()
+    args.gift_list = load_gifts(args.gifts) if args.gifts else []
     try:
         asyncio.run(serve(args))
     except KeyboardInterrupt:

@@ -175,6 +175,15 @@ static void CopyOrEmpty(char *dst, size_t size, const char *src)
         memcpy(dst, src, n + 1);
 }
 
+bool CtrWl_GetRelay(const char **host, uint16_t *port)
+{
+    if (!sHaveRelay)
+        return false;
+    *host = sRelayHost;
+    *port = sRelayPort;
+    return true;
+}
+
 bool CtrWl_LoadConfig(const char *path)
 {
     FILE *f = fopen(path, "rb");

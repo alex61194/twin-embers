@@ -55,6 +55,10 @@ Built on the Extras branch (it reuses the statistics page and its counters). Tap
 
 - **Save slots and restoring a backup copy from the game.** Hold L while launching (or, once you have two or more saves, just launch) to open a lower-screen list of five slots. A plays a slot, X copies it to a free slot (for example one per Nuzlocke run), Y puts the copy from the last start or the one before back in place. Slot 1 is the same `twinembers.sav` as before; the others are `twinembers-2.sav` to `twinembers-5.sav`, each with its own `.bak` copies. Nothing deletes a save: a restore keeps the save it replaces as `.before-restore-N`. File handling and the screen's logic are tested on a computer; the screen itself is not yet played on a console.
 
+### Added
+
+- **Mystery Gift over the internet**: OPTIONS, *Mystery gift* (QoL page) asks the relay for its gifts, a Pokémon or an item each, and hands over the ones you choose; each is taken once per save (a restart without saving offers it again). A Pokémon goes to the party, or to the PC when the party is full; key items are never given. A relay started with `--gifts gifts.json` offers them, with dates and a title per language (`docs/WL-RELAY-PROTOCOL.md`, *Mystery Gift*); the public relay as it runs now offers none. Checked on a computer (`tools/test_gifts.py` and the screen drawn on a computer); not built for the console or played.
+
 ### Fixed
 
 - **HOME's second line of text** at the bottom was cut by the edge of the screen.
