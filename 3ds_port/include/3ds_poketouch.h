@@ -603,6 +603,8 @@ typedef struct {
     CtrPokeTouchName name;      /* the naming screen, when name.on */
     CtrPokeTouchBox box;        /* a PC box, when box.on */
     CtrPokeTouchChoice choice;  /* a choice of the field, when choice.on */
+    uint8_t padOn;              /* the D-pad is the lower screen's: a ring round its cursor's target */
+    CtrPokeTouchRect padRect;
 } CtrPokeTouchView;
 
 /* The buttons' rectangles as last drawn: the classic column, or HOME's layout round the map. */

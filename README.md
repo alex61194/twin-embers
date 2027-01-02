@@ -253,8 +253,9 @@ Copy `twinembers.sav` somewhere safe first. Replace the `.3dsx`, rebuild the pac
 | START | Turbo: each press steps 2×, 3×, 4×, back to normal |
 | X | Use your registered item |
 | Y | Get on or off the Bicycle |
-| SELECT, L, R | As in the original game |
-| Touch | PokéTouch screens, battle commands, PC storage |
+| SELECT | On the field, hands the D-pad to the lower screen and back (X uses the registered item); elsewhere as in the original game |
+| L, R | As in the original game; turn the pages and zoom the map while the D-pad is on the lower screen |
+| Touch | PokéTouch screens, battle commands, PC storage; a tap also goes on through a field message and the title screens |
 
 Turbo works while exploring and in battle. It skips drawing frames, not game logic, so the game still plays correctly at speed.
 
