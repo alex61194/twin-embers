@@ -191,7 +191,10 @@ UI_FN void FBButton(const CtrPokeTouchRect *r, const EmPal *p, const char *label
 /* A window over the dimmed list (the menu, the question, the quantity box, the message): FireRed's text window. */
 static void FBWindow(const CtrPokeTouchRect *r)
 {
-    LlWindowPlain(r->x, r->y, r->w, r->h);
+    if (sBallFull)
+        BmCard(r->x, r->y, r->w, r->h);                 /* the redesign's card (3ds_ball_frame_impl.h) */
+    else
+        LlWindowPlain(r->x, r->y, r->w, r->h);
 }
 
 /* A card of the zone `r` (FB_DEPTH of it is the lip) with `label` centred on it; `chosen` adds the select ring and the cursor. */
@@ -199,6 +202,10 @@ static void FBLlButton(const CtrPokeTouchRect *r, const EmPal *p, const char *la
 {
     int face = r->h - FB_DEPTH, fy;
 
+    if (sBallFull && UiTextWidth(label, 1) <= r->w - 8) {
+        BmPill(r, label, chosen, pressed, 1);
+        return;
+    }
     if (chosen)
         LlSelectRing(r->x, r->y, r->w, r->h);
     fy = EmButton(r->x, r->y, r->w, r->h, p, FB_DEPTH, pressed);
@@ -393,8 +400,14 @@ static void FBYesNo(const CtrPokeTouchBag *b)
 /* An arrow button of the quantity box: a cream card with the red triangle, like the list's. */
 static void FBQtyButton(const CtrPokeTouchRect *r, int dir, int pressed)
 {
-    int fy = EmButton(r->x, r->y, r->w, r->h, &kEmCream, FB_DEPTH, pressed);
+    int fy;
 
+    if (sBallFull) {
+        BfPill(r->x, r->y, r->w, r->h, 0, pressed);
+        LlArrow(r->x + (r->w - 12) / 2, r->y + (r->h - 7) / 2, 12, 7, dir, EM_WHITE);
+        return;
+    }
+    fy = EmButton(r->x, r->y, r->w, r->h, &kEmCream, FB_DEPTH, pressed);
     LlArrow(r->x + (r->w - 12) / 2, fy + (r->h - FB_DEPTH - 7) / 2, 12, 7, dir, EM_ARROW_ON);
 }
 
@@ -418,7 +431,7 @@ static void FBQuantity(const CtrPokeTouchBag *b)
         UiTextCentered(b->selName, &name, sFBAsk.y + 22, EM_DIM, EM_DARK_SH, 1);
     snprintf(count, sizeof(count), "x%u", b->tossCount);
     LlWell(sFBQtyDown.x + sFBQtyDown.w + 6, sFBQtyDown.y + 1, sFBQtyUp.x - sFBQtyDown.x - sFBQtyDown.w - 12, sFBQtyDown.h - 4);
-    UiText(count, 124 - UiTextWidth(count, 2) / 2, sFBQtyDown.y + 7, FB_QTY_INK, FB_QTY_SH, 2, 170);
+    UiText(count, 124 - UiTextWidth(count, 2) / 2, sFBQtyDown.y + 7, sBallFull ? BL_REDTXT : FB_QTY_INK, sBallFull ? BF_CREAM : FB_QTY_SH, 2, 170);
     FBQtyButton(&sFBQtyDown, 1, b->pressed == PT_BAG_HIT_QTY_DOWN);
     FBQtyButton(&sFBQtyUp, 0, b->pressed == PT_BAG_HIT_QTY_UP);
     FBLlButton(&sFBYes, &kEmFlame, CtrUiText(UIS_OK), b->pressed == PT_BAG_HIT_QTY_OK, 0);
