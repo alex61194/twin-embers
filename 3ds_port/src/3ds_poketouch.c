@@ -1618,8 +1618,6 @@ static int ColumnIcon(int id)
 /* A button: cream, flame and ringed when selected (the screen shown, or the running mode on), sunk when pressed, grey when it cannot be used.
  * The column's carry their icon and label (the Trainer Card the player's name), the shortcuts their key on a blue ribbon and their item in
  * its well, RUN its switch. */
-static uint16_t BallShoeColour(uint16_t c);
-
 static void Button(int id, const CtrPokeTouchView *v)
 {
     const CtrPokeTouchRect *r = &gCtrPokeTouchRects[id];
@@ -1658,11 +1656,16 @@ static void Button(int id, const CtrPokeTouchView *v)
     }
     case PT_RUN:
         /* The battle menu's RUN shoe, small, beside the switch. */
+        if (sStyleBall) {
+            BallIcon(BALL_ICON_SHOE, r->x + 18, fy + fh / 2, on);
+            LhSwitch(r->x + 34, fy + (fh - 15) / 2, selected);
+            break;
+        }
         for (int v2 = 0; v2 < FLATSHOESMALL_H; ++v2)
             for (int u = 0; u < FLATSHOESMALL_W; ++u)
                 if (kFlatShoeSmall[v2 * FLATSHOESMALL_W + u])
                     Px(r->x + 5 + u, fy + (fh - FLATSHOESMALL_H) / 2 + v2,
-                       sStyleBall ? BallShoeColour(kFlatShoeSmall[v2 * FLATSHOESMALL_W + u]) : kFlatShoeSmall[v2 * FLATSHOESMALL_W + u]);
+                       kFlatShoeSmall[v2 * FLATSHOESMALL_W + u]);
         LhSwitch(r->x + 34, fy + (fh - 15) / 2, selected);
         break;
     default: {
@@ -1690,7 +1693,10 @@ static void Button(int id, const CtrPokeTouchView *v)
         }
         if (sLayoutHome) {
             /* No label: the icon alone, centred on the key's face. */
-            EmIcon(ColumnIcon(id), r->x + (r->w - EMBER_ICON) / 2, fy + (fh - EMBER_ICON) / 2, on);
+            if (sStyleBall)
+                BallIcon(ColumnIcon(id), r->x + r->w / 2, fy + fh / 2, on);
+            else
+                EmIcon(ColumnIcon(id), r->x + (r->w - EMBER_ICON) / 2, fy + (fh - EMBER_ICON) / 2, on);
             break;
         }
         EmIcon(ColumnIcon(id), r->x + 4, fy + (fh - EMBER_ICON) / 2, on);
@@ -1838,17 +1844,6 @@ static int IsHome(const CtrPokeTouchView *v)
 {
     return v->home && !v->viewport && !v->options && !v->save && !v->ec.on && !v->name.on && !v->dex.on && !v->card.on && !v->learn.on
         && !v->relearn.on && !v->mail.on && !v->choice.on && !v->box.on && !v->bag.on;
-}
-
-/* The RUN shoe on the Poke Ball style's dark-red pill: only its red parts are yellow (its blue-grey body and white laces are as they were). */
-static uint16_t BallShoeColour(uint16_t c)
-{
-    switch (c) {
-    case 0xe1c6: return UI_RGB(255, 214, 64);           /* red: yellow */
-    case 0xfc0d: return UI_RGB(255, 232, 120);
-    case 0xa904: return UI_RGB(200, 150, 10);
-    default: return c;
-    }
 }
 
 static void HomeBack(void)
