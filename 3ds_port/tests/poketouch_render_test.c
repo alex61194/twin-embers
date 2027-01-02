@@ -598,6 +598,27 @@ int main(int argc, char **argv)
                 assert(found);
             }
             assert(CtrPokeTouch_PadHit(0,0)==-1 && CtrPokeTouch_PadHit(319,239)==-1);
+        }
+        /* Mystery Gift over the rows: the wait, a list of five (two pages), a press, a message; each a redraw, every button where the hit test finds it. */
+        {
+            CtrPokeTouchView p=s;
+            CtrPokeTouchGift *g=&p.optGift;
+            static const char *const titles[4]={"Cinco Poke Balls","Pikachu variocolor","Caramelo raro","Charmander"};
+            int seen[32]={0};
+            g->on=1; g->pressed=-1; g->state=PT_GIFT_WAIT; strcpy(g->message[0],"Conectando con el servidor...");
+            strcpy(p.bar[0],"Regalo misterioso"); p.bar[1][0]=p.bar[2][0]=0;
+            update(&old,&p); if(dir) ppm(dir,"gift_wait");
+            g->state=PT_GIFT_LIST; g->count=4; g->sel=1; g->pages=2; g->canTake=1; g->taken[2]=1; g->pokemon[1]=g->pokemon[3]=1;
+            for(int i=0;i<4;++i) strcpy(g->title[i],titles[i]);
+            strcpy(p.bar[1],"Pok\xC3\xA9mon, Nv. 5, variocolor.");
+            update(&old,&p); if(dir) ppm(dir,"gift_list");
+            g->pressed=PT_GIFT_HIT_TAKE; update(&old,&p); if(dir) ppm(dir,"gift_list_pressed"); g->pressed=-1;
+            g->sel=2; g->canTake=0; update(&old,&p); if(dir) ppm(dir,"gift_list_taken");
+            for(int y=0;y<240;++y) for(int x=0;x<320;++x) { int h=CtrPokeTouch_GiftHit(g,x,y); if(h>=0) seen[h]=1; }
+            assert(seen[0] && seen[1] && seen[2] && seen[3] && !seen[PT_GIFT_HIT_TAKE] && seen[PT_GIFT_HIT_BACK] && seen[PT_GIFT_HIT_MORE] && !seen[PT_GIFT_HIT_OK]);
+            g->state=PT_GIFT_MESSAGE; strcpy(g->message[0],"\xC2\xA1Regalo recibido!"); strcpy(g->message[1],"Se ha unido a tu equipo."); strcpy(g->message[2],"\xC2\xA1Guarda la partida!");
+            update(&old,&p); if(dir) ppm(dir,"gift_message");
+            g->on=0; update(&old,&p);
             update(&old,&s);
         }
 #ifdef PT_WITH_OPTIONS
