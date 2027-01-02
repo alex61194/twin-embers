@@ -2452,7 +2452,7 @@
    "credit": "alex61194 with disclosed AI assistance",
    "license": "MIT for original port/test contributions; external game rights unchanged",
    "basis": "Original chrome rendering and synthetic fixtures; runtime pack assets remain external; geometry and viewport preserved",
-   "sha256": "761cb70f75d4dbdc75a2e58de07f32ad1026c12fdaa9676dedb1465cc7706bdd"
+   "sha256": "890a72306b4c7b5e176d6406b349e8073a59d116420ce2597e173b147ba4e30a"
   },
   {
    "path": "3ds_port/tests/rex_test.c",
@@ -2543,7 +2543,7 @@
    "credit": "alex61194 (original port work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
    "basis": "Reviewed authored controller/prototype/regression text; synthetic fixtures only, no game payloads or generated media",
-   "sha256": "e473ccd06d7860ad2e7a82212a4d3b718360b0c2f36b1d34dc73dfe0d1176239",
+   "sha256": "2f661ec9e4ec385988a4a083354ae3d7e659fcb0c916d834fc2d57987288d706",
    "storage_review": "Read-only PC controller integration, lifecycle and touch regression review; no storage/save layouts or asset ABI changes"
   },
   {
