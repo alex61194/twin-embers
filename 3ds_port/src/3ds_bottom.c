@@ -34,6 +34,7 @@
 #include <string.h>
 
 #include "3ds_bottom.h"
+#include "3ds_move_split.h"
 #include "3ds_type_chart.h"
 #include "3ds_battle_nav.h"
 #include "3ds_storage_touch.h"
@@ -45,6 +46,7 @@
 #include "3ds_poketouch.h"
 #include "3ds_text_case_views.h"
 #include "3ds_poketouch_options.h"
+#include "3ds_achievements.h"
 #include "3ds_ui_strings.h"
 #include "3ds_perf.h"
 #include "3ds_lang.h"
@@ -111,6 +113,16 @@ extern int CtrBattle_QuickBall(unsigned *item, unsigned *quantity, int *place, i
 extern void CtrBattle_QuickBallStep(int dir);
 extern unsigned CtrBattle_BerryPouch(void);
 extern int CtrBattle_CanRun(void);
+extern int CtrBattle_BagBlocked(void);
+extern unsigned CtrBattle_CatchPercent(unsigned item);
+extern unsigned CtrSave_Stat(int which);
+extern unsigned CtrSave_Nuz(int which);          /* battle_setup.c (recipe 0470): areas used, Pokemon lost, this area used, the level cap */
+extern unsigned CtrSave_Grave(int index, unsigned *level, uint8_t *name);
+extern unsigned CtrSave_DexSeen(void);
+extern unsigned CtrSave_BadgeCount(void);
+extern unsigned CtrSave_DexCaught(void);
+extern void CtrText_CopyFireRed(const uint8_t *src, char *out, unsigned size);
+extern int CtrBattle_MoveDamage(unsigned move, unsigned *low, unsigned *high);
 extern int CtrBattle_MoveCursor(void);
 extern int CtrBattle_TargetCursor(void);
 extern void CtrBattle_AskCursor(int slot);
@@ -211,6 +223,7 @@ extern int CtrBottomRepel_Kind(void);
 extern int CtrBottomRepel_Length(int kind);
 extern int CtrBottomRepel_Use(int kind);
 extern void CtrGameBridge_SetTurbo(unsigned turbo);   /* 3ds_game_bridge.c: a speed chosen on HOME's panel */
+static int sHomeStats;                          /* ... and shows the statistics page (STATISTICS, Extras) */
 static int sHomePanel;                          /* HOME's status panel is open over the map */
 extern int CtrBottomWild_Zone(uint16_t *species, uint8_t *flags, uint8_t *how, int max);   /* wild_encounter.c (recipe 0269) */
 extern int CtrPokeTouch_MapGroup(void);
@@ -293,6 +306,8 @@ extern unsigned CtrSave_PlayHours(void);
 extern unsigned CtrSave_PlayMinutes(void);
 extern unsigned CtrSave_Money(void);
 extern unsigned CtrSettings_Turbo(void);
+extern unsigned CtrSettings_Achievements(void);                 /* 3ds_settings.c */
+extern void CtrSettings_UnlockAchievements(unsigned mask);
 extern unsigned CtrNightWild_Second(void);
 extern int CtrField_TryOpenCard(void);
 extern int CtrBottomCard_IsOpen(void);
@@ -310,6 +325,9 @@ extern void CtrBottomLearn_TypeName(int type, char *out, int size);
 extern void CtrBottomLearn_Question(char *out, int size);
 extern int CtrBottomLearn_Locked(int i);
 extern int CtrBottomBag_Use(void);
+extern int CtrBottomBag_CanSort(void);      // SORT (Extras): the field's Bag, in a pocket it can sort
+extern unsigned char CtrBag_SortMode(void);
+extern void CtrBag_AskSort(int mode);
 extern int CtrBottomShop_IsOpen(void);
 extern int CtrBottomShop_HoldsTop(void);
 extern int CtrBottomBag_ShopOrPCHoldsTop(void);
@@ -1069,6 +1087,8 @@ static void FieldBagFill(CtrPokeTouchView *v, int pressed, const FieldList *f)
     } else
     {
         b->pocket = (uint8_t)CtrBottomBag_Pocket();
+        b->sortOn = (uint8_t)(CtrBottomBag_CanSort() != 0);
+        b->sortMode = CtrBag_SortMode();
         b->regX = (uint16_t)CtrPokeTouch_RegisteredItem();
         b->regY = (uint16_t)CtrPokeTouch_BikeItem();
     }
@@ -1276,15 +1296,27 @@ static void FieldNameFill(CtrPokeTouchView *v, int pressed)
 
 /* A PC box, drawn here while FireRed's box is in a state the port draws (MOVE ITEMS too; not carrying several or
  * marking one). While it does not take a key the picture last shown stays. */
+/* SORT for the PC's boxes (Extras): its screen is open, and the order last asked for (-1: none yet). Drawn over the box by BoxSnapshot. */
+static int sBoxSortOpen, sBoxSortMode = -1;
+extern int CtrBottomStorage_CanSort(void);
+extern void CtrBox_AskSort(int mode);
+
 static void BoxSnapshot(Snapshot *s)
 {
     CtrPokeTouchBox *b = &s->touch.box;
 
+    if (!CtrBottomStorage_BoxOpen())
+        sBoxSortOpen = 0;
     if (!CtrBottomStorage_BoxFill(b))
         return;
     if (b->state == PT_BOX_STATE_BUSY && sHaveShown && sShown.mode == MODE_STORAGE_BOX && sShown.touch.box.on)
         *b = sShown.touch.box;
     b->pressed = (int16_t)(sStoreTouch.active && sStoreTouch.inside ? sStoreTouch.hit : -1);
+    b->sortOn = (uint8_t)(b->state == PT_BOX_STATE_BOX && !b->items && CtrBottomStorage_CanSort() != 0);   /* SORT (Extras) */
+    if (!b->sortOn)
+        sBoxSortOpen = 0;
+    b->sortScreen = (uint8_t)sBoxSortOpen;
+    b->sortMode = (int8_t)sBoxSortMode;
     s->touch.viewport = 0;
 }
 
@@ -1629,6 +1661,8 @@ static void PlateFill(CtrPokeTouchView *t)
         t->homeRepelItem[k] = (uint16_t)CtrBottomRepel_Item(k);
 }
 
+#include "3ds_bottom_home_panel_impl.h"   /* HOME's panel pages: statistics, achievements, Nuzlocke (recipe 0470) */
+
 static void HomeMapState(Snapshot *s)
 {
     const char *const sRegions[PT_MAP_COUNT] = {BOTTOM_TR(44), BOTTOM_TR(45), BOTTOM_TR(46), BOTTOM_TR(47)};
@@ -1653,6 +1687,7 @@ static void HomeMapState(Snapshot *s)
     SafariFill(&s->touch);
     PlateFill(&s->touch);
     s->touch.homePanel = (uint8_t)(sHomePanel != 0);
+    HomePanelPages(&s->touch);
     for (int k = 0; k < 3; ++k)
         s->touch.homeRepelHave[k] = (uint16_t)(sHomePanel ? CtrBottomRepel_Have(k) : 0);
     s->touch.mapGroup = (uint8_t)(sHome.view - 1);
@@ -2101,8 +2136,11 @@ static void BattleFill(CtrBattleView *v)
         v->showCursor = !sBatTouchLast;
         v->ball = (uint8_t)CtrBattle_QuickBall(&item, &qty, &place, &count);
         v->runBlocked = (uint8_t)!CtrBattle_CanRun();
+        v->bagBlocked = (uint8_t)(CtrBattle_BagBlocked() != 0);
+        v->ballCatch = 255;
         if (v->ball != CTR_QUICK_BALL_NONE) {
             v->ballItem = (uint16_t)item;
+            v->ballCatch = CtrOptions_ExtraCatchrate() ? (uint8_t)CtrBattle_CatchPercent(item) : 255;
             v->ballQty = (uint16_t)(qty > 999 ? 999 : qty);
             v->ballPlace = (uint8_t)place;
             v->ballCount = (uint8_t)count;
@@ -2143,6 +2181,16 @@ static void BattleFill(CtrBattleView *v)
             m->matchup = CTR_FX_NONE;
         m->stab = (uint8_t)(CtrBattle_MoveStab(move) != 0);
         m->effectChance = (uint8_t)CtrBattle_MoveEffectChance(move);
+        m->special = (uint8_t)CtrMoveSplit_IsSpecial(move, m->type);
+        m->dmgLow = m->dmgHigh = 0;
+        if (CtrOptions_ExtraDamage()) {
+            unsigned low, high;
+
+            if (CtrBattle_MoveDamage(move, &low, &high) && high > 0) {
+                m->dmgLow = (uint8_t)low;
+                m->dmgHigh = (uint8_t)high;
+            }
+        }
         m->priority = (int8_t)CtrBattle_MovePriority(move);
         power = CtrBattle_MovePower(move);
         if (power)
@@ -3869,7 +3917,7 @@ static void UpdateSave(void)
 static void ProcessPokeTouch(const CtrInput *in)
 {
     if (sHomePanel && (in->physicalDown & (CTR_KEY_A | CTR_KEY_B | CTR_KEY_X | CTR_KEY_Y)))
-        sHomePanel = 0;                     /* a button of the console closes HOME's panel */
+        sHomePanel = sHomeStats = 0;        /* a button of the console closes HOME's panel */
     if (OptionsActive())
         ProcessOptionsTouch(in);
     if (SaveActive())
@@ -3881,7 +3929,13 @@ static void ProcessPokeTouch(const CtrInput *in)
             if (sHomePanel) {
                 int hit = CtrPokeTouch_HomePanelHit((int)in->touchX, (int)in->touchY);
 
-                if (hit >= PT_PANEL_TURBO && hit < PT_PANEL_TURBO + 4)
+                if (sHomeStats) {
+                    if (hit == PT_PANEL_OUT)
+                        sHomePanel = 0;
+                    sHomeStats = hit == PT_PANEL_OUT ? 0 : HomePageNext(sHomeStats);   /* a tap on a page shows the next, the last goes back to the panel */
+                } else if (hit == PT_PANEL_STATS && HomePageNext(0))
+                    sHomeStats = HomePageNext(0);
+                else if (hit >= PT_PANEL_TURBO && hit < PT_PANEL_TURBO + 4)
                     CtrGameBridge_SetTurbo(hit == PT_PANEL_TURBO ? 0u : (unsigned)(hit - PT_PANEL_TURBO) + 1u);
                 else if (hit >= PT_PANEL_REPEL && hit < PT_PANEL_REPEL + 3 && CtrPokeTouch_Enabled(PT_BAG))
                     CtrBottomRepel_Use(hit - PT_PANEL_REPEL);   /* as the Bag: not in a script */
@@ -3893,6 +3947,7 @@ static void ProcessPokeTouch(const CtrInput *in)
             }
             if (CtrPokeTouch_HomeStatusHit((int)in->touchX, (int)in->touchY)) {
                 sHomePanel = 1;
+                sHomeStats = 0;
                 sPoke.id = PT_NONE;
                 sHome.down = 0;
                 return;
@@ -4409,6 +4464,8 @@ static void ProcessFieldBagTouch(const FieldList *f, const CtrInput *in)
             sFieldBag.pocketWait = 90;
         } else if (code >= PT_BAG_HIT_MENU && code < PT_BAG_HIT_MENU + PT_BAG_MENU_MAX)
             BagPlanStart(list, BAGPLAN_MENU, code - PT_BAG_HIT_MENU, 1, 0);
+        else if (code >= PT_BAG_HIT_SORT && code < PT_BAG_HIT_SORT + 3 && b->sortOn)
+            CtrBag_AskSort(code - PT_BAG_HIT_SORT);
         else if (code == PT_BAG_HIT_UP)
             BagPlanStart(list, BAGPLAN_LIST, b->cursor - page < 0 ? 0 : b->cursor - page, 0, 0);
         else if (code == PT_BAG_HIT_DOWN)
@@ -5066,6 +5123,18 @@ static int StoreHit(int mode, int gx, int gy)
 static void StoreBeginTouch(int mode, int hit)
 {
     StorePlanClear();
+    if (mode == MODE_STORAGE_BOX && hit == ST_HIT_BUTTON_SORT) {         /* SORT (Extras): its screen opens, nothing is sent to the box */
+        sBoxSortOpen = 1;
+        return;
+    }
+    if (mode == MODE_STORAGE_BOX && sBoxSortOpen) {
+        if (hit >= ST_HIT_SORT_MODE && hit < ST_HIT_SORT_MODE + 4) {
+            sBoxSortMode = hit - ST_HIT_SORT_MODE;
+            CtrBox_AskSort(sBoxSortMode);
+        } else if (hit == ST_HIT_SORT_BACK)
+            sBoxSortOpen = 0;
+        return;
+    }
     if (hit == PT_BOX_HIT_MESSAGE) {
         sRouteKey = K_A;                /* the box's message waits for A */
         return;
@@ -5108,6 +5177,8 @@ static void StoreBeginTouch(int mode, int hit)
 }
 static void ProcessStorageTouch(int mode, const CtrInput *in)
 {
+    if (sBoxSortOpen && (in->down & 0x3ffu))   /* a button of the console: the box is in charge again */
+        sBoxSortOpen = 0;
     int gx = 0, gy = 0;
     int on = in->touchActive && CtrPokeTouch_ViewportToGba(
                         (int)in->touchX, (int)in->touchY, &gx, &gy);

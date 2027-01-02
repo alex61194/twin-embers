@@ -81,7 +81,7 @@
   },
   {
    "path": "3ds_port/Makefile",
-   "sha256": "293ecafbf139c4a7d07dc7077a9ee15ff619eb6843cba9981d239c29b522d9be",
+   "sha256": "21957d0648e52a63a4247a8c1106ef6eca6443481d22a671bd86283d83b140a8",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -667,7 +667,7 @@
   },
   {
    "path": "3ds_port/include/3ds_poketouch.h",
-   "sha256": "4bc102c85aec9614130da21ddb71f2d3a950a6964671cc7fa2edb823dcf6bdb9",
+   "sha256": "efd6161f29f7220ee73bd740d204c9e5d6a6ef86e66be6cf38633dc96cf639c8",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -680,7 +680,7 @@
   },
   {
    "path": "3ds_port/include/3ds_poketouch_options.h",
-   "sha256": "93994bcf3e02f6303a55798886e4323d88fc7d4c56d63f797dda00096f809636",
+   "sha256": "007d935230d0d5c1613907bd74a803c0375385d982542f322a3bc4eea019680f",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -743,7 +743,7 @@
   },
   {
    "path": "3ds_port/include/3ds_settings.h",
-   "sha256": "f959356c6074708fdf5a09984b89c1a2a37c8abd6cd39b3f56d56d7d57d5a7a6",
+   "sha256": "928afb1a2bf14e43f965996bbe572f36bb1418b9217aba5471679fdc4a595d2a",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -760,7 +760,7 @@
   },
   {
    "path": "3ds_port/include/3ds_storage_touch.h",
-   "sha256": "2a23fcce8ee59c2c70aac5cdde0495b9d06eb2011ef0ea93fe49a55d2238976b",
+   "sha256": "3e17b2bfab3aed7f3371dd2f92efb838322d74c5f18c1e68ce075fa94eab1503",
    "review_status": "reviewed",
    "credit": "alex61194 (original source-only port work with disclosed AI assistance)",
    "license": "MIT for original port changes only; inherited/external game rights excluded",
@@ -815,7 +815,7 @@
   },
   {
    "path": "3ds_port/include/3ds_ui_strings.h",
-   "sha256": "c57ce89911d9008bcdf99f5a008772c8cce47315e8bbef5e66c602aca3553343",
+   "sha256": "4f47cd4865b5e7aefc25d2c8686d265cd95911a62cbf2e3ab77c11fdc32e2205",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1141,7 +1141,7 @@
   },
   {
    "path": "3ds_port/src/3ds_battle_ui_impl.h",
-   "sha256": "92a8c90c213ccdb4cbeaeef51ff29242ebbd25fa8803c7bc43ec4b2c837b5bb4",
+   "sha256": "13eff5bb2668aadee62fc79d342d7d678ea272cb23d8e271bfcd89f22833a5f2",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1180,7 +1180,7 @@
   },
   {
    "path": "3ds_port/src/3ds_bottom.c",
-   "sha256": "104907cf1c5662fffebd2aef557490fa8039e66a4a971918ba15a97e331335f9",
+   "sha256": "1a3e27cbca2c363cba25dc64c62a394ca86efe1a0b04c779c573d466505895df",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1371,7 +1371,7 @@
   },
   {
    "path": "3ds_port/src/3ds_field_bag_impl.h",
-   "sha256": "1bccf0f35ccf63eefa25ce780508f90a5d43e9464d720f421d21dda05ea448d1",
+   "sha256": "57e52c9694a396e1ca93b115db9ccdc215e4fb9d4526f321eec63dbd170e7d43",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1379,7 +1379,7 @@
   },
   {
    "path": "3ds_port/src/3ds_field_box_impl.h",
-   "sha256": "c45b14b10dbf4107fcd7a583324fd2e7ba208d2929381a149de6742019f75779",
+   "sha256": "9aedbdd57cf682a1e8caa0c0636257081923b18623cb035917dbee20bf5a2ed9",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -1490,7 +1490,7 @@
   },
   {
    "path": "3ds_port/src/3ds_game_bridge.c",
-   "sha256": "58e82087fdd62607dfe87eab07d9c54f2aee6519147a8f40e02e09ed4ebc1ebf",
+   "sha256": "79ea17ac6913833728ea357df1c51015f5f9b39349cd692d25635adecc5447dc",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1700,7 +1700,7 @@
   },
   {
    "path": "3ds_port/src/3ds_poketouch.c",
-   "sha256": "2a1d82f2fe5dc8ba67adbb3cb644ca6313e60424ff080a9b5ae153e27143a842",
+   "sha256": "c977ff3dd71f82e3b08a1dcb6fdec5e57d8ccf16f951bb00197e72888c8e62ab",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1714,7 +1714,7 @@
   },
   {
    "path": "3ds_port/src/3ds_poketouch_options.c",
-   "sha256": "a1ddcb2bf51a03520b7f638b37723dc8c33715adabf75fc59b0c3961ac31c99f",
+   "sha256": "597edee970c456481d8bdd559e26de71a2df52f00809ec6e9d846af664c90f46",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1786,7 +1786,7 @@
   },
   {
    "path": "3ds_port/src/3ds_settings.c",
-   "sha256": "c5a1eda98a732891f53c07b2d9b87d575b17aaedaa4a6ea7eaf2df7d4fd2d0f8",
+   "sha256": "4bd747b50a90730e961a7d5dae15a9601585629aa4ca16005f0a730aeab28fd2",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2416,7 +2416,7 @@
   },
   {
    "path": "3ds_port/tests/poketouch_options_test.c",
-   "sha256": "37b0fd514dd35910a05dc763a14a3ebfbebfcd6984bc48af61ee9b97c9ea4fd0",
+   "sha256": "3787bcfb0dede2582bb9e125b0ae2cfa8205ce743ed38321f36211891fbd2fc7",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2428,7 +2428,7 @@
    "credit": "alex61194 with disclosed AI assistance",
    "license": "MIT for original port/test contributions; external game rights unchanged",
    "basis": "Original chrome rendering and synthetic fixtures; runtime pack assets remain external; geometry and viewport preserved",
-   "sha256": "df96654183f46aa60d8c2be45c5555d76e6e5e9d7f3014d0c57e1377d555b2b2"
+   "sha256": "2bb187d69bdb898a0c67496772cb3c671956afb261c63ce3c3921492ced2760c"
   },
   {
    "path": "3ds_port/tests/rex_test.c",
@@ -2491,7 +2491,7 @@
   },
   {
    "path": "3ds_port/tests/settings_test.c",
-   "sha256": "55d2399801d42b52dc205b33ef5ed5a6263bbab6b941c7caea473c4d2fb9315b",
+   "sha256": "eedbd5f299e80df50195813061957cbc3f9b189cc6c5b875bd1f884e2a2c50bb",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2519,7 +2519,7 @@
    "credit": "alex61194 (original port work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
    "basis": "Reviewed authored controller/prototype/regression text; synthetic fixtures only, no game payloads or generated media",
-   "sha256": "e473ccd06d7860ad2e7a82212a4d3b718360b0c2f36b1d34dc73dfe0d1176239",
+   "sha256": "2f661ec9e4ec385988a4a083354ae3d7e659fcb0c916d834fc2d57987288d706",
    "storage_review": "Read-only PC controller integration, lifecycle and touch regression review; no storage/save layouts or asset ABI changes"
   },
   {
@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "27dc5ac7177128450da987389de966b98f1fb04953acca676fb41f170f293898",
+   "sha256": "63940a3f1dabcedae1150f8fa978480268d2069102fe57b8c2edfbc2473961cf",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -3817,7 +3817,7 @@
   },
   {
    "path": "docs/QUALITY-OF-LIFE.md",
-   "sha256": "23098863f71e7a26121ad353ceead1207ba16af91751d396656116d408f84dd3",
+   "sha256": "ef9eddc1c379a23a5d136f7c0cdb551c1f2b685d0213a9706defbf7e6b55de02",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8873,7 +8873,7 @@
   },
   {
    "path": "3ds_port/src/3ds_ball_battle_impl.h",
-   "sha256": "f0365ad5c296f64c06367e5cca2f7b10b40e5de2a5a6deac5dbf7f8382eb4cdd",
+   "sha256": "735c67f0dfc360444c2e2e89b8f377d5209a53abd1fe78b419e0cb02212ce3bf",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8914,6 +8914,190 @@
   {
    "path": "3ds_port/src/3ds_bottom_shutter_impl.h",
    "sha256": "b2a21e82fa25c20f1a73e872872de669839fb89f26712ba4d1841b51279af85c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/include/3ds_achievements.h",
+   "sha256": "db2e08eec2e2501574d68222621511dedf705984b834cce72a769da66110eb86",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/src/3ds_bottom_home_panel_impl.h",
+   "sha256": "bdf5648d0c59084906b4e672e877364133032b0db1a40ddc65b75b59a63b1a22",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/tests/achievements_test.c",
+   "sha256": "fd1e7c7a06d960948b14dfddf051c8d9a7218c355cd50562fe4eb7eeb0402b0d",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0470-nuzlocke-panel-data.json",
+   "sha256": "bcf54ac60b0221bace012a5f091b4213a6e9af2deaaa740ea9aa4def6a2e7048",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/include/3ds_move_split.h",
+   "sha256": "a845022172a0275b250f0865d107bdc273035845f84366b79681daee21eb1f14",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/include/3ds_screenshot.h",
+   "sha256": "18c7c42cfbaf15a8728b7cc7b075f657a793be183fad5c69188e41f283bcc147",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/src/3ds_move_split.c",
+   "sha256": "cc02e234f88b7e7a4c8a89aa79bb58930eba55af78f3836795b36b403022db91",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/src/3ds_screenshot.c",
+   "sha256": "2341b2075c104c89cd4ee6ef17291150ea23ea38d2c7e41f5dc416e07fc63e58",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/tests/move_split_test.c",
+   "sha256": "36222aa06a7017329f20c42dc383c13379b83b81bfb51f6c9428da19821c5796",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/tests/screenshot_test.c",
+   "sha256": "aceec63df0317aa93e1b060252a7ae208807d10e6e7abcf6d4bc67aa7d4c37ae",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0420-physical-special-split.json",
+   "sha256": "329110b57e296653bcffde65dfcedf71dec31a153255f2abe7fe897fb75f3b6a",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0421-hard-mode.json",
+   "sha256": "bc0d7a038793a229fad63177355231605b8331341d16ebedc3ad7ade6d84e384",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0422-catch-chance-and-damage-range.json",
+   "sha256": "a14150078c10d2c93399cc2b6644b7fe5985c3066280af38f4baddc1e00422ea",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0423-autosave.json",
+   "sha256": "5e520da067ec0f5a540bf27359386a78cc8e0fe41d44679524acf765c8a415ff",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0424-rematches.json",
+   "sha256": "b4e8698182eb68961dc66b82d449fbeb547632cd15cec1e5c32c5ce857ece746",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0425-statistics-counters.json",
+   "sha256": "c23fa704334e663dbb662a521e4798ba9b84690b680e7dc921ac976b3dd54ca8",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0426-bag-sorted-by-name.json",
+   "sha256": "374fa09fc717fbb82755121d0e53eaf4c236b61ee7df7211b78309f3e3d4b145",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0427-autosave-not-in-safari-union.json",
+   "sha256": "a0f1ee7313822fa8d570c078a73713d1fb5dee7d5190684d013939e5b69e0877",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0428-bag-sort-modes.json",
+   "sha256": "b0e8c65c59ecab09dda19591f1061af4c43eab5c35b2f40ec7e1761f6522133c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/include/3ds_box_sort.h",
+   "sha256": "f283708fa06b1a289284dd647791a25a2fb5bf861b1c657f150764967890397c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/src/3ds_box_sort.c",
+   "sha256": "19cdfbafd16402c9619d33475bbd2876507b3e920fc846d1f67ecbb24e083dfd",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/tests/box_sort_test.c",
+   "sha256": "207f863c28615ea7ecf6e81ef89d818f828175e5149dd5738c8c9b4ce459ffce",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0429-box-sort.json",
+   "sha256": "9dc82e27fe993f0423f9d2f5c3fbf4fcdd697b3983144663ca88f83748ea6679",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -18241,6 +18425,1391 @@
    "credit": "alex61194 (original port work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
    "basis": "Retrospective review by the owner (authorised by Alex on 2026-11-28) of this authored text source at an intermediate branch commit whose manifest lagged behind (integration of PR 95 to 103 and later branches); the final state of the file is recorded in the current manifest. Text only, no ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "3320af246828712ce82b782a47534f80d3acbbac",
+   "path": "3ds_port/include/3ds_poketouch.h",
+   "sha256": "3b8dab2ce55c2cc60271301dd21f81ba64b14ab850deab0404a17643a7b7ace9",
+   "supersedes": "f31f1193744baa8a98779c506808ff85bc5a6bd166ce3b6ef6a49bcc2119d38e",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "3320af246828712ce82b782a47534f80d3acbbac",
+   "path": "3ds_port/include/3ds_poketouch_options.h",
+   "sha256": "907732eea8206f35fc79961b4f8443514738545fc6cd1035a291486ae9face50",
+   "supersedes": "93994bcf3e02f6303a55798886e4323d88fc7d4c56d63f797dda00096f809636",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "3320af246828712ce82b782a47534f80d3acbbac",
+   "path": "3ds_port/include/3ds_settings.h",
+   "sha256": "f46bbbf0d6c40b7bd1003b3309cecebd7e57f5e652b7e0cff3ff9b09a532332b",
+   "supersedes": "f959356c6074708fdf5a09984b89c1a2a37c8abd6cd39b3f56d56d7d57d5a7a6",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "3320af246828712ce82b782a47534f80d3acbbac",
+   "path": "3ds_port/src/3ds_ball_options_impl.h",
+   "sha256": "9b09e8fbadc16a1da7eb108b80179269daecfc342f4b861731bab1b7832d229c",
+   "supersedes": "19e08b034c93d1d31569afca64c107c34df355ce92314f0e62a9c2b6ae26d81b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "3320af246828712ce82b782a47534f80d3acbbac",
+   "path": "3ds_port/src/3ds_poketouch.c",
+   "sha256": "ba7fae91147aa01c3728bf7812797b31566cc44b8ce1df8b60ee500855c3749c",
+   "supersedes": "0d38dbdd9b951540dc5855f1b1a004587c96b75888ff17c554c102c49c8e210c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "3320af246828712ce82b782a47534f80d3acbbac",
+   "path": "3ds_port/src/3ds_poketouch_options.c",
+   "sha256": "ec9a4dbad64a4ad889dd00bc1b0e1ab77a1803ebfffc2a1fdaac5a4264741819",
+   "supersedes": "6f989aa5c20bc8c28ffdecd3fa9dd783b78822cf2e0fb13731f6ea328918e975",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "3320af246828712ce82b782a47534f80d3acbbac",
+   "path": "3ds_port/src/3ds_settings.c",
+   "sha256": "2b5fb0604041b187bdfd0ffb902af757aee9cf35c347d6bf28167205b4a5a8b2",
+   "supersedes": "c5a1eda98a732891f53c07b2d9b87d575b17aaedaa4a6ea7eaf2df7d4fd2d0f8",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "3320af246828712ce82b782a47534f80d3acbbac",
+   "path": "3ds_port/tests/poketouch_options_test.c",
+   "sha256": "a689448e25e8e331c72772a23c49d0b62e76c464ffc56172a9927d21b04f74bb",
+   "supersedes": "37b0fd514dd35910a05dc763a14a3ebfbebfcd6984bc48af61ee9b97c9ea4fd0",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "3320af246828712ce82b782a47534f80d3acbbac",
+   "path": "3ds_port/tests/settings_test.c",
+   "sha256": "eedbd5f299e80df50195813061957cbc3f9b189cc6c5b875bd1f884e2a2c50bb",
+   "supersedes": "55d2399801d42b52dc205b33ef5ed5a6263bbab6b941c7caea473c4d2fb9315b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "bd93843aee42fc91060989d063872393d09419fe",
+   "path": "3ds_port/include/3ds_poketouch.h",
+   "sha256": "3b8dab2ce55c2cc60271301dd21f81ba64b14ab850deab0404a17643a7b7ace9",
+   "supersedes": "f31f1193744baa8a98779c506808ff85bc5a6bd166ce3b6ef6a49bcc2119d38e",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "bd93843aee42fc91060989d063872393d09419fe",
+   "path": "3ds_port/include/3ds_poketouch_options.h",
+   "sha256": "907732eea8206f35fc79961b4f8443514738545fc6cd1035a291486ae9face50",
+   "supersedes": "93994bcf3e02f6303a55798886e4323d88fc7d4c56d63f797dda00096f809636",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "bd93843aee42fc91060989d063872393d09419fe",
+   "path": "3ds_port/include/3ds_settings.h",
+   "sha256": "f46bbbf0d6c40b7bd1003b3309cecebd7e57f5e652b7e0cff3ff9b09a532332b",
+   "supersedes": "f959356c6074708fdf5a09984b89c1a2a37c8abd6cd39b3f56d56d7d57d5a7a6",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "bd93843aee42fc91060989d063872393d09419fe",
+   "path": "3ds_port/src/3ds_ball_options_impl.h",
+   "sha256": "9b09e8fbadc16a1da7eb108b80179269daecfc342f4b861731bab1b7832d229c",
+   "supersedes": "19e08b034c93d1d31569afca64c107c34df355ce92314f0e62a9c2b6ae26d81b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "bd93843aee42fc91060989d063872393d09419fe",
+   "path": "3ds_port/src/3ds_poketouch.c",
+   "sha256": "ba7fae91147aa01c3728bf7812797b31566cc44b8ce1df8b60ee500855c3749c",
+   "supersedes": "0d38dbdd9b951540dc5855f1b1a004587c96b75888ff17c554c102c49c8e210c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "bd93843aee42fc91060989d063872393d09419fe",
+   "path": "3ds_port/src/3ds_poketouch_options.c",
+   "sha256": "b97ab78728bca9909f842190016290d9ac1edab12d488e3ef67c1516c6490741",
+   "supersedes": "6f989aa5c20bc8c28ffdecd3fa9dd783b78822cf2e0fb13731f6ea328918e975",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "bd93843aee42fc91060989d063872393d09419fe",
+   "path": "3ds_port/src/3ds_settings.c",
+   "sha256": "2b5fb0604041b187bdfd0ffb902af757aee9cf35c347d6bf28167205b4a5a8b2",
+   "supersedes": "c5a1eda98a732891f53c07b2d9b87d575b17aaedaa4a6ea7eaf2df7d4fd2d0f8",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "bd93843aee42fc91060989d063872393d09419fe",
+   "path": "3ds_port/tests/poketouch_options_test.c",
+   "sha256": "00fb10a34742d4913f0374f31905c825e580da33ef63b81e2422525334cca8d1",
+   "supersedes": "37b0fd514dd35910a05dc763a14a3ebfbebfcd6984bc48af61ee9b97c9ea4fd0",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "bd93843aee42fc91060989d063872393d09419fe",
+   "path": "3ds_port/tests/settings_test.c",
+   "sha256": "eedbd5f299e80df50195813061957cbc3f9b189cc6c5b875bd1f884e2a2c50bb",
+   "supersedes": "55d2399801d42b52dc205b33ef5ed5a6263bbab6b941c7caea473c4d2fb9315b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/Makefile",
+   "sha256": "0dd0eb060c7991396ff5b1b9a5bb78d8dc6827772f71464fe80e45512cb12e14",
+   "supersedes": "293ecafbf139c4a7d07dc7077a9ee15ff619eb6843cba9981d239c29b522d9be",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/include/3ds_move_split.h",
+   "sha256": "a845022172a0275b250f0865d107bdc273035845f84366b79681daee21eb1f14",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/include/3ds_poketouch.h",
+   "sha256": "c7ef8ba6a447d1e5563850f8d98230af7333de2d2bdd0677f34b3aa729d70150",
+   "supersedes": "f31f1193744baa8a98779c506808ff85bc5a6bd166ce3b6ef6a49bcc2119d38e",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/include/3ds_poketouch_options.h",
+   "sha256": "907732eea8206f35fc79961b4f8443514738545fc6cd1035a291486ae9face50",
+   "supersedes": "93994bcf3e02f6303a55798886e4323d88fc7d4c56d63f797dda00096f809636",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/include/3ds_settings.h",
+   "sha256": "f46bbbf0d6c40b7bd1003b3309cecebd7e57f5e652b7e0cff3ff9b09a532332b",
+   "supersedes": "f959356c6074708fdf5a09984b89c1a2a37c8abd6cd39b3f56d56d7d57d5a7a6",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/src/3ds_ball_options_impl.h",
+   "sha256": "9b09e8fbadc16a1da7eb108b80179269daecfc342f4b861731bab1b7832d229c",
+   "supersedes": "19e08b034c93d1d31569afca64c107c34df355ce92314f0e62a9c2b6ae26d81b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/src/3ds_battle_ui_impl.h",
+   "sha256": "d3d9b5145e4f8af8341b5943084169d08f4c01f9480d97a27af197a6d965a670",
+   "supersedes": "72db95151b09f4afc6797cf51ecb647f16ddeb44caa87011b467a92debdcdfce",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/src/3ds_bottom.c",
+   "sha256": "22ef88a6b060b16c74bad217c9ff0c2c4353458bbe0dd54a635e3809c4099d57",
+   "supersedes": "3e44fe932ca177d7325e30d2bb9c75a0154573dffad576f1731ccd6a04715163",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/src/3ds_move_split.c",
+   "sha256": "cc02e234f88b7e7a4c8a89aa79bb58930eba55af78f3836795b36b403022db91",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/src/3ds_poketouch.c",
+   "sha256": "ba7fae91147aa01c3728bf7812797b31566cc44b8ce1df8b60ee500855c3749c",
+   "supersedes": "0d38dbdd9b951540dc5855f1b1a004587c96b75888ff17c554c102c49c8e210c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/src/3ds_poketouch_options.c",
+   "sha256": "b97ab78728bca9909f842190016290d9ac1edab12d488e3ef67c1516c6490741",
+   "supersedes": "6f989aa5c20bc8c28ffdecd3fa9dd783b78822cf2e0fb13731f6ea328918e975",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/src/3ds_settings.c",
+   "sha256": "2b5fb0604041b187bdfd0ffb902af757aee9cf35c347d6bf28167205b4a5a8b2",
+   "supersedes": "c5a1eda98a732891f53c07b2d9b87d575b17aaedaa4a6ea7eaf2df7d4fd2d0f8",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/tests/move_split_test.c",
+   "sha256": "36222aa06a7017329f20c42dc383c13379b83b81bfb51f6c9428da19821c5796",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/tests/poketouch_options_test.c",
+   "sha256": "00fb10a34742d4913f0374f31905c825e580da33ef63b81e2422525334cca8d1",
+   "supersedes": "37b0fd514dd35910a05dc763a14a3ebfbebfcd6984bc48af61ee9b97c9ea4fd0",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "3ds_port/tests/settings_test.c",
+   "sha256": "eedbd5f299e80df50195813061957cbc3f9b189cc6c5b875bd1f884e2a2c50bb",
+   "supersedes": "55d2399801d42b52dc205b33ef5ed5a6263bbab6b941c7caea473c4d2fb9315b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2a83d4894072d3724a0856980ea0ed45f1719bb8",
+   "path": "patches/pokefirered/0420-physical-special-split.json",
+   "sha256": "329110b57e296653bcffde65dfcedf71dec31a153255f2abe7fe897fb75f3b6a",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/Makefile",
+   "sha256": "0dd0eb060c7991396ff5b1b9a5bb78d8dc6827772f71464fe80e45512cb12e14",
+   "supersedes": "293ecafbf139c4a7d07dc7077a9ee15ff619eb6843cba9981d239c29b522d9be",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/include/3ds_move_split.h",
+   "sha256": "a845022172a0275b250f0865d107bdc273035845f84366b79681daee21eb1f14",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/include/3ds_poketouch.h",
+   "sha256": "3b911b86882a2335f346ddb75be76e82932d988d7315a679d7090a248228b82b",
+   "supersedes": "f31f1193744baa8a98779c506808ff85bc5a6bd166ce3b6ef6a49bcc2119d38e",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/include/3ds_poketouch_options.h",
+   "sha256": "007d935230d0d5c1613907bd74a803c0375385d982542f322a3bc4eea019680f",
+   "supersedes": "93994bcf3e02f6303a55798886e4323d88fc7d4c56d63f797dda00096f809636",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/include/3ds_settings.h",
+   "sha256": "f46bbbf0d6c40b7bd1003b3309cecebd7e57f5e652b7e0cff3ff9b09a532332b",
+   "supersedes": "f959356c6074708fdf5a09984b89c1a2a37c8abd6cd39b3f56d56d7d57d5a7a6",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/src/3ds_ball_options_impl.h",
+   "sha256": "9b09e8fbadc16a1da7eb108b80179269daecfc342f4b861731bab1b7832d229c",
+   "supersedes": "19e08b034c93d1d31569afca64c107c34df355ce92314f0e62a9c2b6ae26d81b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/src/3ds_battle_ui_impl.h",
+   "sha256": "5fb70a54126c37ea45bfeb80ccd8ce04620bdf113a2a52ea62fc16c603b050f0",
+   "supersedes": "72db95151b09f4afc6797cf51ecb647f16ddeb44caa87011b467a92debdcdfce",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/src/3ds_bottom.c",
+   "sha256": "15728f50a03ac77ad94958d390b7d8db232b8708ccb64ef2d53813f352e8e6ff",
+   "supersedes": "3e44fe932ca177d7325e30d2bb9c75a0154573dffad576f1731ccd6a04715163",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/src/3ds_move_split.c",
+   "sha256": "cc02e234f88b7e7a4c8a89aa79bb58930eba55af78f3836795b36b403022db91",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/src/3ds_poketouch.c",
+   "sha256": "ba7fae91147aa01c3728bf7812797b31566cc44b8ce1df8b60ee500855c3749c",
+   "supersedes": "0d38dbdd9b951540dc5855f1b1a004587c96b75888ff17c554c102c49c8e210c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/src/3ds_poketouch_options.c",
+   "sha256": "94d67defeb52dba156e53edc3a6e29b3a83391ad3272a1d33b98482c83708047",
+   "supersedes": "6f989aa5c20bc8c28ffdecd3fa9dd783b78822cf2e0fb13731f6ea328918e975",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/src/3ds_settings.c",
+   "sha256": "2b5fb0604041b187bdfd0ffb902af757aee9cf35c347d6bf28167205b4a5a8b2",
+   "supersedes": "c5a1eda98a732891f53c07b2d9b87d575b17aaedaa4a6ea7eaf2df7d4fd2d0f8",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/tests/move_split_test.c",
+   "sha256": "36222aa06a7017329f20c42dc383c13379b83b81bfb51f6c9428da19821c5796",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/tests/poketouch_options_test.c",
+   "sha256": "3787bcfb0dede2582bb9e125b0ae2cfa8205ce743ed38321f36211891fbd2fc7",
+   "supersedes": "37b0fd514dd35910a05dc763a14a3ebfbebfcd6984bc48af61ee9b97c9ea4fd0",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "3ds_port/tests/settings_test.c",
+   "sha256": "eedbd5f299e80df50195813061957cbc3f9b189cc6c5b875bd1f884e2a2c50bb",
+   "supersedes": "55d2399801d42b52dc205b33ef5ed5a6263bbab6b941c7caea473c4d2fb9315b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "patches/pokefirered/0420-physical-special-split.json",
+   "sha256": "329110b57e296653bcffde65dfcedf71dec31a153255f2abe7fe897fb75f3b6a",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "051558e62639fb48e367f74c7223356f42967d5b",
+   "path": "patches/pokefirered/0421-hard-mode.json",
+   "sha256": "bc0d7a038793a229fad63177355231605b8331341d16ebedc3ad7ade6d84e384",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/Makefile",
+   "sha256": "0dd0eb060c7991396ff5b1b9a5bb78d8dc6827772f71464fe80e45512cb12e14",
+   "supersedes": "293ecafbf139c4a7d07dc7077a9ee15ff619eb6843cba9981d239c29b522d9be",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/include/3ds_move_split.h",
+   "sha256": "a845022172a0275b250f0865d107bdc273035845f84366b79681daee21eb1f14",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/include/3ds_poketouch.h",
+   "sha256": "2f9abb4280bed8c8c76cc226ac9dd13b785629acea2e85dd53fb8238bfbc29d0",
+   "supersedes": "f31f1193744baa8a98779c506808ff85bc5a6bd166ce3b6ef6a49bcc2119d38e",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/include/3ds_poketouch_options.h",
+   "sha256": "007d935230d0d5c1613907bd74a803c0375385d982542f322a3bc4eea019680f",
+   "supersedes": "93994bcf3e02f6303a55798886e4323d88fc7d4c56d63f797dda00096f809636",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/include/3ds_settings.h",
+   "sha256": "f46bbbf0d6c40b7bd1003b3309cecebd7e57f5e652b7e0cff3ff9b09a532332b",
+   "supersedes": "f959356c6074708fdf5a09984b89c1a2a37c8abd6cd39b3f56d56d7d57d5a7a6",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/src/3ds_ball_options_impl.h",
+   "sha256": "9b09e8fbadc16a1da7eb108b80179269daecfc342f4b861731bab1b7832d229c",
+   "supersedes": "19e08b034c93d1d31569afca64c107c34df355ce92314f0e62a9c2b6ae26d81b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/src/3ds_battle_ui_impl.h",
+   "sha256": "30e3d6941b4e886aaceaf0520a8f5ecefd144e2ddcc46a4ba9ad13031540a491",
+   "supersedes": "72db95151b09f4afc6797cf51ecb647f16ddeb44caa87011b467a92debdcdfce",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/src/3ds_bottom.c",
+   "sha256": "9ad56a38ac118c8c4ac0ddcbd16b9cdb38343d81ff3765b92c5c0d2e0e94eda1",
+   "supersedes": "3e44fe932ca177d7325e30d2bb9c75a0154573dffad576f1731ccd6a04715163",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/src/3ds_move_split.c",
+   "sha256": "cc02e234f88b7e7a4c8a89aa79bb58930eba55af78f3836795b36b403022db91",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/src/3ds_poketouch.c",
+   "sha256": "ba7fae91147aa01c3728bf7812797b31566cc44b8ce1df8b60ee500855c3749c",
+   "supersedes": "0d38dbdd9b951540dc5855f1b1a004587c96b75888ff17c554c102c49c8e210c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/src/3ds_poketouch_options.c",
+   "sha256": "94d67defeb52dba156e53edc3a6e29b3a83391ad3272a1d33b98482c83708047",
+   "supersedes": "6f989aa5c20bc8c28ffdecd3fa9dd783b78822cf2e0fb13731f6ea328918e975",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/src/3ds_settings.c",
+   "sha256": "2b5fb0604041b187bdfd0ffb902af757aee9cf35c347d6bf28167205b4a5a8b2",
+   "supersedes": "c5a1eda98a732891f53c07b2d9b87d575b17aaedaa4a6ea7eaf2df7d4fd2d0f8",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/tests/move_split_test.c",
+   "sha256": "36222aa06a7017329f20c42dc383c13379b83b81bfb51f6c9428da19821c5796",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/tests/poketouch_options_test.c",
+   "sha256": "3787bcfb0dede2582bb9e125b0ae2cfa8205ce743ed38321f36211891fbd2fc7",
+   "supersedes": "37b0fd514dd35910a05dc763a14a3ebfbebfcd6984bc48af61ee9b97c9ea4fd0",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "3ds_port/tests/settings_test.c",
+   "sha256": "eedbd5f299e80df50195813061957cbc3f9b189cc6c5b875bd1f884e2a2c50bb",
+   "supersedes": "55d2399801d42b52dc205b33ef5ed5a6263bbab6b941c7caea473c4d2fb9315b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "patches/pokefirered/0420-physical-special-split.json",
+   "sha256": "329110b57e296653bcffde65dfcedf71dec31a153255f2abe7fe897fb75f3b6a",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "patches/pokefirered/0421-hard-mode.json",
+   "sha256": "bc0d7a038793a229fad63177355231605b8331341d16ebedc3ad7ade6d84e384",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "1d352ff425665c727edf437941e410ab0729c5b4",
+   "path": "patches/pokefirered/0422-catch-chance-and-damage-range.json",
+   "sha256": "a14150078c10d2c93399cc2b6644b7fe5985c3066280af38f4baddc1e00422ea",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/Makefile",
+   "sha256": "0dd0eb060c7991396ff5b1b9a5bb78d8dc6827772f71464fe80e45512cb12e14",
+   "supersedes": "293ecafbf139c4a7d07dc7077a9ee15ff619eb6843cba9981d239c29b522d9be",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/include/3ds_move_split.h",
+   "sha256": "a845022172a0275b250f0865d107bdc273035845f84366b79681daee21eb1f14",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/include/3ds_poketouch.h",
+   "sha256": "2f9abb4280bed8c8c76cc226ac9dd13b785629acea2e85dd53fb8238bfbc29d0",
+   "supersedes": "f31f1193744baa8a98779c506808ff85bc5a6bd166ce3b6ef6a49bcc2119d38e",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/include/3ds_poketouch_options.h",
+   "sha256": "007d935230d0d5c1613907bd74a803c0375385d982542f322a3bc4eea019680f",
+   "supersedes": "93994bcf3e02f6303a55798886e4323d88fc7d4c56d63f797dda00096f809636",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/include/3ds_settings.h",
+   "sha256": "f46bbbf0d6c40b7bd1003b3309cecebd7e57f5e652b7e0cff3ff9b09a532332b",
+   "supersedes": "f959356c6074708fdf5a09984b89c1a2a37c8abd6cd39b3f56d56d7d57d5a7a6",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/src/3ds_ball_options_impl.h",
+   "sha256": "9b09e8fbadc16a1da7eb108b80179269daecfc342f4b861731bab1b7832d229c",
+   "supersedes": "19e08b034c93d1d31569afca64c107c34df355ce92314f0e62a9c2b6ae26d81b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/src/3ds_battle_ui_impl.h",
+   "sha256": "30e3d6941b4e886aaceaf0520a8f5ecefd144e2ddcc46a4ba9ad13031540a491",
+   "supersedes": "72db95151b09f4afc6797cf51ecb647f16ddeb44caa87011b467a92debdcdfce",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/src/3ds_bottom.c",
+   "sha256": "9ad56a38ac118c8c4ac0ddcbd16b9cdb38343d81ff3765b92c5c0d2e0e94eda1",
+   "supersedes": "3e44fe932ca177d7325e30d2bb9c75a0154573dffad576f1731ccd6a04715163",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/src/3ds_move_split.c",
+   "sha256": "cc02e234f88b7e7a4c8a89aa79bb58930eba55af78f3836795b36b403022db91",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/src/3ds_poketouch.c",
+   "sha256": "ba7fae91147aa01c3728bf7812797b31566cc44b8ce1df8b60ee500855c3749c",
+   "supersedes": "0d38dbdd9b951540dc5855f1b1a004587c96b75888ff17c554c102c49c8e210c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/src/3ds_poketouch_options.c",
+   "sha256": "94d67defeb52dba156e53edc3a6e29b3a83391ad3272a1d33b98482c83708047",
+   "supersedes": "6f989aa5c20bc8c28ffdecd3fa9dd783b78822cf2e0fb13731f6ea328918e975",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/src/3ds_settings.c",
+   "sha256": "2b5fb0604041b187bdfd0ffb902af757aee9cf35c347d6bf28167205b4a5a8b2",
+   "supersedes": "c5a1eda98a732891f53c07b2d9b87d575b17aaedaa4a6ea7eaf2df7d4fd2d0f8",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/tests/move_split_test.c",
+   "sha256": "36222aa06a7017329f20c42dc383c13379b83b81bfb51f6c9428da19821c5796",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/tests/poketouch_options_test.c",
+   "sha256": "3787bcfb0dede2582bb9e125b0ae2cfa8205ce743ed38321f36211891fbd2fc7",
+   "supersedes": "37b0fd514dd35910a05dc763a14a3ebfbebfcd6984bc48af61ee9b97c9ea4fd0",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "3ds_port/tests/settings_test.c",
+   "sha256": "eedbd5f299e80df50195813061957cbc3f9b189cc6c5b875bd1f884e2a2c50bb",
+   "supersedes": "55d2399801d42b52dc205b33ef5ed5a6263bbab6b941c7caea473c4d2fb9315b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "patches/pokefirered/0420-physical-special-split.json",
+   "sha256": "329110b57e296653bcffde65dfcedf71dec31a153255f2abe7fe897fb75f3b6a",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "patches/pokefirered/0421-hard-mode.json",
+   "sha256": "bc0d7a038793a229fad63177355231605b8331341d16ebedc3ad7ade6d84e384",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "patches/pokefirered/0422-catch-chance-and-damage-range.json",
+   "sha256": "a14150078c10d2c93399cc2b6644b7fe5985c3066280af38f4baddc1e00422ea",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "2bb73a4ae9cc4cd05d4e5a838b9a8b7f7b7c2f5a",
+   "path": "patches/pokefirered/0423-autosave.json",
+   "sha256": "5e520da067ec0f5a540bf27359386a78cc8e0fe41d44679524acf765c8a415ff",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/Makefile",
+   "sha256": "ce348e6ffce6c0214dd4777be92570c3da89aaf08c27e33624d527ecf984ea91",
+   "supersedes": "293ecafbf139c4a7d07dc7077a9ee15ff619eb6843cba9981d239c29b522d9be",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/include/3ds_move_split.h",
+   "sha256": "a845022172a0275b250f0865d107bdc273035845f84366b79681daee21eb1f14",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/include/3ds_poketouch.h",
+   "sha256": "2f9abb4280bed8c8c76cc226ac9dd13b785629acea2e85dd53fb8238bfbc29d0",
+   "supersedes": "f31f1193744baa8a98779c506808ff85bc5a6bd166ce3b6ef6a49bcc2119d38e",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/include/3ds_poketouch_options.h",
+   "sha256": "007d935230d0d5c1613907bd74a803c0375385d982542f322a3bc4eea019680f",
+   "supersedes": "93994bcf3e02f6303a55798886e4323d88fc7d4c56d63f797dda00096f809636",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/include/3ds_screenshot.h",
+   "sha256": "18c7c42cfbaf15a8728b7cc7b075f657a793be183fad5c69188e41f283bcc147",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/include/3ds_settings.h",
+   "sha256": "f46bbbf0d6c40b7bd1003b3309cecebd7e57f5e652b7e0cff3ff9b09a532332b",
+   "supersedes": "f959356c6074708fdf5a09984b89c1a2a37c8abd6cd39b3f56d56d7d57d5a7a6",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/src/3ds_ball_options_impl.h",
+   "sha256": "9b09e8fbadc16a1da7eb108b80179269daecfc342f4b861731bab1b7832d229c",
+   "supersedes": "19e08b034c93d1d31569afca64c107c34df355ce92314f0e62a9c2b6ae26d81b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/src/3ds_battle_ui_impl.h",
+   "sha256": "30e3d6941b4e886aaceaf0520a8f5ecefd144e2ddcc46a4ba9ad13031540a491",
+   "supersedes": "72db95151b09f4afc6797cf51ecb647f16ddeb44caa87011b467a92debdcdfce",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/src/3ds_bottom.c",
+   "sha256": "9ad56a38ac118c8c4ac0ddcbd16b9cdb38343d81ff3765b92c5c0d2e0e94eda1",
+   "supersedes": "3e44fe932ca177d7325e30d2bb9c75a0154573dffad576f1731ccd6a04715163",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/src/3ds_game_bridge.c",
+   "sha256": "79ea17ac6913833728ea357df1c51015f5f9b39349cd692d25635adecc5447dc",
+   "supersedes": "58e82087fdd62607dfe87eab07d9c54f2aee6519147a8f40e02e09ed4ebc1ebf",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/src/3ds_move_split.c",
+   "sha256": "cc02e234f88b7e7a4c8a89aa79bb58930eba55af78f3836795b36b403022db91",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/src/3ds_poketouch.c",
+   "sha256": "ba7fae91147aa01c3728bf7812797b31566cc44b8ce1df8b60ee500855c3749c",
+   "supersedes": "0d38dbdd9b951540dc5855f1b1a004587c96b75888ff17c554c102c49c8e210c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/src/3ds_poketouch_options.c",
+   "sha256": "94d67defeb52dba156e53edc3a6e29b3a83391ad3272a1d33b98482c83708047",
+   "supersedes": "6f989aa5c20bc8c28ffdecd3fa9dd783b78822cf2e0fb13731f6ea328918e975",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/src/3ds_screenshot.c",
+   "sha256": "2341b2075c104c89cd4ee6ef17291150ea23ea38d2c7e41f5dc416e07fc63e58",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/src/3ds_settings.c",
+   "sha256": "2b5fb0604041b187bdfd0ffb902af757aee9cf35c347d6bf28167205b4a5a8b2",
+   "supersedes": "c5a1eda98a732891f53c07b2d9b87d575b17aaedaa4a6ea7eaf2df7d4fd2d0f8",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/tests/move_split_test.c",
+   "sha256": "36222aa06a7017329f20c42dc383c13379b83b81bfb51f6c9428da19821c5796",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/tests/poketouch_options_test.c",
+   "sha256": "3787bcfb0dede2582bb9e125b0ae2cfa8205ce743ed38321f36211891fbd2fc7",
+   "supersedes": "37b0fd514dd35910a05dc763a14a3ebfbebfcd6984bc48af61ee9b97c9ea4fd0",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/tests/screenshot_test.c",
+   "sha256": "aceec63df0317aa93e1b060252a7ae208807d10e6e7abcf6d4bc67aa7d4c37ae",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "3ds_port/tests/settings_test.c",
+   "sha256": "eedbd5f299e80df50195813061957cbc3f9b189cc6c5b875bd1f884e2a2c50bb",
+   "supersedes": "55d2399801d42b52dc205b33ef5ed5a6263bbab6b941c7caea473c4d2fb9315b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "patches/pokefirered/0420-physical-special-split.json",
+   "sha256": "329110b57e296653bcffde65dfcedf71dec31a153255f2abe7fe897fb75f3b6a",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "patches/pokefirered/0421-hard-mode.json",
+   "sha256": "bc0d7a038793a229fad63177355231605b8331341d16ebedc3ad7ade6d84e384",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "patches/pokefirered/0422-catch-chance-and-damage-range.json",
+   "sha256": "a14150078c10d2c93399cc2b6644b7fe5985c3066280af38f4baddc1e00422ea",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "591f7639a11acc08558e82be31c02c08a1aa8031",
+   "path": "patches/pokefirered/0423-autosave.json",
+   "sha256": "5e520da067ec0f5a540bf27359386a78cc8e0fe41d44679524acf765c8a415ff",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/Makefile",
+   "sha256": "ce348e6ffce6c0214dd4777be92570c3da89aaf08c27e33624d527ecf984ea91",
+   "supersedes": "293ecafbf139c4a7d07dc7077a9ee15ff619eb6843cba9981d239c29b522d9be",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/include/3ds_move_split.h",
+   "sha256": "a845022172a0275b250f0865d107bdc273035845f84366b79681daee21eb1f14",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/include/3ds_poketouch.h",
+   "sha256": "2f9abb4280bed8c8c76cc226ac9dd13b785629acea2e85dd53fb8238bfbc29d0",
+   "supersedes": "f31f1193744baa8a98779c506808ff85bc5a6bd166ce3b6ef6a49bcc2119d38e",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/include/3ds_poketouch_options.h",
+   "sha256": "007d935230d0d5c1613907bd74a803c0375385d982542f322a3bc4eea019680f",
+   "supersedes": "93994bcf3e02f6303a55798886e4323d88fc7d4c56d63f797dda00096f809636",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/include/3ds_screenshot.h",
+   "sha256": "18c7c42cfbaf15a8728b7cc7b075f657a793be183fad5c69188e41f283bcc147",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/include/3ds_settings.h",
+   "sha256": "f46bbbf0d6c40b7bd1003b3309cecebd7e57f5e652b7e0cff3ff9b09a532332b",
+   "supersedes": "f959356c6074708fdf5a09984b89c1a2a37c8abd6cd39b3f56d56d7d57d5a7a6",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/src/3ds_ball_options_impl.h",
+   "sha256": "9b09e8fbadc16a1da7eb108b80179269daecfc342f4b861731bab1b7832d229c",
+   "supersedes": "19e08b034c93d1d31569afca64c107c34df355ce92314f0e62a9c2b6ae26d81b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/src/3ds_battle_ui_impl.h",
+   "sha256": "30e3d6941b4e886aaceaf0520a8f5ecefd144e2ddcc46a4ba9ad13031540a491",
+   "supersedes": "72db95151b09f4afc6797cf51ecb647f16ddeb44caa87011b467a92debdcdfce",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/src/3ds_bottom.c",
+   "sha256": "9ad56a38ac118c8c4ac0ddcbd16b9cdb38343d81ff3765b92c5c0d2e0e94eda1",
+   "supersedes": "3e44fe932ca177d7325e30d2bb9c75a0154573dffad576f1731ccd6a04715163",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/src/3ds_game_bridge.c",
+   "sha256": "79ea17ac6913833728ea357df1c51015f5f9b39349cd692d25635adecc5447dc",
+   "supersedes": "58e82087fdd62607dfe87eab07d9c54f2aee6519147a8f40e02e09ed4ebc1ebf",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/src/3ds_move_split.c",
+   "sha256": "cc02e234f88b7e7a4c8a89aa79bb58930eba55af78f3836795b36b403022db91",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/src/3ds_poketouch.c",
+   "sha256": "ba7fae91147aa01c3728bf7812797b31566cc44b8ce1df8b60ee500855c3749c",
+   "supersedes": "0d38dbdd9b951540dc5855f1b1a004587c96b75888ff17c554c102c49c8e210c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/src/3ds_poketouch_options.c",
+   "sha256": "94d67defeb52dba156e53edc3a6e29b3a83391ad3272a1d33b98482c83708047",
+   "supersedes": "6f989aa5c20bc8c28ffdecd3fa9dd783b78822cf2e0fb13731f6ea328918e975",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/src/3ds_screenshot.c",
+   "sha256": "2341b2075c104c89cd4ee6ef17291150ea23ea38d2c7e41f5dc416e07fc63e58",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/src/3ds_settings.c",
+   "sha256": "2b5fb0604041b187bdfd0ffb902af757aee9cf35c347d6bf28167205b4a5a8b2",
+   "supersedes": "c5a1eda98a732891f53c07b2d9b87d575b17aaedaa4a6ea7eaf2df7d4fd2d0f8",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/tests/move_split_test.c",
+   "sha256": "36222aa06a7017329f20c42dc383c13379b83b81bfb51f6c9428da19821c5796",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/tests/poketouch_options_test.c",
+   "sha256": "3787bcfb0dede2582bb9e125b0ae2cfa8205ce743ed38321f36211891fbd2fc7",
+   "supersedes": "37b0fd514dd35910a05dc763a14a3ebfbebfcd6984bc48af61ee9b97c9ea4fd0",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/tests/screenshot_test.c",
+   "sha256": "aceec63df0317aa93e1b060252a7ae208807d10e6e7abcf6d4bc67aa7d4c37ae",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "3ds_port/tests/settings_test.c",
+   "sha256": "eedbd5f299e80df50195813061957cbc3f9b189cc6c5b875bd1f884e2a2c50bb",
+   "supersedes": "55d2399801d42b52dc205b33ef5ed5a6263bbab6b941c7caea473c4d2fb9315b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "patches/pokefirered/0420-physical-special-split.json",
+   "sha256": "329110b57e296653bcffde65dfcedf71dec31a153255f2abe7fe897fb75f3b6a",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "patches/pokefirered/0421-hard-mode.json",
+   "sha256": "bc0d7a038793a229fad63177355231605b8331341d16ebedc3ad7ade6d84e384",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "patches/pokefirered/0422-catch-chance-and-damage-range.json",
+   "sha256": "a14150078c10d2c93399cc2b6644b7fe5985c3066280af38f4baddc1e00422ea",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "patches/pokefirered/0423-autosave.json",
+   "sha256": "5e520da067ec0f5a540bf27359386a78cc8e0fe41d44679524acf765c8a415ff",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "045b9bfb7f2d09ba910dae6428beaa8299deb4e1",
+   "path": "patches/pokefirered/0424-rematches.json",
+   "sha256": "b4e8698182eb68961dc66b82d449fbeb547632cd15cec1e5c32c5ce857ece746",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "7e32667c72f47ce797350821226ddbfedffe706b",
+   "path": "3ds_port/include/3ds_poketouch.h",
+   "sha256": "d58fcd3b4be1f898d027c722b3a2ed19a4fa9b8624c2d8dad6943c6cfbc86493",
+   "supersedes": "2f9abb4280bed8c8c76cc226ac9dd13b785629acea2e85dd53fb8238bfbc29d0",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "7e32667c72f47ce797350821226ddbfedffe706b",
+   "path": "3ds_port/src/3ds_bottom.c",
+   "sha256": "7e1863d8e6ac44166e4ab7cdd85878c5077e1851564ceca4b449792ec1699fe0",
+   "supersedes": "9ad56a38ac118c8c4ac0ddcbd16b9cdb38343d81ff3765b92c5c0d2e0e94eda1",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "7e32667c72f47ce797350821226ddbfedffe706b",
+   "path": "3ds_port/src/3ds_poketouch.c",
+   "sha256": "804ef71bb29efdd301af1bf33376e6efe4e37b95b5e82e90dbfc93cf6b49f68c",
+   "supersedes": "ba7fae91147aa01c3728bf7812797b31566cc44b8ce1df8b60ee500855c3749c",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "7e32667c72f47ce797350821226ddbfedffe706b",
+   "path": "3ds_port/src/3ds_poketouch_options.c",
+   "sha256": "5c784a055f5b44d4548adc648b5b110f922f5cbb17271aaa256014e424d1670b",
+   "supersedes": "94d67defeb52dba156e53edc3a6e29b3a83391ad3272a1d33b98482c83708047",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "7e32667c72f47ce797350821226ddbfedffe706b",
+   "path": "CHANGELOG.md",
+   "sha256": "c8ebcbc5d7eaa8308fa6766a5c1bda8947aa3f10b74552f8efa72e89026fb7da",
+   "supersedes": "01767708115b2a422c915c68989a585fe20ca6bb1d7b0737c3ad475d33e10d6b",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "7e32667c72f47ce797350821226ddbfedffe706b",
+   "path": "docs/QUALITY-OF-LIFE.md",
+   "sha256": "dfce4742e3107c378c1f357bd2ac042489e41523c8e64d1a9b8cc6749368d7ec",
+   "supersedes": "81cafb0a2e1c7574e6bcaa4dbe43118d90077f4da7800ac72eb519da72b36a5f",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "7e32667c72f47ce797350821226ddbfedffe706b",
+   "path": "patches/pokefirered/0425-statistics-counters.json",
+   "sha256": "c23fa704334e663dbb662a521e4798ba9b84690b680e7dc921ac976b3dd54ca8",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
+  },
+  {
+   "commit": "7e32667c72f47ce797350821226ddbfedffe706b",
+   "path": "patches/pokefirered/0426-bag-sorted-by-name.json",
+   "sha256": "374fa09fc717fbb82755121d0e53eaf4c236b61ee7df7211b78309f3e3d4b145",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original port work with disclosed AI assistance; written by Claude Code at Alex's request)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Retrospective review by Claude Code, asked and authorised by Alex on 2027-01-02, of this authored text source at an intermediate commit of the Extras branch (PR 133) whose manifest lagged behind; the final state of the file is recorded in the current manifest. Checked by the audit itself at this snapshot: UTF-8 text, no encoded payload, no embedded-data directive, size limit, source file mode. No ROM bytes, game payloads or binaries."
   }
  ],
  "historical_exclusions": [

@@ -40,6 +40,8 @@ static int sHour = 24;      /* HOUR: FIXED's half hour, 24 is 12:00 (hour=) */
 static int sTypeMatchup;    /* TYPE MATCHUP: 0 shown, 1 hidden (typematchup=) */
 static int sTextInstant;    /* TEXT SPEED: 1 Instant, while the save says FAST (textinstant=) */
 static int sMoveDetails;    /* MOVE DETAILS: 0 shown, 1 hidden (movedetails=) */
+static unsigned sAchv;                   /* ACHIEVEMENTS: the unlocked ones, a bit each (achv=, in hex) */
+static int sExtra[CTR_EXTRA_COUNT];      /* EXTRAS: extraN= */
 static int sCheat[CTR_CHEAT_COUNT];      /* TRUCOS: cheatN= */
 static const uint8_t kCheatMax[CTR_CHEAT_COUNT] = {1, 6, 1, 1, 3, 1, 1};
 static int sPrivateRoom;    /* ONLINE ROOM: 1 private (the room of the code below) (privroom=) */
@@ -56,7 +58,7 @@ static int sLoaded;
  * truncating it on the SD card is what took 3.4 to 6.9 s (0.2.6 and 0.2.7 Old 3DS port.log, one freeze per START that
  * cycled the turbo), and the game froze for the whole of it even with the write on a thread of its own. A missing file
  * is created here, on the first read, which happens while the game starts. */
-#define SETTINGS_FILE_BYTES 640     /* was 256, then 512: the file grew to about 232 bytes in the worst case, then 430 with the cheats, about 480 with DAY/NIGHT and its rows; a shorter old file reads as before */
+#define SETTINGS_FILE_BYTES 768     /* was 256, then 512: the file grew to about 232 bytes in the worst case, then 430 with the cheats, about 480 with DAY/NIGHT and its rows; a shorter old file reads as before */
 static FILE *sFile;
 
 static const char *const kLookKey[4] = {"look_red=", "look_leaf=", "look_blue=", "look_surf="};
@@ -189,6 +191,10 @@ static void Load(void)
             sTextInstant = value != 0;
         else if (sscanf(line, "movedetails=%u", &value) == 1)
             sMoveDetails = value != 0;
+        else if (sscanf(line, "achv=%x", &value) == 1)
+            sAchv = value;
+        else if (strncmp(line, "extra", 5) == 0 && line[5] >= '0' && line[5] < '0' + CTR_EXTRA_COUNT && sscanf(line + 6, "=%u", &value) == 1)
+            sExtra[line[5] - '0'] = value != 0;
         else if (strncmp(line, "cheat", 5) == 0 && line[5] >= '0' && line[5] < '0' + CTR_CHEAT_COUNT && sscanf(line + 6, "=%u", &value) == 1)
             sCheat[line[5] - '0'] = value <= kCheatMax[line[5] - '0'] ? (int)value : 0;
         else if (sscanf(line, "localplay=%u", &value) == 1)
@@ -297,6 +303,11 @@ static void Format(char *text, size_t size)
         length += snprintf(text + length, size - (size_t)length, "textinstant=1\n");
     if (sMoveDetails && length > 0 && (size_t)length < size)
         length += snprintf(text + length, size - (size_t)length, "movedetails=1\n");
+    if (sAchv && length > 0 && (size_t)length < size)
+        length += snprintf(text + length, size - (size_t)length, "achv=%x\n", sAchv);
+    for (int i = 0; i < CTR_EXTRA_COUNT; ++i)
+        if (sExtra[i] && length > 0 && (size_t)length < size)
+            length += snprintf(text + length, size - (size_t)length, "extra%d=1\n", i);
     for (int i = 0; i < CTR_CHEAT_COUNT; ++i)
         if (sCheat[i] && length > 0 && (size_t)length < size)
             length += snprintf(text + length, size - (size_t)length, "cheat%d=%d\n", i, sCheat[i]);
@@ -514,6 +525,37 @@ void CtrSettings_SetTmReuse(int on)
     if (on == sTmReuse)
         return;
     sTmReuse = on;
+    Save();
+}
+
+int CtrSettings_Extra(int id)
+{
+    Load();
+    return id >= 0 && id < CTR_EXTRA_COUNT ? sExtra[id] : 0;
+}
+
+void CtrSettings_SetExtra(int id, int on)
+{
+    Load();
+    on = on != 0;
+    if (id < 0 || id >= CTR_EXTRA_COUNT || on == sExtra[id])
+        return;
+    sExtra[id] = on;
+    Save();
+}
+
+unsigned CtrSettings_Achievements(void)
+{
+    Load();
+    return sAchv;
+}
+
+void CtrSettings_UnlockAchievements(unsigned mask)
+{
+    Load();
+    if ((sAchv | mask) == sAchv)
+        return;
+    sAchv |= mask;
     Save();
 }
 

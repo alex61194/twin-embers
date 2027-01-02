@@ -489,6 +489,20 @@ int main(int argc, char **argv)
               update(&sh,&pt); if(dir) ppm(dir,"box_party_shiny"); update(&pt,&b2); }
             b2.box.pos=8; update(&old,&b2); b2.box.area=ST_AREA_TITLE; update(&old,&b2);
             b2.box.area=ST_AREA_BUTTONS; b2.box.pos=1; update(&old,&b2); b2.box.pos=0; b2.box.pressed=ST_HIT_BUTTON_PARTY; update(&old,&b2); b2.box.pressed=-1;
+            { CtrPokeTouchView so=b2; so.box.area=ST_AREA_BOX; so.box.pos=3; so.box.sortOn=1; so.box.sortMode=-1; update(&old,&so); if(dir) ppm(dir,"box_sort_button");
+              so.box.sortScreen=1; so.box.sortMode=2; update(&old,&so); if(dir) ppm(dir,"box_sort_screen");
+              if(getenv("PT_STYLE") && atoi(getenv("PT_STYLE"))==1) {   /* hit codes in the Poke Ball style (the frame is shifted by the layout) */
+                CtrPokeTouchRect dummy; (void)dummy;
+                int found[4]={0,0,0,0}, back=0, none=0;
+                for(int y=0;y<240;++y) { for(int x=0;x<320;++x) { int h=CtrPokeTouch_BoxHit(&so,x,y); if(h>=ST_HIT_SORT_MODE && h<ST_HIT_SORT_MODE+4) found[h-ST_HIT_SORT_MODE]++; else if(h==ST_HIT_SORT_BACK) back++; else if(h==ST_HIT_NONE) none++; else assert(0); } }
+                for(int i=0;i<4;++i) { assert(found[i]>500); }
+                assert(back>500 && none>0);
+                so.box.sortScreen=0; int sortPix=0;
+                for(int y=0;y<240;++y) { for(int x=0;x<320;++x) { if(CtrPokeTouch_BoxHit(&so,x,y)==ST_HIT_BUTTON_SORT) sortPix++; } }
+                assert(sortPix>1000); so.box.sortOn=0;
+                for(int y=0;y<240;++y) { for(int x=0;x<320;++x) { assert(CtrPokeTouch_BoxHit(&so,x,y)!=ST_HIT_BUTTON_SORT); } }
+              }
+            }
             b2.box.area=ST_AREA_PARTY; b2.box.pos=2; for(int i=0;i<6;++i) b2.box.party[i].species=1+i; update(&old,&b2); if(dir) ppm(dir,"box_party");
         {
             CtrPokeTouchView b3=s; CtrPokeTouchView o3; memset(&o3,0,sizeof(o3)); o3.selected=o3.pressed=PT_NONE;
@@ -515,6 +529,9 @@ int main(int argc, char **argv)
             { const CtrPokeTouchView base=b3; CtrPokeTouchView b4=b3; b4.bag.kind=PT_BAG_KIND_SHOP; strcpy(b4.bag.title,"BUY"); b4.bag.money=12400; b4.bag.use=PT_BAG_USE_FIELD; b4.bag.showOwned=1; b4.bag.owned=3;
               for(int i=0;i<PT_BAG_ROWS;++i) b4.bag.row[i].price=(uint16_t)(300+i*400);
               update(&b3,&b4); if(dir) ppm(dir,"bag_shop");
+              b4=base; b4.bag.sortOn=1; b4.bag.sortMode=2; update(&b3,&b4); if(dir) ppm(dir,"bag_sort");
+              if(getenv("PT_STYLE") && atoi(getenv("PT_STYLE"))==1) { assert(CtrPokeTouch_BagHit(&b4,20,159)==PT_BAG_HIT_SORT && CtrPokeTouch_BagHit(&b4,57,159)==PT_BAG_HIT_SORT+1 && CtrPokeTouch_BagHit(&b4,94,159)==PT_BAG_HIT_SORT+2);
+                b4.bag.sortOn=0; assert(CtrPokeTouch_BagHit(&b4,20,159)==-1); }
               b4=base; b4.bag.pocket=1; b4.bag.regX=b4.bag.row[1].item; b4.bag.cursor=2; update(&b3,&b4); if(dir) ppm(dir,"bag_keys");
               b4=base; b4.bag.state=PT_BAG_STATE_ACTIONS; b4.bag.menuCount=4; b4.bag.menuCursor=1; strcpy(b4.bag.menuName[0],"USE"); strcpy(b4.bag.menuName[1],"GIVE"); strcpy(b4.bag.menuName[2],"TOSS"); strcpy(b4.bag.menuName[3],"CANCEL");
               update(&b3,&b4); if(dir) ppm(dir,"bag_menu");
@@ -1075,6 +1092,17 @@ int main(int argc, char **argv)
               if(t>=PT_PANEL_TURBO&&t<PT_PANEL_TURBO+4) { seen[t-PT_PANEL_TURBO]=1; }
               else if(t>=PT_PANEL_REPEL&&t<PT_PANEL_REPEL+3) { seen[4+t-PT_PANEL_REPEL]=1; } }
             for(int k=0;k<7;++k) assert(seen[k]); }
+          { /* the panel's other pages: statistics (1), the achievements (2-4) and Nuzlocke (5) */
+            static const uint32_t vals[CTR_ACHV_VALUES]={18432,241,37,19,6,2010,3,62,44};
+            z.homeStatsOn=1; z.homeStats=1; z.homeNuzOn=1; z.homeNuzCapOn=1; z.homeNuzAreas=17; z.homeNuzLost=11; z.homeNuzHere=1; z.homeNuzCap=29;
+            memcpy(z.homeAchvValue,vals,sizeof(vals)); z.homeAchvMask=CtrAchv_Reached(vals);
+            for(int k=0;k<6;++k) z.homeStat[k]=(unsigned)(k*1234+7);
+            for(int pg=PT_PAGE_STATS; pg<=PT_PAGE_NUZLOCKE; ++pg) { char nm[32];
+              if(pg==PT_PAGE_NUZLOCKE) { static const char *const names[PT_GRAVE_SHOWN]={"PIDGEY","Brocko","RATTATA","Sparky","CATERPIE","Nibbles","WEEDLE","Zubat"};
+                for(int g=0;g<PT_GRAVE_SHOWN;++g){ z.homeGrave[g].level=(uint8_t)(9+g*2); snprintf(z.homeGrave[g].name,sizeof(z.homeGrave[g].name),"%s",names[g]); } }
+              z.homePage=(uint8_t)pg; update(&old,&z); snprintf(nm,sizeof nm,"home_page%d",pg);
+              if(getenv("PT_PREVIEW_DIR")) ppm(getenv("PT_PREVIEW_DIR"),nm); }
+            z.homeStatsOn=0; z.homeStats=0; z.homePage=0; update(&old,&z); }
           z.homeTurbo=3; update(&old,&z);
           z.homeRepelSteps=87; z.homeRepelTotal=100; z.homeRepelKind=PT_REPEL_PLAIN; z.homeRepelHave[0]=3; update(&old,&z);
           z.homePanel=0; update(&old,&z); if(getenv("PT_PREVIEW_DIR")) ppm(getenv("PT_PREVIEW_DIR"),"home_repel");

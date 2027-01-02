@@ -43,7 +43,9 @@ typedef struct { int16_t x, y, w, h; } CtrPokeTouchRect;
 #define PT_HOME_Y 40
 /* HOME's status panel: the taps it gives (CtrPokeTouch_HomePanelHit). */
 enum { PT_REPEL_PLAIN, PT_REPEL_SUPER, PT_REPEL_MAX };
-enum { PT_PANEL_NONE = -1, PT_PANEL_OUT = 0, PT_PANEL_TURBO = 10, PT_PANEL_REPEL = 20 };
+enum { PT_PAGE_STATS = 1, PT_PAGE_ACHV = 2, PT_PAGE_NUZLOCKE = 5 };       /* the panel's pages after the first: the achievements take 2, 3 and 4 */
+#define PT_GRAVE_SHOWN 8
+enum { PT_PANEL_NONE = -1, PT_PANEL_OUT = 0, PT_PANEL_TURBO = 10, PT_PANEL_REPEL = 20, PT_PANEL_STATS = 30 };
 bool CtrPokeTouch_HomeLayout(void);           /* HOME's layout is the one on the screen */
 bool CtrPokeTouch_HomeStatusHit(int x, int y);
 int CtrPokeTouch_HomePanelHit(int x, int y);
@@ -128,7 +130,8 @@ enum { PT_BAG_STATE_BUSY = 0, PT_BAG_STATE_LIST, PT_BAG_STATE_ACTIONS, PT_BAG_ST
        PT_BAG_STATE_MESSAGE };
 /* Hit codes (CtrPokeTouch_BagHit). */
 enum { PT_BAG_HIT_TAB = 100, PT_BAG_HIT_ROW = 200, PT_BAG_HIT_MENU = 300, PT_BAG_HIT_MESSAGE = 500, PT_BAG_HIT_UP = 600,
-       PT_BAG_HIT_DOWN, PT_BAG_HIT_QTY_UP = 610, PT_BAG_HIT_QTY_DOWN, PT_BAG_HIT_QTY_OK, PT_BAG_HIT_QTY_CANCEL, PT_BAG_HIT_RAIL = 620 };
+       PT_BAG_HIT_DOWN, PT_BAG_HIT_QTY_UP = 610, PT_BAG_HIT_QTY_DOWN, PT_BAG_HIT_QTY_OK, PT_BAG_HIT_QTY_CANCEL, PT_BAG_HIT_RAIL = 620,
+       PT_BAG_HIT_SORT = 630 /* +0 NAME, +1 NUMBER, +2 AMOUNT (SORT, Extras) */ };
 typedef struct {
     uint8_t on;                     /* the viewport shows this Bag (no GBA picture) */
     uint8_t kind;                   /* PT_BAG_KIND_*: the Bag, or a case it opens */
@@ -158,6 +161,7 @@ typedef struct {
     uint16_t tossCount, tossMax;    /* the quantity box: how many, of how many */
     uint8_t use;                    /* PT_BAG_USE_*: what the Bag is open for */
     uint32_t sale, money;           /* selling or buying: what that many come to, and the player's money */
+    uint8_t sortOn, sortMode;       /* SORT (Extras): its three buttons are shown, and the mode the Bag is in (0 name, 1 number, 2 amount) */
     uint8_t showOwned;              /* a mart's selected item: how many the Bag holds (owned), shown */
     uint16_t owned;
     char prompt[96];                /* the Bag's question (YES/NO) or the message it waits on */
@@ -391,6 +395,9 @@ typedef struct {
     int16_t pressed;                /* the hit code under a held touch, or -1 */
     /* MOVE ITEMS: the items the Pokemon hold (a tag on each), the item in hand, and the one under the cursor with
      * its name and description for the note. */
+    uint8_t sortOn;                 /* SORT (Extras): the button is offered on the plate of the hand */
+    uint8_t sortScreen;             /* the sort screen is shown instead of the box */
+    int8_t sortMode;                /* the order last used (0 name, 1 number, 2 level, 3 type), -1 none yet */
     uint8_t items;
     uint16_t slotItem[PT_BOX_SLOTS];
     uint16_t partyItem[6];
@@ -479,6 +486,20 @@ typedef struct {
     uint8_t homeSafari;         /* in the Safari Zone: HOME's note shows the steps left and the balls */
     uint16_t homeSafariSteps;
     uint8_t homeSafariBalls;
+    uint8_t homeStatsOn;        /* the money block of the panel opens more pages: 1 STATISTICS (Extras) is on, 2 only NUZLOCKE is */
+    uint8_t homeStats;          /* the panel shows the statistics page */
+    uint32_t homeStat[6];       /* steps, battles, Pokemon caught, trainer battles, Pokemon Center visits, minutes played */
+    /* The panel's other pages (STATISTICS and NUZLOCKE): homeStats says one is showing and homePage which. */
+    uint8_t homePage;           /* PT_PAGE_*: statistics, the achievements (three pages) or Nuzlocke */
+    uint8_t homeNuzOn;          /* NUZLOCKE is on: the panel has its page */
+    uint8_t homeNuzCapOn;       /* and the level caps are on */
+    uint8_t homeNuzHere;        /* this area's catch is used */
+    uint8_t homeNuzCap;         /* the level cap now */
+    uint16_t homeNuzAreas;      /* areas used */
+    uint16_t homeNuzLost;       /* Pokemon lost */
+    struct { uint8_t level; char name[16]; } homeGrave[PT_GRAVE_SHOWN];   /* the last lost, the newest first (level 0: none) */
+    uint32_t homeAchvMask;      /* the achievements reached */
+    uint32_t homeAchvValue[9];  /* the numbers they count (CTR_ACHV_*) */
     uint8_t homePanel;          /* HOME's status panel is open over the map: the turbo, the Repels and the money */
     uint16_t homeRepelSteps;    /* a Repel in force: its steps left (0: none) */
     uint16_t homeRepelTotal;    /* and the length it began with */
@@ -489,7 +510,7 @@ typedef struct {
     uint8_t optPage;            /* 0-based page index in OPTIONS */
     uint8_t optPageCount;       /* total pages in OPTIONS */
     uint8_t optSection, optSectionCount;   /* the section the page is in (Settings, Graphics, QoL, Nuzlocke, Cheats) and how many there are */
-    uint8_t optDotSection[8];              /* the section of each page (up to 8), for the colours of the PAGE button's dots */
+    uint8_t optDotSection[10];             /* the section of each page (up to 10), for the colours of the PAGE button's dots */
     char optPageName[20];       /* the section's name, "Graphics 1/2" when it has two pages, for the PAGE button */
     char optTab[PT_OPT_TABS][14];   /* every page's name, for its tab */
     uint8_t optPagePressed;     /* the PAGE button is under a held touch */
@@ -679,6 +700,8 @@ typedef struct {
     uint8_t matchup;                /* against the foe: a CTR_FX_* (3ds_type_chart.h), CTR_FX_NONE draws nothing */
     uint8_t stab;                   /* the move is of one of the attacker's own types (same-type attack bonus) */
     uint8_t effectChance;           /* percent chance of its extra effect, 0 for none */
+    uint8_t dmgLow, dmgHigh;        /* DAMAGE RANGE (Extras): the percent of the foe's HP the move takes, smallest and largest roll; dmgHigh 0 for no estimate */
+    uint8_t special;                /* the move uses Sp. Atk and Sp. Def (by its type, or by the move with the split on) */
     int8_t priority;                /* the move's priority bracket, 0 for most */
     char desc[BUI_DESC_LEN];        /* FireRed's description, wrapped when drawn */
 } CtrBattleMove;
@@ -777,6 +800,8 @@ typedef struct {
     uint8_t ball;                   /* the quick ball: CTR_QUICK_BALL_* (3ds_battle_nav.h), NONE for no button */
     uint8_t ballPlace, ballCount;   /* the ball shown among the Bag's balls (the dots) */
     uint16_t ballItem, ballQty;
+    uint8_t ballCatch;              /* CATCH CHANCE (Extras): the percent the shown ball catches with, 255 for none */
+    uint8_t bagBlocked;             /* BUI_ACTION: HARD MODE in a trainer battle: BAG is grey and takes no tap */
     uint8_t runBlocked;             /* BUI_ACTION: fleeing is impossible now (a trainer, a trapping ability or move): RUN is grey and takes no tap */
     char ballName[BUI_ITEM_LEN];
     uint8_t playerFemale;           /* Leaf's bag in the battle Bag */

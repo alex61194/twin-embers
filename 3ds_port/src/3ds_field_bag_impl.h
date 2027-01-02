@@ -37,6 +37,11 @@ static CtrPokeTouchRect BLRow(int i)
     return r;
 }
 static const CtrPokeTouchRect sBLRail = {302, 5, 18, 162};
+static CtrPokeTouchRect BLSort(int i)                    /* SORT (Extras): three keys under the bag */
+{
+    CtrPokeTouchRect r = {(int16_t)(6 + 37 * i), 151, 35, 17};
+    return r;
+}
 
 static CtrPokeTouchRect FBRow(int i)
 {
@@ -81,6 +86,12 @@ static int FBBallListHit(const CtrPokeTouchBag *b, int x, int y)
         return PT_BAG_HIT_QTY_CANCEL;                   /* the round button: B, as CLOSE BAG's row did */
     if (b->count + 1 > PT_BAG_ROWS && UiIn(&sBLRail, x, y))
         return PT_BAG_HIT_RAIL;
+    for (int i = 0; i < 3 && b->sortOn; ++i) {
+        CtrPokeTouchRect r = BLSort(i);
+
+        if (UiIn(&r, x, y))
+            return PT_BAG_HIT_SORT + i;
+    }
     for (int i = 0; i < PT_BAG_ROWS; ++i) {
         CtrPokeTouchRect r = BLRow(i);
 
@@ -475,7 +486,7 @@ static void FBBallSide(const CtrPokeTouchBag *b, int female)
 {
     static const uint16_t icon[3] = {13, 360, 4};       /* FireRed's items for the three pockets: a Potion, the Bicycle, a Poke Ball */
     const char *name = b->kind == PT_BAG_KIND_BAG ? CtrUiText(sFBTabLabel[b->pocket < 3 ? b->pocket : 0]) : b->title;
-    int bag = b->kind == PT_BAG_KIND_BAG;
+    int bag = b->kind == PT_BAG_KIND_BAG, up = b->sortOn ? 6 : 0;   /* SORT's keys push the bag up a little */
     char fit[40];
 
     for (int i = 0; i < 3 && bag; ++i) {
@@ -497,15 +508,21 @@ static void FBBallSide(const CtrPokeTouchBag *b, int female)
         BfPill(61 - w / 2, 28, w, 19, 1, 0);
         UiText(money, 61 - w / 2 + 9, 33, BL_REDTXT, BL_WHITE, 1, 118);
     }
-    BfPlate(61, 104, 46, BF_CREAM);
+    BfPlate(61, 104 - up, 46 - up / 2, BF_CREAM);
     if (bag)
-        FBBallBagPicture(b->pocket, female, 29, 70);
+        FBBallBagPicture(b->pocket, female, 29, 70 - up);
     else if (b->titleItem || b->selItem)
         BItemDraw(b->titleItem ? b->titleItem : b->selItem, 37, 80, 2);
     if (b->selItem && (bag || b->titleItem)) {
-        BfDisc(98, 143, 17, BM_CARD_EDGE);
-        BfDisc(98, 143, 15, EM_WHITE);
-        BItemDraw(b->selItem, 86, 131, 1);
+        BfDisc(98, 143 - up - up / 3, 17, BM_CARD_EDGE);
+        BfDisc(98, 143 - up - up / 3, 15, EM_WHITE);
+        BItemDraw(b->selItem, 86, 131 - up - up / 3, 1);
+    }
+    for (int i = 0; i < 3 && b->sortOn; ++i) {          /* "No." is the game's own order, "x9" the most first */
+        static const char *const label[3] = {"A-Z", "No.", "x9"};
+        CtrPokeTouchRect r = BLSort(i);
+
+        BmPill(&r, label[i], b->sortMode == i, b->pressed == PT_BAG_HIT_SORT + i, 0);
     }
 }
 
