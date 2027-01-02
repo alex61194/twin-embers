@@ -183,6 +183,7 @@ AccessControlInfo:
    - nwm::UDS
    - ptm:u
    - ptm:sysm
+   - mcu::HWC
    - pxi:dev
    - soc:U
    - gsp::Lcd

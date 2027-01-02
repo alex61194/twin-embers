@@ -298,6 +298,8 @@ int CtrWildsCore_Shiny(uint32_t otId, uint32_t personality);
  * announced (ENTER: the game's shiny sound and a ring of stars), once; after that it twinkles now and then while it is seen. */
 enum { CTRW_SP_NONE = 0, CTRW_SP_ENTER, CTRW_SP_TWINKLE };
 int CtrWildsCore_Sparkle(CtrWildsCore *c, int slot, int dx, int dy);
+/* Called when Sparkle answers CTRW_SP_ENTER: a shiny wild has come into sight (the notification LED, 3ds_power.h). */
+void CtrWildsCore_SetShinyHook(void (*hook)(void));
 uint32_t CtrWildsCore_Power(int level, int baseStatSum);
 int CtrWildsCore_RollRoamer(CtrWildsCore *c, int roamerHere, int roamerOut);    /* 1 in 4, as the game's own roamer roll */
 /* A species may be seen: it has a picture, is not an Unown (their letter depends on the chamber) and is a Pokemon. */

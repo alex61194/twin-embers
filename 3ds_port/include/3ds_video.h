@@ -68,6 +68,10 @@ void CtrVideo_SetFlashWindow(const uint16_t *bounds, unsigned count);
 void CtrVideo_HoldBottom(bool hold);
 /* Fast-forward speed (1 = off), shown as >>N in the top screen's corner. */
 void CtrVideo_SetFastForward(unsigned speed);
+/* The low battery's sign, blinking in the top-left corner of the upper screen (3ds_power.h). */
+void CtrVideo_SetBatteryLow(bool low);
+/* 3D DEPTH: 0 the game stays flat with the slider up, 1 normal, 2 the layers come out twice as far. Taken at the next frame. */
+void CtrVideo_SetStereoDepth(int level);
 /* The system tick at which the last shown frame began, just after the refresh it waited for. */
 uint64_t CtrVideo_FrameStartTick(void);
 /*

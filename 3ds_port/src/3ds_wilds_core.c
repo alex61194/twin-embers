@@ -532,6 +532,9 @@ int CtrWildsCore_Shiny(uint32_t otId, uint32_t personality)
     return v < 8;
 }
 
+static void (*sShinyHook)(void);
+void CtrWildsCore_SetShinyHook(void (*hook)(void)) { sShinyHook = hook; }
+
 int CtrWildsCore_Sparkle(CtrWildsCore *c, int slot, int dx, int dy)
 {
     CtrWild *w;
@@ -544,6 +547,8 @@ int CtrWildsCore_Sparkle(CtrWildsCore *c, int slot, int dx, int dy)
     if (!w->shown)
     {
         w->shown = 1;
+        if (sShinyHook)
+            sShinyHook();
         return CTRW_SP_ENTER;
     }
     return w->age % 75 == 15 ? CTRW_SP_TWINKLE : CTRW_SP_NONE;

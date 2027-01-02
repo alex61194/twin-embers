@@ -44,6 +44,8 @@ The game runs in the forwarder's process, under its exheader (`forwarder-rsf.yml
 - Old 3DS: `SystemMode 64MB`, the default mode, 268 MHz. The New 3DS settings are ignored.
 - New 3DS: `CpuSpeed 804MHz` and `EnableL2Cache true`. The game also asks for them at start-up
   (`osSetSpeedupEnable`, which does nothing on an Old 3DS), and `ptm:sysm` is allowed for that.
+- The battery is read through `ptm:u` and the notification LED is lit through `mcu::HWC`; both are allowed, and the game
+  carries on without either if it is refused.
 - Memory stays the 64 MB layout on both (`SystemModeExt Legacy`): the game does not need more,
   and the 124 MB mode would take memory from the HOME Menu's applets.
 
