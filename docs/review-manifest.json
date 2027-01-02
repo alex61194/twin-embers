@@ -9129,7 +9129,7 @@
   },
   {
    "path": "patches/pokefirered/0480-center-services-and-nature-mint.json",
-   "sha256": "5b863d9227cb9ca590879b533ee43d0c44438e09b5f365bd3ef173941fc01035",
+   "sha256": "089f0fe6cbaa3e36bb8d7b9174ae20ace0c34e13ea63848d95a215b750bec07d",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
