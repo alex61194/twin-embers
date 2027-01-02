@@ -3,6 +3,7 @@
  * otherwise, violet for going back), the note card, the frame round the GBA picture, the switch, the icons; and the
  * embers that rise slowly over the backdrop. Included by 3ds_poketouch.c after its Px / Fill and the theme. */
 #include "ember_skin.h"
+#include "ball_icons.h"
 
 static uint16_t TsGet(int x, int y)
 {
@@ -434,6 +435,31 @@ static void EmIcon(int icon, int x, int y, int on)
             *p = a >= 255 ? c : UiMix(*p, c, a * 8 / 255);       /* EmBlend, without the checks and the call a pixel */
         }
     }
+}
+
+/* One of the Poke Ball style's icons (ball_icons.h), centred at (cx, cy) and blended onto what is there. */
+static void BallIcon(int icon, int cx, int cy, int on)
+{
+    const BallIconArt *art = &kBallIcon[icon];
+    int x = cx - art->w / 2, y = cy - art->h / 2;
+
+    for (int u = 0; u < art->w; ++u)
+        for (int v = 0; v < art->h; ++v) {
+            int a = art->a[v * art->w + u];
+            uint32_t over, under;
+            uint16_t *p;
+
+            if (!a || (unsigned)(x + u) >= W || (unsigned)(y + v) >= H)
+                continue;
+            p = &sCanvas[(size_t)(x + u) * H + (H - 1 - (size_t)(y + v))];
+            over = Tone(art->px[v * art->w + u], on);
+            under = *p;
+            a += a >> 3;                                /* 0 to 16; the three channels at once, green apart in the high half */
+            over = (over | over << 16) & 0x07E0F81Fu;
+            under = (under | under << 16) & 0x07E0F81Fu;
+            under = ((over * (uint32_t)a + under * (uint32_t)(16 - a)) >> 4) & 0x07E0F81Fu;
+            *p = (uint16_t)(under | under >> 16);
+        }
 }
 
 /* The embers: a couple of dozen sparks rising slowly over the backdrop, drawn only on pixels that show it (so they

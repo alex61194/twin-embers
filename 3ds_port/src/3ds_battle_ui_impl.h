@@ -904,6 +904,8 @@ static void BDiscIcon(int icon, int cx, int cy, int r, const EmPal *p)
     BDisc(cx, cy, r, p);
     if (icon == BX_FIGHT)
         BFlat(kFlatFight, FLATFIGHT_W, FLATFIGHT_H, cx - FLATFIGHT_W / 2, cy - FLATFIGHT_H / 2);
+    else if (sStyleBall && (icon == BX_BALL || icon == BX_SHOE))
+        BallIcon(icon == BX_BALL ? BALL_ICON_BALL : BALL_ICON_RUN, cx, cy, 1);
     else if (icon == BX_BALL)
         BFlat(kFlatBall, FLATBALL_W, FLATBALL_H, cx - FLATBALL_W / 2, cy - FLATBALL_H / 2);
     else if (icon == BX_SHOE)
