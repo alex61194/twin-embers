@@ -42,7 +42,7 @@ TASK(Task_ReshowPokeStorage)
 
 enum { MODE_STORAGE_PC=1, MODE_STORAGE_BOX, MODE_STORAGE_CHILD };
 enum { K_A=1, K_B=2, K_START=8, K_RIGHT=16, K_LEFT=32, K_UP=64, K_DOWN=128 };
-typedef struct { unsigned held; int touchActive, touchDown, touchX, touchY; } CtrInput;
+typedef struct { unsigned held, down; int touchActive, touchDown, touchX, touchY; } CtrInput;
 static CtrInput input;
 static const CtrInput *CtrInput_Get(void) { return &input; }
 /* The row the controller asks the game's menu cursor to take, and the box place it taps (-1: none). */
@@ -59,6 +59,9 @@ static struct { int mode; CtrPokeTouchView touch; } sShown;   /* touch.box.on 0:
 static int boxHitOverride = -1;
 int CtrPokeTouch_BoxHit(const CtrPokeTouchView *v, int x, int y) { (void)v; (void)x; (void)y; return boxHitOverride; }
 static int sHaveShown;
+/* SORT for the boxes (Extras): the screen's state in 3ds_bottom.c, and what it asks of the game. */
+static int sBoxSortOpen, sBoxSortMode = -1, sortAsked = -1;
+static void CtrBox_AskSort(int mode) { sortAsked = mode; }
 static uint16_t sRouteKey;
 /* PRODUCTION STRUCTS */
 /* PRODUCTION CONTROLLER */
@@ -198,5 +201,16 @@ int main(void)
     gTasks[0].tState=STATE_HANDLE_INPUT; gTasks[0].tSelectedOption=2;   /* the pending ask took the row */
     RunStoragePlan(MODE_STORAGE_PC); assert(!sRouteKey);
     RunStoragePlan(MODE_STORAGE_PC); assert(sRouteKey==K_A); no_repeat(MODE_STORAGE_PC);
+    /* SORT: its button opens the screen without sending the box anything; an order asks the game and lights; BACK or a console button closes. */
+    task(Task_PokeStorageMain,0); sCursorArea=ST_AREA_BOX; sCursorPosition=0;
+    sHaveShown=1; sShown.mode=MODE_STORAGE_BOX; sShown.touch.box.on=1;
+    boxHitOverride=ST_HIT_BUTTON_SORT; tap(MODE_STORAGE_BOX,0,0);
+    assert(sBoxSortOpen==1 && tappedArea<0 && !sRouteKey && sortAsked<0);
+    boxHitOverride=ST_HIT_SORT_MODE+2; tap(MODE_STORAGE_BOX,0,0);
+    assert(sBoxSortOpen==1 && sortAsked==2 && sBoxSortMode==2 && tappedArea<0 && !sRouteKey);
+    boxHitOverride=ST_HIT_SORT_BACK; tap(MODE_STORAGE_BOX,0,0);
+    assert(sBoxSortOpen==0 && tappedArea<0 && !sRouteKey);
+    sBoxSortOpen=1; input=(CtrInput){.down=K_B}; ProcessStorageTouch(MODE_STORAGE_BOX,&input); assert(sBoxSortOpen==0);
+    boxHitOverride=-1; sHaveShown=0; sortAsked=-1;
     puts("storage controller: bridge guards, touch hold/drag, popup identity, direct box taps, physical cancellation and single release PASS");
 }

@@ -494,10 +494,13 @@ int main(int argc, char **argv)
               if(getenv("PT_STYLE") && atoi(getenv("PT_STYLE"))==1) {   /* hit codes in the Poke Ball style (the frame is shifted by the layout) */
                 CtrPokeTouchRect dummy; (void)dummy;
                 int found[4]={0,0,0,0}, back=0, none=0;
-                for(int y=0;y<240;++y) for(int x=0;x<320;++x) { int h=CtrPokeTouch_BoxHit(&so,x,y); if(h>=ST_HIT_SORT_MODE && h<ST_HIT_SORT_MODE+4) found[h-ST_HIT_SORT_MODE]++; else if(h==ST_HIT_SORT_BACK) back++; else if(h==ST_HIT_NONE) none++; else assert(0); }
-                for(int i=0;i<4;++i) assert(found[i]>500); assert(back>500 && none>0);
-                so.box.sortScreen=0; int sortPix=0; for(int y=0;y<240;++y) for(int x=0;x<320;++x) if(CtrPokeTouch_BoxHit(&so,x,y)==ST_HIT_BUTTON_SORT) sortPix++;
-                assert(sortPix>1000); so.box.sortOn=0; for(int y=0;y<240;++y) for(int x=0;x<320;++x) assert(CtrPokeTouch_BoxHit(&so,x,y)!=ST_HIT_BUTTON_SORT);
+                for(int y=0;y<240;++y) { for(int x=0;x<320;++x) { int h=CtrPokeTouch_BoxHit(&so,x,y); if(h>=ST_HIT_SORT_MODE && h<ST_HIT_SORT_MODE+4) found[h-ST_HIT_SORT_MODE]++; else if(h==ST_HIT_SORT_BACK) back++; else if(h==ST_HIT_NONE) none++; else assert(0); } }
+                for(int i=0;i<4;++i) { assert(found[i]>500); }
+                assert(back>500 && none>0);
+                so.box.sortScreen=0; int sortPix=0;
+                for(int y=0;y<240;++y) { for(int x=0;x<320;++x) { if(CtrPokeTouch_BoxHit(&so,x,y)==ST_HIT_BUTTON_SORT) sortPix++; } }
+                assert(sortPix>1000); so.box.sortOn=0;
+                for(int y=0;y<240;++y) { for(int x=0;x<320;++x) { assert(CtrPokeTouch_BoxHit(&so,x,y)!=ST_HIT_BUTTON_SORT); } }
               }
             }
             b2.box.area=ST_AREA_PARTY; b2.box.pos=2; for(int i=0;i<6;++i) b2.box.party[i].species=1+i; update(&old,&b2); if(dir) ppm(dir,"box_party");
