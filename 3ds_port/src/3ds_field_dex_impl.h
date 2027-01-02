@@ -9,21 +9,21 @@
  * Poke Ball style's whole lower screen (the kb... ones, in screen pixels: the tabs and the page's window at the top, the exit piece on the band
  * under them). sBallFull chooses. */
 static const CtrPokeTouchRect kFDTab[3] = {{4, 4, 78, 24}, {85, 4, 78, 24}, {166, 4, 78, 24}};
-static const CtrPokeTouchRect kbFDTab[3] = {{8, 6, 98, 22}, {111, 6, 98, 22}, {214, 6, 98, 22}};
+static const CtrPokeTouchRect kbFDTab[3] = {{6, 6, 100, 22}, {110, 6, 100, 22}, {214, 6, 100, 22}};
 static const CtrUiString sFDTabLabel[3] = {UIS_DEX_LISTS, UIS_DEX_HABITATS, UIS_DEX_SEARCH};
-static const CtrPokeTouchRect kFDClose = {4, 140, 240, 24}, kbFDClose = {8, 136, 226, 22};
+static const CtrPokeTouchRect kFDClose = {4, 140, 240, 24};
 static const CtrPokeTouchRect kFDGridUp = {230, 34, 14, 63}, kFDGridDown = {230, 101, 14, 63};
-static const CtrPokeTouchRect kbFDGridUp = {296, 30, 16, 62}, kbFDGridDown = {296, 96, 16, 62};
-static const CtrPokeTouchRect kFDListHead = {4, 4, 150, 24}, kbFDListHead = {8, 6, 212, 22};
+static const CtrPokeTouchRect kbFDGridUp = {292, 32, 22, 66}, kbFDGridDown = {292, 101, 22, 66};
+static const CtrPokeTouchRect kFDListHead = {4, 4, 150, 24}, kbFDListHead = {6, 6, 198, 20};
 static const CtrPokeTouchRect kFDListUp = {135, 34, 20, 63}, kFDListDown = {135, 101, 20, 63};
-static const CtrPokeTouchRect kbFDListUp = {202, 32, 16, 60}, kbFDListDown = {202, 96, 16, 60};
-static const CtrPokeTouchRect kFDSide = {158, 4, 86, 160}, kbFDSide = {224, 6, 88, 150};
+static const CtrPokeTouchRect kbFDListUp = {184, 30, 20, 67}, kbFDListDown = {184, 101, 20, 67};
+static const CtrPokeTouchRect kFDSide = {158, 4, 86, 160}, kbFDSide = {208, 6, 106, 162};
 static const CtrPokeTouchRect kFDPrev = {220, 4, 24, 80}, kFDNext = {220, 86, 24, 80};
-static const CtrPokeTouchRect kbFDPrev = {240, 4, 72, 80}, kbFDNext = {240, 86, 72, 72};
+static const CtrPokeTouchRect kbFDPrev = {262, 6, 52, 79}, kbFDNext = {262, 89, 52, 79};
 static const CtrPokeTouchRect kFDArea = {156, 124, 38, 18}, kFDCry = {200, 124, 38, 18};   /* on the card, lower right: face + depth */
-static const CtrPokeTouchRect kbFDArea = {212, 124, 44, 22}, kbFDCry = {260, 124, 44, 22};
+static const CtrPokeTouchRect kbFDArea = {195, 6, 58, 22}, kbFDCry = {256, 6, 58, 22};
 #define sFDTab (sBallFull ? kbFDTab : kFDTab)
-#define sFDClose (*(sBallFull ? &kbFDClose : &kFDClose))
+#define sFDClose kFDClose                              /* the Poke Ball style closes with its button */
 #define sFDGridUp (*(sBallFull ? &kbFDGridUp : &kFDGridUp))
 #define sFDGridDown (*(sBallFull ? &kbFDGridDown : &kFDGridDown))
 #define sFDListHead (*(sBallFull ? &kbFDListHead : &kFDListHead))
@@ -325,9 +325,10 @@ static CtrPokeTouchRect FDGridCard(int i)
     CtrPokeTouchRect r = {(int16_t)(4 + (i % 3) * 76), (int16_t)(34 + (i / 3) * 66), 74, 64};
 
     if (sBallFull) {
-        r.x = (int16_t)(8 + (i % 3) * 96);
-        r.y = (int16_t)(30 + (i / 3) * 64);
-        r.w = 92;
+        r.x = (int16_t)(6 + (i % 3) * 95);
+        r.y = (int16_t)(32 + (i / 3) * 69);
+        r.w = 91;
+        r.h = 66;
     }
     return r;
 }
@@ -342,10 +343,10 @@ static CtrPokeTouchRect FDListCard(const CtrPokeTouchDex *d, int i, int n)
         r.w = 118;
     }
     if (sBallFull) {
-        r.x = (int16_t)(n > 1 ? (i == 0 ? 8 : 163) : 8);
+        r.x = (int16_t)(n > 1 && i ? 162 : 6);
         r.y = 32;
-        r.w = (int16_t)(n > 1 ? 149 : 304);
-        r.h = 100;
+        r.w = (int16_t)(n > 1 ? 152 : 308);
+        r.h = 136;
     }
     return r;
 }
@@ -355,10 +356,10 @@ static CtrPokeTouchRect FDListRow(int i)
     CtrPokeTouchRect r = {4, (int16_t)(34 + 26 * i), 128, 25};
 
     if (sBallFull) {
-        r.x = 8;
-        r.y = (int16_t)(32 + 25 * i);
-        r.w = 190;
-        r.h = 24;
+        r.x = 6;
+        r.y = (int16_t)(30 + 28 * i);
+        r.w = 175;
+        r.h = 26;
     }
     return r;
 }
@@ -368,8 +369,10 @@ static CtrPokeTouchRect FDSlot(int i)
     CtrPokeTouchRect r = {(int16_t)(4 + (i % 2) * 108), (int16_t)(4 + (i / 2) * 82), 104, 80};
 
     if (sBallFull) {
-        r.x = (int16_t)(8 + (i % 2) * 116);
-        r.w = 112;
+        r.x = (int16_t)(6 + (i % 2) * 127);
+        r.y = (int16_t)(6 + (i / 2) * 83);
+        r.w = 124;
+        r.h = 79;
     }
     return r;
 }
@@ -419,7 +422,7 @@ int CtrPokeTouch_DexHit(const CtrPokeTouchView *v, int x, int y)
                 if (UiIn(&r, x, y))
                     return PT_DEX_HIT_ITEM + first + i;
             }
-            if (cancel >= 0 && UiIn(&sFDClose, x, y))
+            if (!sBallFull && cancel >= 0 && UiIn(&sFDClose, x, y))
                 return PT_DEX_HIT_ITEM + cancel;
             return -1;
         }
@@ -680,30 +683,29 @@ static void FDCategory(const CtrPokeTouchDex *d, int pressed)
 static void FDPage(const CtrPokeTouchDex *d)
 {
     char no[12], text[32];
-    /* The classic window is (4, 4, 240, 146); the Poke Ball one (8, 6, 304, 150): everything at the right goes on by the 64 px more, the rest by (dx, dy). */
-    int dx = sBallFull ? 4 : 0, dy = sBallFull ? 2 : 0, ew = sBallFull ? 64 : 0, x = 88 + dx;
+    const int x = 88;
 
-    LlWindow(4 + dx, 4 + dy, 240 + ew, 146 + (sBallFull ? 4 : 0));
+    LlWindow(4, 4, 240, 146);
     FDNumber(d->sel.number, no, sizeof(no));
-    LlRibbon(5 + dx, 5 + dy, no, LL_RIB_TOP, LL_RIB_BOT);
-    LlPlate(14 + dx, 26 + dy, 64, EM2_SLATE, 0, 0);
-    FDPicDrawBig(d->sel.species, 14 + dx, 26 + dy);
-    Em2Text(d->sel.name, x, 12 + dy, EM_DARK, EM_DARK_SH, 212 + dx + ew);
-    Em2Text(d->sel.flags & 2 ? d->kind : "?????", x, 26 + dy, EM_DIM, EM_DARK_SH, 212 + dx + ew);
-    FDFootprint(d->sel.species, 218 + dx + ew, 10 + dy);
+    LlRibbon(5, 5, no, LL_RIB_TOP, LL_RIB_BOT);
+    LlPlate(14, 26, 64, EM2_SLATE, 0, 0);
+    FDPicDrawBig(d->sel.species, 14, 26);
+    Em2Text(d->sel.name, x, 12, EM_DARK, EM_DARK_SH, 212);
+    Em2Text(d->sel.flags & 2 ? d->kind : "?????", x, 26, EM_DIM, EM_DARK_SH, 212);
+    FDFootprint(d->sel.species, 218, 10);
     if (d->type[0] >= 0) {
-        int tx = x + LlTypeBadge(x, 48 + dy, d->typeName[0], UiTypeColor(d->type[0])) + 4;
+        int tx = x + LlTypeBadge(x, 48, d->typeName[0], UiTypeColor(d->type[0])) + 4;
 
         if (d->type[1] >= 0)
-            LlTypeBadge(tx, 48 + dy, d->typeName[1], UiTypeColor(d->type[1]));
+            LlTypeBadge(tx, 48, d->typeName[1], UiTypeColor(d->type[1]));
     }
-    LlRule(14 + dx, 98 + dy, 224 + ew);
-    Em2Text(CtrUiText(UIS_DEX_HT), 14 + dx, 106 + dy, EM_DIM, EM_DARK_SH, 60 + dx);
+    LlRule(14, 98, 224);
+    Em2Text(CtrUiText(UIS_DEX_HT), 14, 106, EM_DIM, EM_DARK_SH, 60);
     FDHeight(d, text, sizeof(text));
-    UiTextRight(text, 140 + dx, 106 + dy, EM_DARK, EM_DARK_SH, 1);
-    Em2Text(CtrUiText(UIS_DEX_WT), 14 + dx, 124 + dy, EM_DIM, EM_DARK_SH, 60 + dx);
+    UiTextRight(text, 140, 106, EM_DARK, EM_DARK_SH, 1);
+    Em2Text(CtrUiText(UIS_DEX_WT), 14, 124, EM_DIM, EM_DARK_SH, 60);
     FDWeight(d, text, sizeof(text));
-    UiTextRight(text, 140 + dx, 124 + dy, EM_DARK, EM_DARK_SH, 1);
+    UiTextRight(text, 140, 124, EM_DARK, EM_DARK_SH, 1);
     if (!d->added) {
         const EmPal *pa = &kEmFlame, *pc = &kEmCream;
         int fa = EmButton(sFDArea.x, sFDArea.y, sFDArea.w, sFDArea.h, pa, FB_DEPTH, d->pressed == PT_DEX_HIT_AREA);

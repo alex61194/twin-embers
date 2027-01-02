@@ -133,8 +133,17 @@ static int BBagSelRow(const CtrBattleBag *b)
     return i >= 0 && i < BUI_BAG_ROWS && b->row[i].item ? i : -1;
 }
 
+/* The Poke Ball style's own moves, targets, Party and Bag (3ds_ball_battle_impl.h). */
+static int BrOwns(int state);
+static int BrHit(const CtrBattleView *v, int x, int y);
+static int BrBagRailTarget(const CtrBattleBag *b, int y);
+static void BrDraw(const CtrBattleView *v);
+static void BrUpdate(uint16_t *canvas, const CtrBattleView *old, const CtrBattleView *v, CtrDirtyList *dirty);
+
 int CtrBattleUi_Hit(const CtrBattleView *v, int x, int y)
 {
+    if (BrOwns(v->state))
+        return BrHit(v, x, y);
     if (v->state == BUI_ACTION) {
         for (int i = 0; i < 4; ++i)
             if (BIn(BActRect(v, i), x, y))
@@ -895,6 +904,8 @@ static void BDiscIcon(int icon, int cx, int cy, int r, const EmPal *p)
     BDisc(cx, cy, r, p);
     if (icon == BX_FIGHT)
         BFlat(kFlatFight, FLATFIGHT_W, FLATFIGHT_H, cx - FLATFIGHT_W / 2, cy - FLATFIGHT_H / 2);
+    else if (sStyleBall && (icon == BX_BALL || icon == BX_SHOE))
+        BallIcon(icon == BX_BALL ? BALL_ICON_BALL : BALL_ICON_RUN, cx, cy, 1);
     else if (icon == BX_BALL)
         BFlat(kFlatBall, FLATBALL_W, FLATBALL_H, cx - FLATBALL_W / 2, cy - FLATBALL_H / 2);
     else if (icon == BX_SHOE)
@@ -991,16 +1002,16 @@ static void BStrip(const CtrBattleView *v)
 {
     LlBallTray(BL_TRAY_X, BL_TRAY_Y, 196, 25);
     for (int i = 0; i < 6; ++i) {
-        int kind = v->party[i], left = BL_TRAY_X + 17 + 28 * i;
+        int kind = v->party[i], cx = BL_TRAY_X + 28 + 28 * i;      /* the six are centred on the tray; ball, bar and frame on cx */
 
         if (kind && i == v->activeSlot)                      /* the Pokemon in the lead: a gold frame round its slot */
-            LlLeadFrame(BL_TRAY_X + 13 + 28 * i, BL_TRAY_Y + 1, 22, 23);
+            LlLeadFrame(cx - 11, BL_TRAY_Y, 23, 25);
         if (!kind) {
-            LlTraySlot(left, BL_TRAY_Y + 2);
+            LlTraySlot(cx - 7, BL_TRAY_Y + 5);
             continue;
         }
-        BBall(left + 7, BL_TRAY_Y + 9, kind, kind == 3 ? (v->partyStatus[i] ? v->partyStatus[i] : 7) : v->partyStatus[i]);
-        LlTrayBar(BL_TRAY_X + 15 + 28 * i, BL_TRAY_Y + 18, 18, kind == 2 ? 0 : v->partyHp[i], 100);
+        BBall(cx, BL_TRAY_Y + 9, kind, kind == 3 ? (v->partyStatus[i] ? v->partyStatus[i] : 7) : v->partyStatus[i]);
+        LlTrayBar(cx - 9, BL_TRAY_Y + 19, 19, kind == 2 ? 0 : v->partyHp[i], 100);
     }
 }
 
@@ -1094,12 +1105,12 @@ static void BFightFace(const CtrPokeTouchRect *r, int fy, const CtrBattleView *v
         return;
     LlHpBox(bx, by, 216, 36);
     snprintf(text, sizeof(text), CTR_TR("Lv%u", "Nv%u", "Lv%u", "Nv%u"), (unsigned)v->activeLevel);
-    UiTextRight(text, bx + 192, by + 4, EM_DARK, EM_DARK_SH, 1);
-    Em2Text(v->activeName, bx + 16, by + 4, EM_DARK, EM_DARK_SH, bx + 192 - UiTextWidth(text, 1) - 6);
-    LlHpBar(bx + 13, by + 20, 136, v->activeHp, v->activeMaxHp);
+    UiTextRight(text, bx + 204, by + 6, EM_DARK, EM_DARK_SH, 1);
+    Em2Text(v->activeName, bx + 16, by + 6, EM_DARK, EM_DARK_SH, bx + 204 - UiTextWidth(text, 1) - 6);
+    LlHpBar(bx + 14, by + 21, 142, v->activeHp, v->activeMaxHp);
     if (v->activeMaxHp) {
         snprintf(text, sizeof(text), "%u/%u", (unsigned)v->activeHp, (unsigned)v->activeMaxHp);
-        UiTextRight(text, bx + 196, by + 18, EM_DARK, EM_DARK_SH, 1);
+        UiTextRight(text, bx + 204, by + 21, EM_DARK, EM_DARK_SH, 1);
     }
 }
 
@@ -1579,6 +1590,8 @@ int CtrBattleUi_BagRailTarget(const CtrBattleBag *b, int y)
 {
     int railY = sBUpArrow.y + 22, railH = sBDownArrow.y + sBDownArrow.h - 22 - railY, left = b->count - BUI_BAG_ROWS, thumbH, first, t;
 
+    if (sStyleBall)
+        return BrBagRailTarget(b, y);
     if (left <= 0)
         return -1;
     thumbH = railH * BUI_BAG_ROWS / b->count;
@@ -1720,7 +1733,9 @@ void CtrBattleUi_Draw(uint16_t *canvas, const CtrBattleView *v)
     sCanvas = canvas;
     EmSurface();
     sFlatPieces = 1;
-    if (v->state == BUI_PARTY)
+    if (BrOwns(v->state))
+        BrDraw(v);
+    else if (v->state == BUI_PARTY)
         BParty(v);
     else if (v->state == BUI_BAG)
         BBag(v);
@@ -1792,7 +1807,9 @@ void CtrBattleUi_Update(uint16_t *canvas, const CtrBattleView *old, const CtrBat
     EmSurface();
     sFlatPieces = 1;
     CtrDirty_Clear(dirty);
-    if (v->state == BUI_PARTY || old->state == BUI_PARTY) {
+    if (BrOwns(v->state))
+        BrUpdate(canvas, old, v, dirty);
+    else if (v->state == BUI_PARTY || old->state == BUI_PARTY) {
         /* The Party: a move of the selection or a press redraws its cards, anything else all of it. */
         CtrBattleView still = *old;
 

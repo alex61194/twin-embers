@@ -504,12 +504,12 @@ int main(int argc, char **argv)
               assert( BagRail36(&b3.bag,40)==0 &&  BagRail36(&b3.bag,150)==b3.bag.count); }
             } else {
               /* Poke Ball: the Bag on the whole lower screen, its own rectangles (raw lower-screen coordinates). */
-              assert(CtrPokeTouch_BagHit(&b3,20,40)==PT_BAG_HIT_ROW && CtrPokeTouch_BagHit(&b3,20,134)==PT_BAG_HIT_ROW+4 && CtrPokeTouch_BagHit(&b3,60,12)==PT_BAG_HIT_TAB);
-              assert(CtrPokeTouch_BagHit(&b3,150,12)==PT_BAG_HIT_TAB+1 && CtrPokeTouch_BagHit(&b3,270,170)==PT_BAG_HIT_QTY_CANCEL);
-              assert(CtrPokeTouch_BagHit(&b3,260,130)==PT_BAG_HIT_DOWN && CtrPokeTouch_BagHit(&b3,260,40)==-1 && CtrPokeTouch_BagHit(&b3,260,90)==PT_BAG_HIT_RAIL);
-              assert(CtrPokeTouch_HitTest(10,100)==PT_NONE && CtrPokeTouch_HitBack(270,170) && !CtrPokeTouch_HitBack(10,10) && sBallFull);
-              { int last=-1; for(int y=58;y<=121;++y){ int t=CtrPokeTouch_BagRailTarget(&b3.bag,y); assert(t>=last&&t>=0&&t<=b3.bag.count); last=t; }
-                assert(CtrPokeTouch_BagRailTarget(&b3.bag,58)==0 && CtrPokeTouch_BagRailTarget(&b3.bag,122)==b3.bag.count); }
+              assert(CtrPokeTouch_BagHit(&b3,200,15)==PT_BAG_HIT_ROW && CtrPokeTouch_BagHit(&b3,200,150)==PT_BAG_HIT_ROW+5 && CtrPokeTouch_BagHit(&b3,20,20)==PT_BAG_HIT_TAB);
+              assert(CtrPokeTouch_BagHit(&b3,60,20)==PT_BAG_HIT_TAB+1 && CtrPokeTouch_BagHit(&b3,286,192)==PT_BAG_HIT_QTY_CANCEL);
+              assert(CtrPokeTouch_BagHit(&b3,310,10)==PT_BAG_HIT_RAIL && CtrPokeTouch_BagHit(&b3,310,160)==PT_BAG_HIT_RAIL && CtrPokeTouch_BagHit(&b3,60,100)==-1);
+              assert(CtrPokeTouch_HitTest(10,100)==PT_NONE && CtrPokeTouch_HitBack(286,192) && !CtrPokeTouch_HitBack(10,10) && sBallFull);
+              { int last=-1; for(int y=5;y<=166;++y){ int t=CtrPokeTouch_BagRailTarget(&b3.bag,y); assert(t>=last&&t>=0&&t<=b3.bag.count); last=t; }
+                assert(CtrPokeTouch_BagRailTarget(&b3.bag,5)==0 && CtrPokeTouch_BagRailTarget(&b3.bag,167)==b3.bag.count); }
             }
             /* A mart's BUY list, the key items with a shortcut, and an item's menu: more states to look at (and to keep drawing without a fault). */
             { const CtrPokeTouchView base=b3; CtrPokeTouchView b4=b3; b4.bag.kind=PT_BAG_KIND_SHOP; strcpy(b4.bag.title,"BUY"); b4.bag.money=12400; b4.bag.use=PT_BAG_USE_FIELD; b4.bag.showOwned=1; b4.bag.owned=3;
@@ -518,6 +518,8 @@ int main(int argc, char **argv)
               b4=base; b4.bag.pocket=1; b4.bag.regX=b4.bag.row[1].item; b4.bag.cursor=2; update(&b3,&b4); if(dir) ppm(dir,"bag_keys");
               b4=base; b4.bag.state=PT_BAG_STATE_ACTIONS; b4.bag.menuCount=4; b4.bag.menuCursor=1; strcpy(b4.bag.menuName[0],"USE"); strcpy(b4.bag.menuName[1],"GIVE"); strcpy(b4.bag.menuName[2],"TOSS"); strcpy(b4.bag.menuName[3],"CANCEL");
               update(&b3,&b4); if(dir) ppm(dir,"bag_menu");
+              { static const struct { int state; const char *name; } more[]={{PT_BAG_STATE_QUANTITY,"bag_quantity"},{PT_BAG_STATE_YESNO,"bag_yesno"},{PT_BAG_STATE_MESSAGE,"bag_message"}};
+                for(int k=0;k<3;++k) { b3=b4; b4.bag.state=(uint8_t)more[k].state; b4.bag.menuCursor=0; b4.bag.tossCount=3; strcpy(b4.bag.prompt,"Throw away this item?"); update(&b3,&b4); if(dir) ppm(dir,more[k].name); } }
               b3=base; update(&b4,&b3); }
             old=b3;      /* the canvas holds the Bag now: the next update's old view is the one on the screen */
         }
@@ -866,20 +868,20 @@ int main(int argc, char **argv)
             SHOT("dex_menu");
             if(getenv("PT_STYLE")) {   /* the Poke Ball Pokedex: tabs across the top, in screen pixels */
                 assert(CtrPokeTouch_DexHit(&s,50,15)==PT_DEX_HIT_TAB && CtrPokeTouch_DexHit(&s,160,15)==PT_DEX_HIT_TAB+1 && CtrPokeTouch_DexHit(&s,260,15)==PT_DEX_HIT_TAB+2);
-                assert(CtrPokeTouch_DexHit(&s,5,15)==-1 && CtrPokeTouch_DexHit(&s,160,175)==-1);
+                assert(CtrPokeTouch_DexHit(&s,3,15)==-1 && CtrPokeTouch_DexHit(&s,160,175)==-1);
             }
             d->menuCursor=2; update(&old,&s); d->pressed=PT_DEX_HIT_ITEM+2; update(&old,&s); d->pressed=-1; d->menuCursor=3; update(&old,&s); SHOT("dex_menu_close");
             if(getenv("PT_STYLE"))
-                assert(CtrPokeTouch_DexHit(&s,100,148)==PT_DEX_HIT_ITEM+3 && CtrPokeTouch_DexHit(&s,260,148)==-1);   /* CLOSE: the bar under the cards */
+                assert(CtrPokeTouch_DexHit(&s,100,148)==PT_DEX_HIT_ITEM+1 && CtrPokeTouch_DexHit(&s,260,148)==PT_DEX_HIT_ITEM+2 && CtrPokeTouch_HitBack(286,192));   /* the two cards; CLOSE is the button */
             d->menuCursor=5; SHOT("dex_habitats"); d->menuCursor=7; update(&old,&s); d->menuCursor=6; update(&old,&s);
             d->state=PT_DEX_STATE_LIST; d->listCount=151; d->listFirst=1; d->listCursor=3; d->order=0;
             static const char *const nm[PT_DEX_ROWS]={"IVYSAUR","VENUSAUR","CHARMANDER","CHARMELEON","CHARIZARD"};
             for(int i=0;i<PT_DEX_ROWS;++i) { d->row[i].number=(uint16_t)(2+i); d->row[i].species=(uint16_t)(2+i); d->row[i].flags=(uint8_t)(i==4?1:3); strcpy(d->row[i].name,nm[i]); }
             d->sel=d->row[2]; d->type[0]=9; d->type[1]=-1; strcpy(d->typeName[0],"FIRE");
             SHOT("dex_list");
-            if(getenv("PT_STYLE")) {   /* five rows from y 32, 25 apart; the arrows beside them; the side panel is not a button */
-                assert(CtrPokeTouch_DexHit(&s,100,40)==PT_DEX_HIT_ROW && CtrPokeTouch_DexHit(&s,100,140)==PT_DEX_HIT_ROW+4);
-                assert(CtrPokeTouch_DexHit(&s,210,50)==PT_DEX_HIT_UP && CtrPokeTouch_DexHit(&s,210,120)==PT_DEX_HIT_DOWN && CtrPokeTouch_DexHit(&s,270,60)==-1);
+            if(getenv("PT_STYLE")) {   /* five rows from y 30, 28 apart; the arrows beside them; the side panel is not a button */
+                assert(CtrPokeTouch_DexHit(&s,100,40)==PT_DEX_HIT_ROW && CtrPokeTouch_DexHit(&s,100,150)==PT_DEX_HIT_ROW+4);
+                assert(CtrPokeTouch_DexHit(&s,194,50)==PT_DEX_HIT_UP && CtrPokeTouch_DexHit(&s,194,120)==PT_DEX_HIT_DOWN && CtrPokeTouch_DexHit(&s,270,60)==-1);
             }
             d->listCursor=4; d->type[1]=2; strcpy(d->typeName[1],"FLYING"); d->sel=d->row[3]; update(&old,&s);
             d->pressed=PT_DEX_HIT_ROW+1; update(&old,&s); d->pressed=-1; d->listFirst=0; update(&old,&s);
@@ -895,10 +897,10 @@ int main(int argc, char **argv)
             d->state=PT_DEX_STATE_PAGE; d->sel=d->row[4]; d->sel.flags=3; d->height=17; d->weight=905; strcpy(d->kind,"FLAME POK\xC3\xA9MON");
             strcpy(d->desc,"Spits fire that is hot enough to melt boulders. Known to cause forest fires unintentionally.");
             SHOT("dex_page");
-            {   /* AREA and CRY: lower right of the card (the Poke Ball card is wider: its buttons are further right) */
-                int ax=getenv("PT_STYLE")?228:170, cx=getenv("PT_STYLE")?278:215, by=getenv("PT_STYLE")?135:132;
+            {   /* AREA and CRY: lower right of the card; in the Poke Ball style two of the keys over the data */
+                int ax=getenv("PT_STYLE")?228:170, cx=getenv("PT_STYLE")?278:215, by=getenv("PT_STYLE")?16:132;
                 assert(CtrPokeTouch_DexHit(&s,ax,by)==PT_DEX_HIT_AREA && CtrPokeTouch_DexHit(&s,cx,by)==PT_DEX_HIT_CRY);
-                assert(CtrPokeTouch_DexHit(&s,ax,getenv("PT_STYLE")?160:150)==-1 && CtrPokeTouch_DexHit(&s,100,by)==-1 && CtrPokeTouch_DexHit(&s,ax,176)==-1);
+                assert(CtrPokeTouch_DexHit(&s,ax,getenv("PT_STYLE")?60:150)==-1 && CtrPokeTouch_DexHit(&s,100,by)==-1 && CtrPokeTouch_DexHit(&s,ax,176)==-1);
             }
             d->pressed=PT_DEX_HIT_CRY; update(&old,&s); d->pressed=PT_DEX_HIT_AREA; update(&old,&s); d->pressed=-1; d->added=1; update(&old,&s); d->added=0;
         }
@@ -949,7 +951,7 @@ int main(int argc, char **argv)
         s.save=0; s.saveState=0; s.viewport=0; s.backVisible=0; s.choice.on=1; s.choice.count=2; s.choice.cols=0; s.choice.cursor=0; s.choice.pressed=-1;
         strcpy(s.choice.label[0],"YES"); strcpy(s.choice.label[1],"NO"); strcpy(s.choice.prompt,"Would you like to buy this?");
         strcpy(s.bar[0],""); s.bar[1][0]=0;
-        update(&old,&s); SHOT("choice_yesno"); if(sStyleBall) { assert(sBallFull); assert((CtrPokeTouch_ChoiceHit)(&s,150,50)==PT_CHOICE_HIT_ROW); assert((CtrPokeTouch_ChoiceHit)(&s,150,100)==PT_CHOICE_HIT_ROW+1); assert((CtrPokeTouch_ChoiceHit)(&s,150,150)==-1); assert((CtrPokeTouch_ChoiceHit)(&s,10,50)==-1);   /* raw lower-screen coordinates */ } s.choice.cursor=1; update(&old,&s); s.choice.pressed=PT_CHOICE_HIT_ROW; update(&old,&s); s.choice.pressed=-1; s.choice.cursor=0; update(&old,&s);
+        update(&old,&s); SHOT("choice_yesno"); if(sStyleBall) { assert(sBallFull); assert((CtrPokeTouch_ChoiceHit)(&s,150,110)==PT_CHOICE_HIT_ROW); assert((CtrPokeTouch_ChoiceHit)(&s,150,150)==PT_CHOICE_HIT_ROW+1); assert((CtrPokeTouch_ChoiceHit)(&s,150,50)==-1); assert((CtrPokeTouch_ChoiceHit)(&s,10,110)==-1);   /* raw lower-screen coordinates */ } s.choice.cursor=1; update(&old,&s); s.choice.pressed=PT_CHOICE_HIT_ROW; update(&old,&s); s.choice.pressed=-1; s.choice.cursor=0; update(&old,&s);
         s.choice.count=6; for(int k=0;k<6;++k) snprintf(s.choice.label[k],sizeof(s.choice.label[k]),"CHOICE %d",k+1);
         s.choice.cursor=3; update(&old,&s); SHOT("choice_six"); s.choice.cursor=5; update(&old,&s);
         /* The Union Room's wait for the others (3ds_bottom_union_impl.h): START and CANCEL, then CANCEL alone; each text fits its button / the note. */
@@ -1437,27 +1439,55 @@ int main(int argc, char **argv)
     /* The game's own picture in HOME's layout (the Pokedex's habitat map): into it, a note that changes, and out of it. */
     v.viewport=1; v.pictureHome=1; update(&old,&v); strcpy(v.bar[0],"Pokedex"); strcpy(v.bar[1],"Back goes a step."); update(&old,&v);
     v.pictureHome=0; v.viewport=0; update(&old,&v);
-    /* Poke Ball OPTIONS: its hit zones (rows 20 apart from (8, 34), the value in the right half, the PAGE header, the exit piece). */
+    /* Poke Ball OPTIONS: its hit zones (rows 22 apart in the card from (82, 10), the value in the right half, a tab a page at the left, the button). */
     if (getenv("PT_STYLE")) {
         int row = -1, zone = -1;
 
-        sBallFull = 1; sBallExitR = (CtrPokeTouchRect){240, 162, 74, 38};
-        assert(CtrPokeTouch_OptionHit(20, 40, 7, &row, &zone) && row == 0 && zone == PT_OPT_ZONE_LABEL);
-        assert(CtrPokeTouch_OptionHit(150, 95, 7, &row, &zone) && row == 3 && zone == PT_OPT_ZONE_PREV);
-        assert(CtrPokeTouch_OptionHit(200, 95, 7, &row, &zone) && row == 3 && zone == PT_OPT_ZONE_NEXT);
-        assert(!CtrPokeTouch_OptionHit(236, 40, 7, &row, &zone) && !CtrPokeTouch_OptionHit(20, 53, 7, &row, &zone) && !CtrPokeTouch_OptionHit(20, 40, 0, &row, &zone));
-        assert(CtrPokeTouch_OptionSegment(130, 3) == 0 && CtrPokeTouch_OptionSegment(180, 3) == 1 && CtrPokeTouch_OptionSegment(230, 3) == 2);
-        assert(CtrPokeTouch_HitOptPage(100, 10) && !CtrPokeTouch_HitOptPage(100, 40) && CtrPokeTouch_HitBack(280, 180) && !CtrPokeTouch_HitBack(100, 10));
-        /* The page dots: 12 px zones, one for each page, at the right of the header; a tap elsewhere on the header is no dot (it goes to the next page). */
-        assert(CtrPokeTouch_OptPageDot(230,15,7)==0 && CtrPokeTouch_OptPageDot(237,15,7)==0 && CtrPokeTouch_OptPageDot(238,15,7)==1);
-        assert(CtrPokeTouch_OptPageDot(302,15,7)==6 && CtrPokeTouch_OptPageDot(309,15,7)==6 && CtrPokeTouch_OptPageDot(310,15,7)==-1);
-        assert(CtrPokeTouch_OptPageDot(100,15,7)==-1 && CtrPokeTouch_OptPageDot(230,40,7)==-1 && CtrPokeTouch_OptPageDot(230,2,7)==-1);
-        assert(CtrPokeTouch_OptPageDot(300,15,4)==3 && CtrPokeTouch_OptPageDot(260,15,4)==-1);   /* four pages: four dots from the right */
-        /* Eight pages: the zones are where the eight dots are drawn (312 - (8 - d) * 12), the first at 216, and a ninth count is still eight. */
-        assert(CtrPokeTouch_OptPageDot(216,15,8)==0 && CtrPokeTouch_OptPageDot(222,15,8)==0 && CtrPokeTouch_OptPageDot(228,15,8)==1);
-        assert(CtrPokeTouch_OptPageDot(302,15,8)==7 && CtrPokeTouch_OptPageDot(213,15,8)==-1 && CtrPokeTouch_OptPageDot(216,15,9)==0);
+        sBallFull = 1; sBallExitR = sBfExit;
+        assert(CtrPokeTouch_OptionHit(90, 20, 7, &row, &zone) && row == 0 && zone == PT_OPT_ZONE_LABEL);
+        assert(CtrPokeTouch_OptionHit(200, 85, 7, &row, &zone) && row == 3 && zone == PT_OPT_ZONE_PREV);
+        assert(CtrPokeTouch_OptionHit(300, 85, 7, &row, &zone) && row == 3 && zone == PT_OPT_ZONE_NEXT);
+        assert(!CtrPokeTouch_OptionHit(40, 20, 7, &row, &zone) && !CtrPokeTouch_OptionHit(90, 31, 7, &row, &zone) && !CtrPokeTouch_OptionHit(90, 20, 0, &row, &zone));
+        assert(CtrPokeTouch_OptionSegment(200, 3) == 0 && CtrPokeTouch_OptionSegment(250, 3) == 1 && CtrPokeTouch_OptionSegment(300, 3) == 2);
+        assert(CtrPokeTouch_HitOptPage(40, 20) && !CtrPokeTouch_HitOptPage(100, 40) && CtrPokeTouch_HitBack(286, 192) && !CtrPokeTouch_HitBack(100, 10));
+        /* The tabs: 20 px a page while eight fit, closer with more; nothing under the last one. */
+        assert(CtrPokeTouch_OptPageDot(40, 10, 7) == 0 && CtrPokeTouch_OptPageDot(40, 27, 7) == 1 && CtrPokeTouch_OptPageDot(40, 130, 7) == 6);
+        assert(CtrPokeTouch_OptPageDot(40, 150, 7) == -1 && CtrPokeTouch_OptPageDot(100, 20, 7) == -1 && CtrPokeTouch_OptPageDot(40, 2, 7) == -1);
+        for (int pages = 1; pages <= PT_OPT_TABS; ++pages)
+            for (int tab = 0; tab < pages; ++tab)
+                assert(CtrPokeTouch_OptPageDot(40, BO_CARD_Y + tab * BallOptTabStep(pages) + 5, pages) == tab && BO_CARD_Y + (tab + 1) * BallOptTabStep(pages) <= BO_CARD_Y + BO_CARD_H + 1);
         sBallFull = 0;
         assert(CtrPokeTouch_OptPageDot(230,15,7)==-1);                              /* the classic header has the one PAGE button */
+    }
+    /* The change of screen: closed in the middle (red, the band, white), the new picture exactly at the end, nothing outside its buffer. */
+    if (getenv("PT_STYLE")) {
+        static uint16_t from[W * H], to[W * H], out[W * H + 2];
+        const int steps = CtrPokeTouch_ShutterSteps();
+
+        assert(steps > 0 && steps <= 24);                                           /* 0.4 s at most */
+        for (int i = 0; i < W * H; ++i) {
+            from[i] = 0x1111;
+            to[i] = 0x2222;
+        }
+        for (int button = 0; button < 4; ++button) {
+            out[0] = out[W * H + 1] = 0xabcd;
+            for (int n = 0; n < steps; ++n) {
+                CtrPokeTouch_Shutter(out + 1, from, to, n, button & 1, button >> 1);
+                for (int i = 0; i < W * H; ++i)
+                    assert(out[1 + i] != (n < steps / 2 ? 0x2222 : 0x1111));       /* never the two pictures together */
+            }
+            assert(out[0] == 0xabcd && out[W * H + 1] == 0xabcd && !memcmp(out + 1, to, sizeof(to)));
+            CtrPokeTouch_Shutter(out + 1, from, to, steps / 2, button & 1, button >> 1);
+            for (int i = 0; i < W * H; ++i)
+                assert(out[1 + i] != 0x1111 && out[1 + i] != 0x2222);
+            assert(out[1 + 10 * H + H - 1 - (BO_BAND_Y + 2)] == BL_BAND && out[1 + 10 * H + 5] == BL_WHITE);
+        }
+        memset(&v, 0, sizeof(v));
+        assert(CtrPokeTouch_ScreenKind(&v) == PT_KIND_NONE);
+        v.home = 1; assert(CtrPokeTouch_ScreenKind(&v) == PT_KIND_HOME);
+        v.options = 1; assert(CtrPokeTouch_ScreenKind(&v) == PT_KIND_OPTIONS);
+        v.viewport = 1; assert(CtrPokeTouch_ScreenKind(&v) == PT_KIND_NONE);        /* the game's own picture is the GPU's */
+        v.viewport = v.options = 0; v.choice.on = 1; assert(CtrPokeTouch_ScreenKind(&v) == PT_KIND_NONE);
     }
     /* The Poke Ball style swaps the shared palettes and swaps them back exactly. */
     if (!getenv("PT_STYLE")) {

@@ -1,85 +1,18 @@
 /* The Poke Ball SAVE, Trainer Card and Pokedex on the whole lower screen (included at the end of 3ds_poketouch.c, after 3ds_ball_options_impl.h and its
- * grammar): the red ground down to y 176, the dark band there with the exit piece on it (BallExitR, 240,162 74x38) and the note on the white under it;
+ * grammar): the red ground down to y 176, the dark band there with the round button on it and the note on the white under it (3ds_ball_frame_impl.h);
  * on the ground white cards with a dark-red edge (SAVE and the Card carry a dark-red strip with their title across the top), and pills (white for what
  * is chosen, dark red for the rest). Each screen is drawn again as a whole when anything changes, and its hit zones follow the geometry below while it
  * is up (sBallFull). */
 
-#define BM_CARD_EDGE UI_RGB(150, 22, 26)
-#define BM_CARD_FACE UI_RGB(250, 250, 248)
-#define BM_INK UI_RGB(60, 52, 56)
-#define BM_DIM UI_RGB(120, 112, 116)
-#define BM_RULE UI_RGB(230, 224, 224)
-#define BM_PILL UI_RGB(176, 30, 34)
-#define BM_PILL_EDGE UI_RGB(120, 16, 20)
-#define BM_PRESSED UI_RGB(222, 218, 218)
-#define BM_STRIP UI_RGB(150, 22, 26)
-#define BM_STRIP_HI UI_RGB(178, 34, 40)
-
-/* A white card with the dark-red edge. */
-static void BmCard(int x, int y, int w, int h)
+/* The header word at the top left (none when `title` is NULL: the screen has its own top), the button (none without a way back) and the note. */
+static void BmFrame(const char *title, const char *noteTitle, const char *note, int exits, int backPressed, int backOn)
 {
-    UiRoundFill(x, y, w, h, 6, BM_CARD_EDGE);
-    UiRoundFill(x + 2, y + 2, w - 4, h - 4, 5, BM_CARD_FACE);
-}
-
-/* The dark-red strip across the top of a card (inside its edge), with `title` on it in white. */
-static void BmStrip(int x, int y, int w, const char *title)
-{
-    UiRoundFill(x, y, w, 20, 5, BM_STRIP);
-    Fill(x, y + 10, w, 10, BM_STRIP);
-    Fill(x + 4, y + 1, w - 8, 8, BM_STRIP_HI);
-    UiText(title, x + 10, y + 5, EM_WHITE, BM_PILL_EDGE, 1, x + w - 8);
-}
-
-/* A pill with its word in the middle: white with a red word when chosen, dark red with a white one when not; one under a touch is a shade off. A
- * chosen one with `cursor` has the right-pointing triangle before its word. */
-static void BmPill(const CtrPokeTouchRect *r, const char *label, int chosen, int pressed, int cursor)
-{
-    uint16_t face = chosen ? (pressed ? BM_PRESSED : BL_WHITE) : (pressed ? BM_CARD_EDGE : BM_PILL);
-    int tw = UiTextWidth(label, 1), room = r->w - 8;
-
-    UiRoundFill(r->x, r->y, r->w, r->h, 8, chosen ? BM_CARD_EDGE : BM_PILL_EDGE);
-    UiRoundFill(r->x + 2, r->y + 2, r->w - 4, r->h - 4, 6, face);
-    if (tw > room)
-        tw = room;
-    if (chosen && cursor)
-        LlArrow(r->x + 9, r->y + (r->h - 10) / 2, 6, 10, 3, BL_REDTXT);
-    UiText(label, r->x + (r->w - tw) / 2 + (chosen && cursor ? 5 : 0), r->y + (r->h - UI_TEXT_H) / 2, chosen ? BL_REDTXT : EM_WHITE, face, 1, r->x + r->w - 4);
-}
-
-/* The exit piece at sBallExitR: a white key in a black frame, grey when there is no way back. */
-static void BmExit(const char *exitLabel, int backPressed, int backOn)
-{
-    int tw = UiTextWidth(exitLabel, 1);
-
-    UiRoundFill(sBallExitR.x, sBallExitR.y, sBallExitR.w, sBallExitR.h, 5, BL_BAND);
-    UiRoundFill(sBallExitR.x + 3, sBallExitR.y + 3, sBallExitR.w - 6, sBallExitR.h - 6, 4,
-                !backOn ? UI_RGB(196, 190, 190) : backPressed ? UI_RGB(222, 218, 218) : BL_WHITE);
-    UiText(exitLabel, sBallExitR.x + (sBallExitR.w - tw) / 2, sBallExitR.y + (sBallExitR.h - UI_TEXT_H) / 2, BL_BAND, BL_WHITE, 1, sBallExitR.x + sBallExitR.w - 4);
-}
-
-/* The note's three lines on the white: under the exit piece, so they have the whole width, and close enough for the last one to be whole. */
-static void BmNote(const char *note)
-{
-    MenuWrap(note, 14, BO_BAND_Y + 28, 292, 3, 11, UI_RGB(132, 128, 130), BL_WHITE);
-}
-
-/* The exit piece on the band (the same as the OPTIONS' one), the header word at the top left (none when `title` is NULL: the screen has its own top)
- * and the note on the white under the band. */
-static void BmFrame(const char *title, const char *noteTitle, const char *note, const char *exitLabel, int backPressed, int backOn)
-{
-    sBallExitR = exitLabel ? (CtrPokeTouchRect){240, 162, 74, 38} : (CtrPokeTouchRect){0, 0, 0, 0};   /* no label: no exit piece (SAVE has no BACK) */
-    EmSurface();
-    TsBallGround(BO_BAND_Y);
+    BfGround(exits ? (backOn ? 2 : 1) : 0, backPressed);
     if (title) {
         UiText(title, 14, 10, EM_WHITE, BL_DEEP, 1, 220);
         Fill(8, 26, 304, 1, BL_HAIR);
     }
-    if (exitLabel)
-        BmExit(exitLabel, backPressed, backOn);
-    UiText(noteTitle, 14, BO_BAND_Y + 14, BL_BAND, BL_WHITE, 1, 232);
-    if (note[0])
-        BmNote(note);
+    BfNote(noteTitle, note);
 }
 
 /* A labelled row of a card: the label on the left, the value (red) right-aligned at `right`, a hairline under it. */
@@ -105,7 +38,7 @@ static void BallSaveScreen(const CtrPokeTouchView *v)
                                         "Wird auf der SD-Karte gespeichert. Nicht ausschalten.", "Sauvegarde sur la carte SD. N'\xC3\xA9teignez pas la console.")
                      : v->saveState == SAVE_SUCCESS ? CTR_TR("Your progress is safe.", "Tu progreso est\xC3\xA1 a salvo.", "Dein Fortschritt ist gesichert.", "Votre progression est en s\xC3\xA9" "curit\xC3\xA9.") : "";
 
-    BmFrame(NULL, CTR_TR("Save", "Guardar", "Sichern", "Sauvegarder"), hint, NULL, 0, 0);   /* SAVE has no BACK: NO, B and the sidebar leave */
+    BmFrame(NULL, CTR_TR("Save", "Guardar", "Sichern", "Sauvegarder"), hint, 0, 0, 0);   /* SAVE has no BACK: NO, B and the sidebar leave */
     BmCard(8, 8, 226, 102);
     BmStrip(10, 10, 222, CTR_TR("SAVE GAME", "GUARDAR PARTIDA", "SPIEL SICHERN", "SAUVEGARDER"));
     for (int f = 0; f < SF_COUNT; ++f) {
@@ -185,7 +118,7 @@ static void BallCardScreen(const CtrPokeTouchView *v)
     char text[24], label[24];
     int stars = c->stars < 5 ? c->stars : 5;
 
-    BmFrame(NULL, CtrUiText(UIS_CARD_TITLE), CardNoteText(c), CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK", "RETOUR"), v->backPressed, v->backEnabled);
+    BmFrame(NULL, CtrUiText(UIS_CARD_TITLE), CardNoteText(c), 1, v->backPressed, v->backEnabled);
     BmCard(sBallCardR.x, sBallCardR.y, sBallCardR.w, sBallCardR.h);
     if (c->pressed) {                                   /* held: the edge turns white */
         UiRoundFill(sBallCardR.x, sBallCardR.y, sBallCardR.w, sBallCardR.h, 6, BL_WHITE);
@@ -220,27 +153,5 @@ static void BallCardScreen(const CtrPokeTouchView *v)
     TsDisc(252, 78, 31, UI_RGB(226, 218, 206));
     FCTrainer(220, 46);
     BmBadges(c, 22, 126);
-    sUiS = &sUiNavy;
-}
-
-/* ---- POKEDEX: the same pieces as the classic one (3ds_field_dex_impl.h: tabs, cards, rows, the page), their rectangles in screen pixels (sBallFull)
- * on the Poke Ball ground; the exit piece closes it, the note under the band says what the selection is (a Pokemon's page: its entry) ---- */
-
-static void BallDexScreen(const CtrPokeTouchView *v)
-{
-    const CtrPokeTouchDex *d = &v->dex;
-    char title[40], body[96];
-    const char *entry;
-
-    FDexNoteWords(d, title, sizeof(title), body, sizeof(body), &entry);
-    BmFrame(NULL, entry ? d->sel.name : title, entry ? entry : body, CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK", "RETOUR"), v->backPressed, v->backEnabled);
-    if (d->state == PT_DEX_STATE_MENU)
-        FDMenu(d, d->pressed);
-    else if (d->state == PT_DEX_STATE_LIST)
-        FDList(d, d->pressed);
-    else if (d->state == PT_DEX_STATE_CATEGORY)
-        FDCategory(d, d->pressed);
-    else if (d->state == PT_DEX_STATE_PAGE)
-        FDPage(d);
     sUiS = &sUiNavy;
 }

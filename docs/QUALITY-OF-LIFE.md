@@ -142,7 +142,8 @@ and PAGE beside it, OPTIONS as raised rows with the value in a pill (a switch fo
 with YES and NO. The battle Summary keeps its layout on the same backdrop. The battle screens are unchanged.
 
 - The art is the port's own: `tools/make_ember_skin.py` draws the backdrop and the six column icons
-  (`ember_skin*.h`); the BAG icon is the port's battle Bag reduced. The text is FireRed's font at run time.
+  (`ember_skin*.h`); the BAG icon is the port's battle Bag reduced. The Poke Ball style's icons are
+  `ball_icons.h`, drawn by `tools/make_ball_icons.py`. The text is FireRed's font at run time.
 - Embers rise slowly over the backdrop (about twenty sparks, `3ds_touch_skin_impl.h`): one step a frame,
   drawn only on pixels that show the backdrop, so they pass behind every button and never over the GBA
   picture; each spark puts back what it painted. OPTIONS, page 2, EMBERS: OFF, LOW or HIGH, shown side
