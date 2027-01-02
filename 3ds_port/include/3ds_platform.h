@@ -33,6 +33,8 @@ void CtrPlatform_EndFrame(void);
 void CtrPlatform_SetHooks(const CtrPlatformHooks *hooks);
 void CtrPlatform_RequestReset(void);
 void CtrPlatform_RequestExit(void);
+/* The build's label (its version), for the crash report the error screen saves. */
+void CtrPlatform_SetBuildLabel(const char *label);
 void CtrPlatform_Fatal(const char *reason) __attribute__((noreturn));
 void CtrPlatform_ShowDataError(const char *title, const char *detail) __attribute__((noreturn));
 /* Error screen on the bottom console until A, then exit(1). detail may be NULL. */
