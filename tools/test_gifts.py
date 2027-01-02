@@ -120,6 +120,15 @@ class GiftsReader(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
         self.assertIn('gifts_test ok', out.stdout)
 
+    def test_the_screen(self):
+        exe = os.path.join(tempfile.mkdtemp(), 'gift_screen_test.exe')
+        subprocess.run([os.environ.get('CC', 'gcc'), '-std=gnu11', '-O2', '-Wall', '-Wextra', '-Werror', '-I', str(ROOT / '3ds_port/include'),
+                        str(ROOT / '3ds_port/tests/gift_screen_test.c'), str(ROOT / '3ds_port/src/3ds_gift_screen.c'),
+                        str(ROOT / '3ds_port/src/3ds_gifts.c'), '-o', exe], check=True)
+        out = subprocess.run([exe, tempfile.mkdtemp()], capture_output=True, text=True, timeout=60)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertIn('gift_screen_test ok', out.stdout)
+
 
 if __name__ == '__main__':
     unittest.main()

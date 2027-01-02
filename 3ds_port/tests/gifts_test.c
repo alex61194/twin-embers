@@ -40,18 +40,21 @@ int main(void)
     assert(CtrGift_Decode(body, 0, out) == 0);
 
     memset(&l, 0, sizeof(l));
-    assert(!CtrGift_Taken(&l, 7));
-    CtrGift_MarkTaken(&l, 7); CtrGift_MarkTaken(&l, 7); CtrGift_MarkTaken(&l, 12); CtrGift_MarkTaken(&l, 0);
-    assert(l.count == 2 && CtrGift_Taken(&l, 7) && CtrGift_Taken(&l, 12));
-    assert(CtrGift_LedgerFormat(&l, text, sizeof(text)) == strlen("gifts=7,12\n") && !strcmp(text, "gifts=7,12\n"));
-    assert(CtrGift_LedgerFormat(&l, text, 6) == 0);                // too small
-    CtrGift_LedgerParse(&l, "cheat0=1\ngifts=3,4,x\nother=2\n");
-    assert(l.count == 2 && CtrGift_Taken(&l, 3) && CtrGift_Taken(&l, 4));
+    assert(!CtrGift_Taken(&l, 7, 3));
+    CtrGift_MarkTaken(&l, 7, 3); CtrGift_MarkTaken(&l, 7, 3); CtrGift_MarkTaken(&l, 12, 3); CtrGift_MarkTaken(&l, 0, 3);
+    assert(l.count == 2 && CtrGift_Taken(&l, 7, 3) && CtrGift_Taken(&l, 12, 3));      /* taken for the rest of this run */
+    assert(CtrGift_LedgerFormat(&l, text, sizeof(text)) == strlen("gifts=7:3,12:3\n") && !strcmp(text, "gifts=7:3,12:3\n"));
+    { char tiny[6]; assert(CtrGift_LedgerFormat(&l, tiny, sizeof(tiny)) == 0); }     /* too small */
+    CtrGift_LedgerParse(&l, text);                                                    /* a restart */
+    assert(!CtrGift_Taken(&l, 7, 3));                                                 /* nothing was saved: offered again */
+    assert(CtrGift_Taken(&l, 7, 4));                                                  /* the save was written after it: taken */
+    CtrGift_LedgerParse(&l, "cheat0=1\ngifts=3:1,4:2,x\nother=2\n");
+    assert(l.count == 2 && CtrGift_Taken(&l, 3, 9) && CtrGift_Taken(&l, 4, 9));
     CtrGift_LedgerParse(&l, "nothing here");
     assert(l.count == 0);
-    for (unsigned i = 1; i <= CTR_GIFT_LEDGER_MAX + 5; ++i)       // the oldest are forgotten
-        CtrGift_MarkTaken(&l, (uint16_t)i);
-    assert(l.count == CTR_GIFT_LEDGER_MAX && !CtrGift_Taken(&l, 1) && CtrGift_Taken(&l, CTR_GIFT_LEDGER_MAX + 5));
+    for (unsigned i = 1; i <= CTR_GIFT_LEDGER_MAX + 5; ++i)                            /* the oldest are forgotten */
+        CtrGift_MarkTaken(&l, (uint16_t)i, 1);
+    assert(l.count == CTR_GIFT_LEDGER_MAX && !CtrGift_Taken(&l, 1, 1) && CtrGift_Taken(&l, CTR_GIFT_LEDGER_MAX + 5, 1));
 
     puts("gifts_test ok");
     return 0;

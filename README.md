@@ -271,6 +271,8 @@ Online play needs no setup beyond the game when the release you downloaded has i
 
 *Local* in *Multiplayer* uses the 3DS's own radio to find consoles nearby (not tested yet). For a relay of your own, or one console on another relay, write `sdmc:/3ds/twinembers/online.cfg` with `relay=host:port` (and, for a private room set by hand, `code=...`); how to run a relay is in [docs/RELAY-SERVER.md](docs/RELAY-SERVER.md).
 
+**Mystery Gift** (OPTIONS, QoL page) asks the relay for gifts, a Pokémon or an item each, that you can take once per save; save the game after taking one. A relay hands them out only if its operator gives it a list ([docs/WL-RELAY-PROTOCOL.md](docs/WL-RELAY-PROTOCOL.md), *Mystery Gift*); the public relay has none yet.
+
 What to know:
 
 - The relay is a server run by the author; it can be offline, and its operator sees your console's internet address like any server would. It sees no room codes and no game data, only sealed frames and a hashed room name.

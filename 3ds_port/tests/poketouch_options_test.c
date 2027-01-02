@@ -166,7 +166,7 @@ int main(void)
     }
     remove(CTR_SETTINGS_PATH);      /* no EMBERS choice kept from an earlier run */
 
-    CHECK(CtrOptions_RowCount() == 40, "the OPTIONS screen has %d rows", CtrOptions_RowCount());
+    CHECK(CtrOptions_RowCount() == 41, "the OPTIONS screen has %d rows", CtrOptions_RowCount());
     CHECK(CtrOptions_RowCount() <= PT_OPT_MAX * CtrOptions_PageCount(), "more rows than the pages hold");
     /* The rows' English labels name them; the other languages have their own words, so only the English build compares them. */
 #if !CTR_LANG_ES && !CTR_LANG_DE && !CTR_LANG_FR
@@ -393,14 +393,14 @@ int main(void)
     CHECK(CtrOptions_ExpShare() == 0, "EXP SHARE wraps to OFF");
     memset(&view, 0, sizeof(view));
     CtrOptions_Fill(&view, 22);
-    CHECK(view.optPage == 4 && view.optPageCount == 8 && view.optCount == 6 && view.optSection == 2 && view.optSectionCount == 5,
-          "the QoL page holds six rows and is the third section of five");
+    CHECK(view.optPage == 4 && view.optPageCount == 8 && view.optCount == 7 && view.optSection == 2 && view.optSectionCount == 5,
+          "the QoL page holds seven rows and is the third section of five");
     /* The pages: Settings (7 rows), Graphics (6: the screen; 4: the looks; 3: the wild Pokemon), QoL (6) and Nuzlocke (6), Randomlocke (3), Cheats (7), in five sections. */
     CHECK(CtrOptions_PageCount() == 8 && CtrOptions_SectionCount() == 5
           && CtrOptions_PageBase(0) == 0 && CtrOptions_PageRows(0) == 7 && CtrOptions_PageBase(1) == 7 && CtrOptions_PageRows(1) == 5
           && CtrOptions_PageBase(2) == 12 && CtrOptions_PageRows(2) == 4 && CtrOptions_PageBase(3) == 16 && CtrOptions_PageRows(3) == 3
-          && CtrOptions_PageBase(4) == 19 && CtrOptions_PageRows(4) == 6 && CtrOptions_PageBase(5) == 25 && CtrOptions_PageRows(5) == 5
-          && CtrOptions_PageBase(6) == 30 && CtrOptions_PageRows(6) == 3 && CtrOptions_PageBase(7) == 33 && CtrOptions_PageRows(7) == 7,
+          && CtrOptions_PageBase(4) == 19 && CtrOptions_PageRows(4) == 7 && CtrOptions_PageBase(5) == 26 && CtrOptions_PageRows(5) == 5
+          && CtrOptions_PageBase(6) == 31 && CtrOptions_PageRows(6) == 3 && CtrOptions_PageBase(7) == 34 && CtrOptions_PageRows(7) == 7,
           "eight pages in five sections");
     for (int page = 0; page < CtrOptions_PageCount(); ++page)
         CHECK(CtrOptions_PageName(page)[0] != 0, "page %d has a name", page);
@@ -429,7 +429,7 @@ int main(void)
 #endif
     /* TRUCOS: the Cheats page holds seven rows, all off at first; each is kept and read by the game's accessors. */
     memset(&view, 0, sizeof(view));
-    CtrOptions_Fill(&view, 33);
+    CtrOptions_Fill(&view, 34);
     CHECK(view.optPage == 7 && view.optPageCount == 8 && view.optCount == 7 && view.optSection == 4 && view.optSectionCount == 5,
           "the Cheats page: seven rows, the fifth section");
 #if !CTR_LANG_ES && !CTR_LANG_DE && !CTR_LANG_FR
@@ -439,30 +439,30 @@ int main(void)
     CHECK(!CtrOptions_SureCatch() && !CtrOptions_NoEncounters() && !CtrOptions_WalkThroughWalls() && !CtrOptions_InfinitePp()
           && !CtrOptions_AlwaysFlee() && CtrOptions_ShinyOdds() == 0 && CtrOptions_ScaleExp(100) == 100, "every cheat is off until chosen");
     for (int i = 0; i < CtrOptions_PageRows(7); ++i) {
-        const CtrOptionRow *row = CtrOptions_Row(33 + i);
+        const CtrOptionRow *row = CtrOptions_Row(34 + i);
 
         CHECK(row->get != NULL && row->set != NULL && row->count != NULL && row->count() >= 2, "cheat row %d has its own accessors and two values or more", i);
     }
-    CtrOptions_Row(33)->set(0);                                   /* 0 is ON in a switch row */
-    CtrOptions_Row(35)->set(0);                                   /* 0 is ON in a switch row */
+    CtrOptions_Row(34)->set(0);                                   /* 0 is ON in a switch row */
     CtrOptions_Row(36)->set(0);                                   /* 0 is ON in a switch row */
-    CtrOptions_Row(38)->set(0);                                   /* 0 is ON in a switch row */
+    CtrOptions_Row(37)->set(0);                                   /* 0 is ON in a switch row */
     CtrOptions_Row(39)->set(0);                                   /* 0 is ON in a switch row */
+    CtrOptions_Row(40)->set(0);                                   /* 0 is ON in a switch row */
     CHECK(CtrOptions_SureCatch() && CtrOptions_NoEncounters() && CtrOptions_WalkThroughWalls() && CtrOptions_InfinitePp() && CtrOptions_AlwaysFlee(),
           "the switches reach the game's accessors");
-    CtrOptions_Row(37)->set(2);
+    CtrOptions_Row(38)->set(2);
     CHECK(CtrOptions_ScaleExp(100) == 400 && CtrOptions_ScaleExp(30000) == 0xFFFF, "EXP x4, and no more than the 16 bits the game keeps");
-    CtrOptions_Row(37)->set(9);
-    CHECK(CtrOptions_Row(37)->get() == 3 && CtrOptions_ScaleExp(1) == 8, "a value past the last is the last");
-    CtrOptions_Row(37)->set(0);
+    CtrOptions_Row(38)->set(9);
+    CHECK(CtrOptions_Row(38)->get() == 3 && CtrOptions_ScaleExp(1) == 8, "a value past the last is the last");
+    CtrOptions_Row(38)->set(0);
     /* SHINY ODDS: normal leaves every personality alone; "always" makes a shiny one that keeps the gender byte and the nature; a shiny one is not touched. */
     {
         const uint32_t otId = 0x1234ABCDu;
         int shinies = 0;
 
-        CtrOptions_Row(34)->set(0);
+        CtrOptions_Row(35)->set(0);
         CHECK(CtrOptions_ShinyPersonality(0x89ABCDEFu, otId, 0) == 0x89ABCDEFu, "Normal odds keep the personality");
-        CtrOptions_Row(34)->set(6);
+        CtrOptions_Row(35)->set(6);
         for (uint32_t pid = 0x01010101u, n = 0; n < 2000; ++n, pid = pid * 1664525u + 1013904223u) {
             uint32_t made = CtrOptions_ShinyPersonality(pid, otId, pid * 2654435761u);
 
@@ -473,7 +473,7 @@ int main(void)
         CHECK(shinies == 2000, "every one was made shiny");
         CHECK(CtrOptions_ShinyPersonality(0x0000B9F9u, otId, 77) == 0x0000B9F9u, "a personality that is already shiny is left as it is");
         /* 1/16: about one in sixteen rolls makes one. */
-        CtrOptions_Row(34)->set(5);
+        CtrOptions_Row(35)->set(5);
         {
             int made = 0;
 
@@ -485,7 +485,7 @@ int main(void)
             }
             CHECK(made > 800 && made < 1200, "1/16 makes about a sixteenth shiny (%d of 16000)", made);
         }
-        CtrOptions_Row(34)->set(0);
+        CtrOptions_Row(35)->set(0);
     }
     /* SURF POKEMON: the looks page's fourth row: DEFAULT, then the pack's Pokemon; a preview like the looks'. */
     CHECK(CtrOptions_Count(15) == 3 && CtrOptions_PageOf(15) == 2, "SURF POKEMON is the fourth row of the looks page, with DEFAULT and two more");
@@ -515,7 +515,7 @@ int main(void)
 #if !CTR_LANG_ES && !CTR_LANG_DE && !CTR_LANG_FR
     CHECK(strcmp(view.optLook.name, "Default") == 0, "the other look rows' preview is DEFAULT");
 #endif
-    CtrOptions_Fill(&view, 25);
+    CtrOptions_Fill(&view, 26);
     CHECK(strcmp(view.optPageName, "Nuzlocke") == 0 && view.optPage == 5 && view.optSection == 3, "the Nuzlocke page is named alone");
     CHECK(CtrOptions_PageBase(-1) == 0 && CtrOptions_PageBase(8) == 0 && CtrOptions_PageRows(-1) == 0 && CtrOptions_PageRows(8) == 0,
           "a page that does not exist has no rows");
@@ -536,8 +536,8 @@ int main(void)
           "the last page: its seven rows, the sixth selected");
     CHECK(CtrOptions_PageOf(0) == 0 && CtrOptions_PageOf(4) == 0 && CtrOptions_PageOf(7) == 1 && CtrOptions_PageOf(11) == 1
           && CtrOptions_PageOf(12) == 2 && CtrOptions_PageOf(15) == 2 && CtrOptions_PageOf(16) == 3 && CtrOptions_PageOf(18) == 3
-          && CtrOptions_PageOf(19) == 4 && CtrOptions_PageOf(24) == 4 && CtrOptions_PageOf(25) == 5 && CtrOptions_PageOf(29) == 5
-          && CtrOptions_PageOf(30) == 6 && CtrOptions_PageOf(32) == 6 && CtrOptions_PageOf(33) == 7 && CtrOptions_PageOf(98) == 7, "a row's page");
+          && CtrOptions_PageOf(19) == 4 && CtrOptions_PageOf(25) == 4 && CtrOptions_PageOf(26) == 5 && CtrOptions_PageOf(30) == 5
+          && CtrOptions_PageOf(31) == 6 && CtrOptions_PageOf(33) == 6 && CtrOptions_PageOf(34) == 7 && CtrOptions_PageOf(98) == 7, "a row's page");
     /* FREE HMS: off by default, a switch that is kept in the settings. */
     CHECK(CtrOptions_FreeHm() == 0 && CtrSettings_FreeHm() == 0 && CtrOptions_Count(24) == 2, "FREE HMS starts off");
     TextWord(24, "Off");
@@ -547,12 +547,12 @@ int main(void)
     CtrOptions_Step(24, 1);
     CHECK(CtrOptions_FreeHm() == 0, "FREE HMS back off");
     /* RANDOMLOCKE: off by default, a switch that is kept in the settings. */
-    CHECK(CtrOptions_Randomlocke() == 0 && CtrSettings_Randomlocke() == 0 && CtrOptions_Count(30) == 2, "RANDOMLOCKE starts off");
-    TextWord(30, "Off");
-    CtrOptions_Step(30, 1);
+    CHECK(CtrOptions_Randomlocke() == 0 && CtrSettings_Randomlocke() == 0 && CtrOptions_Count(31) == 2, "RANDOMLOCKE starts off");
+    TextWord(31, "Off");
+    CtrOptions_Step(31, 1);
     CHECK(CtrOptions_Randomlocke() == 1 && CtrSettings_Randomlocke() == 1, "RANDOMLOCKE on, kept in the settings");
-    TextWord(30, "On");
-    CtrOptions_Step(30, 1);
+    TextWord(31, "On");
+    CtrOptions_Step(31, 1);
     CHECK(CtrOptions_Randomlocke() == 0, "RANDOMLOCKE back off");
     /* Its species: a real one always, the same for the same seed, place and species, and not the same for every seed or place. */
     {
@@ -577,57 +577,57 @@ int main(void)
         CHECK(moved > 15000, "another Trainer ID gives another game (%u of 15600 differ)", moved);
     }
     /* NUZLOCKE: off by default, a switch that is kept in the settings. */
-    CHECK(CtrOptions_Nuzlocke() == 0 && CtrSettings_Nuzlocke() == 0 && CtrOptions_Count(25) == 2, "NUZLOCKE starts off");
-    TextWord(25, "Off");
-    CtrOptions_Step(25, 1);
+    CHECK(CtrOptions_Nuzlocke() == 0 && CtrSettings_Nuzlocke() == 0 && CtrOptions_Count(26) == 2, "NUZLOCKE starts off");
+    TextWord(26, "Off");
+    CtrOptions_Step(26, 1);
     CHECK(CtrOptions_Nuzlocke() == 1 && CtrSettings_Nuzlocke() == 1, "NUZLOCKE on, kept in the settings");
-    TextWord(25, "On");
-    CtrOptions_Step(25, 1);
+    TextWord(26, "On");
+    CtrOptions_Step(26, 1);
     CHECK(CtrOptions_Nuzlocke() == 0, "NUZLOCKE back off");
     /* The three optional rules (page 6, rows 24 to 26): off by default, each its own switch kept in the settings. */
     CHECK(CtrOptions_NuzDuplicates() == 0 && CtrOptions_NuzShiny() == 0 && CtrOptions_NuzLevelCap() == 0
-          && CtrOptions_Count(26) == 2 && CtrOptions_Count(27) == 2 && CtrOptions_Count(28) == 2, "the NUZLOCKE options start off");
-    TextWord(26, "Off");
-    CtrOptions_Step(26, 1);
-    CtrOptions_Step(28, 1);
+          && CtrOptions_Count(27) == 2 && CtrOptions_Count(28) == 2 && CtrOptions_Count(29) == 2, "the NUZLOCKE options start off");
+    TextWord(27, "Off");
+    CtrOptions_Step(27, 1);
+    CtrOptions_Step(29, 1);
     CHECK(CtrOptions_NuzDuplicates() == 1 && CtrSettings_NuzDuplicates() == 1 && CtrOptions_NuzShiny() == 0
           && CtrOptions_NuzLevelCap() == 1 && CtrSettings_NuzLevelCap() == 1, "DUPLICATES and LEVEL CAPS on, SHINY CLAUSE still off");
-    TextWord(26, "On");
-    CtrOptions_Step(27, 1);
+    TextWord(27, "On");
+    CtrOptions_Step(28, 1);
     CHECK(CtrOptions_NuzShiny() == 1 && CtrSettings_NuzShiny() == 1, "SHINY CLAUSE on, kept in the settings");
-    CtrOptions_Step(26, 1);
     CtrOptions_Step(27, 1);
     CtrOptions_Step(28, 1);
+    CtrOptions_Step(29, 1);
     CHECK(CtrOptions_NuzDuplicates() == 0 && CtrOptions_NuzShiny() == 0 && CtrOptions_NuzLevelCap() == 0, "the NUZLOCKE options back off");
     memset(&view, 0, sizeof(view));
-    CtrOptions_Fill(&view, 27);
+    CtrOptions_Fill(&view, 28);
     CHECK(view.optPage == 5 && view.optCount == 5 && view.optLabel[0][0] && view.optLabel[4][0] && view.optLabel[5][0] == 0, "the Nuzlocke page holds five rows");
     /* SET MODE (row 27): off, and only counts while NUZLOCKE is on. */
-    CHECK(CtrOptions_NuzSetMode() == 0 && CtrOptions_Count(29) == 2, "SET MODE starts off");
-    TextWord(29, "Off");
-    CtrOptions_Step(29, 1);
+    CHECK(CtrOptions_NuzSetMode() == 0 && CtrOptions_Count(30) == 2, "SET MODE starts off");
+    TextWord(30, "Off");
+    CtrOptions_Step(30, 1);
     CHECK(CtrSettings_NuzSet() == 1 && CtrOptions_NuzSetMode() == 0, "SET MODE is kept but counts only with NUZLOCKE on");
-    CtrOptions_Step(25, 1);
+    CtrOptions_Step(26, 1);
     CHECK(CtrOptions_NuzSetMode() == 1, "SET MODE counts with NUZLOCKE on");
-    CtrOptions_Step(25, 1);
-    CtrOptions_Step(29, 1);
+    CtrOptions_Step(26, 1);
+    CtrOptions_Step(30, 1);
     CHECK(CtrSettings_NuzSet() == 0 && CtrOptions_NuzSetMode() == 0, "SET MODE and NUZLOCKE back off");
     /* RANDOM FOR (row 29) and LEGENDARIES (row 30): both Wild and Trainers, legendaries allowed, until chosen. */
-    CHECK(CtrOptions_Count(31) == 3 && CtrOptions_Count(32) == 2 && CtrSettings_RandomTarget() == 0 && CtrSettings_RandomNoLegendary() == 0,
+    CHECK(CtrOptions_Count(32) == 3 && CtrOptions_Count(33) == 2 && CtrSettings_RandomTarget() == 0 && CtrSettings_RandomNoLegendary() == 0,
           "RANDOM FOR has three values and starts at Both, LEGENDARIES starts allowed");
-    CtrOptions_Step(30, 1);
+    CtrOptions_Step(31, 1);
     CHECK(CtrOptions_RandomWild() == 1 && CtrOptions_RandomTrainers() == 1, "RANDOMLOCKE on: wild and trainers");
-    CtrOptions_Step(31, 1);
+    CtrOptions_Step(32, 1);
     CHECK(CtrSettings_RandomTarget() == 1 && CtrOptions_RandomWild() == 1 && CtrOptions_RandomTrainers() == 0, "WILD only");
-    CtrOptions_Step(31, 1);
+    CtrOptions_Step(32, 1);
     CHECK(CtrSettings_RandomTarget() == 2 && CtrOptions_RandomWild() == 0 && CtrOptions_RandomTrainers() == 1, "TRAINERS only");
-    CtrOptions_Step(31, 1);
+    CtrOptions_Step(32, 1);
     CHECK(CtrSettings_RandomTarget() == 0, "back to Both");
-    CtrOptions_Step(30, 1);
+    CtrOptions_Step(31, 1);
     CHECK(CtrOptions_RandomWild() == 0 && CtrOptions_RandomTrainers() == 0, "RANDOMLOCKE off: nothing is random whatever the target");
     CtrSettings_SetRandomTarget(9);
     CHECK(CtrSettings_RandomTarget() == 0, "an unknown target is Both");
-    CtrOptions_Step(32, 1);
+    CtrOptions_Step(33, 1);
     CHECK(CtrSettings_RandomNoLegendary() == 1, "LEGENDARIES off is kept in the settings");
     {
         unsigned legend = 0, bad = 0, kinds = 0, seen[412] = {0};
@@ -647,7 +647,7 @@ int main(void)
         CHECK(legend == 0 && bad == 0, "no legendary comes out when they are off, and the choice repeats (%u legendary, %u bad)", legend, bad);
         CHECK(kinds == 386 - 21, "every other species still can (%u of %u)", kinds, 386u - 21u);
     }
-    CtrOptions_Step(32, 1);
+    CtrOptions_Step(33, 1);
     CHECK(CtrSettings_RandomNoLegendary() == 0, "LEGENDARIES allowed again");
     /* The Wilds page (Graphics, page 3: rows 14 to 16): WILD POKEMON, WILD DISPLAY and AGGRESSIVE, all off or plain until chosen, kept in the settings. */
     CHECK(CtrOptions_WildDensity() == 0 && CtrSettings_WildDensity() == 0 && CtrOptions_Count(16) == 4, "WILD POKEMON starts off, with four values");
@@ -786,7 +786,7 @@ int main(void)
     CtrOptions_Fill(&view, 0);
     CHECK(view.optFrameShow == 0, "no sample on other rows");
     CtrOptions_Fill(&view, 20);
-    CHECK(view.optPage == 4 && view.optPageCount == 8 && view.optCount == 6 && view.optSelected == 1 && view.optLabel[1][0], "QoL Fill");
+    CHECK(view.optPage == 4 && view.optPageCount == 8 && view.optCount == 7 && view.optSelected == 1 && view.optLabel[1][0], "QoL Fill");
 #if !CTR_LANG_ES && !CTR_LANG_DE && !CTR_LANG_FR
     CHECK(strcmp(view.optLabel[1], "Move details") == 0, "QoL Fill: MOVE DETAILS is its second row");
 #endif

@@ -60,6 +60,18 @@ static const unsigned kShinyDenominator[] = {0, 4096, 1024, 256, 64, 16, 1};
 static int sPortEmbers = CTR_EMBERS_HIGH;
 
 static int TwoCount(void) { return 2; }
+static const char *const sGift[] = {CTR_TR("View", "Ver", "Ansehen", "Voir")};
+static int sGiftAsked;
+static int OneCount(void) { return 1; }
+static int GetGift(void) { return 0; }
+static void SetGift(int v) { (void)v; sGiftAsked = 1; }
+int CtrOptions_GiftAsked(void)
+{
+    int asked = sGiftAsked;
+
+    sGiftAsked = 0;
+    return asked;
+}
 /* TYPE MATCHUP, MOVE DETAILS, DAY/NIGHT and HOUR are kept in settings.cfg as the other port rows are: a player who turned them off or
  * fixed the hour must not find them back at their defaults on the next start. The values are the rows' own (0 is ON, as in the switches). */
 static int GetTypeMatchup(void) { return CtrSettings_TypeMatchup(); }
@@ -451,6 +463,9 @@ static const CtrOptionRow sRows[] = {
      GetTmReuse, TwoCount, SetTmReuse},
     {CTR_TR("Free HMs", "MO libres", "VMs frei", "CS directes"), {CTR_TR("An HM in the Bag works", "Las MO de la Mochila", "Eine VM im Beutel wirkt", "Utiliser les CS du Sac"), CTR_TR("in the field, no move.", "sirven sin ense\xC3\xB1" "arlas.", "ohne sie zu lehren.", "sans capacit\xC3\xA9 apprise.")}, 0, sFps, NULL,
      GetFreeHm, TwoCount, SetFreeHm},
+    /* MYSTERY GIFT: not a setting, a door (3ds_gift_screen.c): stepping or tapping the row opens it. */
+    {CTR_TR("Mystery gift", "Regalo misterioso", "Geheimgeschenk", "Cadeau myst\xC3\xA8re"), {CTR_TR("Gifts from the relay:", "Regalos del servidor:", "Geschenke vom Relay:", "Cadeaux du serveur :"), CTR_TR("tap to see them.", "toca para verlos.", "zum Ansehen tippen.", "touchez pour voir.")}, 0, sGift, NULL,
+     GetGift, OneCount, SetGift},
     /* Nuzlocke: the mode and its optional rules (they count only while it is on). */
     {CTR_TR("Nuzlocke", "Nuzlocke", "Nuzlocke", "Nuzlocke"), {CTR_TR("One catch per area;", "Un salvaje por zona;", "Ein Fang pro Gebiet;", "Une capture par zone ;"), CTR_TR("fainted ones go free.", "los ca\xC3\xAD" "dos se liberan.", "Besiegte werden frei.", "Pok\xC3\xA9mon K.O. rel\xC3\xA2" "ch\xC3\xA9s.")}, 0, sFps, NULL,
      GetNuzlocke, TwoCount, SetNuzlocke},
@@ -489,7 +504,7 @@ static const CtrOptionRow sRows[] = {
 
 /* The pages: the first row of each, then the end. The looks page is short on purpose: the look preview is a card in the rows a page
  * does not use. Four sections hold them: Settings, Graphics (three pages: the screen, the looks, the wild Pokemon), QoL and Nuzlocke (two pages: the rules and the Randomlocke). */
-enum { PAGE1 = 0, PAGE2 = 7, PAGE3 = 12, PAGE4 = 16, PAGE5 = 19, PAGE6 = 25, PAGE7 = 30, PAGE8 = 33 };
+enum { PAGE1 = 0, PAGE2 = 7, PAGE3 = 12, PAGE4 = 16, PAGE5 = 19, PAGE6 = 26, PAGE7 = 31, PAGE8 = 34 };
 static const uint8_t sPageStart[] = {PAGE1, PAGE2, PAGE3, PAGE4, PAGE5, PAGE6, PAGE7, PAGE8, ROWS};
 static const uint8_t sPageSection[] = {0, 1, 1, 1, 2, 3, 3, 4};
 #define PAGES ((int)(sizeof(sPageStart) / sizeof(sPageStart[0])) - 1)
@@ -775,6 +790,8 @@ void CtrOptions_Fill(CtrPokeTouchView *v, int selected)
 /* A tap on a row's label (it only selects it): ONLINE ROOM in a private room opens the keypad for a new code. */
 void CtrOptions_Activate(int row)
 {
+    if (row >= 0 && row < ROWS && sRows[row].get == GetGift)
+        sGiftAsked = 1;
     if (row >= 0 && row < ROWS && sRows[row].get == GetRoomKind && CtrSettings_PrivateRoom())
         PadOpen();
 }

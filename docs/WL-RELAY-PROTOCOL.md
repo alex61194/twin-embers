@@ -136,7 +136,7 @@ a version it does not know, or with no body, gets no answer.
 
 **Trust.** The list is not sealed: it comes from the relay, and whoever runs the relay decides what it offers. The console therefore accepts only
 what the game can hold (species 1 to 251 and 277 to 411, items 1 to 374, amounts and levels in range, no key items, a title that is text) and
-drops anything else, gift by gift. A gift is handed over only when the player taps RECIBIR, once per id and per save.
+drops anything else, gift by gift. A gift is handed over only when the player taps *Take*, and only while the player is walking the field with nothing else going on, once per id and per save. The console keeps a file per trainer id (`gifts-<trainer id>.txt` beside the save) with the gift ids and the game's save counter when each was given, so a restart without saving offers the gift again.
 
 **The file** (`python3 tools/wl_relay.py --gifts gifts.json`, read once at start; see `docs/RELAY-SERVER.md`):
 

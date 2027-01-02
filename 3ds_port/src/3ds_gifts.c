@@ -67,24 +67,44 @@ int CtrGift_Decode(const uint8_t *body, size_t len, CtrGift out[CTR_GIFT_MAX])
     return (int)kept;
 }
 
-bool CtrGift_Taken(const CtrGiftLedger *ledger, uint16_t id)
+static CtrGiftTaken *Find(const CtrGiftLedger *ledger, uint16_t id)
 {
     for (unsigned i = 0; i < ledger->count; ++i)
-        if (ledger->ids[i] == id)
-            return true;
-    return false;
+        if (ledger->taken[i].id == id)
+            return (CtrGiftTaken *)&ledger->taken[i];
+    return NULL;
 }
 
-void CtrGift_MarkTaken(CtrGiftLedger *ledger, uint16_t id)
+bool CtrGift_Taken(const CtrGiftLedger *ledger, uint16_t id, uint32_t saveCounter)
 {
-    if (id == 0 || CtrGift_Taken(ledger, id))
-        return;
-    if (ledger->count >= CTR_GIFT_LEDGER_MAX)
+    const CtrGiftTaken *t = Find(ledger, id);
+
+    return t != NULL && (t->fresh || saveCounter != t->counter);
+}
+
+static CtrGiftTaken *Put(CtrGiftLedger *ledger, uint16_t id, uint32_t counter)
+{
+    CtrGiftTaken *t = Find(ledger, id);
+
+    if (t == NULL)
     {
-        memmove(ledger->ids, ledger->ids + 1, (CTR_GIFT_LEDGER_MAX - 1) * sizeof(ledger->ids[0]));
-        ledger->count = CTR_GIFT_LEDGER_MAX - 1;
+        if (ledger->count >= CTR_GIFT_LEDGER_MAX)
+        {
+            memmove(ledger->taken, ledger->taken + 1, (CTR_GIFT_LEDGER_MAX - 1) * sizeof(ledger->taken[0]));
+            ledger->count = CTR_GIFT_LEDGER_MAX - 1;
+        }
+        t = &ledger->taken[ledger->count++];
+        t->id = id;
     }
-    ledger->ids[ledger->count++] = id;
+    t->counter = counter;
+    t->fresh = false;
+    return t;
+}
+
+void CtrGift_MarkTaken(CtrGiftLedger *ledger, uint16_t id, uint32_t saveCounter)
+{
+    if (id != 0)
+        Put(ledger, id, saveCounter)->fresh = true;
 }
 
 void CtrGift_LedgerParse(CtrGiftLedger *ledger, const char *text)
@@ -101,12 +121,16 @@ void CtrGift_LedgerParse(CtrGiftLedger *ledger, const char *text)
             while (*p && *p != '\n' && *p != '\r')
             {
                 char *end;
-                unsigned long id = strtoul(p, &end, 10);
+                unsigned long id = strtoul(p, &end, 10), counter;
 
+                if (end == p || *end != ':')
+                    break;
+                p = end + 1;
+                counter = strtoul(p, &end, 10);
                 if (end == p)
                     break;
                 if (id >= 1 && id <= 65535)
-                    CtrGift_MarkTaken(ledger, (uint16_t)id);
+                    Put(ledger, (uint16_t)id, (uint32_t)counter);
                 p = *end == ',' ? end + 1 : end;
             }
             return;
@@ -127,7 +151,7 @@ size_t CtrGift_LedgerFormat(const CtrGiftLedger *ledger, char *out, size_t size)
     n = (size_t)w;
     for (unsigned i = 0; i < ledger->count; ++i)
     {
-        w = snprintf(out + n, size - n, "%s%u", i ? "," : "", ledger->ids[i]);
+        w = snprintf(out + n, size - n, "%s%u:%lu", i ? "," : "", ledger->taken[i].id, (unsigned long)ledger->taken[i].counter);
         if (w < 0 || (size_t)w >= size - n)
             return 0;
         n += (size_t)w;

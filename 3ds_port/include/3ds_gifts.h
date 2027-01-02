@@ -31,8 +31,16 @@ typedef struct {
     char title[CTR_GIFT_TITLE];
 } CtrGift;
 
+/* Which gifts this save has taken. A gift counts as taken once the save that holds it has been written: an entry keeps the game's save counter
+ * at the moment of the gift, so a player who restarts without saving is offered it again (the counter has not moved), and `fresh` (never stored)
+ * keeps it taken for the rest of this run. */
 typedef struct {
-    uint16_t ids[CTR_GIFT_LEDGER_MAX];
+    uint16_t id;
+    uint32_t counter;
+    bool fresh;
+} CtrGiftTaken;
+typedef struct {
+    CtrGiftTaken taken[CTR_GIFT_LEDGER_MAX];
     uint8_t count;
 } CtrGiftLedger;
 
@@ -43,10 +51,11 @@ bool CtrGift_ValidItem(unsigned item);
  * titles are cut at their NUL and made safe to print (control bytes become spaces). Returns how many gifts were kept (0 for a body that is
  * not a list at all). */
 int CtrGift_Decode(const uint8_t *body, size_t len, CtrGift out[CTR_GIFT_MAX]);
-/* The ledger: which gifts were taken. It is text, `gifts=1,7,12`, one line of a file the caller keeps beside the save. */
-bool CtrGift_Taken(const CtrGiftLedger *ledger, uint16_t id);
-void CtrGift_MarkTaken(CtrGiftLedger *ledger, uint16_t id);
+/* The ledger is text, `gifts=1:4,7:9` (gift id : save counter), in a file of the caller's per save. `saveCounter` is the counter of the save
+ * as it is loaded now. */
+bool CtrGift_Taken(const CtrGiftLedger *ledger, uint16_t id, uint32_t saveCounter);
+void CtrGift_MarkTaken(CtrGiftLedger *ledger, uint16_t id, uint32_t saveCounter);
 void CtrGift_LedgerParse(CtrGiftLedger *ledger, const char *text);                  /* the `gifts=` line out of a file's text, if it has one */
-size_t CtrGift_LedgerFormat(const CtrGiftLedger *ledger, char *out, size_t size);   /* "gifts=1,7,12\n"; 0 when it does not fit */
+size_t CtrGift_LedgerFormat(const CtrGiftLedger *ledger, char *out, size_t size);   /* "gifts=1:4,7:9\n"; 0 when it does not fit */
 
 #endif

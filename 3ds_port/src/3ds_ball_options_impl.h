@@ -104,7 +104,9 @@ static void BallOptionsScreen(const CtrPokeTouchView *v)
     for (int d = 0; d < dots; ++d)
         UiRoundFill(312 - (dots - d) * 12, 13, 7, 7, 3, d == v->optPage ? EM_WHITE : BL_HAIR);
     Fill(8, 30, 304, 1, BL_HAIR);
-    if (v->optPad.on)
+    if (v->optGift.on)
+        BallGiftScreen(v);                              /* Mystery Gift, in place of the rows */
+    else if (v->optPad.on)
         OptPad(v);                                      /* the keypad of the private room's code, in place of the rows */
     else {
         for (int i = 0; i < v->optCount && i < PT_OPT_MAX; ++i)

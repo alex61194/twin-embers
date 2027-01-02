@@ -104,15 +104,35 @@ typedef struct {
     int8_t pressed;             /* the key under a held touch, or -1 */
     char code[PT_PAD_DIGITS + 1];
 } CtrPokeTouchPad;
+
+/* Contextual bar text: three lines of FireRed's font inside 228 pixels. */
+#define PT_BAR_LINES 3
+#define PT_BAR_LEN 40
+
+/* OPTIONS' Mystery Gift screen (3ds_gift_screen.c), over the rows while it is open: waiting for the relay (a CANCEL button), the gifts four to a
+ * page (TAKE, BACK and MORE under them), or a message (OK). */
+#define PT_GIFT_ROWS 4
+#define PT_GIFT_TITLE 36
+enum { PT_GIFT_WAIT, PT_GIFT_LIST, PT_GIFT_MESSAGE };
+enum { PT_GIFT_HIT_CARD = 0, PT_GIFT_HIT_TAKE = 10, PT_GIFT_HIT_BACK, PT_GIFT_HIT_MORE, PT_GIFT_HIT_OK, PT_GIFT_HIT_CANCEL };
+typedef struct {
+    uint8_t on;
+    uint8_t state;              /* PT_GIFT_* */
+    uint8_t count;              /* cards on this page */
+    uint8_t sel;                /* the chosen card of the page */
+    uint8_t page, pages;
+    uint8_t canTake;            /* the chosen one is not taken yet */
+    int8_t pressed;             /* PT_GIFT_HIT_* under a held touch, or -1 */
+    uint8_t taken[PT_GIFT_ROWS], pokemon[PT_GIFT_ROWS];
+    char title[PT_GIFT_ROWS][PT_GIFT_TITLE];
+    char message[3][PT_BAR_LEN];
+} CtrPokeTouchGift;
 /* The SAVE screen (the facts come from FireRed's save window, ctr_poketouch.h CtrSave_*): the whole
  * viewport shows the game's save information, and the contextual bar becomes the dialogue: its two or
  * three text lines on the left and, on the right of the same bar, YES / NO (SAVE_CONFIRM), nothing
  * (SAVE_WRITING) or OK (SAVE_SUCCESS, SAVE_ERROR). */
 enum { SAVE_CONFIRM, SAVE_WRITING, SAVE_SUCCESS, SAVE_ERROR };
 enum { PT_SAVE_NONE, PT_SAVE_FIRST, PT_SAVE_SECOND };  /* the button: YES or OK, NO */
-/* Contextual bar text: three lines of FireRed's font inside 228 pixels. */
-#define PT_BAR_LINES 3
-#define PT_BAR_LEN 40
 
 /* The field Bag drawn by the port in the viewport (3ds_field_bag_impl.h), a remote for FireRed's own Bag: its pockets
  * as tabs, the rows of the list it shows (items, then CLOSE BAG), the item's description in the note, and over the
@@ -498,6 +518,7 @@ typedef struct {
     uint8_t optFrameShow;       /* the selected row is FRAME: the bar shows a sample of its type ... */
     uint8_t optFrameType;       /* ... 0..9 */
     CtrPokeTouchLook optLook;   /* a look row is selected: the preview panel */
+    CtrPokeTouchGift optGift;   /* the Mystery Gift screen, over the rows while it is open */
     CtrPokeTouchPad optPad;     /* the keypad for the private room's code, over the rows while it is open */
     CtrPokeTouchChat chat;      /* the Union Room chat's keyboard: drawn instead of the choice's rows while on */
     CtrPokeTouchTrade trade;    /* the trade's choice of a Pokemon: drawn instead of the choice's rows while on */
@@ -553,6 +574,7 @@ int CtrPokeTouch_OptPageDot(int x, int y, int pageCount);
 /* The OPTIONS row and zone (PT_OPT_ZONE_*) under a bottom-screen pixel; false when none. */
 bool CtrPokeTouch_OptionHit(int x, int y, int rows, int *row, int *zone);
 /* The keypad of the private room's code: the key at (x, y), PT_PAD_KEY_* (0..9 the digits), or -1. */
+int CtrPokeTouch_GiftHit(const CtrPokeTouchGift *gift, int x, int y);   /* PT_GIFT_HIT_* (a card: 0..3), or -1 */
 int CtrPokeTouch_PadHit(int x, int y);
 /* On a row of `count` levels, the one under bottom-screen column `x` (the zone was not LABEL). */
 int CtrPokeTouch_OptionSegment(int x, int count);

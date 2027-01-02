@@ -1733,6 +1733,7 @@ static int BallBagActive(const CtrPokeTouchView *v)
 static void BallBagScreen(const CtrPokeTouchView *v);
 static void BallChoiceScreen(const CtrPokeTouchView *v);
 static void BallOptionsScreen(const CtrPokeTouchView *v);
+static void BallGiftScreen(const CtrPokeTouchView *v);
 
 /* The Poke Ball OPTIONS (its rows of a page, the PAGE header, under the look rows the look's preview, and the keypad of the private room's code in
  * place of the rows) take the whole lower screen. */
@@ -3043,6 +3044,7 @@ void CtrPokeTouch_Embers(uint16_t *canvas, int on, int low, int pictureShown, Ct
 #include "3ds_field_choice_impl.h"
 #include "3ds_field_naming_impl.h"
 #include "3ds_ball_options_impl.h"
+#include "3ds_gift_draw_impl.h"
 #include "3ds_ball_menus_impl.h"
 #include "3ds_ball_learn_impl.h"
 #include "3ds_ball_naming_impl.h"

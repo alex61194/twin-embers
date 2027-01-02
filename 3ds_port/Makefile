@@ -205,6 +205,14 @@ GAME_PLATFORM_OBJS += build/3ds_night_wild.o
 build/3ds_night_wild.o: CFLAGS += -iquote ../include
 build/3ds_night_wild.o: include/3ds_night_wild.h build/game_sources.stamp
 GAME_PLATFORM_OBJS += build/3ds_bottom.o build/3ds_bottom_screen.o build/3ds_poketouch.o build/3ds_poketouch_options.o
+# Mystery Gift (OPTIONS): the list's reader and ledger, its screen, the request to the relay, and handing a gift to the game.
+GAME_PLATFORM_OBJS += build/3ds_gifts.o build/3ds_gift_screen.o build/3ds_gift_net.o build/3ds_gifts_game.o
+build/3ds_gifts.o: include/3ds_gifts.h
+build/3ds_gift_screen.o: include/3ds_gifts.h include/3ds_gift_screen.h include/3ds_poketouch.h include/3ds_lang.h
+build/3ds_gift_net.o: include/3ds_gift_screen.h include/3ds_wl_inet.h include/3ds_wl_glue.h
+build/3ds_gifts_game.o: src/3ds_gifts_game.c include/3ds_gift_screen.h include/3ds_gifts.h build/game_sources.stamp ../include/gba/defines.h
+	@mkdir -p build
+	$(CC) $(ARCH) -O2 -std=gnu11 -DPLATFORM_3DS -DMODERN=1 -DFIRERED -DENGLISH -DREVISION=0 -I$(CTRULIB)/include -iquote include -iquote ../include -iquote ../include/constants -iquote .. -c $< -o $@
 # The alternative player looks the pack has, and the player's choice among them (OPTIONS).
 GAME_PLATFORM_OBJS += build/3ds_looks.o
 build/3ds_looks.o: include/3ds_looks.h include/3ds_data.h include/3ds_settings.h include/3ds_battle_gen4.h
@@ -820,7 +828,7 @@ $(GAME_DATA_OBJS) $(GAME_M4A_OBJS) $(GAME_SOUND_OBJS): ../asm/macros/music_voice
 
 build/3ds_video.o: include/3ds_fast_cells.h include/3ds_vram_track.h include/3ds_tile_decode.h src/3ds_intro_fallback.h src/3ds_intro_layers_impl.h src/3ds_intro_title_impl.h include/3ds_intro_native.h src/3ds_field_trail_impl.h src/3ds_line_brightness_impl.h src/3ds_obj_window_impl.h include/3ds_street_lamps.h src/3ds_street_lamps_impl.h
 build/3ds_fast_cells.o: include/3ds_fast_cells.h
-build/3ds_poketouch.o: include/poketouch_assets.h include/3ds_poketouch.h
+build/3ds_poketouch.o: include/poketouch_assets.h include/3ds_poketouch.h src/3ds_gift_draw_impl.h
 build/3ds_bottom.o: include/3ds_storage_touch.h include/3ds_storage_bridge.h
 build/game/pokemon_storage_system_tasks.o build/game/pokemon_storage_system_menu.o build/game/pokemon_storage_system_data.o build/game/naming_screen.o: include/3ds_storage_bridge.h
 

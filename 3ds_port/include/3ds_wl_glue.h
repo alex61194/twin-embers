@@ -48,6 +48,8 @@ bool CtrWl_IsInternet(void);
  * from the next session on (a link that is up keeps its radio). CtrWl_HasRelay: a relay and a room code are known. */
 void CtrWl_SetLocal(bool local);
 bool CtrWl_HasRelay(void);
+/* The relay's host and port, when one is known (whatever MULTIPLAYER says): for requests of their own, outside the game's sessions. */
+bool CtrWl_GetRelay(const char **host, uint16_t *port);
 /* The room everyone meets in when a relay is given without a code. */
 #define CTR_WL_PUBLIC_ROOM "twinembers-public"
 #define CTR_WL_PUBLIC_ROOMS 8           /* when it is full (16 consoles): twinembers-public-2 and on, up to this many rooms */

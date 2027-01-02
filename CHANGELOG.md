@@ -6,7 +6,7 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 
 ### Added
 
-- **Mystery Gift over the internet** (relay and console side; the screen is still to come): a relay started with `--gifts gifts.json` can offer gifts, a Pokémon or an item each, with dates and a title per language (`docs/WL-RELAY-PROTOCOL.md`, *Mystery Gift*). The console reads the list, drops anything the game cannot hold and remembers which gifts were taken. A relay without the file, and the public relay as it runs now, are not changed. Checked on a computer (`tools/test_gifts.py`); not yet played.
+- **Mystery Gift over the internet**: OPTIONS, *Mystery gift* (QoL page) asks the relay for its gifts, a Pokémon or an item each, and hands over the ones you choose; each is taken once per save (a restart without saving offers it again). A Pokémon goes to the party, or to the PC when the party is full; key items are never given. A relay started with `--gifts gifts.json` offers them, with dates and a title per language (`docs/WL-RELAY-PROTOCOL.md`, *Mystery Gift*); the public relay as it runs now offers none. Checked on a computer (`tools/test_gifts.py` and the screen drawn on a computer); not built for the console or played.
 
 ### Fixed
 
