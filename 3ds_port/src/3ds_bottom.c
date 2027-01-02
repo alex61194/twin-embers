@@ -3221,6 +3221,8 @@ static void CloseNative(void)
     if (!NativeRoot(sScreen))
         return;
     CtrLog_Write(CTR_LOG_VIDEO, "bottom: %s closed", RootName(sScreen));
+    if (sScreen == PT_OPTIONS)
+        CtrOptions_Closed();            /* the JUKEBOX's tune gives the map's music back */
     if (sScreen == PT_SAVE && !sSession.active)
         CtrSave_End();                  /* the field was frozen and locked for it */
     sScreen = PT_NONE;
@@ -3406,6 +3408,8 @@ static void OpenDestination(int target)
         /* A native screen: nothing to open. The unwound session ends in the
          * field (TOP released there) and the bottom stays held until then. */
         sPendingScreen = PT_NONE;
+        if (sScreen == PT_OPTIONS && target != PT_OPTIONS)
+            CtrOptions_Closed();
         sScreen = target;
         sOpt.sel = 0;
         sOpt.down = sOpt.inside = sOpt.pageDown = sOpt.pageInside = 0;

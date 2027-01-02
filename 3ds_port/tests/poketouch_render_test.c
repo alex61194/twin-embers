@@ -11,11 +11,23 @@
 #ifdef PT_WITH_OPTIONS
 #include "3ds_poketouch_options.h"
 #include "3ds_looks.h"
+#include "3ds_jukebox.h"
 /* A stub game bridge for the real OPTIONS rows (a viewing aid, with -DPT_WITH_OPTIONS): the defaults, and three looks. */
 int CtrPokeTouch_OptionCount(int option) { static const int c[PT_OPT_GAME_COUNT] = {3, 2, 2, 2, 3, 10, 2}; return option >= 0 && option < PT_OPT_GAME_COUNT ? c[option] : 0; }
 static int sOptStub[PT_OPT_GAME_COUNT];
 int CtrPokeTouch_OptionGet(int option) { return option >= 0 && option < PT_OPT_GAME_COUNT ? sOptStub[option] : 0; }
 void CtrPokeTouch_OptionSet(int option, int value) { if (option >= 0 && option < PT_OPT_GAME_COUNT) sOptStub[option] = value; }
+void CtrJukebox_Play(int song) { (void)song; }
+void CtrJukebox_Restore(void) {}
+void CtrJukebox_Cry(int national) { (void)national; }
+static int sSurfChoiceStub = -1;
+int CtrSurf_Count(void) { return 0; }
+const char *CtrSurf_Id(int i) { (void)i; return NULL; }
+const char *CtrSurf_Name(int i) { (void)i; return NULL; }
+int CtrSurf_Chosen(void) { return sSurfChoiceStub; }
+void CtrSurf_Choose(int index) { sSurfChoiceStub = index; }
+const char *CtrSurf_Credit(int i) { (void)i; return NULL; }
+int CtrSurf_Picture(int i, uint8_t tiles[CTR_LOOK_WALK_BYTES], uint16_t palette[16]) { (void)i; (void)tiles; (void)palette; return 0; }
 static int sLookChoiceStub[3] = {-1, -1, -1};
 int CtrLooks_Count(void) { return 3; }
 const char *CtrLooks_Id(int i) { static const char *const k[3] = {"ash", "gary_kanto", "green"}; return i >= 0 && i < 3 ? k[i] : NULL; }

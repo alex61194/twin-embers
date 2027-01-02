@@ -8,9 +8,16 @@
 #include "3ds_lang.h"
 #include "3ds_poketouch_options.h"
 #include "3ds_looks.h"
+#include "3ds_jukebox.h"
 #include "3ds_settings.h"
 
 static int failures;
+
+/* The game's side of the JUKEBOX (3ds_game_bridge.c): what it was asked. */
+static int sPlayed, sRestored, sCried;
+void CtrJukebox_Play(int song) { sPlayed = song; }
+void CtrJukebox_Restore(void) { sRestored++; }
+void CtrJukebox_Cry(int national) { sCried = national; }
 #define CHECK(c, ...) do { if (!(c)) { printf("FAIL: " __VA_ARGS__); printf("\n"); failures++; } } while (0)
 
 /* The bridge's ranges (ctr_poketouch_options.c); the stored values may be anything the bits hold. */
@@ -166,7 +173,7 @@ int main(void)
     }
     remove(CTR_SETTINGS_PATH);      /* no EMBERS choice kept from an earlier run */
 
-    CHECK(CtrOptions_RowCount() == 50, "the OPTIONS screen has %d rows", CtrOptions_RowCount());
+    CHECK(CtrOptions_RowCount() == 54, "the OPTIONS screen has %d rows", CtrOptions_RowCount());
     CHECK(CtrOptions_RowCount() <= PT_OPT_MAX * CtrOptions_PageCount(), "more rows than the pages hold");
     /* The rows' English labels name them; the other languages have their own words, so only the English build compares them. */
 #if !CTR_LANG_ES && !CTR_LANG_DE && !CTR_LANG_FR
@@ -545,12 +552,14 @@ int main(void)
     }
     memset(&view, 0, sizeof(view));
     CtrOptions_Fill(&view, CtrOptions_RowCount() - 2);
-    CHECK(view.optPage == 9 && view.optCount == 5 && view.optSelected == 3,
-          "the last page: its five rows, the fourth selected");
+    CHECK(view.optPage == 9 && view.optCount == 7 && view.optSelected == 5,
+          "the last page: its seven rows, the sixth selected");
+    CHECK(CtrOptions_PageOf(39) == 7 && CtrOptions_PageOf(40) == 8 && CtrOptions_PageOf(46) == 8 && CtrOptions_PageOf(47) == 9 && CtrOptions_PageOf(53) == 9,
+          "the two Extras pages hold seven rows each");
     CHECK(CtrOptions_PageOf(0) == 0 && CtrOptions_PageOf(4) == 0 && CtrOptions_PageOf(7) == 1 && CtrOptions_PageOf(11) == 1
           && CtrOptions_PageOf(12) == 2 && CtrOptions_PageOf(15) == 2 && CtrOptions_PageOf(16) == 3 && CtrOptions_PageOf(18) == 3
           && CtrOptions_PageOf(19) == 4 && CtrOptions_PageOf(24) == 4 && CtrOptions_PageOf(25) == 5 && CtrOptions_PageOf(29) == 5
-          && CtrOptions_PageOf(30) == 6 && CtrOptions_PageOf(32) == 6 && CtrOptions_PageOf(33) == 7 && CtrOptions_PageOf(40) == 8 && CtrOptions_PageOf(45) == 9 && CtrOptions_PageOf(98) == 9, "a row's page");
+          && CtrOptions_PageOf(30) == 6 && CtrOptions_PageOf(32) == 6 && CtrOptions_PageOf(33) == 7 && CtrOptions_PageOf(40) == 8 && CtrOptions_PageOf(47) == 9 && CtrOptions_PageOf(98) == 9, "a row's page");
     /* FREE HMS: off by default, a switch that is kept in the settings. */
     CHECK(CtrOptions_FreeHm() == 0 && CtrSettings_FreeHm() == 0 && CtrOptions_Count(24) == 2, "FREE HMS starts off");
     TextWord(24, "Off");
@@ -895,6 +904,50 @@ int main(void)
     CtrOptions_Fill(&view, 99);
     CHECK(view.optSelected == 0 && view.optCount == 7, "Fill with a bad selection");
     CtrOptions_Fill(NULL, 0);
+
+    {   /* JUKEBOX (Extras 2): TUNE plays a tune of the game and OFF asks for the map's back; CRY plays a cry by its National number; leaving OPTIONS
+         * puts the tune back once. The bar names the tune. */
+        int tune = -1, cry = -1, closedBefore;
+
+        for (int i = 0; i < CtrOptions_RowCount(); ++i) {
+            const CtrOptionRow *row = CtrOptions_Row(i);
+
+            if (row->names == NULL && row->prefix == NULL && row->get && CtrOptions_Count(i) == CtrJukebox_Count())
+                tune = i;
+            if (row->prefix && strcmp(row->prefix, "No.") == 0 && CtrOptions_Count(i) == CTR_JUKEBOX_CRIES)
+                cry = i;
+        }
+        CHECK(tune >= 0 && cry > tune && CtrOptions_PageOf(tune) == CtrOptions_PageCount() - 1, "the jukebox rows are on the last page (%d %d)", tune, cry);
+        CHECK(CtrJukebox_Count() == 92 && strcmp(CtrJukebox_Title(0), "OFF") == 0 && CtrJukebox_Song(0) == 0 && CtrJukebox_Song(1) == CTR_JUKEBOX_FIRST_SONG
+              && CtrJukebox_Song(91) == 346 && CtrJukebox_Song(92) == 0 && CtrJukebox_Title(92) == NULL, "the jukebox list: 91 tunes, 256 to 346");
+        for (int i = 1; i < CtrJukebox_Count(); ++i)
+            CHECK(CtrJukebox_Title(i) && CtrJukebox_Title(i)[0] && strlen(CtrJukebox_Title(i)) < PT_BAR_LEN, "tune %d has a title that fits the bar", i);
+        memset(&view, 0, sizeof(view));
+        CtrOptions_Fill(&view, tune);
+        CHECK(CtrOptions_Get(tune) == 0 && view.optValue[tune - CtrOptions_PageBase(CtrOptions_PageOf(tune))][0], "the tune starts OFF");
+        CtrOptions_Step(tune, 1);
+        CHECK(CtrOptions_Get(tune) == 1 && sPlayed == CTR_JUKEBOX_FIRST_SONG, "one step plays the first tune (%d)", sPlayed);
+        memset(&view, 0, sizeof(view));
+        CtrOptions_Fill(&view, tune);
+        CHECK(strcmp(view.bar[1], CtrJukebox_Title(1)) == 0 && strcmp(view.optValue[tune - CtrOptions_PageBase(CtrOptions_PageOf(tune))], "1/91") == 0,
+              "the bar names the tune and the value counts it (%s, %s)", view.bar[1], view.optValue[tune - CtrOptions_PageBase(CtrOptions_PageOf(tune))]);
+        CtrOptions_Step(tune, -1);
+        CHECK(CtrOptions_Get(tune) == 0 && sRestored == 1, "back to OFF asks for the map's tune");
+        CtrOptions_Step(tune, -1);
+        CHECK(CtrOptions_Get(tune) == 91 && sPlayed == 346, "a step back from OFF wraps to the last tune");
+        CtrOptions_Set(tune, 200);
+        CHECK(CtrOptions_Get(tune) == 91, "a value out of range does nothing");
+        closedBefore = sRestored;
+        CtrOptions_Closed();
+        CHECK(CtrOptions_Get(tune) == 0 && sRestored == closedBefore + 1, "leaving OPTIONS puts the tune back");
+        CtrOptions_Closed();
+        CHECK(sRestored == closedBefore + 1, "and only once");
+        CtrOptions_Step(cry, 1);
+        CHECK(sCried == 2 && CtrOptions_Get(cry) == 1, "the first step on CRY plays National 2 (%d)", sCried);
+        CtrOptions_Step(cry, -1);
+        CtrOptions_Step(cry, -1);
+        CHECK(sCried == CTR_JUKEBOX_CRIES && CtrOptions_Get(cry) == CTR_JUKEBOX_CRIES - 1, "and a step back from No.1 wraps to %d (%d)", CTR_JUKEBOX_CRIES, sCried);
+    }
 
     if (failures) { printf("%d failures\n", failures); return 1; }
     puts("PASS poketouch options");

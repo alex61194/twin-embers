@@ -7,6 +7,7 @@
 
 #include "3ds_poketouch_options.h"
 #include "3ds_looks.h"
+#include "3ds_jukebox.h"
 #include "3ds_settings.h"
 #include "3ds_wilds_core.h"
 #include "3ds_lang.h"
@@ -277,6 +278,45 @@ int CtrOptions_ExtraDamage(void) { return CtrSettings_Extra(CTR_EXTRA_DAMAGE); }
 static int GetExtraCHARM(void) { return !CtrSettings_Extra(CTR_EXTRA_CHARM); }
 static void SetExtraCHARM(int v) { CtrSettings_SetExtra(CTR_EXTRA_CHARM, !(v & 1)); }
 int CtrOptions_ExtraCharm(void) { return CtrSettings_Extra(CTR_EXTRA_CHARM); }
+static int GetExtraSERVICES(void) { return !CtrSettings_Extra(CTR_EXTRA_SERVICES); }
+static void SetExtraSERVICES(int v) { CtrSettings_SetExtra(CTR_EXTRA_SERVICES, !(v & 1)); }
+int CtrOptions_ExtraServices(void) { return CtrSettings_Extra(CTR_EXTRA_SERVICES); }
+static int GetExtraMINT(void) { return !CtrSettings_Extra(CTR_EXTRA_MINT); }
+static void SetExtraMINT(int v) { CtrSettings_SetExtra(CTR_EXTRA_MINT, !(v & 1)); }
+int CtrOptions_ExtraMint(void) { return CtrSettings_Extra(CTR_EXTRA_MINT); }
+
+/* JUKEBOX (Extras): TUNE plays a tune of the game as the map music (OFF puts the game's own back) and CRY a cry of the National Pokedex.
+ * Neither is kept: the tune is put back when OPTIONS is left (CtrOptions_Closed), the cry is only played. */
+static int sTune, sCry;
+static int GetTune(void) { return sTune; }
+static int TuneCount(void) { return CtrJukebox_Count(); }
+static void SetTune(int v)
+{
+    if (v < 0 || v >= CtrJukebox_Count())
+        return;
+    sTune = v;
+    if (v == 0)
+        CtrJukebox_Restore();
+    else
+        CtrJukebox_Play(CtrJukebox_Song(v));
+}
+static int GetCry(void) { return sCry; }
+static int CryCount(void) { return CTR_JUKEBOX_CRIES; }
+static void SetCry(int v)
+{
+    if (v < 0 || v >= CTR_JUKEBOX_CRIES)
+        return;
+    sCry = v;
+    CtrJukebox_Cry(v + 1);
+}
+
+void CtrOptions_Closed(void)
+{
+    if (sTune != 0) {
+        sTune = 0;
+        CtrJukebox_Restore();
+    }
+}
 static int GetFreeHm(void) { return !CtrSettings_FreeHm(); }
 static void SetFreeHm(int v) { CtrSettings_SetFreeHm(!(v & 1)); }
 static int GetRandomlocke(void) { return !CtrSettings_Randomlocke(); }
@@ -529,33 +569,41 @@ static const CtrOptionRow sRows[] = {
     {CTR_TR("Always flee", "Huida segura", "Immer fliehen", "Fuite assur\xC3\xA9" "e"), {CTR_TR("Running away from a wild", "Huir de un Pok\xC3\xA9mon", "Die Flucht vor einem", "Fuir un sauvage"), CTR_TR("Pok\xC3\xA9mon always works.", "salvaje siempre sale.", "wilden Pok\xC3\xA9mon klappt.", "r\xC3\xA9ussit toujours.")}, 0, sFps, NULL,
      GetCheatFlee, CheatFleeCount, SetCheatFlee},
     /* Extras: switches for features added to the game, each off until chosen. */
-    {CTR_TR("Phys/Special", "F\xC3\xADs/Especial", "Phys/Spez.", "Phys/Sp\xC3\xA9" "c."), {CTR_TR("Physical or special by", "Clase f\xC3\xADsica o especial", "Schadensklasse nach", "Physique ou sp\xC3\xA9" "ciale"), CTR_TR("move, as in Gen 4.", "por ataque, como en Gen 4.", "Attacke, wie in Gen 4.", "par capacit\xC3\xA9, comme en G4.")}, 0, sFps, NULL,
+    {CTR_TR("Phys/Special", "F\xC3\xADs/Especial", "Phys/Spez.", "Phys/Sp\xC3\xA9" "c."), {CTR_TR("Physical or special by", "Clase f\xC3\xADsica o especial", "Schadensklasse nach", "Physique ou sp\xC3\xA9" "ciale"), CTR_TR("move, as in Gen 4.", "por ataque, como en G4.", "Attacke, wie in Gen 4.", "par attaque, comme G4.")}, 0, sFps, NULL,
      GetExtraSPLIT, TwoCount, SetExtraSPLIT},
-    {CTR_TR("Sort", "Ordenar", "Sortieren", "Trier"), {CTR_TR("The Bag's Items and Balls", "Objetos y Balls de la", "Items und B\xC3\xA4lle im", "Objets et Balls du Sac"), CTR_TR("in A to Z order.", "Mochila en orden A-Z.", "Beutel von A bis Z.", "en ordre A-Z.")}, 0, sFps, NULL,
+    {CTR_TR("Sort", "Ordenar", "Sortieren", "Trier"), {CTR_TR("The Bag's Items, Balls", "Objetos y Balls de la", "Items und B\xC3\xA4lle im", "Objets et Balls du Sac"), CTR_TR("in A to Z order.", "Mochila en orden A-Z.", "Beutel von A bis Z.", "en ordre A-Z.")}, 0, sFps, NULL,
      GetExtraSORT, TwoCount, SetExtraSORT},
-    {CTR_TR("Rematches", "Revanchas", "Rematches", "Rev. combats"), {CTR_TR("Leaders and trainers can", "Los l\xC3\xAD" "deres y entrenadores", "Arenaleiter und Trainer", "Ar\xC3\xA8nes et dresseurs"), CTR_TR("be fought again.", "se pueden retar otra vez.", "kann man erneut fordern.", "rejouables.")}, 0, sFps, NULL,
+    {CTR_TR("Rematches", "Revanchas", "Rematches", "Rev. combats"), {CTR_TR("Leaders and trainers can", "L\xC3\xAD" "deres y dem\xC3\xA1s se", "Arenaleiter und Trainer", "Ar\xC3\xA8nes et dresseurs"), CTR_TR("be fought again.", "pueden retar de nuevo.", "kann man erneut fordern.", "rejouables.")}, 0, sFps, NULL,
      GetExtraREMATCH, TwoCount, SetExtraREMATCH},
-    {CTR_TR("Hard mode", "Modo dif\xC3\xAD" "cil", "Schwer-Modus", "Mode difficile"), {CTR_TR("Stronger trainers and no", "Entrenadores m\xC3\xA1s fuertes y", "St\xC3\xA4rkere Trainer, keine", "Dresseurs plus forts,"), CTR_TR("items in their battles.", "sin objetos en combate.", "Items im Trainerkampf.", "sans objets en combat.")}, 0, sFps, NULL,
+    {CTR_TR("Hard mode", "Modo dif\xC3\xAD" "cil", "Schwer-Modus", "Mode difficile"), {CTR_TR("Stronger trainers and no", "Rivales m\xC3\xA1s fuertes y", "St\xC3\xA4rkere Trainer, keine", "Dresseurs plus forts,"), CTR_TR("items in their battles.", "sin objetos en combate.", "Items im Trainerkampf.", "sans objets en combat.")}, 0, sFps, NULL,
      GetExtraHARD, TwoCount, SetExtraHARD},
-    {CTR_TR("Statistics", "Estad\xC3\xADsticas", "Statistik", "Statistiques"), {CTR_TR("A statistics page in the", "Una p\xC3\xA1gina de estad\xC3\xADsticas", "Eine Statistikseite im", "Une page de statistiques"), CTR_TR("HOME panel (money).", "en el panel de HOME.", "HOME-Fenster (Geld).", "dans le panneau HOME.")}, 0, sFps, NULL,
+    {CTR_TR("Statistics", "Estad\xC3\xADsticas", "Statistik", "Statistiques"), {CTR_TR("A statistics page in the", "Estad\xC3\xADsticas de juego", "Eine Statistikseite im", "Une page de statistiques"), CTR_TR("HOME panel (money).", "en el panel de HOME.", "HOME-Fenster (Geld).", "dans le panneau HOME.")}, 0, sFps, NULL,
      GetExtraSTATS, TwoCount, SetExtraSTATS},
-    {CTR_TR("Autosave", "Autoguardado", "Autospeichern", "Sauvegarde auto"), {CTR_TR("Saves by itself every few", "Guarda solo cada pocos", "Speichert selbst alle paar", "Sauvegarde seule toutes"), CTR_TR("minutes and at a Center.", "minutos y en el Centro.", "Minuten und im Center.", "les minutes et au Centre.")}, 0, sFps, NULL,
+    {CTR_TR("Center services", "Servicios Centro", "Center-Dienste", "Services Centre"), {CTR_TR("In a Pok\xC3\xA9mon Center, the", "En un Centro Pok\xC3\xA9mon, el", "Im Pok\xC3\xA9mon-Center im", "Au Centre Pok\xC3\xA9mon, le"), CTR_TR("Party menu: SERVICES.", "men\xC3\xBA Equipo: SERVICIOS.", "Team-Men\xC3\xBC: SERVICE.", "menu \xC3\x89quipe : SERVICES.")}, 0, sFps, NULL,
+     GetExtraSERVICES, TwoCount, SetExtraSERVICES},
+    {CTR_TR("Nature mint", "Menta", "Minze", "Menthe"), {CTR_TR("In the Casino prize", "En los premios del", "Beim Spielhallen-Preis:", "Au comptoir des lots :"), CTR_TR("room: MINT, for coins.", "Casino: MENTA por fichas.", "MINZE f\xC3\xBCr M\xC3\xBCnzen.", "MENTHE contre jetons.")}, 0, sFps, NULL,
+     GetExtraMINT, TwoCount, SetExtraMINT},
+    {CTR_TR("Autosave", "Autoguardado", "Autospeichern", "Sauvegarde auto"), {CTR_TR("Saves alone every few", "Guarda solo cada pocos", "Speichert alle paar", "Sauvegarde seule toutes"), CTR_TR("minutes and at a Center.", "minutos y en el Centro.", "Minuten und im Center.", "les minutes et au Centre.")}, 0, sFps, NULL,
      GetExtraAUTOSAVE, TwoCount, SetExtraAUTOSAVE},
     {CTR_TR("Screenshot", "Captura", "Screenshot", "Capture"), {CTR_TR("Save both screens to the", "Guarda las dos pantallas", "Beide Bildschirme auf die", "Enregistre les deux"), CTR_TR("SD card (L+R+SELECT).", "en la SD (L+R+SELECT).", "SD-Karte (L+R+SELECT).", "\xC3\xA9" "crans (L+R+SELECT).")}, 0, sFps, NULL,
      GetExtraSHOT, TwoCount, SetExtraSHOT},
-    {CTR_TR("Catch chance", "Prob. captura", "Fangchance", "Chance capture"), {CTR_TR("Show the chance of a", "Muestra la probabilidad", "Zeigt die Fangchance", "Affiche la chance de"), CTR_TR("catch on the ball button.", "de captura en la bola.", "am Ball-Knopf.", "capture sur la Ball.")}, 0, sFps, NULL,
+    {CTR_TR("Catch chance", "Prob. captura", "Fangchance", "Chance capture"), {CTR_TR("Show the chance of a", "Muestra la probabilidad", "Zeigt die Fangchance", "Affiche la chance de"), CTR_TR("catch, on the ball.", "de captura en la bola.", "am Ball-Knopf.", "capture sur la Ball.")}, 0, sFps, NULL,
      GetExtraCATCHRATE, TwoCount, SetExtraCATCHRATE},
-    {CTR_TR("Damage range", "Rango de da\xC3\xB1o", "Schadensbereich", "Plage de d\xC3\xA9g\xC3\xA2ts"), {CTR_TR("Estimated damage range", "Rango de da\xC3\xB1o estimado en", "Gesch\xC3\xA4tzter Schaden auf", "D\xC3\xA9g\xC3\xA2ts estim\xC3\xA9s sur"), CTR_TR("on the move cards.", "las cartas de ataque.", "den Attackenkarten.", "les cartes de capacit\xC3\xA9.")}, 0, sFps, NULL,
+    {CTR_TR("Damage range", "Rango de da\xC3\xB1o", "Schadensbereich", "Plage de d\xC3\xA9g\xC3\xA2ts"), {CTR_TR("Estimated damage range", "Da\xC3\xB1o estimado en", "Gesch\xC3\xA4tzter Schaden auf", "D\xC3\xA9g\xC3\xA2ts estim\xC3\xA9s sur"), CTR_TR("on the move cards.", "las cartas de ataque.", "den Attackenkarten.", "les cartes de capacit\xC3\xA9.")}, 0, sFps, NULL,
      GetExtraDAMAGE, TwoCount, SetExtraDAMAGE},
-    {CTR_TR("Shiny Charm", "Amuleto Iris", "Schillerpin", "Charme Chroma"), {CTR_TR("Better shiny odds, as the", "Mejor probabilidad shiny,", "Bessere Shiny-Chance, wie", "Meilleures chances chroma,"), CTR_TR("charm of later games.", "como en juegos posteriores.", "in sp\xC3\xA4teren Spielen.", "comme dans les jeux suivants.")}, 0, sFps, NULL,
+    {CTR_TR("Shiny Charm", "Amuleto Iris", "Schillerpin", "Charme Chroma"), {CTR_TR("Better shiny odds, as the", "Mejor probabilidad shiny,", "Mehr Shinys, wie", "Plus de chromatiques,"), CTR_TR("charm of later games.", "como en juegos nuevos.", "in sp\xC3\xA4teren Spielen.", "comme aux jeux suivants.")}, 0, sFps, NULL,
      GetExtraCHARM, TwoCount, SetExtraCHARM},
+    {CTR_TR("Jukebox tune", "Jukebox m\xC3\xBAsica", "Jukebox Musik", "Jukebox musique"), {CTR_TR("Listen to any tune;", "Escucha las m\xC3\xBAsicas;", "Spielmusik anh\xC3\xB6ren;", "\xC3\x89" "couter les musiques ;"), CTR_TR("OFF puts the map's back.", "NO: la del mapa.", "AUS: Kartenmusik.", "OFF : celle de la carte.")}, 0, NULL, NULL,
+     GetTune, TuneCount, SetTune},
+    {CTR_TR("Jukebox cry", "Jukebox grito", "Jukebox Schrei", "Jukebox cri"), {CTR_TR("Listen to a cry, by its", "Escucha un grito, por su", "Einen Schrei h\xC3\xB6ren, nach", "\xC3\x89" "couter un cri, par son"), CTR_TR("Pok\xC3\xA9" "dex number.", "n\xC3\xBAmero de Pok\xC3\xA9" "dex.", "Pok\xC3\xA9" "dex-Nummer.", "num\xC3\xA9ro de Pok\xC3\xA9" "dex.")}, 0, NULL, "No.",
+     GetCry, CryCount, SetCry},
 };
 
 #define ROWS ((int)(sizeof(sRows) / sizeof(sRows[0])))
 
 /* The pages: the first row of each, then the end. The looks page is short on purpose: the look preview is a card in the rows a page
  * does not use. Four sections hold them: Settings, Graphics (three pages: the screen, the looks, the wild Pokemon), QoL and Nuzlocke (two pages: the rules and the Randomlocke). */
-enum { PAGE1 = 0, PAGE2 = 7, PAGE3 = 12, PAGE4 = 16, PAGE5 = 19, PAGE6 = 25, PAGE7 = 30, PAGE8 = 33, PAGE9 = 40, PAGE10 = 45 };
+enum { PAGE1 = 0, PAGE2 = 7, PAGE3 = 12, PAGE4 = 16, PAGE5 = 19, PAGE6 = 25, PAGE7 = 30, PAGE8 = 33, PAGE9 = 40, PAGE10 = 47 };
 static const uint8_t sPageStart[] = {PAGE1, PAGE2, PAGE3, PAGE4, PAGE5, PAGE6, PAGE7, PAGE8, PAGE9, PAGE10, ROWS};
 static const uint8_t sPageSection[] = {0, 1, 1, 1, 2, 3, 3, 4, 5, 5};
 #define PAGES ((int)(sizeof(sPageStart) / sizeof(sPageStart[0])) - 1)
@@ -702,6 +750,13 @@ void CtrOptions_ValueText(int row, char *out, int size)
     value = CtrOptions_Get(row);
     if (value < 0 || value >= CtrOptions_Count(row))
         snprintf(out, (size_t)size, "?");
+    else if (r->get == GetTune)
+    {
+        if (value == 0)
+            snprintf(out, (size_t)size, "%s", CTR_TR("OFF", "NO", "AUS", "OFF"));
+        else
+            snprintf(out, (size_t)size, "%d/%d", value, CtrJukebox_Count() - 1);
+    }
     else if (r->names != NULL)
         snprintf(out, (size_t)size, "%s", r->names[value]);
     else
@@ -816,6 +871,9 @@ void CtrOptions_Fill(CtrPokeTouchView *v, int selected)
     snprintf(v->bar[0], PT_BAR_LEN, "%s", sRows[selected].label);
     snprintf(v->bar[1], PT_BAR_LEN, "%s", sRows[selected].description[0]);
     snprintf(v->bar[2], PT_BAR_LEN, "%s", sRows[selected].description[1]);
+    /* JUKEBOX tune: the bar says which tune is playing, in the second line. */
+    if (sRows[selected].get == GetTune && sTune > 0)
+        snprintf(v->bar[1], PT_BAR_LEN, "%s", CtrJukebox_Title(sTune));
     /* ONLINE ROOM in a private room: the note says its code, and that a tap on the row changes it. */
     if (sRows[selected].get == GetRoomKind && CtrSettings_PrivateRoom()) {
         const char *code = CtrSettings_RoomCode();

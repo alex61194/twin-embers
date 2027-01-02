@@ -114,7 +114,7 @@ int CtrSettings_CheatMax(int id);
 unsigned CtrSettings_Achievements(void);
 void CtrSettings_UnlockAchievements(unsigned mask);
 
-/* EXTRAS (the two Extras pages of OPTIONS): ten switches, each off until chosen and kept as extraN=1. The features behind them live in the
+/* EXTRAS (the two Extras pages of OPTIONS): twelve switches, each off until chosen and kept as extraN=1. The features behind them live in the
  * game patches; a switch that is on with no feature yet behind it does nothing. */
 enum { CTR_EXTRA_SPLIT,          /* physical/special by move, as Gen 4 (not by type, as Gen 3) */
        CTR_EXTRA_SORT,           /* SORT buttons in the Bag and the PC boxes */
@@ -126,6 +126,8 @@ enum { CTR_EXTRA_SPLIT,          /* physical/special by move, as Gen 4 (not by t
        CTR_EXTRA_CATCHRATE,      /* the chance of a catch on the ball button */
        CTR_EXTRA_DAMAGE,         /* the estimated damage range on the move cards */
        CTR_EXTRA_CHARM,          /* a Shiny Charm: better shiny odds */
+       CTR_EXTRA_SERVICES,       /* a Pokemon Center's services in the Party menu: nature, egg moves, happiness */
+       CTR_EXTRA_MINT,           /* a nature mint from the Celadon Game Corner's prize room, for coins */
        CTR_EXTRA_COUNT };
 int CtrSettings_Extra(int id);
 void CtrSettings_SetExtra(int id, int on);

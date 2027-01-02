@@ -15,6 +15,14 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
   - *YES / NO* and other questions: what is asked on a card, the answers under it.
 - **Changing screen closes and opens the Poké Ball**: the red half comes down to the band, the button flashes and the next screen opens, in about 0.3 seconds. What you touch meanwhile still counts. Checked on a computer; not yet played or measured on a console.
 
+### Added: jukebox, Center services and a nature mint
+
+- **Jukebox** (OPTIONS, Extras 2): every tune of the game and every cry. The map's tune comes back when OPTIONS is left.
+- **Center services** (Extras 1, off until chosen): in a Pokémon Center the party menu offers SERVICES: change a Pokémon's nature, learn an egg move, check its friendship. Recipe 0480.
+- **Nature mint** (Extras 1, off until chosen): in the Celadon Game Corner's prize room the party menu offers MINT: a new nature for 2000 coins. Recipe 0480.
+- The Extras texts in Spanish and French with an accented letter before a hex digit (líderes, difícil, spéciale, écrans) now compile whole.
+- Checked on a computer only; not compiled for the console and not played.
+
 ### Added: the Extras pages of OPTIONS
 
 Two new OPTIONS pages, Extras 1 and Extras 2, hold ten switches. All are off until chosen, and none changes the save. None of this has been played in the game or run in an emulator; each entry says what was checked.
