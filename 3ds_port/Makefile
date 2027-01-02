@@ -90,7 +90,7 @@ verify: all verify-host verify-game-core build/gpu_regs_probe.o build/main_game_
 	$(DEVKITARM)/bin/arm-none-eabi-readelf -h $(TARGET).elf | grep -q 'Machine:.*ARM'
 	@test -s $(TARGET).3dsx
 
-verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_alias_test.exe build/input_test.exe build/bios_test.exe build/bios_semantics_test.exe build/bios_math_test.exe build/dma_test.exe build/flash_test.exe build/rex_test.exe build/obj_window_test.exe build/map_edge_test.exe build/poketouch_options_test.exe build/forwarder_test.exe build/type_chart_test.exe build/text_case_test.exe build/dirty_rect_test.exe build/leafgreen_test.exe build/night_wild_test.exe build/audio_cadence_test.exe build/audio_catchup_test.exe build/vram_track_test.exe build/fast_forward_test.exe build/settings_test.exe build/settings_reload_test.exe build/looks_test.exe build/wl_test.exe build/wl_crypto_test.exe build/wl_uds_test.exe build/wl_glue_test.exe build/palette_fade_test.exe build/day_night_test.exe build/street_lamps_test.exe build/data_error_text_test.exe build/cgb_audio_test.exe build/cgb_blep_test.exe build/audio_mix_test.exe build/battle_gen4_test.exe build/battle_hud_test.exe build/shake_pointer_test.exe build/wilds_core_test.exe build/wilds_settings_test.exe build/party_grid_test.exe build/follower_trail_test.exe build/follower_mood_test.exe build/bag_pockets_test.exe
+verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_alias_test.exe build/input_test.exe build/bios_test.exe build/bios_semantics_test.exe build/bios_math_test.exe build/dma_test.exe build/flash_test.exe build/rex_test.exe build/obj_window_test.exe build/map_edge_test.exe build/poketouch_options_test.exe build/forwarder_test.exe build/type_chart_test.exe build/text_case_test.exe build/dirty_rect_test.exe build/leafgreen_test.exe build/night_wild_test.exe build/audio_cadence_test.exe build/audio_catchup_test.exe build/vram_track_test.exe build/fast_forward_test.exe build/settings_test.exe build/power_test.exe build/settings_reload_test.exe build/looks_test.exe build/wl_test.exe build/wl_crypto_test.exe build/wl_uds_test.exe build/wl_glue_test.exe build/palette_fade_test.exe build/day_night_test.exe build/street_lamps_test.exe build/data_error_text_test.exe build/cgb_audio_test.exe build/cgb_blep_test.exe build/audio_mix_test.exe build/battle_gen4_test.exe build/battle_hud_test.exe build/shake_pointer_test.exe build/wilds_core_test.exe build/wilds_settings_test.exe build/party_grid_test.exe build/follower_trail_test.exe build/follower_mood_test.exe build/bag_pockets_test.exe
 	./build/gba_shadow_test.exe
 	./build/video_decode_test.exe
 	./build/gba_alias_test.exe
@@ -124,6 +124,7 @@ verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_ali
 	./build/vram_track_test.exe
 	./build/fast_forward_test.exe
 	./build/settings_test.exe
+	./build/power_test.exe
 	./build/settings_reload_test.exe
 	./build/looks_test.exe
 	./build/wl_test.exe
@@ -198,6 +199,10 @@ build/3ds_touch_text.o: include/3ds_touch_text.h
 # The turbo and auto-run that are chosen, kept on the SD card (3ds_game_bridge.c, ctr_poketouch.c).
 GAME_PLATFORM_OBJS += build/3ds_settings.o
 build/3ds_settings.o: include/3ds_settings.h
+# Sleep, battery and the notification LED (3ds_game_bridge.c, 3ds_battle_hud.c).
+GAME_PLATFORM_OBJS += build/3ds_power.o build/3ds_power_platform.o
+build/3ds_power.o: include/3ds_power.h include/3ds_settings.h
+build/3ds_power_platform.o: include/3ds_power.h include/3ds_log.h
 # Visible wild Pokemon: the rules (the game's glue is in event_object_movement.c and wild_encounter.c).
 GAME_PLATFORM_OBJS += build/3ds_wilds_core.o
 build/3ds_wilds_core.o: include/3ds_wilds_core.h
@@ -492,6 +497,10 @@ build/settings_reload_test.exe: tests/settings_reload_test.c src/3ds_settings.c 
 build/looks_test.exe: tests/looks_test.c src/3ds_looks.c src/3ds_settings.c include/3ds_looks.h include/3ds_settings.h include/3ds_data.h include/3ds_battle_gen4.h
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_SETTINGS_PATH='"build/looks_test.cfg"' -Iinclude tests/looks_test.c src/3ds_looks.c src/3ds_settings.c -o $@
+
+build/power_test.exe: tests/power_test.c src/3ds_power.c src/3ds_settings.c include/3ds_power.h include/3ds_settings.h include/3ds_wilds_core.h
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_SETTINGS_PATH='"build/power_test.cfg"' -Iinclude tests/power_test.c src/3ds_power.c src/3ds_settings.c -o $@
 
 build/settings_test.exe: tests/settings_test.c src/3ds_settings.c include/3ds_settings.h include/3ds_wilds_core.h
 	@mkdir -p build

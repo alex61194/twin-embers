@@ -28,6 +28,9 @@
 #include "3ds_bottom.h"
 #include "3ds_dma.h"
 #include "3ds_flash.h"
+#include "3ds_power.h"
+#include "3ds_wilds_core.h"
+#include "3ds_battle_hud.h"
 #include "3ds_log.h"
 #include "3ds_platform.h"
 #include "3ds_video.h"
@@ -761,9 +764,11 @@ static Thread sWatchdog;
 static LightEvent sWatchdogStop;
 
 /* HOME Menu, sleep and the power menu suspend the game inside aptMainLoop.
- * The hook may run off the game thread, so it only raises flags: the
- * watchdog stays quiet while suspended, and the game thread resyncs input
- * and the audio clock when it gets back (VBlankIntrWait). */
+ * The watchdog stays quiet while suspended, and the game thread resyncs input
+ * and the audio clock when it gets back (VBlankIntrWait). libctru runs the
+ * hook for sleep and for the HOME Menu inside that same aptMainLoop call, on
+ * the game thread, before it tells the console it may sleep: what is pending
+ * of the save is written out there (a battery that dies in sleep keeps it). */
 static CtrFastForward sFastForward;
 static unsigned sTurboRequest = 0xFFFFu;    /* a speed asked for by HOME's status panel (0, 2-4), taken at the next frame */
 
@@ -807,11 +812,22 @@ static aptHookCookie sAptHook;
 static volatile bool sSuspended, sResumed;
 static bool sAptHooked;
 
+/* A shiny Pokemon in sight, on the map or in battle. */
+static void ShinyLed(void)
+{
+    CtrPower_Notify(CTR_LED_SHINY);
+}
+
 static void Lifecycle(APT_HookType type, void *param)
 {
     (void)param;
     if (type == APTHOOK_ONSUSPEND || type == APTHOOK_ONSLEEP)
+    {
         sSuspended = true;
+        if (!CtrFlash_Flush())
+            CtrLog_Write(CTR_LOG_FS, "save flush before sleep failed; retrying on waking");
+        CtrPower_BeforeSleep();
+    }
     else if (type == APTHOOK_ONRESTORE || type == APTHOOK_ONWAKEUP)
     {
         sSuspended = false;
@@ -868,6 +884,9 @@ void CtrGameBridge_StartWatchdog(void)
     sWatchdog = threadCreate(WatchdogMain, NULL, 8 * 1024, priority, -2, false);
     if (sWatchdog == NULL)
         CtrLog_Write(CTR_LOG_GAME, "watchdog unavailable");
+    CtrPower_Init();
+    CtrHud_SetShinyHook(ShinyLed);
+    CtrWildsCore_SetShinyHook(ShinyLed);
     aptHook(&sAptHook, Lifecycle, NULL);
     sAptHooked = true;
 }
@@ -879,6 +898,7 @@ void CtrGameBridge_StopWatchdog(void)
     {
         aptUnhook(&sAptHook);
         sAptHooked = false;
+        CtrPower_Exit();
     }
     if (sWatchdog == NULL) return;
     LightEvent_Signal(&sWatchdogStop);
@@ -1090,6 +1110,11 @@ void VBlankIntrWait(void)
                               "The game could not be written to the SD card, so the last save may be incomplete.",
                               "Check the card (write-protect switch, free space) before playing again. "
                               "twinembers.sav.bak in /3ds/twinembers/ holds the save from the last start.");
+    CtrPower_Frame();
+    if (CtrPower_TakeLowBatteryEdge())          /* this frame's save is already written out, above */
+        CtrLog_Write(CTR_LOG_BOOT, "power: battery low");
+    CtrVideo_SetBatteryLow(CtrPower_LowBattery());
+    CtrVideo_SetStereoDepth(CtrSettings_Depth());
     /* GBA scanline order per frame: VCount match at line 150 advances the
      * m4a PCM ring (m4aSoundVSync), then VBlank at line 160 mixes the fresh
      * slice (SoundMain). Dispatching only VBlank left pcmDmaCounter stuck. */

@@ -36,6 +36,8 @@ enum { CTR_HUD_OK = 0, CTR_HUD_PSN, CTR_HUD_PAR, CTR_HUD_SLP, CTR_HUD_FRZ, CTR_H
 void CtrHud_Box(unsigned battler, unsigned kind, unsigned position, bool doubles, unsigned boxTile, unsigned barTile,
                 const uint16_t *unfadedPalette);
 void CtrHud_Name(unsigned battler, const uint8_t *name, unsigned gender, bool shiny);
+/* Called when a foe's box first shows a shiny Pokemon (the notification LED, 3ds_power.h). */
+void CtrHud_SetShinyHook(void (*hook)(void));
 void CtrHud_SafariBalls(unsigned battler, unsigned count);
 void CtrHud_Level(unsigned battler, unsigned level);
 void CtrHud_Hp(unsigned battler, int value, bool max);

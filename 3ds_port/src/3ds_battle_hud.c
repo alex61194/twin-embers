@@ -705,6 +705,9 @@ void CtrHud_Box(unsigned battler, unsigned kind, unsigned position, bool doubles
 #define SET(battler, field, value) do { Box *b_ = BoxOf(battler); \
         if (b_ && b_->state.field != (value)) { b_->state.field = (value); b_->dirty = true; } } while (0)
 
+static void (*sShinyHook)(void);
+void CtrHud_SetShinyHook(void (*hook)(void)) { sShinyHook = hook; }
+
 void CtrHud_Name(unsigned battler, const uint8_t *name, unsigned gender, bool shiny)
 {
     Box *b = BoxOf(battler);
@@ -720,6 +723,9 @@ void CtrHud_Name(unsigned battler, const uint8_t *name, unsigned gender, bool sh
         b->dirty = true;
     }
     SET(battler, gender, (uint8_t)(gender <= CTR_HUD_NO_GENDER ? gender : CTR_HUD_NO_GENDER));
+    /* The foe's box (the odd battlers) comes up shiny: whoever asked is told, once for the box. */
+    if (shiny && !b->state.shiny && (battler & 1) && sShinyHook)
+        sShinyHook();
     SET(battler, shiny, shiny);
 }
 

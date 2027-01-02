@@ -38,6 +38,8 @@ static int sFreeHm;
 static int sDayNight;       /* DAY/NIGHT: 0 CLOCK, 1 FIXED, 2 OFF (daynight=) */
 static int sHour = 24;      /* HOUR: FIXED's half hour, 24 is 12:00 (hour=) */
 static int sTypeMatchup;    /* TYPE MATCHUP: 0 shown, 1 hidden (typematchup=) */
+static int sLedOff;          /* LED: 1 the notification LED stays dark (led=0) */
+static int sDepth = 1;       /* 3D DEPTH: 0 off, 1 normal, 2 strong (depth=) */
 static int sTextInstant;    /* TEXT SPEED: 1 Instant, while the save says FAST (textinstant=) */
 static int sMoveDetails;    /* MOVE DETAILS: 0 shown, 1 hidden (movedetails=) */
 static int sCheat[CTR_CHEAT_COUNT];      /* TRUCOS: cheatN= */
@@ -185,6 +187,10 @@ static void Load(void)
             sHour = value < 48 ? (int)value : 24;
         else if (sscanf(line, "typematchup=%u", &value) == 1)
             sTypeMatchup = value != 0;
+        else if (sscanf(line, "led=%u", &value) == 1)
+            sLedOff = value == 0;
+        else if (sscanf(line, "depth=%u", &value) == 1)
+            sDepth = value <= 2 ? (int)value : 1;
         else if (sscanf(line, "textinstant=%u", &value) == 1)
             sTextInstant = value != 0;
         else if (sscanf(line, "movedetails=%u", &value) == 1)
@@ -295,6 +301,10 @@ static void Format(char *text, size_t size)
         length += snprintf(text + length, size - (size_t)length, "typematchup=1\n");
     if (sTextInstant && length > 0 && (size_t)length < size)
         length += snprintf(text + length, size - (size_t)length, "textinstant=1\n");
+    if (sLedOff && length > 0 && (size_t)length < size)
+        length += snprintf(text + length, size - (size_t)length, "led=0\n");
+    if (sDepth != 1 && length > 0 && (size_t)length < size)
+        length += snprintf(text + length, size - (size_t)length, "depth=%d\n", sDepth);
     if (sMoveDetails && length > 0 && (size_t)length < size)
         length += snprintf(text + length, size - (size_t)length, "movedetails=1\n");
     for (int i = 0; i < CTR_CHEAT_COUNT; ++i)
@@ -580,6 +590,38 @@ void CtrSettings_SetTypeMatchup(int hidden)
     if (hidden == sTypeMatchup)
         return;
     sTypeMatchup = hidden;
+    Save();
+}
+
+int CtrSettings_Led(void)
+{
+    Load();
+    return !sLedOff;
+}
+
+void CtrSettings_SetLed(int on)
+{
+    Load();
+    on = on != 0;
+    if (on == !sLedOff)
+        return;
+    sLedOff = !on;
+    Save();
+}
+
+int CtrSettings_Depth(void)
+{
+    Load();
+    return sDepth;
+}
+
+void CtrSettings_SetDepth(int depth)
+{
+    Load();
+    depth = depth < 0 || depth > 2 ? 1 : depth;
+    if (depth == sDepth)
+        return;
+    sDepth = depth;
     Save();
 }
 

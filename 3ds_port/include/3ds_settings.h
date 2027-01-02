@@ -96,6 +96,13 @@ void CtrSettings_SetHour(int half);
 int CtrSettings_TypeMatchup(void);
 void CtrSettings_SetTypeMatchup(int hidden);
 int CtrSettings_MoveDetails(void);
+/* LED: the notification LED flashes for a shiny Pokemon and a low battery (3ds_power.h); on by default, kept as led=0 only when off. */
+int CtrSettings_Led(void);
+void CtrSettings_SetLed(int on);
+/* 3D DEPTH (the OPTIONS screen): how far the layers come out with the 3D slider up: 0 off, 1 normal (the default, as before), 2 strong
+ * (depth=, written only when not 1). */
+int CtrSettings_Depth(void);
+void CtrSettings_SetDepth(int depth);
 /* TEXT SPEED's Instant (textinstant=1, off by default): the save keeps FAST, which every build of the game knows, and this makes it Instant. */
 int CtrSettings_TextInstant(void);
 void CtrSettings_SetTextInstant(int on);

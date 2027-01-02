@@ -4,6 +4,15 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 
 ## Unreleased
 
+### Added
+
+Not played or built for a console yet: checked on a computer only.
+
+- **3D depth** (OPTIONS, Graphics): Off, Normal or Strong. Normal is how the 3D slider has always worked; Strong brings the map's and the menus' layers out twice as far (battles keep the usual separation), and Off keeps the game flat with the slider up.
+- **Notification LED** (OPTIONS, QoL): the console's LED flashes gold when a shiny Pokémon comes into sight on the map or appears as your foe in battle, and red when the battery is low.
+- **Low battery**: a small battery blinks in the top-left corner of the upper screen while the battery is at its last level and the charger is out, and the save is written out at once.
+- **Closing the lid or opening the HOME Menu** now writes out anything of the save still pending before the console sleeps. It saves nothing you had not saved in the game: the game itself stays as you left it while the console sleeps.
+
 ### Fixed
 
 - **A damaged save no longer stops the game from starting.** If `twinembers.sav` is cut short or unreadable, the game now restores the copy it keeps from the previous start (`twinembers.sav.bak`, or `.bak.prev`), and keeps the damaged file as `twinembers.sav.bad`; before, it stopped with an error. Progress since that start is lost. Checked on a computer; not yet played.

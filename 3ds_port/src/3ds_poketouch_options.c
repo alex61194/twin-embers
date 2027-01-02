@@ -51,6 +51,9 @@ static const char *const sWildDisplay[] = {CTR_TR("Pok\xC3\xA9mon", "Pok\xC3\xA9
 static const char *const sWildAggro[] = {CTR_TR("Off", "No", "Aus", "Non"), CTR_TR("Rare", "Raro", "Selten", "Rare"), CTR_TR("Low", "Bajo", "Wenig", "Faible"), CTR_TR("Moderate", "Medio", "Mittel", "Mod\xC3\xA9r\xC3\xA9"),
                                          CTR_TR("High", "Alto", "Viel", "\xC3\x89lev\xC3\xA9")};
 
+/* 3D DEPTH: how far the layers come out with the 3D slider up (Off shows the game flat whatever the slider). */
+static const char *const sDepth[] = {CTR_TR("Off", "No", "Aus", "Non"), CTR_TR("Normal", "Normal", "Normal", "Normale"), CTR_TR("Strong", "Fuerte", "Stark", "Forte")};
+
 /* TRUCOS: the page of cheats. Each row is a small number kept by CtrSettings_Cheat (off until chosen). */
 static const char *const sShinyOdds[] = {CTR_TR("Normal", "Normal", "Normal", "Normal"), "1/4096", "1/1024", "1/256", "1/64", "1/16", CTR_TR("Always", "Siempre", "Immer", "Toujours")};
 static const char *const sExpRate[] = {"x1", "x2", "x4", "x8"};
@@ -82,6 +85,11 @@ static int ThreeCount(void) { return 3; }
 /* 0 is ON, as in the other switches' tables; kept in settings.cfg. */
 static int GetRepelAgain(void) { return !CtrSettings_RepelAgain(); }
 static void SetRepelAgain(int v) { CtrSettings_SetRepelAgain(!(v & 1)); }
+/* 3D DEPTH and LED: kept in settings.cfg; the LED's values are 0 ON, as in the other switches. */
+static int GetDepth(void) { return CtrSettings_Depth(); }
+static void SetDepth(int v) { CtrSettings_SetDepth(v < 0 || v >= 3 ? 1 : v); }
+static int GetLed(void) { return !CtrSettings_Led(); }
+static void SetLed(int v) { CtrSettings_SetLed(!(v & 1)); }
 static int GetCompanion(void) { return CtrSettings_Companion(); }
 static void SetCompanion(int v) { CtrSettings_SetCompanion(v); }
 /* The look of Red, Leaf and the rival Blue (the Builder's alternative looks): DEFAULT, then each look the pack has. */
@@ -422,6 +430,8 @@ static const CtrOptionRow sRows[] = {
      GetHour, HourCount, SetHour},
     {CTR_TR("Companion", "Acompa\xC3\xB1" "ante", "Begleiter", "Compagnon"), {CTR_TR("A Pok\xC3\xA9mon follows you,", "Un Pok\xC3\xA9mon te sigue,", "Ein Pok\xC3\xA9mon folgt dir,", "Un Pok\xC3\xA9mon vous suit,"), CTR_TR("or you become one.", "o t\xC3\xBA eres ese Pok\xC3\xA9mon.", "oder du bist es selbst.", "ou vous l'incarnez.")}, 0, sCompanion, NULL,
      GetCompanion, ThreeCount, SetCompanion},
+    {CTR_TR("3D depth", "Profundidad 3D", "3D-Tiefe", "Profondeur 3D"), {CTR_TR("How deep the 3D slider", "Cu\xC3\xA1nto se separan las", "Tiefe der Ebenen mit", "Profondeur des couches"), CTR_TR("makes the layers look.", "capas con el control 3D.", "dem 3D-Regler.", "avec le curseur 3D.")}, 0, sDepth, NULL,
+     GetDepth, ThreeCount, SetDepth},
     /* Graphics, page 2: the looks (a preview card takes the rows it does not use). */
     {CTR_TR("Red look", "Aspecto Rojo", "Rot-Look", "Style de Red"), {CTR_TR("Red's look, from the", "El aspecto de Rojo, de", "Rots Aussehen, aus", "Choisir l'apparence"), CTR_TR("alternative looks.", "los aspectos extra.", "den Builder-Looks.", "de Red.")}, 0, sLookNames, NULL,
      GetLookRed, LookCount, SetLookRed},
@@ -451,6 +461,8 @@ static const CtrOptionRow sRows[] = {
      GetTmReuse, TwoCount, SetTmReuse},
     {CTR_TR("Free HMs", "MO libres", "VMs frei", "CS directes"), {CTR_TR("An HM in the Bag works", "Las MO de la Mochila", "Eine VM im Beutel wirkt", "Utiliser les CS du Sac"), CTR_TR("in the field, no move.", "sirven sin ense\xC3\xB1" "arlas.", "ohne sie zu lehren.", "sans capacit\xC3\xA9 apprise.")}, 0, sFps, NULL,
      GetFreeHm, TwoCount, SetFreeHm},
+    {CTR_TR("LED", "LED", "LED", "LED"), {CTR_TR("LED flashes for a shiny", "El LED parpadea con un", "LED blinkt bei Shiny", "La LED clignote pour un"), CTR_TR("and a low battery.", "shiny o bater\xC3\xAD" "a baja.", "oder schwachem Akku.", "chromatique, pile faible.")}, 0, sFps, NULL,
+     GetLed, TwoCount, SetLed},
     /* Nuzlocke: the mode and its optional rules (they count only while it is on). */
     {CTR_TR("Nuzlocke", "Nuzlocke", "Nuzlocke", "Nuzlocke"), {CTR_TR("One catch per area;", "Un salvaje por zona;", "Ein Fang pro Gebiet;", "Une capture par zone ;"), CTR_TR("fainted ones go free.", "los ca\xC3\xAD" "dos se liberan.", "Besiegte werden frei.", "Pok\xC3\xA9mon K.O. rel\xC3\xA2" "ch\xC3\xA9s.")}, 0, sFps, NULL,
      GetNuzlocke, TwoCount, SetNuzlocke},
@@ -489,7 +501,7 @@ static const CtrOptionRow sRows[] = {
 
 /* The pages: the first row of each, then the end. The looks page is short on purpose: the look preview is a card in the rows a page
  * does not use. Four sections hold them: Settings, Graphics (three pages: the screen, the looks, the wild Pokemon), QoL and Nuzlocke (two pages: the rules and the Randomlocke). */
-enum { PAGE1 = 0, PAGE2 = 7, PAGE3 = 12, PAGE4 = 16, PAGE5 = 19, PAGE6 = 25, PAGE7 = 30, PAGE8 = 33 };
+enum { PAGE1 = 0, PAGE2 = 7, PAGE3 = 13, PAGE4 = 17, PAGE5 = 20, PAGE6 = 27, PAGE7 = 32, PAGE8 = 35 };
 static const uint8_t sPageStart[] = {PAGE1, PAGE2, PAGE3, PAGE4, PAGE5, PAGE6, PAGE7, PAGE8, ROWS};
 static const uint8_t sPageSection[] = {0, 1, 1, 1, 2, 3, 3, 4};
 #define PAGES ((int)(sizeof(sPageStart) / sizeof(sPageStart[0])) - 1)

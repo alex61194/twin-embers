@@ -320,6 +320,29 @@ int main(void)
         assert(!CtrSettings_RoomCode()[0]);
     }
 
+    /* LED (on by default, led=0 only when off) and 3D DEPTH (1 is the default, so depth= is written only for 0 and 2). */
+    assert(CtrSettings_Led() == 1 && CtrSettings_Depth() == 1);
+    CtrSettings_SetLed(0);
+    CtrSettings_SetDepth(2);
+    assert(CtrSettings_Led() == 0 && CtrSettings_Depth() == 2);
+    {
+        char text2[640] = {0};
+
+        file = fopen(CTR_SETTINGS_PATH, "rb");
+        assert(file != NULL && fread(text2, 1, sizeof(text2) - 1, file) > 0);
+        fclose(file);
+        assert(strstr(text2, "led=0\n") != NULL && strstr(text2, "depth=2\n") != NULL);
+        CtrSettings_SetLed(1);
+        CtrSettings_SetDepth(1);
+        memset(text2, 0, sizeof(text2));
+        file = fopen(CTR_SETTINGS_PATH, "rb");
+        assert(file != NULL && fread(text2, 1, sizeof(text2) - 1, file) > 0);
+        fclose(file);
+        assert(strstr(text2, "led=") == NULL && strstr(text2, "depth=") == NULL);      /* the defaults are not written */
+        CtrSettings_SetDepth(9);                                                        /* out of range: the default */
+        assert(CtrSettings_Depth() == 1);
+    }
+
     /* The worst case (every key written, the longest values) must fit the fixed block with room to spare: Format stops
      * silently at the block's end, which would drop the last keys. The block is 640 bytes; keep the text under 540. */
     CtrSettings_SetTurbo(4);
@@ -347,6 +370,8 @@ int main(void)
     CtrSettings_SetTypeMatchup(1);
     CtrSettings_SetMoveDetails(1);
     CtrSettings_SetTextInstant(1);
+    CtrSettings_SetLed(0);                                        /* LED and 3D DEPTH, when they are not the defaults */
+    CtrSettings_SetDepth(2);
     CtrSettings_SetWildDensity(3);
     CtrSettings_SetWildSilhouette(1);
     CtrSettings_SetWildAggro(4);

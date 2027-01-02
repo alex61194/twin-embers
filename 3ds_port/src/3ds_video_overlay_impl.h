@@ -14,6 +14,35 @@ void CtrVideo_SetFastForward(unsigned speed)
     sFastForward = speed;
 }
 
+/* The low battery's sign: a red battery nearly empty in the top-left corner, over a translucent box. It blinks (the caller draws it
+ * on every other second half) and sits at zero parallax in both eyes, like the other signs. */
+static bool sBatteryLow;
+
+void CtrVideo_SetBatteryLow(bool low)
+{
+    sBatteryLow = low;
+}
+
+static void DrawBatteryLow(C3D_RenderTarget *target)
+{
+    const uint32_t red = C2D_Color32(232, 56, 48, 255);
+
+    C2D_Prepare();
+    C3D_DepthTest(false, GPU_ALWAYS, GPU_WRITE_COLOR);
+    BlendForget();
+    C2D_SceneBegin(target);
+    C2D_ViewReset();
+    Blend(5, false, false);
+    C2D_DrawRectSolid(2, 2, 0, 24, 14, C2D_Color32(0, 0, 0, 160));
+    C2D_DrawRectSolid(4, 4, 0, 18, 2, red);       /* the case: top, bottom, left, right */
+    C2D_DrawRectSolid(4, 12, 0, 18, 2, red);
+    C2D_DrawRectSolid(4, 6, 0, 2, 6, red);
+    C2D_DrawRectSolid(20, 6, 0, 2, 6, red);
+    C2D_DrawRectSolid(22, 7, 0, 2, 4, red);       /* the terminal */
+    C2D_DrawRectSolid(7, 7, 0, 3, 4, red);        /* the last of the charge */
+    C2D_Flush();
+}
+
 /* A 3x5 glyph: one rectangle per run of pixels in a row, not one per pixel (same picture). */
 static void DrawGlyphRuns(const char *b, float x, float y, float p)
 {

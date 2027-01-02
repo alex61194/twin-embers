@@ -307,6 +307,21 @@ in Vermilion City offers the two islands once he takes the Rainbow Pass, as in F
 
 Checked: `tools/test_event_tickets.py` (the recipe's own code). NEEDS VALIDATION in the game (a save past the League, the ferry, both islands).
 
+## Sleep, battery, the LED and 3D depth
+
+- **Sleep.** The console suspends the whole game when the lid closes, so there is nothing to pause or restore. The lifecycle hook
+  (`3ds_game_bridge.c`) writes out the pending sectors of the save before the console is told it may sleep. It does not save the
+  game: the position since the last save is lost if the battery runs out while asleep.
+- **Battery** (`3ds_power.c`, `ptm:u`): read about every five seconds. The warning starts at level 1 of 5 with the charger out and
+  ends at 3 or with the charger in.
+- **Notification LED** (`mcu::HWC`, MCU register `0x2D`): gold for a shiny, red every minute while the battery is
+  low. The game is suspended while the HOME Menu is open or the console sleeps, so the LED cannot report anything that happens
+  then. On a loader or emulator without the service the log says `LED off` and nothing else changes.
+- **3D depth.** The separation the slider gives was already there; the option multiplies it by 0, 1 or 2. Strong repeats each
+  plane's edge column so that no black strip shows at the sides.
+- To check on a console: the LED from the 3dsx and from the `.cia`, both colours; the warning and its sign; a sleep and wake;
+  Strong at the screen's edges on the map and in menus.
+
 ## Not added, and why
 
 - ZL/ZR for the turbo: the port removed it on purpose (`3ds_fast_forward.h`).

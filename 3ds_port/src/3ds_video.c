@@ -438,9 +438,21 @@ static uint64_t sBgTicks, sObjTicks;
  * The frame is composed once per eye with each layer displaced by whole
  * pixels; a fractional displacement would resample the very pixel grid this
  * renderer exists to preserve. At the widest slider setting the nearest layer
- * separates by CTR_STEREO_PIXELS in each eye.
+ * separates by CtrStereoPixels() per depth unit in each eye.
  */
 #define CTR_STEREO_PIXELS 1.0f
+/* The 3D DEPTH option: 0 flat, 1 the usual separation, 2 twice it. */
+static int sStereoDepth = 1;
+
+void CtrVideo_SetStereoDepth(int level)
+{
+    sStereoDepth = level < 0 || level > 2 ? 1 : level;
+}
+
+static float CtrStereoPixels(void)
+{
+    return CTR_STEREO_PIXELS * (float)sStereoDepth;
+}
 
 /* Displacement per depth unit for the eye being composed, and the resulting
  * displacement of the layer being drawn, both in whole screen pixels. */
@@ -5493,8 +5505,9 @@ static void BlitBands(C3D_RenderTarget *target, unsigned count, float parallax)
             C2D_DrawImageAt((C2D_Image){&sBandTex[band], &logical}, sPresentation.x + shift, sPresentation.y,
                             0, NULL, sPresentation.scale, sPresentation.scale);
             /* The intro's scenery runs off both sides of the screen: the few columns a plane's displacement uncovers go
-             * on with the column at its edge, or whatever lies further away (often black) shows there as a strip. */
-            if (sIntro && shift != 0)
+             * on with the column at its edge, or whatever lies further away (often black) shows there as a strip.
+             * With STRONG depth the strip is wide enough to be seen on the map too, so every screen goes on at its edge. */
+            if ((sIntro || sStereoDepth > 1) && shift != 0)
             {
                 float u = (shift > 0 ? 0.5f : sPresentation.width - 0.5f) / 512.0f;
                 const Tex3DS_SubTexture edge = {1, sPresentation.height, u, 1, u, logical.bottom};
@@ -5853,7 +5866,7 @@ void CtrVideo_Present(void)
     /* Real stereoscopy for the voxel world is V8; the layer parallax of the
      * 2D path means nothing for a 3D scene, so it stays off there. */
     bool stereo = !voxel && !blank && !sBottomGpu && sTopRight && slider > 0.0f
-                  && roundf(slider * CTR_STEREO_PIXELS) > 0.0f;
+                  && roundf(slider * CtrStereoPixels()) > 0.0f;
     /* A 2D screen composed per eye walks every layer twice, which on an Old
      * 3DS is 30 fps in a menu. Without its planes it stays flat until they
      * can be made (before the next frame, see sBandsWanted). */
@@ -5865,7 +5878,7 @@ void CtrVideo_Present(void)
     bool planes = stereo && !overworld && !sStage && !sBattle && !bent && BandsUsable();
     if (stereo && !overworld && !sStage && !sBattle && !bent && !planes) stereo = false;
     if (stereo != sStereo) { gfxSet3D(stereo); sStereo = stereo; }
-    sStats.stereo = stereo ? roundf(slider * CTR_STEREO_PIXELS) : 0;
+    sStats.stereo = stereo ? roundf(slider * CtrStereoPixels()) : 0;
     uint64_t perfLayers=CtrPerf_Begin();
     if (!voxel && !blank) LayersRender();
     CtrPerf_End(PERF_PREPARE,perfLayers);
@@ -5910,8 +5923,11 @@ void CtrVideo_Present(void)
         /* A stage, drawn from its layer textures, costs little enough to be
          * composed per eye; otherwise only without memory for the planes. */
         sPlanes = 0;
-        RenderEye(sTop, clear, sStats.stereo);
-        RenderEye(sTopRight, clear, -(float)sStats.stereo);
+        /* Composed per eye (battles, stages, bent transitions): no edge fill here, so STRONG depth keeps the usual separation. */
+        float eye = sStats.stereo > 1 ? 1.0f : (float)sStats.stereo;
+
+        RenderEye(sTop, clear, eye);
+        RenderEye(sTopRight, clear, -eye);
     }
 #if CTR_SHOW_FPS
     if (sFpsCounter)
@@ -5928,6 +5944,11 @@ void CtrVideo_Present(void)
     {
         if (!sHoldTop) DrawFastForward(sTop);
         if (stereo) DrawFastForward(sTopRight);
+    }
+    if (sBatteryLow && ((sStats.frames / 30) & 1))
+    {
+        if (!sHoldTop) DrawBatteryLow(sTop);
+        if (stereo) DrawBatteryLow(sTopRight);
     }
     sStats.commandUsage=C3D_GetCmdBufUsage();
     sStats.planes=sPlanes;
