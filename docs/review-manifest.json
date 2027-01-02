@@ -1371,7 +1371,7 @@
   },
   {
    "path": "3ds_port/src/3ds_field_bag_impl.h",
-   "sha256": "57e52c9694a396e1ca93b115db9ccdc215e4fb9d4526f321eec63dbd170e7d43",
+   "sha256": "2c8f0dade86adcd7652e4de9530bb8a9715e00cac4e8b06116925fdc5419c761",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2428,7 +2428,7 @@
    "credit": "alex61194 with disclosed AI assistance",
    "license": "MIT for original port/test contributions; external game rights unchanged",
    "basis": "Original chrome rendering and synthetic fixtures; runtime pack assets remain external; geometry and viewport preserved",
-   "sha256": "7290c74b952993f08b0aefb18c5f92fd9339752744a57b76d5b1da72f6993398"
+   "sha256": "c9b7003c4f7ec639354699b59775ee47b04a7d9a8d0431e1ede0999892066535"
   },
   {
    "path": "3ds_port/tests/rex_test.c",

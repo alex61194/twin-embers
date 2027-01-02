@@ -550,6 +550,8 @@ int main(int argc, char **argv)
               b4=base; b4.bag.pocket=1; b4.bag.regX=b4.bag.row[1].item; b4.bag.cursor=2; update(&b3,&b4); if(dir) ppm(dir,"bag_keys");
               b4=base; b4.bag.state=PT_BAG_STATE_ACTIONS; b4.bag.menuCount=4; b4.bag.menuCursor=1; strcpy(b4.bag.menuName[0],"USE"); strcpy(b4.bag.menuName[1],"GIVE"); strcpy(b4.bag.menuName[2],"TOSS"); strcpy(b4.bag.menuName[3],"CANCEL");
               update(&b3,&b4); if(dir) ppm(dir,"bag_menu");
+              { static const struct { int state; const char *name; } more[]={{PT_BAG_STATE_QUANTITY,"bag_quantity"},{PT_BAG_STATE_YESNO,"bag_yesno"},{PT_BAG_STATE_MESSAGE,"bag_message"}};
+                for(int k=0;k<3;++k) { b3=b4; b4.bag.state=(uint8_t)more[k].state; b4.bag.menuCursor=0; b4.bag.tossCount=3; strcpy(b4.bag.prompt,"Throw away this item?"); update(&b3,&b4); if(dir) ppm(dir,more[k].name); } }
               b3=base; update(&b4,&b3); }
             old=b3;      /* the canvas holds the Bag now: the next update's old view is the one on the screen */
         }
