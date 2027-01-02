@@ -2270,7 +2270,7 @@ static void HomeNuzlockePage(const CtrPokeTouchView *v)
         SmallText(label, PN_X + 10, y + 2, EM_DIM, EM_DARK_SH, PN_X + PN_W - 90);
         SmallText(value, PN_X + PN_W - 10 - UiTextWidth(value, 1), y + 2, EM_DARK, EM_DARK_SH, PN_X + PN_W - 2);
     }
-    snprintf(text, sizeof(text), "%s (%u)", CTR_TR("Fallen", "Ca\xC3\xADdos", "Gefallene", "Tomb\xC3\xA9s"), (unsigned)v->homeNuzLost);
+    snprintf(text, sizeof(text), "%s (%u)", CTR_TR("Fallen", "Ca\xC3\xAD" "dos", "Gefallene", "Tomb\xC3\xA9s"), (unsigned)v->homeNuzLost);
     SmallText(text, PN_X + 10, y + 3, EM_DIM, EM_DARK_SH, PN_X + PN_W);
     if (v->homeGrave[0].level == 0) {
         SmallText(CTR_TR("None yet", "Ninguno a\xC3\xBAn", "Noch keine", "Aucun pour l'instant"), PN_X + 10, y + 18, EM_DARK, EM_DARK_SH, PN_X + PN_W - 8);
