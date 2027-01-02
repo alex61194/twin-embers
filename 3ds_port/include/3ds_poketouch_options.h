@@ -63,6 +63,7 @@ int CtrOptions_ExtraDamage(void);
 int CtrOptions_ExtraCharm(void);
 int CtrOptions_ExtraServices(void);  /* CENTER SERVICES: the Party menu's SERVICES in a Pokemon Center */
 int CtrOptions_ExtraMint(void);      /* NATURE MINT: the Party menu's MINT in the Game Corner's prize room */
+int CtrOptions_IsJukebox(int row);   /* a row of the Jukebox page */
 void CtrOptions_Closed(void);        /* OPTIONS was left: the JUKEBOX's tune gives the map's back */
 unsigned CtrOptions_HardLevel(unsigned level);   /* a trainer's Pokemon level with HARD MODE: level + 2 + level / 10, at most 100; the level itself when it is off */
 int CtrOptions_FreeHm(void);         /* FREE HMS: an HM in the Bag works in the field (with its badge) with no Pokemon that knows the move */

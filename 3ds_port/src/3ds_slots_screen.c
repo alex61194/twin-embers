@@ -1,12 +1,9 @@
-/* The save-slot screen's logic and text (see include/3ds_slots_screen.h). ASCII only: the console font has no accents. */
-#include <stdarg.h>
+/* The save-slot screen's logic and its messages (see include/3ds_slots_screen.h). */
 #include <stdio.h>
 #include <string.h>
 
 #include "3ds_lang.h"
 #include "3ds_slots_screen.h"
-
-enum { MODE_LIST, MODE_COPIES, MODE_ASK, MODE_MESSAGE };
 
 static void Refresh(CtrSlotsScreen *s)
 {
@@ -32,7 +29,7 @@ static void Message(CtrSlotsScreen *s, const char *a, const char *b)
 {
     snprintf(s->message[0], sizeof(s->message[0]), "%s", a);
     snprintf(s->message[1], sizeof(s->message[1]), "%s", b ? b : "");
-    s->mode = MODE_MESSAGE;
+    s->mode = CTR_SLOTS_MODE_MESSAGE;
 }
 
 static bool CopyPath(const CtrSlotsScreen *s, int slot, int which, char *out, size_t size)
@@ -61,25 +58,25 @@ static void OpenCopies(CtrSlotsScreen *s)
     }
     if (!UsableCopy(&s->copy[0]) && !UsableCopy(&s->copy[1]))
     {
-        Message(s, CTR_TR("This slot has no backup copy yet.", "Esta ranura aun no tiene copia de seguridad.",
+        Message(s, CTR_TR("This slot has no backup copy yet.", "Esta ranura a\xC3\xBAn no tiene copia de seguridad.",
                           "Dieser Platz hat noch keine Sicherung.", "Cet emplacement n'a pas encore de copie."),
                 CTR_TR("One is made each time the game starts.", "Se hace una cada vez que arranca el juego.",
-                       "Eine entsteht bei jedem Spielstart.", "Une est faite a chaque demarrage."));
+                       "Eine entsteht bei jedem Spielstart.", "Une est faite \xC3\xA0 chaque d\xC3\xA9marrage."));
         return;
     }
-    s->mode = MODE_COPIES;
+    s->mode = CTR_SLOTS_MODE_COPIES;
     s->cursor = UsableCopy(&s->copy[0]) ? 0 : 1;
 }
 
 static void DoCopyToFree(CtrSlotsScreen *s)
 {
-    char from[256], to[256], text[CTR_SLOTS_COLS + 1];
+    char from[256], to[256], text[64];
     int free = -1, i;
 
     if (!s->slot[s->cursor].exists || !s->slot[s->cursor].valid)
     {
-        Message(s, CTR_TR("There is no save to copy here.", "Aqui no hay partida que copiar.",
-                          "Hier gibt es nichts zu kopieren.", "Il n'y a rien a copier ici."), NULL);
+        Message(s, CTR_TR("There is no save to copy here.", "Aqu\xC3\xAD no hay partida que copiar.",
+                          "Hier gibt es nichts zu kopieren.", "Il n'y a rien \xC3\xA0 copier ici."), NULL);
         return;
     }
     for (i = 0; i < CTR_SLOT_COUNT; ++i)
@@ -90,20 +87,20 @@ static void DoCopyToFree(CtrSlotsScreen *s)
         }
     if (free < 0)
     {
-        Message(s, CTR_TR("All the slots are in use.", "Todas las ranuras estan en uso.",
-                          "Alle Plaetze sind belegt.", "Tous les emplacements sont utilises."), NULL);
+        Message(s, CTR_TR("All the slots are in use.", "Todas las ranuras est\xC3\xA1n en uso.",
+                          "Alle Pl\xC3\xA4tze sind belegt.", "Tous les emplacements sont utilis\xC3\xA9s."), NULL);
         return;
     }
     if (!CtrSlots_Path(s->dir, s->cursor + 1, from, sizeof(from)) || !CtrSlots_Path(s->dir, free + 1, to, sizeof(to))
         || !CtrSlots_Copy(from, to))
     {
-        Message(s, CTR_TR("The copy failed. Nothing was changed.", "La copia fallo. No se cambio nada.",
-                          "Kopieren fehlgeschlagen. Nichts geaendert.", "La copie a echoue. Rien n'a change."), NULL);
+        Message(s, CTR_TR("The copy failed. Nothing was changed.", "La copia fall\xC3\xB3. No se cambi\xC3\xB3 nada.",
+                          "Kopieren fehlgeschlagen. Nichts ge\xC3\xA4ndert.", "La copie a \xC3\xA9" "chou\xC3\xA9. Rien n'a chang\xC3\xA9."), NULL);
         return;
     }
     Refresh(s);
     snprintf(text, sizeof(text), CTR_TR("Copied to slot %d.", "Copiada en la ranura %d.", "Kopiert nach Platz %d.",
-                                        "Copiee dans l'emplacement %d."), free + 1);
+                                        "Copi\xC3\xA9" "e dans l'emplacement %d."), free + 1);
     s->cursor = free;
     Message(s, text, NULL);
 }
@@ -115,13 +112,13 @@ static void DoRestore(CtrSlotsScreen *s, int slotIndex)
     if (!CtrSlots_Path(s->dir, slotIndex + 1, path, sizeof(path)) || !CopyPath(s, slotIndex + 1, s->copyChoice, copy, sizeof(copy))
         || !CtrSlots_Restore(path, copy))
     {
-        Message(s, CTR_TR("The restore failed. Nothing was changed.", "No se pudo restaurar. No se cambio nada.",
-                          "Wiederherstellen fehlgeschlagen.", "La restauration a echoue. Rien n'a change."), NULL);
+        Message(s, CTR_TR("The restore failed. Nothing was changed.", "No se pudo restaurar. No se cambi\xC3\xB3 nada.",
+                          "Wiederherstellen fehlgeschlagen.", "La restauration a \xC3\xA9" "chou\xC3\xA9. Rien n'a chang\xC3\xA9."), NULL);
         return;
     }
     Refresh(s);
-    Message(s, CTR_TR("Done. The save you had before was kept", "Hecho. La partida anterior se guardo como",
-                      "Fertig. Der alte Stand blieb erhalten als", "Termine. L'ancienne partie est gardee :"),
+    Message(s, CTR_TR("Done. The save you had before was kept", "Hecho. La partida anterior se guard\xC3\xB3 como",
+                      "Fertig. Der alte Stand blieb erhalten als", "Termin\xC3\xA9. L'ancienne partie est gard\xC3\xA9" "e :"),
             "twinembers*.sav.before-restore-N");
 }
 
@@ -131,11 +128,11 @@ void CtrSlotsScreen_Key(CtrSlotsScreen *s, CtrSlotsKey key)
 
     switch (s->mode)
     {
-    case MODE_MESSAGE:
-        s->mode = MODE_LIST;
+    case CTR_SLOTS_MODE_MESSAGE:
+        s->mode = CTR_SLOTS_MODE_LIST;
         s->cursor = s->cursor < CTR_SLOT_COUNT ? s->cursor : 0;
         return;
-    case MODE_COPIES:
+    case CTR_SLOTS_MODE_COPIES:
         slotIndex = s->lastTap - 1;      /* lastTap holds the slot being restored while in this mode */
         if (key == CTR_SLOTS_KEY_UP || key == CTR_SLOTS_KEY_DOWN)
         {
@@ -145,25 +142,25 @@ void CtrSlotsScreen_Key(CtrSlotsScreen *s, CtrSlotsKey key)
         }
         else if (key == CTR_SLOTS_KEY_B)
         {
-            s->mode = MODE_LIST;
+            s->mode = CTR_SLOTS_MODE_LIST;
             s->cursor = slotIndex;
         }
         else if (key == CTR_SLOTS_KEY_A)
         {
             s->copyChoice = s->cursor;
-            s->mode = MODE_ASK;
+            s->mode = CTR_SLOTS_MODE_ASK;
         }
         return;
-    case MODE_ASK:
+    case CTR_SLOTS_MODE_ASK:
         slotIndex = s->lastTap - 1;
         if (key == CTR_SLOTS_KEY_A)
             DoRestore(s, slotIndex);
         else if (key == CTR_SLOTS_KEY_B)
         {
-            s->mode = MODE_COPIES;
+            s->mode = CTR_SLOTS_MODE_COPIES;
             s->cursor = s->copyChoice;
         }
-        if (s->mode == MODE_MESSAGE)
+        if (s->mode == CTR_SLOTS_MODE_MESSAGE)
             s->cursor = slotIndex;
         return;
     default:
@@ -196,7 +193,7 @@ void CtrSlotsScreen_Key(CtrSlotsScreen *s, CtrSlotsKey key)
     case CTR_SLOTS_KEY_Y:
         s->lastTap = s->cursor + 1;
         OpenCopies(s);
-        if (s->mode == MODE_MESSAGE)
+        if (s->mode == CTR_SLOTS_MODE_MESSAGE)
             s->cursor = s->lastTap - 1;
         break;
     default:
@@ -204,146 +201,25 @@ void CtrSlotsScreen_Key(CtrSlotsScreen *s, CtrSlotsKey key)
     }
 }
 
-void CtrSlotsScreen_TapRow(CtrSlotsScreen *s, int row)
+void CtrSlotsScreen_Tap(CtrSlotsScreen *s, int row)
 {
-    int slot = row - CTR_SLOTS_FIRST_ROW;
-
-    if (s->mode == MODE_MESSAGE)
+    if (s->mode == CTR_SLOTS_MODE_MESSAGE)
     {
         CtrSlotsScreen_Key(s, CTR_SLOTS_KEY_A);
         return;
     }
-    if (s->mode != MODE_LIST || slot < 0 || slot >= CTR_SLOT_COUNT)
-        return;
-    if (s->cursor == slot && s->lastTap == slot + 1)
+    if (s->mode == CTR_SLOTS_MODE_COPIES && row >= 0 && row < 2 && UsableCopy(&s->copy[row]))
+    {
+        s->cursor = row;
         CtrSlotsScreen_Key(s, CTR_SLOTS_KEY_A);
-    s->cursor = slot;
-    s->lastTap = slot + 1;
-}
-
-static void Put(char lines[CTR_SLOTS_ROWS][CTR_SLOTS_COLS + 1], int row, const char *fmt, ...) __attribute__((format(printf, 3, 4)));
-static bool sOverflow;      /* a line was longer than the screen: the test looks at it */
-
-bool CtrSlotsScreen_Overflowed(void)
-{
-    return sOverflow;
-}
-
-static void Put(char lines[CTR_SLOTS_ROWS][CTR_SLOTS_COLS + 1], int row, const char *fmt, ...)
-{
-    va_list ap;
-    char tmp[128];
-
-    va_start(ap, fmt);
-    vsnprintf(tmp, sizeof(tmp), fmt, ap);
-    va_end(ap);
-    size_t n = strlen(tmp);
-
-    if (n > CTR_SLOTS_COLS)
-    {
-        sOverflow = true;
-        n = CTR_SLOTS_COLS;
-    }
-    memcpy(lines[row], tmp, n);
-    lines[row][n] = 0;
-}
-
-static void Describe(const CtrSlotInfo *c, char *out, size_t size)
-{
-    if (!c->exists)
-        snprintf(out, size, "%s", CTR_TR("(empty - new game)", "(vacia - partida nueva)", "(leer - neues Spiel)",
-                                         "(vide - nouvelle partie)"));
-    else if (!c->valid)
-        snprintf(out, size, "%s", CTR_TR("(not a whole save)", "(archivo no valido)", "(ungueltige Datei)",
-                                         "(fichier non valide)"));
-    else if (!c->hasData)
-        snprintf(out, size, "%s", CTR_TR("(empty - new game)", "(vacia - partida nueva)", "(leer - neues Spiel)",
-                                         "(vide - nouvelle partie)"));
-    else
-        snprintf(out, size, "%-8s %4u:%02u", c->name, c->hours, c->minutes);
-}
-
-void CtrSlotsScreen_Render(const CtrSlotsScreen *s, char lines[CTR_SLOTS_ROWS][CTR_SLOTS_COLS + 1])
-{
-    char text[64];
-    int i;
-
-    memset(lines, 0, CTR_SLOTS_ROWS * (CTR_SLOTS_COLS + 1));
-    Put(lines, 1, "%s", CTR_TR("            SAVE SLOTS", "         RANURAS DE PARTIDA", "           SPIELSTAENDE",
-                               "        EMPLACEMENTS DE SAUVEGARDE"));
-    if (s->mode == MODE_MESSAGE)
-    {
-        {
-            int row = 8, m;
-
-            for (m = 0; m < 2; ++m)
-            {
-                const char *p = s->message[m];
-
-                while (*p && row < 26)
-                {
-                    size_t len = strlen(p), cut = len;
-
-                    if (cut > CTR_SLOTS_COLS - 3)
-                    {
-                        cut = CTR_SLOTS_COLS - 3;
-                        while (cut > 0 && p[cut] != ' ')
-                            --cut;
-                        if (cut == 0)
-                            cut = CTR_SLOTS_COLS - 3;
-                    }
-                    Put(lines, row++, " %.*s", (int)cut, p);
-                    p += cut;
-                    while (*p == ' ')
-                        ++p;
-                }
-                ++row;
-            }
-        }
-        Put(lines, 28, " %s", CTR_TR("Press any button.", "Pulsa un boton.", "Beliebige Taste.", "Appuyez sur un bouton."));
         return;
     }
-    if (s->mode == MODE_COPIES || s->mode == MODE_ASK)
-    {
-        Put(lines, 3, " %s %d", CTR_TR("Backup copies of slot", "Copias de la ranura", "Sicherungen von Platz",
-                                        "Copies de l'emplacement"), s->lastTap);
-        for (i = 0; i < 2; ++i)
-        {
-            if (UsableCopy(&s->copy[i]))
-                snprintf(text, sizeof(text), "%-8s %4u:%02u", s->copy[i].name, s->copy[i].hours, s->copy[i].minutes);
-            else
-                snprintf(text, sizeof(text), "%s", CTR_TR("(none)", "(ninguna)", "(keine)", "(aucune)"));
-            Put(lines, CTR_SLOTS_FIRST_ROW + i, "%c %s  %s", s->cursor == i ? '>' : ' ',
-                i == 0 ? CTR_TR("Last start:  ", "Ultimo inicio:", "Letzter Start:", "Dernier debut: ")
-                       : CTR_TR("Start before:", "Inicio previo:", "Davor:        ", "Avant:        "), text);
-        }
-        if (s->mode == MODE_ASK)
-        {
-            Put(lines, 9, " %s", CTR_TR("Put this copy in slot?", "Poner esta copia en la ranura?",
-                                        "Diese Sicherung einsetzen?", "Mettre cette copie en place ?"));
-            Put(lines, 10, " %s", CTR_TR("The save there now is NOT deleted:", "La partida actual NO se borra:",
-                                         "Der jetzige Stand bleibt erhalten:", "La partie actuelle est gardee :"));
-            Put(lines, 11, "   twinembers*.sav.before-restore-N");
-            Put(lines, 28, " %s", CTR_TR("A: yes    B: no", "A: si    B: no", "A: ja    B: nein", "A: oui    B: non"));
-        }
-        else
-            Put(lines, 28, " %s", CTR_TR("A: choose   B: back", "A: elegir   B: volver", "A: waehlen   B: zurueck",
-                                         "A: choisir   B: retour"));
+    if (s->mode != CTR_SLOTS_MODE_LIST || row < 0 || row >= CTR_SLOT_COUNT)
         return;
-    }
-    for (i = 0; i < CTR_SLOT_COUNT; ++i)
-    {
-        Describe(&s->slot[i], text, sizeof(text));
-        Put(lines, CTR_SLOTS_FIRST_ROW + i, "%c %d  %s", s->cursor == i ? '>' : ' ', i + 1, text);
-    }
-    Put(lines, 12, " %s", CTR_TR("A  Play this slot", "A  Jugar esta ranura", "A  Diesen Platz spielen",
-                                 "A  Jouer cet emplacement"));
-    Put(lines, 13, " %s", CTR_TR("X  Copy it to a free slot", "X  Copiarla en una ranura libre",
-                                 "X  In freien Platz kopieren", "X  La copier dans un emplacement libre"));
-    Put(lines, 14, " %s", CTR_TR("Y  Restore a backup copy", "Y  Restaurar una copia de seguridad",
-                                 "Y  Sicherung wiederherstellen", "Y  Restaurer une copie de secours"));
-    Put(lines, 16, " %s", CTR_TR("Tap a slot = pick it, tap again = play.", "Toca = elegir, otra vez = jugar.",
-                                 "Platz antippen; nochmal = spielen.", "Toucher = choisir, encore = jouer."));
-    Put(lines, 28, " %s", CTR_TR("Nothing here deletes a save.", "Aqui no se borra ninguna partida.",
-                                 "Hier wird nichts geloescht.", "Rien n'est supprime ici."));
+    if (s->cursor == row && s->lastTap == row + 1)
+        CtrSlotsScreen_Key(s, CTR_SLOTS_KEY_A);
+    if (s->mode != CTR_SLOTS_MODE_LIST)
+        return;
+    s->cursor = row;
+    s->lastTap = row + 1;
 }

@@ -1,9 +1,10 @@
-/* The save-slot screen on the lower screen's console (the screen's logic is in 3ds_slots_screen.c). */
+/* The save-slot screen's loop on the lower screen (its logic is in 3ds_slots_screen.c, its drawing in 3ds_ball_slots_impl.h). */
 #include <3ds.h>
-#include <stdio.h>
 #include <stdlib.h>
 
+#include "3ds_bottom.h"
 #include "3ds_log.h"
+#include "3ds_poketouch.h"
 #include "3ds_slots.h"
 #include "3ds_slots_screen.h"
 #include "3ds_slots_ui.h"
@@ -11,57 +12,65 @@
 int CtrSlotsUi_Choose(const char *dir)
 {
     static CtrSlotsScreen screen;
-    char lines[CTR_SLOTS_ROWS][CTR_SLOTS_COLS + 1];
+    static const struct { u32 key; CtrSlotsKey means; } kKeys[] = {
+        {KEY_UP, CTR_SLOTS_KEY_UP}, {KEY_DOWN, CTR_SLOTS_KEY_DOWN}, {KEY_A, CTR_SLOTS_KEY_A}, {KEY_B, CTR_SLOTS_KEY_B},
+        {KEY_X, CTR_SLOTS_KEY_X}, {KEY_Y, CTR_SLOTS_KEY_Y}, {KEY_START, CTR_SLOTS_KEY_START}};
     int active = CtrSlots_Active(dir);
-    bool ask;
-    int row;
+    uint16_t *canvas;
+    bool ask, draw = true;
 
     hidScanInput();
     ask = (hidKeysHeld() & KEY_L) != 0 || CtrSlots_Existing(dir) >= 2;
     if (!ask)
         return active;
+    canvas = malloc(CTR_BOTTOM_WIDTH * CTR_BOTTOM_HEIGHT * sizeof(*canvas));
+    if (canvas == NULL)
+    {
+        CtrLog_Write(CTR_LOG_FS, "save slots: no memory for the screen, slot %d kept", active);
+        return active;
+    }
     CtrLog_Write(CTR_LOG_FS, "save slots: screen shown (active %d)", active);
     CtrSlotsScreen_Init(&screen, dir);
     while (!screen.done)
     {
+        u32 down;
+
         if (!aptMainLoop())
             exit(0);
-        CtrSlotsScreen_Render(&screen, lines);
-        consoleClear();
-        for (row = 0; row < CTR_SLOTS_ROWS; ++row)
-            printf("\x1b[%d;1H%s", row + 1, lines[row]);
-        gfxFlushBuffers();
-        gfxSwapBuffers();
+        if (draw)
+        {
+            CtrPokeTouch_SlotsDraw(canvas, &screen);
+            CtrBottom_BlitRect(canvas, 0, 0, CTR_BOTTOM_WIDTH, CTR_BOTTOM_HEIGHT);
+            CtrBottom_BlitFrameEnd();
+            draw = false;
+        }
         gspWaitForVBlank();
         hidScanInput();
+        down = hidKeysDown();
+        if (down & KEY_TOUCH)
         {
-            u32 down = hidKeysDown();
+            touchPosition touch;
+            int hit;
 
-            if (down & KEY_UP)
-                CtrSlotsScreen_Key(&screen, CTR_SLOTS_KEY_UP);
-            else if (down & KEY_DOWN)
-                CtrSlotsScreen_Key(&screen, CTR_SLOTS_KEY_DOWN);
-            else if (down & KEY_A)
-                CtrSlotsScreen_Key(&screen, CTR_SLOTS_KEY_A);
-            else if (down & KEY_B)
-                CtrSlotsScreen_Key(&screen, CTR_SLOTS_KEY_B);
-            else if (down & KEY_X)
-                CtrSlotsScreen_Key(&screen, CTR_SLOTS_KEY_X);
-            else if (down & KEY_Y)
-                CtrSlotsScreen_Key(&screen, CTR_SLOTS_KEY_Y);
-            else if (down & KEY_START)
-                CtrSlotsScreen_Key(&screen, CTR_SLOTS_KEY_START);
-            else if (down & KEY_TOUCH)
-            {
-                touchPosition touch;
-
-                hidTouchRead(&touch);
-                CtrSlotsScreen_TapRow(&screen, touch.py / 8);
-            }
+            hidTouchRead(&touch);
+            hit = CtrPokeTouch_SlotsHit(&screen, touch.px, touch.py);
+            if (hit >= PT_SLOTS_HIT_ROW)
+                CtrSlotsScreen_Tap(&screen, hit - PT_SLOTS_HIT_ROW);
+            else if (hit >= 0)
+                CtrSlotsScreen_Key(&screen, (CtrSlotsKey)hit);
+            draw = true;
+            continue;
         }
+        for (size_t i = 0; i < sizeof(kKeys) / sizeof(kKeys[0]); ++i)
+            if (down & kKeys[i].key)
+            {
+                CtrSlotsScreen_Key(&screen, kKeys[i].means);
+                draw = true;
+                break;
+            }
     }
+    free(canvas);
     CtrSlots_SetActive(dir, screen.chosen);
     CtrLog_Write(CTR_LOG_FS, "save slots: slot %d chosen", screen.chosen);
-    consoleClear();
     return screen.chosen;
 }

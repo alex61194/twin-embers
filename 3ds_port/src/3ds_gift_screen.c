@@ -284,6 +284,9 @@ void CtrGiftScreen_Fill(CtrPokeTouchGift *v, char bar[3][PT_BAR_LEN])
         {
             v->taken[i] = (uint8_t)Taken(base + i);
             v->pokemon[i] = s.gifts[base + i].kind == CTR_GIFT_POKEMON;
+            v->shiny[i] = v->pokemon[i] && (s.gifts[base + i].flags & CTR_GIFT_SHINY) != 0;
+            v->amount[i] = s.gifts[base + i].amount;
+            v->value[i] = s.gifts[base + i].value;
             snprintf(v->title[i], PT_GIFT_TITLE, "%s", s.gifts[base + i].title);
         }
         if (g->kind == CTR_GIFT_POKEMON)

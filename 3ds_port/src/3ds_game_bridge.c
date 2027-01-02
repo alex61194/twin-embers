@@ -1192,6 +1192,11 @@ void CtrJukebox_Restore(void)
         StopMapMusic();
 }
 
+int CtrJukebox_CrySpecies(int national)
+{
+    return national < 1 || national > CTR_JUKEBOX_CRIES ? SPECIES_NONE : NationalPokedexNumToSpecies((u16)national);
+}
+
 void CtrJukebox_Cry(int national)
 {
     u16 species;

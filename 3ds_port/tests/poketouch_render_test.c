@@ -12,6 +12,7 @@
 #include "3ds_poketouch_options.h"
 #include "3ds_looks.h"
 #include "3ds_jukebox.h"
+#include "3ds_slots_screen.h"
 /* A stub game bridge for the real OPTIONS rows (a viewing aid, with -DPT_WITH_OPTIONS): the defaults, and three looks. */
 int CtrPokeTouch_OptionCount(int option) { static const int c[PT_OPT_GAME_COUNT] = {3, 2, 2, 2, 3, 10, 2}; return option >= 0 && option < PT_OPT_GAME_COUNT ? c[option] : 0; }
 static int sOptStub[PT_OPT_GAME_COUNT];
@@ -640,7 +641,7 @@ int main(int argc, char **argv)
             strcpy(p.bar[0],"Regalo misterioso"); p.bar[1][0]=p.bar[2][0]=0;
             update(&old,&p); if(dir) ppm(dir,"gift_wait");
             g->state=PT_GIFT_LIST; g->count=4; g->sel=1; g->pages=2; g->canTake=1; g->taken[2]=1; g->pokemon[1]=g->pokemon[3]=1;
-            for(int i=0;i<4;++i) strcpy(g->title[i],titles[i]);
+            for(int i=0;i<4;++i) { static const uint16_t v[4]={4,25,68,4}; static const uint8_t n[4]={5,5,1,10}; strcpy(g->title[i],titles[i]); g->value[i]=v[i]; g->amount[i]=n[i]; g->shiny[i]=i==1; }
             strcpy(p.bar[1],"Pok\xC3\xA9mon, Nv. 5, variocolor.");
             update(&old,&p); if(dir) ppm(dir,"gift_list");
             g->pressed=PT_GIFT_HIT_TAKE; update(&old,&p); if(dir) ppm(dir,"gift_list_pressed"); g->pressed=-1;
@@ -651,6 +652,43 @@ int main(int argc, char **argv)
             update(&old,&p); if(dir) ppm(dir,"gift_message");
             g->on=0; update(&old,&p);
             update(&old,&s);
+        }
+        if(sStyleBall) {
+            /* The Jukebox page's two lists: every title shown, both keys and the rail's two ends answer, and the last page of the cries. */
+            CtrPokeTouchView p=s;
+            CtrPokeTouchJuke *j=&p.optJuke;
+            for(int list=0;list<2;++list) for(int at=0;at<3;++at) {
+                int count=list?386:92, value=at==0?0:at==1?count/2:count-1, first=CtrPokeTouch_JukeFirst(value,count), row=-1, zone=0, seen[2]={0}, shown=0, low=count, high=-1;
+                char name[32];
+                assert(first>=0 && first+PT_JUKE_ROWS<=count && value>=first && value<first+PT_JUKE_ROWS);
+                j->on=1; j->list=(uint8_t)list; j->value=(int16_t)value; j->count=(int16_t)count; j->mon.species=(uint16_t)(list?25:0);
+                for(int i=0;i<PT_JUKE_ROWS;++i) snprintf(j->name[i],sizeof(j->name[i]),list?"%03d Pikachu":"Pueblo Paleta %d",first+i+1);
+                strcpy(p.bar[0],"Jukebox"); update(&old,&p); snprintf(name,sizeof(name),"juke_%d%d",list,at); if(dir) ppm(dir,name);
+                for(int y=0;y<240;++y) for(int x=0;x<320;++x) if(CtrPokeTouch_JukeHit(list,value,count,x,y,&row,&zone)==1) {
+                    if(zone==PT_OPT_ZONE_LABEL) { assert(row==0||row==1); seen[row]=1; continue; }
+                    int n=zone-PT_OPT_ZONE_SEG; assert(row==list && n>=0 && n<count);
+                    if(x<290) shown|=1<<(n-first); else { if(n<low) low=n; if(n>high) high=n; }
+                }
+                assert(seen[0]&&seen[1]&&shown==(1<<PT_JUKE_ROWS)-1&&low==0&&high==count-1);
+            }
+            update(&old,&s);
+        }
+        {   /* The save slots' screen, drawn before the game: the list, the copies, the question and a message, each key where its hit test says. */
+            CtrSlotsScreen sl; int seen[128]={0};
+            memset(&sl,0,sizeof(sl));
+            sl.slot[0]=(CtrSlotInfo){1,1,1,"Alex",42,17}; sl.slot[1]=(CtrSlotInfo){1,1,1,"Nuzlocke",3,5}; sl.slot[3]=(CtrSlotInfo){1,1,0,"",0,0}; sl.slot[4]=(CtrSlotInfo){1,0,0,"",0,0};
+            sl.copy[0]=(CtrSlotInfo){1,1,1,"Alex",41,2}; sl.cursor=1;
+            CtrPokeTouch_SlotsDraw(canvas,&sl); if(dir) ppm(dir,"slots_list");
+            for(int y=0;y<240;++y) for(int x=0;x<320;++x) { int h=CtrPokeTouch_SlotsHit(&sl,x,y); if(h>=0) seen[h]=1; }
+            for(int i=0;i<CTR_SLOT_COUNT;++i) assert(seen[PT_SLOTS_HIT_ROW+i]);
+            assert(seen[CTR_SLOTS_KEY_X]&&seen[CTR_SLOTS_KEY_Y]&&!seen[CTR_SLOTS_KEY_B]);
+            sl.cursor=0; sl.lastTap=1; sl.mode=CTR_SLOTS_MODE_COPIES; CtrPokeTouch_SlotsDraw(canvas,&sl); if(dir) ppm(dir,"slots_copies");
+            assert(CtrPokeTouch_SlotsHit(&sl,286,192)==CTR_SLOTS_KEY_B && CtrPokeTouch_SlotsHit(&sl,100,60)==PT_SLOTS_HIT_ROW);
+            sl.mode=CTR_SLOTS_MODE_ASK; CtrPokeTouch_SlotsDraw(canvas,&sl); if(dir) ppm(dir,"slots_ask");
+            assert(CtrPokeTouch_SlotsHit(&sl,108,136)==CTR_SLOTS_KEY_A && CtrPokeTouch_SlotsHit(&sl,212,136)==CTR_SLOTS_KEY_B && CtrPokeTouch_SlotsHit(&sl,20,20)==-1);
+            sl.mode=CTR_SLOTS_MODE_MESSAGE; strcpy(sl.message[0],"Partida copiada"); strcpy(sl.message[1],"Ahora tambi\xC3\xA9n en la ranura 3."); CtrPokeTouch_SlotsDraw(canvas,&sl); if(dir) ppm(dir,"slots_message");
+            assert(CtrPokeTouch_SlotsHit(&sl,20,20)==CTR_SLOTS_KEY_A);
+            CtrPokeTouch_Draw(canvas,&s); old=s;
         }
 #ifdef PT_WITH_OPTIONS
         /* The real OPTIONS pages (3ds_poketouch_options.c), for a look at the sections: each through the incremental path first. */
@@ -1139,7 +1177,11 @@ int main(int argc, char **argv)
             for(int pg=PT_PAGE_STATS; pg<=PT_PAGE_NUZLOCKE; ++pg) { char nm[32];
               if(pg==PT_PAGE_NUZLOCKE) { static const char *const names[PT_GRAVE_SHOWN]={"PIDGEY","Brocko","RATTATA","Sparky","CATERPIE","Nibbles","WEEDLE","Zubat"};
                 for(int g=0;g<PT_GRAVE_SHOWN;++g){ z.homeGrave[g].level=(uint8_t)(9+g*2); snprintf(z.homeGrave[g].name,sizeof(z.homeGrave[g].name),"%s",names[g]); } }
-              z.homePage=(uint8_t)pg; update(&old,&z); snprintf(nm,sizeof nm,"home_page%d",pg);
+              z.homePage=(uint8_t)pg; z.homeAchvSel=(uint8_t)(pg*3); update(&old,&z); snprintf(nm,sizeof nm,"home_page%d",pg);
+              assert(CtrPokeTouch_NotebookOn(&z)==(sStyleBall!=0));
+              if(sStyleBall) { int got[64]={0}; for(int y=0;y<240;++y) for(int x=0;x<320;++x) { int h=CtrPokeTouch_NotebookHit(&z,x,y); if(h>=0) got[h]=1; }
+                assert(got[PT_NB_BACK]&&got[PT_NB_TAB+PT_PAGE_STATS]&&got[PT_NB_TAB+PT_PAGE_ACHV]&&got[PT_NB_TAB+PT_PAGE_NUZLOCKE]);
+                for(int k=0;k<CTR_ACHV_COUNT;++k) assert(got[PT_NB_GOAL+k]==(pg>=PT_PAGE_ACHV&&pg<PT_PAGE_NUZLOCKE)); }
               if(getenv("PT_PREVIEW_DIR")) ppm(getenv("PT_PREVIEW_DIR"),nm); }
             z.homeStatsOn=0; z.homeStats=0; z.homePage=0; update(&old,&z); }
           z.homeTurbo=3; update(&old,&z);

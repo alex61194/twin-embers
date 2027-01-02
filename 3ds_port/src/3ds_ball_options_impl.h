@@ -108,11 +108,18 @@ static void BallLookPanel(const CtrPokeTouchView *v)
     Em2Wrap(l->credit, textX + pw + 4, y + 29, right - textX - pw - 4, lines, UI_LINE_H, UI_RGB(110, 104, 108), UI_RGB(236, 232, 232));
 }
 
+static void BallJukebox(const CtrPokeTouchView *v);     /* 3ds_ball_jukebox_impl.h */
+
 static void BallOptionsScreen(const CtrPokeTouchView *v)
 {
     char body[2 * PT_BAR_LEN + 2];                                      /* both note lines: the second one finishes the sentence */
 
     snprintf(body, sizeof(body), "%s%s%s", v->bar[1], v->bar[1][0] && v->bar[2][0] ? " " : "", v->bar[2]);
+    if (v->optGift.on) {                                /* Mystery Gift has the whole screen */
+        BallGiftScreen(v);
+        sUiS = &sUiNavy;
+        return;
+    }
     BfGround(2, v->backPressed);
     if (v->optPad.on) {                                 /* the keypad of the private room's code, in place of the tabs and the rows */
         UiText(v->optPageName, 14, 10, EM_WHITE, BL_DEEP, 1, 200);
@@ -120,8 +127,11 @@ static void BallOptionsScreen(const CtrPokeTouchView *v)
     } else {
         BallOptTabs(v);
         BmCard(BO_CARD_X, BO_CARD_Y, BO_CARD_W, BO_CARD_H);
-        for (int i = 0; i < v->optCount && i < PT_OPT_MAX; ++i)
-            BallOptRow(v, i);
+        if (v->optJuke.on)
+            BallJukebox(v);
+        else
+            for (int i = 0; i < v->optCount && i < PT_OPT_MAX; ++i)
+                BallOptRow(v, i);
         if (v->optLook.on)
             BallLookPanel(v);
     }

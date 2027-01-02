@@ -213,26 +213,6 @@ int main(void)
     mkdir("sdmc:/3ds/twinembers", 0777);
     CtrOptions_EmbersInit(CtrPlatform_IsNew3DS());     /* the saved choice, else HIGH on a New 3DS and LOW on an Old one */
     CtrLog_Write(CTR_LOG_BOOT, "embers: %s", !CtrOptions_Embers() ? "OFF" : CtrOptions_EmbersLow() ? "LOW" : "HIGH");
-    {
-        /* Slot 1 is the save the port always had; the others sit beside it (3ds_slots.h). */
-        static const char kDir[] = "sdmc:/3ds/twinembers";
-        char savePath[256], backupPath[280];
-        int slot = CtrSlotsUi_Choose(kDir);
-
-        if (!CtrSlots_Path(kDir, slot, savePath, sizeof(savePath))
-            || snprintf(backupPath, sizeof(backupPath), "%s.bak", savePath) >= (int)sizeof(backupPath))
-            CtrPlatform_Fatal("Twin Embers save path is too long.");
-        CtrLog_Write(CTR_LOG_FS, "save slot %d: %s", slot, savePath);
-        if (!(slot == 1 ? CtrFlash_InitMigrating(savePath, "sdmc:/3ds/pokefirered/twinembers.sav",
-                                                  "sdmc:/3ds/pokefirered/firered.sav")
-                        : CtrFlash_Init(savePath))
-            && !CtrFlash_InitFromBackup(savePath, backupPath))
-            CtrPlatform_Fatal("Twin Embers save could not be opened or migrated. Original saves preserved; check SD space and permissions.");
-        CtrLog_Write(CTR_LOG_FS, "flash initialized");
-        atexit(ExitFlash);
-        /* The save as it was at this start, kept beside it for a card or a build that fails later. */
-        CtrFlash_Backup(backupPath);
-    }
     if (!CtrVideo_Init())
         CtrPlatform_Fatal("FireRed compositor init failed");
     BindVideo();
@@ -260,6 +240,27 @@ int main(void)
                                  "The fonts/UI data does not match this engine. Rebuild the data pack.");
     atexit(ExitAssets);
     atexit(ExitPokeTouch);          /* runs before the two above: the HOME map worker reads the pack */
+    /* The save, now that the pack is open: the slots' screen is drawn with the game's own font. */
+    {
+        /* Slot 1 is the save the port always had; the others sit beside it (3ds_slots.h). */
+        static const char kDir[] = "sdmc:/3ds/twinembers";
+        char savePath[256], backupPath[280];
+        int slot = CtrSlotsUi_Choose(kDir);
+
+        if (!CtrSlots_Path(kDir, slot, savePath, sizeof(savePath))
+            || snprintf(backupPath, sizeof(backupPath), "%s.bak", savePath) >= (int)sizeof(backupPath))
+            CtrPlatform_Fatal("Twin Embers save path is too long.");
+        CtrLog_Write(CTR_LOG_FS, "save slot %d: %s", slot, savePath);
+        if (!(slot == 1 ? CtrFlash_InitMigrating(savePath, "sdmc:/3ds/pokefirered/twinembers.sav",
+                                                  "sdmc:/3ds/pokefirered/firered.sav")
+                        : CtrFlash_Init(savePath))
+            && !CtrFlash_InitFromBackup(savePath, backupPath))
+            CtrPlatform_Fatal("Twin Embers save could not be opened or migrated. Original saves preserved; check SD space and permissions.");
+        CtrLog_Write(CTR_LOG_FS, "flash initialized");
+        atexit(ExitFlash);
+        /* The save as it was at this start, kept beside it for a card or a build that fails later. */
+        CtrFlash_Backup(backupPath);
+    }
     CtrAssets_StartWarmup();
     /* Audio is optional: without DSP firmware the game runs silently. The
      * VBlank bridge leaves through exit(0), so shutdown is also atexit. */

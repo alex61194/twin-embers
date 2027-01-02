@@ -13,11 +13,15 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
   - *Pokédex*: the Pokémon standing on its ground, and Data, Area and Cry as tabs.
   - *Options*: pages with a name at the left instead of dots.
   - *YES / NO* and other questions: what is asked on a card, the answers under it.
+  - *Notebook*: HOME's statistics, achievements and Nuzlocke pages have the whole screen, with three tabs; touch an achievement to read what it asks for.
+  - *Jukebox*: two lists, music and cries, with the titles and the Pokémon's names; touch one to hear it.
+  - *Mystery Gift*: four cards with each gift's picture.
+  - *Save slots*: drawn as the rest of the game instead of lines of text. The data pack is now opened before the save, because that screen uses the game's font.
 - **Changing screen closes and opens the Poké Ball**: the red half comes down to the band, the button flashes and the next screen opens, in about 0.3 seconds. What you touch meanwhile still counts. Checked on a computer; not yet played or measured on a console.
 
 ### Added: jukebox, Center services and a nature mint
 
-- **Jukebox** (OPTIONS, Extras 2): every tune of the game and every cry. The map's tune comes back when OPTIONS is left.
+- **Jukebox** (OPTIONS, its own page): every tune of the game and every cry. The map's tune comes back when OPTIONS is left.
 - **Center services** (Extras 1, off until chosen): in a Pokémon Center the party menu offers SERVICES: change a Pokémon's nature, learn an egg move, check its friendship. Recipe 0480.
 - **Nature mint** (Extras 1, off until chosen): in the Celadon Game Corner's prize room the party menu offers MINT: a new nature for 2000 coins. Recipe 0480.
 - The Extras texts in Spanish and French with an accented letter before a hex digit (líderes, difícil, spéciale, écrans) now compile whole.
@@ -62,8 +66,7 @@ Built on the Extras branch (it reuses the statistics page and its counters). Tap
 ### Fixed
 
 - **HOME's second line of text** at the bottom was cut by the edge of the screen.
-- **"+" and "°" on the lower screen** were blank: the gains of a level-up had no sign, and the French "N° ID" no mark.
-
+- **"+" and "°" on the lower screen** were blank: the gains of a level-up had no sign, and the French "N° ID" no mark. The French "â" was missing too ("dégâts").
 - **A damaged save no longer stops the game from starting.** If `twinembers.sav` is cut short or unreadable, the game now restores the copy it keeps from the previous start (`twinembers.sav.bak`, or `.bak.prev`), and keeps the damaged file as `twinembers.sav.bad`; before, it stopped with an error. Progress since that start is lost. Checked on a computer; not yet played.
 
 ## v0.8.0

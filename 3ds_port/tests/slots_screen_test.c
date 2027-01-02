@@ -6,20 +6,6 @@
 
 #define D "build/slots-screen-test"
 
-static char gLines[CTR_SLOTS_ROWS][CTR_SLOTS_COLS + 1];
-
-static void Dump(const CtrSlotsScreen *s, const char *title, FILE *out)
-{
-    int r;
-
-    CtrSlotsScreen_Render(s, gLines);
-    if (!out)
-        return;
-    fprintf(out, "## %s\n", title);
-    for (r = 0; r < CTR_SLOTS_ROWS; ++r)
-        fprintf(out, "%s\n", gLines[r]);
-}
-
 static int Exists(const char *p)
 {
     FILE *f = fopen(p, "rb");
@@ -28,11 +14,10 @@ static int Exists(const char *p)
     return f != NULL;
 }
 
-int main(int argc, char **argv)
+int main(void)
 {
     CtrSlotsScreen s;
     char p1[256], bak[300], prev[300], aside[300];
-    FILE *dump = argc > 1 ? fopen(argv[1], "w") : NULL;
 
     assert(system("rm -rf " D) == 0);
     mkdir("build", 0777);
@@ -52,14 +37,12 @@ int main(int argc, char **argv)
 
     CtrSlotsScreen_Init(&s, D);
     assert(s.cursor == 0 && !s.done);
-    Dump(&s, "list", dump);
-    assert(strstr(gLines[4], "Ash") && strstr(gLines[4], "12:42"));
-    assert(!strchr(gLines[5], ':') && strstr(gLines[7], "Brock"));
+    assert(strcmp(s.slot[0].name, "Ash") == 0 && s.slot[0].hours == 12);
+    assert(!s.slot[1].exists && strcmp(s.slot[3].name, "Brock") == 0);
 
     /* copy slot 1 to the first free slot (2) */
     CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_X);
-    Dump(&s, "copied", dump);
-    assert(s.mode == 3);
+    assert(s.mode == CTR_SLOTS_MODE_MESSAGE);
     CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_A);                      /* any key closes the message */
     assert(s.cursor == 1 && s.slot[1].exists && !s.done);
     {
@@ -71,28 +54,24 @@ int main(int argc, char **argv)
     CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_UP);
     assert(s.cursor == 0);
     CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_Y);
-    Dump(&s, "copies", dump);
     CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_DOWN);
     CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_A);
-    Dump(&s, "ask", dump);
     CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_B);                      /* back out: nothing changed */
     assert(!Exists(aside));
     CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_A);
     CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_A);                      /* yes */
-    Dump(&s, "done", dump);
     assert(Exists(aside));
     CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_B);
-    assert(s.mode == 0 && s.cursor == 0 && s.slot[0].hours == 9);
+    assert(s.mode == CTR_SLOTS_MODE_LIST && s.cursor == 0 && s.slot[0].hours == 9);
 
     /* a slot with no backups says so; a tap picks, a second tap plays */
     CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_DOWN);
     CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_DOWN);
     CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_Y);
-    Dump(&s, "no copy", dump);
     CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_A);
-    CtrSlotsScreen_TapRow(&s, CTR_SLOTS_FIRST_ROW + 3);
+    CtrSlotsScreen_Tap(&s, 3);
     assert(s.cursor == 3 && !s.done);
-    CtrSlotsScreen_TapRow(&s, CTR_SLOTS_FIRST_ROW + 3);
+    CtrSlotsScreen_Tap(&s, 3);
     assert(s.done && s.chosen == 4);
 
     /* a broken file is never started */
@@ -107,11 +86,7 @@ int main(int argc, char **argv)
         s.cursor = 4;
         CtrSlotsScreen_Key(&s, CTR_SLOTS_KEY_A);
         assert(!s.done);
-        Dump(&s, "broken", dump);
     }
-    assert(!CtrSlotsScreen_Overflowed());
-    if (dump)
-        fclose(dump);
     assert(system("rm -rf " D) == 0);
     puts("slots_screen_test ok");
     return 0;

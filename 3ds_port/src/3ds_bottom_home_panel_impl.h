@@ -52,6 +52,7 @@ static void HomePanelPages(CtrPokeTouchView *t)
             memcpy(t->homeAchvValue, value, sizeof(value));
     }
     t->homeAchvMask = CtrSettings_Achievements();
+    t->homeAchvSel = (uint8_t)sHomeGoal;
     if (t->homePage == PT_PAGE_NUZLOCKE) {
         t->homeNuzAreas = (uint16_t)CtrSave_Nuz(0);
         t->homeNuzLost = (uint16_t)CtrSave_Nuz(1);

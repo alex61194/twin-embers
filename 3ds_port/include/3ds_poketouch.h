@@ -49,6 +49,8 @@ enum { PT_PANEL_NONE = -1, PT_PANEL_OUT = 0, PT_PANEL_TURBO = 10, PT_PANEL_REPEL
 bool CtrPokeTouch_HomeLayout(void);           /* HOME's layout is the one on the screen */
 bool CtrPokeTouch_HomeStatusHit(int x, int y);
 int CtrPokeTouch_HomePanelHit(int x, int y);
+/* The notebook (Poke Ball): the panel's other pages on the whole screen. */
+enum { PT_NB_BACK = 0, PT_NB_TAB = 10 /* + PT_PAGE_* */, PT_NB_GOAL = 20 /* + the achievement */ };
 #define PT_ZONE_MAX 5          /* the Pokemon the note under HOME's map has room for */
 /* The HOME map: FireRed's own Region Map art, drawn passively over the field's
  * live state (CtrPokeTouch_Map* in the game, patch 0064). The maps are its
@@ -126,7 +128,8 @@ typedef struct {
     uint8_t page, pages;
     uint8_t canTake;            /* the chosen one is not taken yet */
     int8_t pressed;             /* PT_GIFT_HIT_* under a held touch, or -1 */
-    uint8_t taken[PT_GIFT_ROWS], pokemon[PT_GIFT_ROWS];
+    uint8_t taken[PT_GIFT_ROWS], pokemon[PT_GIFT_ROWS], shiny[PT_GIFT_ROWS], amount[PT_GIFT_ROWS];   /* amount: how many, or the level */
+    uint16_t value[PT_GIFT_ROWS];   /* the item or the species, for its picture */
     char title[PT_GIFT_ROWS][PT_GIFT_TITLE];
     char message[3][PT_BAR_LEN];
 } CtrPokeTouchGift;
@@ -359,6 +362,24 @@ typedef struct {
     uint32_t personality;
 } CtrPokeTouchBoxMon;
 
+/* OPTIONS' Jukebox page (Poke Ball, 3ds_ball_jukebox_impl.h): the list shown, its chosen title and the titles around it. */
+#define PT_JUKE_ROWS 6
+typedef struct {
+    uint8_t on;
+    uint8_t list;                   /* 0 the music, 1 the cries */
+    int16_t value, count;
+    char name[PT_JUKE_ROWS][32];    /* from CtrPokeTouch_JukeFirst(value, count) */
+    CtrPokeTouchBoxMon mon;         /* the Pokemon of the chosen cry */
+} CtrPokeTouchJuke;
+
+/* The first title shown when `value` is the chosen one. */
+static inline int CtrPokeTouch_JukeFirst(int value, int count)
+{
+    int first = value - 2, last = count - PT_JUKE_ROWS;
+
+    return first > last ? (last > 0 ? last : 0) : first < 0 ? 0 : first;
+}
+
 /* The trade's choice of a Pokemon (3ds_field_trade_impl.h), drawn instead of the choice's rows while the trade menu waits for one: both
  * parties as cards, one party at a time (the tabs), and CANCEL. `cursor` is FireRed's (0-5 yours, 6-11 the partner's, 12 CANCEL); a card's
  * hit code is PT_CHOICE_HIT_ROW + its place (0-5) in the party shown, then the tabs and CANCEL. Texts are FireRed's own codes, 0xff ended. */
@@ -518,6 +539,7 @@ typedef struct {
     uint16_t homeNuzAreas;      /* areas used */
     uint16_t homeNuzLost;       /* Pokemon lost */
     struct { uint8_t level; char name[16]; } homeGrave[PT_GRAVE_SHOWN];   /* the last lost, the newest first (level 0: none) */
+    uint8_t homeAchvSel;        /* the notebook's achievement the note tells about */
     uint32_t homeAchvMask;      /* the achievements reached */
     uint32_t homeAchvValue[9];  /* the numbers they count (CTR_ACHV_*) */
     uint8_t homePanel;          /* HOME's status panel is open over the map: the turbo, the Repels and the money */
@@ -542,6 +564,7 @@ typedef struct {
     uint8_t optFrameShow;       /* the selected row is FRAME: the bar shows a sample of its type ... */
     uint8_t optFrameType;       /* ... 0..9 */
     CtrPokeTouchLook optLook;   /* a look row is selected: the preview panel */
+    CtrPokeTouchJuke optJuke;   /* the Jukebox page, in place of its rows */
     CtrPokeTouchGift optGift;   /* the Mystery Gift screen, over the rows while it is open */
     CtrPokeTouchPad optPad;     /* the keypad for the private room's code, over the rows while it is open */
     CtrPokeTouchChat chat;      /* the Union Room chat's keyboard: drawn instead of the choice's rows while on */
@@ -678,13 +701,20 @@ void CtrPokeTouch_Update(uint16_t *canvas, const CtrPokeTouchView *old, const Ct
 void CtrPokeTouch_Embers(uint16_t *canvas, int on, int low, int pictureShown, CtrDirtyList *dirty);
 /* The Poke Ball style's change of screen: the ball closes over one picture and opens on another (step 0 to ShutterSteps - 1, the last one the new
  * picture as it is); and which whole screen a view is, as it is done only between two different ones. */
-enum { PT_KIND_NONE = 0, PT_KIND_HOME, PT_KIND_OPTIONS, PT_KIND_SAVE, PT_KIND_CARD, PT_KIND_DEX, PT_KIND_BOX, PT_KIND_BAG, PT_KIND_PARTY, PT_KIND_SUMMARY, PT_KIND_BATTLE };
+enum { PT_KIND_NONE = 0, PT_KIND_HOME, PT_KIND_OPTIONS, PT_KIND_SAVE, PT_KIND_CARD, PT_KIND_DEX, PT_KIND_BOX, PT_KIND_BAG, PT_KIND_PARTY, PT_KIND_SUMMARY, PT_KIND_BATTLE, PT_KIND_NOTEBOOK };
 int CtrPokeTouch_ScreenKind(const CtrPokeTouchView *view);
 int CtrPokeTouch_ShutterSteps(void);
 void CtrPokeTouch_Shutter(uint16_t *out, const uint16_t *from, const uint16_t *to, int step, int fromButton, int toButton);
 /* The lower screen's style (OPTIONS > STYLE): 0 Embers, 1 Poke Ball: the palettes and the backdrop of the pieces every view shares change; the caller redraws. */
 void CtrPokeTouch_SetStyle(int style);
 int CtrPokeTouch_Style(void);
+struct CtrSlotsScreen;
+#define PT_SLOTS_HIT_ROW 100
+void CtrPokeTouch_SlotsDraw(uint16_t *canvas, const struct CtrSlotsScreen *s);          /* the save slots before the game (3ds_slots_ui.c) */
+int CtrPokeTouch_SlotsHit(const struct CtrSlotsScreen *s, int x, int y);    /* a CTR_SLOTS_KEY_*, PT_SLOTS_HIT_ROW + a row, or -1 */
+int CtrPokeTouch_NotebookOn(const CtrPokeTouchView *v);
+int CtrPokeTouch_NotebookHit(const CtrPokeTouchView *v, int x, int y);      /* PT_NB_*, or -1 */
+int CtrPokeTouch_JukeHit(int list, int value, int count, int x, int y, int *row, int *zone);   /* 1 on something, 0 on nothing, -1: not this style */
 /* The lower screen with nothing to show for FireRed's screen above (its title, naming, a shop, an evolution, a trade):
  * the ember backdrop, and the project's logo when `logo`. */
 void CtrPokeTouch_DrawIdle(uint16_t *canvas, int logo);

@@ -18,5 +18,6 @@ int CtrJukebox_Song(int index);         /* FireRed's song number of a value (ind
 void CtrJukebox_Play(int song);
 void CtrJukebox_Restore(void);
 void CtrJukebox_Cry(int national);
+int CtrJukebox_CrySpecies(int national);    /* the game's species of a National number, 0 for none */
 
 #endif

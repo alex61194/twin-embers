@@ -16,7 +16,7 @@ int CtrPokeTouch_ScreenKind(const CtrPokeTouchView *v)
     if (!sStyleBall || v->viewport || v->choice.on || v->learn.on || v->relearn.on || v->mail.on || v->name.on || v->ec.on)
         return PT_KIND_NONE;
     return v->options ? PT_KIND_OPTIONS : v->save ? PT_KIND_SAVE : v->card.on ? PT_KIND_CARD : v->dex.on ? PT_KIND_DEX : v->box.on ? PT_KIND_BOX
-         : v->bag.on ? PT_KIND_BAG : v->home ? PT_KIND_HOME : PT_KIND_NONE;
+         : v->bag.on ? PT_KIND_BAG : v->home ? (v->homePanel && v->homeStats ? PT_KIND_NOTEBOOK : PT_KIND_HOME) : PT_KIND_NONE;
 }
 
 /* Rows y0 to y1 of column x from `src`, whose row y0 is `from`. */

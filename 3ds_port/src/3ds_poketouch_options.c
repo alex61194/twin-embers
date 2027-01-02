@@ -608,7 +608,7 @@ static const CtrOptionRow sRows[] = {
      GetExtraDAMAGE, TwoCount, SetExtraDAMAGE},
     {CTR_TR("Shiny Charm", "Amuleto Iris", "Schillerpin", "Charme Chroma"), {CTR_TR("Better shiny odds, as the", "Mejor probabilidad shiny,", "Mehr Shinys, wie", "Plus de chromatiques,"), CTR_TR("charm of later games.", "como en juegos nuevos.", "in sp\xC3\xA4teren Spielen.", "comme aux jeux suivants.")}, 0, sFps, NULL,
      GetExtraCHARM, TwoCount, SetExtraCHARM},
-    {CTR_TR("Jukebox tune", "Jukebox m\xC3\xBAsica", "Jukebox Musik", "Jukebox musique"), {CTR_TR("Listen to any tune;", "Escucha las m\xC3\xBAsicas;", "Spielmusik anh\xC3\xB6ren;", "\xC3\x89" "couter les musiques ;"), CTR_TR("OFF puts the map's back.", "NO: la del mapa.", "AUS: Kartenmusik.", "OFF : celle de la carte.")}, 0, NULL, NULL,
+    {CTR_TR("Jukebox tune", "Jukebox m\xC3\xBAsica", "Jukebox Musik", "Jukebox musique"), {CTR_TR("Listen to the music", "Escucha las m\xC3\xBAsicas", "Die Musik des Spiels", "\xC3\x89" "couter les musiques"), CTR_TR("of the game.", "del juego.", "anh\xC3\xB6ren.", "du jeu.")}, 0, NULL, NULL,
      GetTune, TuneCount, SetTune},
     {CTR_TR("Jukebox cry", "Jukebox grito", "Jukebox Schrei", "Jukebox cri"), {CTR_TR("Listen to a cry, by its", "Escucha un grito, por su", "Einen Schrei h\xC3\xB6ren, nach", "\xC3\x89" "couter un cri, par son"), CTR_TR("Pok\xC3\xA9" "dex number.", "n\xC3\xBAmero de Pok\xC3\xA9" "dex.", "Pok\xC3\xA9" "dex-Nummer.", "num\xC3\xA9ro de Pok\xC3\xA9" "dex.")}, 0, NULL, "No.",
      GetCry, CryCount, SetCry},
@@ -683,6 +683,11 @@ int CtrOptions_PageBase(int page)
 int CtrOptions_PageRows(int page)
 {
     return page < 0 || page >= PAGES ? 0 : sPageStart[page + 1] - sPageStart[page];
+}
+
+int CtrOptions_IsJukebox(int row)
+{
+    return row >= 0 && row < ROWS && (sRows[row].get == GetTune || sRows[row].get == GetCry);
 }
 
 int CtrOptions_RowCount(void)
@@ -900,6 +905,22 @@ void CtrOptions_Fill(CtrPokeTouchView *v, int selected)
     if (sRows[selected].get == GetRoomKind && !CtrSettings_PrivateRoom() && CtrSettings_RoomCodeDropped()) {
         snprintf(v->bar[1], PT_BAR_LEN, "%s", CTR_TR("Old code removed: now PUBLIC.", "C\xC3\xB3" "digo viejo quitado: P\xC3\x9A" "BLICA.", "Alter Code entfernt: \xC3\x96" "FFENTLICH.", "Code retir\xC3\xA9 : PUBLIC."));
         snprintf(v->bar[2], PT_BAR_LEN, "%s", CTR_TR("Pick PRIVATE for a new code.", "Elige PRIVADA: c\xC3\xB3" "digo nuevo.", "PRIVAT w\xC3\xA4" "hlen: neuer Code.", "Choisissez PRIV\xC3\x89."));
+    }
+    memset(&v->optJuke, 0, sizeof(v->optJuke));
+    if (CtrOptions_IsJukebox(selected)) {                /* its page is drawn as the two lists; 3ds_bottom.c puts the Pokemon's names in */
+        CtrPokeTouchJuke *j = &v->optJuke;
+
+        j->on = 1;
+        j->list = sRows[selected].get == GetCry;
+        j->value = (int16_t)CtrOptions_Get(selected);
+        j->count = (int16_t)CtrOptions_Count(selected);
+        for (int i = 0; i < PT_JUKE_ROWS && !j->list; ++i) {
+            int n = CtrPokeTouch_JukeFirst(j->value, j->count) + i;
+            const char *title = n ? CtrJukebox_Title(n) : CTR_TR("The map's music", "La del mapa", "Kartenmusik", "Celle de la carte");
+
+            snprintf(j->name[i], sizeof(j->name[i]), "%s", title ? title : "");
+        }
+        snprintf(v->bar[0], PT_BAR_LEN, "%s", CTR_TR("Jukebox", "Jukebox", "Jukebox", "Jukebox"));
     }
     memset(&v->optPad, 0, sizeof(v->optPad));
     if (sPad.on) {

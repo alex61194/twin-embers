@@ -205,7 +205,7 @@ build/3ds_touch_text.o: include/3ds_touch_text.h
 # Night encounters (wild_encounter.c); the map constants are generated with the game sources.
 # The turbo and auto-run that are chosen, kept on the SD card (3ds_game_bridge.c, ctr_poketouch.c).
 GAME_PLATFORM_OBJS += build/3ds_settings.o
-# Save slots: the files, the screen's logic (both tested on a PC) and the lower-screen console front end.
+# Save slots: the files, the screen's logic (both tested on a PC) and its loop on the lower screen (3ds_poketouch.c draws it).
 GAME_PLATFORM_OBJS += build/3ds_slots.o build/3ds_slots_screen.o build/3ds_slots_ui.o
 build/3ds_slots.o: include/3ds_slots.h
 build/3ds_slots_screen.o: include/3ds_slots_screen.h include/3ds_slots.h
@@ -885,7 +885,7 @@ $(GAME_DATA_OBJS) $(GAME_M4A_OBJS) $(GAME_SOUND_OBJS): ../asm/macros/music_voice
 
 build/3ds_video.o: include/3ds_fast_cells.h include/3ds_vram_track.h include/3ds_tile_decode.h src/3ds_intro_fallback.h src/3ds_intro_layers_impl.h src/3ds_intro_title_impl.h include/3ds_intro_native.h src/3ds_field_trail_impl.h src/3ds_line_brightness_impl.h src/3ds_obj_window_impl.h include/3ds_street_lamps.h src/3ds_street_lamps_impl.h
 build/3ds_fast_cells.o: include/3ds_fast_cells.h
-build/3ds_poketouch.o: include/poketouch_assets.h include/3ds_poketouch.h src/3ds_gift_draw_impl.h
+build/3ds_poketouch.o: include/poketouch_assets.h include/3ds_poketouch.h src/3ds_gift_draw_impl.h include/3ds_slots_screen.h include/3ds_slots.h include/3ds_achievements.h $(wildcard src/3ds_ball_*_impl.h)
 build/3ds_bottom.o: include/3ds_storage_touch.h include/3ds_storage_bridge.h
 build/game/pokemon_storage_system_tasks.o build/game/pokemon_storage_system_menu.o build/game/pokemon_storage_system_data.o build/game/naming_screen.o: include/3ds_storage_bridge.h
 

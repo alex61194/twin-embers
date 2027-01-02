@@ -24,6 +24,7 @@
 #include "3ds_poketouch.h"
 #include "3ds_save_card.h"
 #include "3ds_achievements.h"
+#include "3ds_slots_screen.h"
 #include "3ds_bottom.h"
 #include "3ds_data.h"
 #include "poketouch_assets.h"
@@ -260,7 +261,7 @@ static unsigned LatinCode(unsigned char lead, unsigned char next)
         /* U+00C8 È É Ê Ë Ì Í Î Ï */ 0x05, 0x06, 0x07, 0x08, 0x09, 0x5a, 0x0b, 0x0c,
         /* U+00D0 Ð Ñ Ò Ó Ô Õ Ö × */ 0, 0x14, 0x0d, 0x0e, 0x0f, 0, 0xf2, 0,
         /* U+00D8 Ø Ù Ú Û Ü Ý Þ ß */ 0, 0x11, 0x12, 0x13, 0xf3, 0, 0, 0x15,
-        /* U+00E0 à á â ã ä å æ ç */ 0x16, 0x17, 0, 0, 0xf4, 0, 0, 0x19,
+        /* U+00E0 à á â ã ä å æ ç */ 0x16, 0x17, 0x68, 0, 0xf4, 0, 0, 0x19,
         /* U+00E8 è é ê ë ì í î ï */ 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x6f, 0x20, 0x21,
         /* U+00F0 ð ñ ò ó ô õ ö ÷ */ 0, 0x29, 0x22, 0x23, 0x24, 0, 0xf5, 0,
         /* U+00F8 ø ù ú û ü ý þ ÿ */ 0, 0x26, 0x27, 0x28, 0xf6, 0, 0, 0,
@@ -2403,9 +2404,16 @@ static void HomePanel(const CtrPokeTouchView *v)
         HomePanelEgg(v->homeEggSteps);
 }
 
+static void BallNotebook(const CtrPokeTouchView *v);    /* 3ds_ball_notebook_impl.h */
+
 static void HomeDraw(const CtrPokeTouchView *v)
 {
     SetLayout(1);
+    if (sStyleBall && v->homePanel && v->homeStats) {
+        sHomeWide = 1;
+        BallNotebook(v);                                /* the panel's other pages have the whole screen */
+        return;
+    }
     Frame();
     sHomeWide = sStyleBall;
     if (sHomeWide)
@@ -2429,7 +2437,7 @@ static void HomeUpdate(const CtrPokeTouchView *old, const CtrPokeTouchView *v, C
         /* The panel is over the map: it opens, closes or changes with a full redraw; nothing under it is kept up to date meanwhile. */
         if (old->homePanel != v->homePanel || old->homeStats != v->homeStats || old->homeStatsOn != v->homeStatsOn
             || memcmp(old->homeStat, v->homeStat, sizeof(v->homeStat)) || old->homePage != v->homePage
-            || memcmp(old->homeGrave, v->homeGrave, sizeof(v->homeGrave)) || old->homeAchvMask != v->homeAchvMask
+            || memcmp(old->homeGrave, v->homeGrave, sizeof(v->homeGrave)) || old->homeAchvMask != v->homeAchvMask || old->homeAchvSel != v->homeAchvSel
             || memcmp(old->homeAchvValue, v->homeAchvValue, sizeof(v->homeAchvValue)) || old->homeNuzHere != v->homeNuzHere
             || old->homeNuzAreas != v->homeNuzAreas || old->homeNuzLost != v->homeNuzLost || old->homeNuzCap != v->homeNuzCap
             || old->homeNuzCapOn != v->homeNuzCapOn || old->homeTurbo != v->homeTurbo || old->homeMoney != v->homeMoney
@@ -3256,12 +3264,15 @@ void CtrPokeTouch_Embers(uint16_t *canvas, int on, int low, int pictureShown, Ct
 #include "3ds_field_choice_impl.h"
 #include "3ds_field_naming_impl.h"
 #include "3ds_ball_options_impl.h"
+#include "3ds_ball_jukebox_impl.h"
 #include "3ds_gift_draw_impl.h"
 #include "3ds_ball_menus_impl.h"
 #include "3ds_ball_dex_impl.h"
 #include "3ds_ball_learn_impl.h"
 #include "3ds_ball_naming_impl.h"
 #include "3ds_ball_pieces_impl.h"
+#include "3ds_ball_notebook_impl.h"
+#include "3ds_ball_slots_impl.h"
 #include "3ds_field_box_impl.h"
 #include "3ds_field_trade_impl.h"
 #include "3ds_field_chat_impl.h"
