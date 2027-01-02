@@ -43,6 +43,8 @@ typedef struct { int16_t x, y, w, h; } CtrPokeTouchRect;
 #define PT_HOME_Y 40
 /* HOME's status panel: the taps it gives (CtrPokeTouch_HomePanelHit). */
 enum { PT_REPEL_PLAIN, PT_REPEL_SUPER, PT_REPEL_MAX };
+enum { PT_PAGE_STATS = 1, PT_PAGE_ACHV = 2, PT_PAGE_NUZLOCKE = 5 };       /* the panel's pages after the first: the achievements take 2, 3 and 4 */
+#define PT_GRAVE_SHOWN 8
 enum { PT_PANEL_NONE = -1, PT_PANEL_OUT = 0, PT_PANEL_TURBO = 10, PT_PANEL_REPEL = 20, PT_PANEL_STATS = 30 };
 bool CtrPokeTouch_HomeLayout(void);           /* HOME's layout is the one on the screen */
 bool CtrPokeTouch_HomeStatusHit(int x, int y);
@@ -483,9 +485,20 @@ typedef struct {
     uint8_t homeSafari;         /* in the Safari Zone: HOME's note shows the steps left and the balls */
     uint16_t homeSafariSteps;
     uint8_t homeSafariBalls;
-    uint8_t homeStatsOn;        /* STATISTICS (Extras) is on: the money block of the panel opens the statistics page */
+    uint8_t homeStatsOn;        /* the money block of the panel opens more pages: 1 STATISTICS (Extras) is on, 2 only NUZLOCKE is */
     uint8_t homeStats;          /* the panel shows the statistics page */
     uint32_t homeStat[6];       /* steps, battles, Pokemon caught, trainer battles, Pokemon Center visits, minutes played */
+    /* The panel's other pages (STATISTICS and NUZLOCKE): homeStats says one is showing and homePage which. */
+    uint8_t homePage;           /* PT_PAGE_*: statistics, the achievements (three pages) or Nuzlocke */
+    uint8_t homeNuzOn;          /* NUZLOCKE is on: the panel has its page */
+    uint8_t homeNuzCapOn;       /* and the level caps are on */
+    uint8_t homeNuzHere;        /* this area's catch is used */
+    uint8_t homeNuzCap;         /* the level cap now */
+    uint16_t homeNuzAreas;      /* areas used */
+    uint16_t homeNuzLost;       /* Pokemon lost */
+    struct { uint8_t level; char name[16]; } homeGrave[PT_GRAVE_SHOWN];   /* the last lost, the newest first (level 0: none) */
+    uint32_t homeAchvMask;      /* the achievements reached */
+    uint32_t homeAchvValue[9];  /* the numbers they count (CTR_ACHV_*) */
     uint8_t homePanel;          /* HOME's status panel is open over the map: the turbo, the Repels and the money */
     uint16_t homeRepelSteps;    /* a Repel in force: its steps left (0: none) */
     uint16_t homeRepelTotal;    /* and the length it began with */

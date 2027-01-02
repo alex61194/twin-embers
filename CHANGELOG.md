@@ -19,6 +19,13 @@ Two new OPTIONS pages, Extras 1 and Extras 2, hold ten switches. All are off unt
 - **Damage range:** the move card's note shows the estimated damage as a percent of the foe's HP, for single battles and moves with plain damage. Recipe 0422.
 - **Shiny Charm:** about 1 in 2731 instead of 1 in 8192. The SHINY ODDS cheat still wins when it is set.
 
+### Added: two more pages on HOME's status panel
+
+Built on the Extras branch (it reuses the statistics page and its counters). Tap the money block of HOME's panel to page through them; the last page goes back to the panel. Not played or run in an emulator: the game-side code (recipe 0470) was not compiled, the drawing was rendered on a computer with the game's own font (`poketouch_render_test`), and `achievements_test` checks the goals and the settings.
+
+- **Nuzlocke page** (only while NUZLOCKE is on): whether this area's catch is used, how many areas are used, the current level cap (when LEVEL CAPS is on), and a graveyard with the name and level of the last eight Pokémon lost. The graveyard keeps the last sixteen in the save's spare bytes next to the used-area bits; a new game clears it. Recipe 0470.
+- **Achievements** (with STATISTICS): eighteen goals on three pages (steps, battles, trainer battles, Pokémon caught, Pokédex seen and caught, badges, Pokémon Center visits, play time), each with how far the count is. Reached goals are kept in `settings.cfg` (`achv=`), not in the save, so they survive a new game. They share the STATISTICS switch; a switch of their own is easy to add.
+
 ### Fixed
 
 - **A damaged save no longer stops the game from starting.** If `twinembers.sav` is cut short or unreadable, the game now restores the copy it keeps from the previous start (`twinembers.sav.bak`, or `.bak.prev`), and keeps the damaged file as `twinembers.sav.bad`; before, it stopped with an error. Progress since that start is lost. Checked on a computer; not yet played.

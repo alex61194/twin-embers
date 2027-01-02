@@ -1092,6 +1092,17 @@ int main(int argc, char **argv)
               if(t>=PT_PANEL_TURBO&&t<PT_PANEL_TURBO+4) { seen[t-PT_PANEL_TURBO]=1; }
               else if(t>=PT_PANEL_REPEL&&t<PT_PANEL_REPEL+3) { seen[4+t-PT_PANEL_REPEL]=1; } }
             for(int k=0;k<7;++k) assert(seen[k]); }
+          { /* the panel's other pages: statistics (1), the achievements (2-4) and Nuzlocke (5) */
+            static const uint32_t vals[CTR_ACHV_VALUES]={18432,241,37,19,6,2010,3,62,44};
+            z.homeStatsOn=1; z.homeStats=1; z.homeNuzOn=1; z.homeNuzCapOn=1; z.homeNuzAreas=17; z.homeNuzLost=11; z.homeNuzHere=1; z.homeNuzCap=29;
+            memcpy(z.homeAchvValue,vals,sizeof(vals)); z.homeAchvMask=CtrAchv_Reached(vals);
+            for(int k=0;k<6;++k) z.homeStat[k]=(unsigned)(k*1234+7);
+            for(int pg=PT_PAGE_STATS; pg<=PT_PAGE_NUZLOCKE; ++pg) { char nm[32];
+              if(pg==PT_PAGE_NUZLOCKE) { static const char *const names[PT_GRAVE_SHOWN]={"PIDGEY","Brocko","RATTATA","Sparky","CATERPIE","Nibbles","WEEDLE","Zubat"};
+                for(int g=0;g<PT_GRAVE_SHOWN;++g){ z.homeGrave[g].level=(uint8_t)(9+g*2); snprintf(z.homeGrave[g].name,sizeof(z.homeGrave[g].name),"%s",names[g]); } }
+              z.homePage=(uint8_t)pg; update(&old,&z); snprintf(nm,sizeof nm,"home_page%d",pg);
+              if(getenv("PT_PREVIEW_DIR")) ppm(getenv("PT_PREVIEW_DIR"),nm); }
+            z.homeStatsOn=0; z.homeStats=0; z.homePage=0; update(&old,&z); }
           z.homeTurbo=3; update(&old,&z);
           z.homeRepelSteps=87; z.homeRepelTotal=100; z.homeRepelKind=PT_REPEL_PLAIN; z.homeRepelHave[0]=3; update(&old,&z);
           z.homePanel=0; update(&old,&z); if(getenv("PT_PREVIEW_DIR")) ppm(getenv("PT_PREVIEW_DIR"),"home_repel");
