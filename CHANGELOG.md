@@ -4,6 +4,10 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 
 ## Unreleased
 
+### Added
+
+- **Save slots and restoring a backup copy from the game.** Hold L while launching (or, once you have two or more saves, just launch) to open a lower-screen list of five slots. A plays a slot, X copies it to a free slot (for example one per Nuzlocke run), Y puts the copy from the last start or the one before back in place. Slot 1 is the same `twinembers.sav` as before; the others are `twinembers-2.sav` to `twinembers-5.sav`, each with its own `.bak` copies. Nothing deletes a save: a restore keeps the save it replaces as `.before-restore-N`. File handling and the screen's logic are tested on a computer; the screen itself is not yet played on a console.
+
 ### Fixed
 
 - **A damaged save no longer stops the game from starting.** If `twinembers.sav` is cut short or unreadable, the game now restores the copy it keeps from the previous start (`twinembers.sav.bak`, or `.bak.prev`), and keeps the damaged file as `twinembers.sav.bad`; before, it stopped with an error. Progress since that start is lost. Checked on a computer; not yet played.

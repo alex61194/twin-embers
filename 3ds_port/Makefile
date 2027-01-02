@@ -90,7 +90,7 @@ verify: all verify-host verify-game-core build/gpu_regs_probe.o build/main_game_
 	$(DEVKITARM)/bin/arm-none-eabi-readelf -h $(TARGET).elf | grep -q 'Machine:.*ARM'
 	@test -s $(TARGET).3dsx
 
-verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_alias_test.exe build/input_test.exe build/bios_test.exe build/bios_semantics_test.exe build/bios_math_test.exe build/dma_test.exe build/flash_test.exe build/rex_test.exe build/obj_window_test.exe build/map_edge_test.exe build/poketouch_options_test.exe build/forwarder_test.exe build/type_chart_test.exe build/text_case_test.exe build/dirty_rect_test.exe build/leafgreen_test.exe build/night_wild_test.exe build/audio_cadence_test.exe build/audio_catchup_test.exe build/vram_track_test.exe build/fast_forward_test.exe build/settings_test.exe build/settings_reload_test.exe build/looks_test.exe build/wl_test.exe build/wl_crypto_test.exe build/wl_uds_test.exe build/wl_glue_test.exe build/palette_fade_test.exe build/day_night_test.exe build/street_lamps_test.exe build/data_error_text_test.exe build/cgb_audio_test.exe build/cgb_blep_test.exe build/audio_mix_test.exe build/battle_gen4_test.exe build/battle_hud_test.exe build/shake_pointer_test.exe build/wilds_core_test.exe build/wilds_settings_test.exe build/party_grid_test.exe build/follower_trail_test.exe build/follower_mood_test.exe build/bag_pockets_test.exe
+verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_alias_test.exe build/input_test.exe build/bios_test.exe build/bios_semantics_test.exe build/bios_math_test.exe build/dma_test.exe build/flash_test.exe build/slots_test.exe build/slots_screen_test.exe build/rex_test.exe build/obj_window_test.exe build/map_edge_test.exe build/poketouch_options_test.exe build/forwarder_test.exe build/type_chart_test.exe build/text_case_test.exe build/dirty_rect_test.exe build/leafgreen_test.exe build/night_wild_test.exe build/audio_cadence_test.exe build/audio_catchup_test.exe build/vram_track_test.exe build/fast_forward_test.exe build/settings_test.exe build/settings_reload_test.exe build/looks_test.exe build/wl_test.exe build/wl_crypto_test.exe build/wl_uds_test.exe build/wl_glue_test.exe build/palette_fade_test.exe build/day_night_test.exe build/street_lamps_test.exe build/data_error_text_test.exe build/cgb_audio_test.exe build/cgb_blep_test.exe build/audio_mix_test.exe build/battle_gen4_test.exe build/battle_hud_test.exe build/shake_pointer_test.exe build/wilds_core_test.exe build/wilds_settings_test.exe build/party_grid_test.exe build/follower_trail_test.exe build/follower_mood_test.exe build/bag_pockets_test.exe
 	./build/gba_shadow_test.exe
 	./build/video_decode_test.exe
 	./build/gba_alias_test.exe
@@ -100,6 +100,8 @@ verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_ali
 	./build/bios_math_test.exe
 	./build/dma_test.exe
 	./build/flash_test.exe
+	./build/slots_test.exe
+	./build/slots_screen_test.exe
 	./build/rex_test.exe
 	./build/obj_window_test.exe
 	./build/map_edge_test.exe
@@ -197,6 +199,11 @@ build/3ds_touch_text.o: include/3ds_touch_text.h
 # Night encounters (wild_encounter.c); the map constants are generated with the game sources.
 # The turbo and auto-run that are chosen, kept on the SD card (3ds_game_bridge.c, ctr_poketouch.c).
 GAME_PLATFORM_OBJS += build/3ds_settings.o
+# Save slots: the files, the screen's logic (both tested on a PC) and the lower-screen console front end.
+GAME_PLATFORM_OBJS += build/3ds_slots.o build/3ds_slots_screen.o build/3ds_slots_ui.o
+build/3ds_slots.o: include/3ds_slots.h
+build/3ds_slots_screen.o: include/3ds_slots_screen.h include/3ds_slots.h
+build/3ds_slots_ui.o: include/3ds_slots_ui.h include/3ds_slots_screen.h
 build/3ds_settings.o: include/3ds_settings.h
 # Visible wild Pokemon: the rules (the game's glue is in event_object_movement.c and wild_encounter.c).
 GAME_PLATFORM_OBJS += build/3ds_wilds_core.o
@@ -468,6 +475,15 @@ build/dma_test.exe: tests/dma_test.c src/3ds_dma.c src/gba_shadow.c include/3ds_
 build/flash_test.exe: tests/flash_test.c src/3ds_flash.c include/3ds_flash.h
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -DPLATFORM_3DS -DMODERN=1 -DFIRERED -DENGLISH -DREVISION=0 -iquote include -iquote ../include -iquote .. tests/flash_test.c src/3ds_flash.c -o $@
+
+build/slots_test.exe: tests/slots_test.c tests/slots_fixture.h src/3ds_slots.c include/3ds_slots.h
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/slots_test.c src/3ds_slots.c -o $@
+
+build/slots_screen_test.exe: tests/slots_screen_test.c tests/slots_fixture.h src/3ds_slots_screen.c src/3ds_slots.c include/3ds_slots_screen.h include/3ds_slots.h include/3ds_lang.h
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/slots_screen_test.c src/3ds_slots_screen.c src/3ds_slots.c -o $@
+	./build/slots_screen_test.exe >/dev/null && gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_LANG_ES=1 -Iinclude tests/slots_screen_test.c src/3ds_slots_screen.c src/3ds_slots.c -o build/slots_screen_test_es.exe && ./build/slots_screen_test_es.exe >/dev/null && gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_LANG_DE=1 -Iinclude tests/slots_screen_test.c src/3ds_slots_screen.c src/3ds_slots.c -o build/slots_screen_test_de.exe && ./build/slots_screen_test_de.exe >/dev/null && gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_LANG_FR=1 -Iinclude tests/slots_screen_test.c src/3ds_slots_screen.c src/3ds_slots.c -o build/slots_screen_test_fr.exe && ./build/slots_screen_test_fr.exe >/dev/null
 
 build/wl_test.exe: tests/wl_test.c src/3ds_wl_net.c src/3ds_wl_rfu.c include/3ds_wl.h
 	@mkdir -p build
