@@ -154,6 +154,8 @@ int CtrPokeTouch_MapCursorIcon(uint8_t *tiles, uint16_t *pal)
 }
 int CtrBottomParty_Icon(int slot, unsigned char *tiles, unsigned short *pal)
 { (void)slot; (void)tiles; (void)pal; return 0; }
+int CtrBottomParty_ShowcaseIcon(int card, unsigned char *tiles, unsigned short *pal)
+{ (void)card; (void)tiles; (void)pal; return 0; }
 
 unsigned CtrBottomSummary_IconSpecies(void) { return 0; }
 int CtrBottomSummary_Icon(unsigned char *tiles, unsigned short *pal)
@@ -1099,6 +1101,10 @@ int main(int argc, char **argv)
           update(&old,&z); assert(CtrPokeTouch_HomeLayout());
           assert(CtrPokeTouch_HomeStatusHit(70,10) && CtrPokeTouch_HomeStatusHit(10,10)==(sStyleBall!=0) && !CtrPokeTouch_HomeStatusHit(190,10));   /* the Poke Ball plate takes BACK's place on HOME */
           z.homePanel=1; update(&old,&z); if(getenv("PT_PREVIEW_DIR")) ppm(getenv("PT_PREVIEW_DIR"),"home_panel");
+          /* An Egg in the party: its steps under the money, then "hatching soon", then no Egg (the line goes). */
+          z.homeEggSteps=1234; update(&old,&z); if(getenv("PT_PREVIEW_DIR")) ppm(getenv("PT_PREVIEW_DIR"),"home_panel_egg");
+          z.homeEggSteps=200; update(&old,&z); if(getenv("PT_PREVIEW_DIR")) ppm(getenv("PT_PREVIEW_DIR"),"home_panel_egg_soon");
+          z.homeEggSteps=0; update(&old,&z);
           assert(CtrPokeTouch_HomePanelHit(100,60)==PT_PANEL_NONE && CtrPokeTouch_HomePanelHit(20,120)==PT_PANEL_OUT);
           { int seen[7]={0}; for(int y=44;y<192;++y) for(int x=44;x<276;++x){ int t=CtrPokeTouch_HomePanelHit(x,y);
               if(t>=PT_PANEL_TURBO&&t<PT_PANEL_TURBO+4) { seen[t-PT_PANEL_TURBO]=1; }

@@ -45,6 +45,12 @@ Built on the Extras branch (it reuses the statistics page and its counters). Tap
 - **Nuzlocke page** (only while NUZLOCKE is on): whether this area's catch is used, how many areas are used, the current level cap (when LEVEL CAPS is on), and a graveyard with the name and level of the last eight Pokémon lost. The graveyard keeps the last sixteen in the save's spare bytes next to the used-area bits; a new game clears it. Recipe 0470.
 - **Achievements** (with STATISTICS): eighteen goals on three pages (steps, battles, trainer battles, Pokémon caught, Pokédex seen and caught, badges, Pokémon Center visits, play time), each with how far the count is. Reached goals are kept in `settings.cfg` (`achv=`), not in the save, so they survive a new game. They share the STATISTICS switch; a switch of their own is easy to add.
 
+### Added
+
+- **Nature and IVs at a glance in the Summary**: on STATS the stat a nature raises is red and the one it lowers blue, with a small arrow beside the number (an Adamant Pokémon shows Attack up and Sp. atk down; neutral natures show nothing). In the IV / EV view a one-word verdict on the IVs' total (Decent, Good, Very good, Outstanding, the thresholds of Gen 4's judge) stands above the list, and an IV of 31 is gold (recipe 0440). Checked on a computer; not yet played.
+- **Egg steps on HOME**: the status panel shows a small Egg and how many steps the party's nearest Egg still needs to hatch, or "Hatching soon!" in its last 256 steps (recipe 0440). The game's own hatching scene is the notice when it happens. Checked on a computer; not yet played.
+- **An error report on the card**: when the game stops with an error screen, it saves `/3ds/twinembers/crash.txt` with the reason, the build and the last lines it logged (the errors, or every line with port.log on), and says so on the screen, so a tester can send one small file. It covers the errors the game reports itself (missing or mismatched pack, damaged save, fatal errors); a hard crash of the console is not caught. Checked on a computer; not yet played.
+
 ### Fixed
 
 - **HOME's second line of text** at the bottom was cut by the edge of the screen.

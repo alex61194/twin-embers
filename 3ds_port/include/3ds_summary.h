@@ -30,6 +30,7 @@ typedef struct {
      * nature's name, the ribbons earned and the HP as numbers (its bar); all read from the Pokemon shown. */
     unsigned char typeIds[2], moveTypeIds[4];
     char nature[12];
+    unsigned char natureId;         /* 0-24, FireRed's own numbering (3ds_mon_judge.h says what each raises and lowers) */
     unsigned short hpCur, hpMax;
     unsigned char ribbons;
     unsigned char shiny;            /* never for an egg */

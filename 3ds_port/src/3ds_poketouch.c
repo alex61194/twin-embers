@@ -2311,6 +2311,26 @@ static void HomeNuzlockePage(const CtrPokeTouchView *v)
     }
 }
 
+/* The panel's Egg line, at the right of the money: a small Egg and the steps until the nearest one of the party hatches, or that it is about
+ * to (256 steps or fewer, one more cycle). The game's own hatching scene is the notice when it happens. */
+static void HomePanelEgg(unsigned steps)
+{
+    char text[32];
+    int right = PN_X + PN_W - 10, ex, tw;
+
+    if (steps <= 256)
+        snprintf(text, sizeof(text), "%s", CTR_TR("Hatching soon!", "\xC2\xA1Va a eclosionar!", "Schl\xC3\xBCpft gleich!", "Va \xC3\xA9" "clore !"));
+    else
+        snprintf(text, sizeof(text), CTR_TR("%u steps", "%u pasos", "%u Schritte", "%u pas"), steps);
+    tw = SmallWidth(text);
+    ex = right - tw - 13;
+    UiRoundFill(ex, PN_Y + 128, 9, 12, 4, UI_RGB(232, 222, 200));       /* an Egg: cream with two spots */
+    UiRoundFill(ex + 1, PN_Y + 129, 7, 10, 3, UI_RGB(250, 246, 232));
+    Fill(ex + 2, PN_Y + 132, 2, 2, UI_RGB(120, 190, 120));
+    Fill(ex + 5, PN_Y + 135, 2, 2, UI_RGB(120, 190, 120));
+    SmallText(text, right - tw, PN_Y + 130, steps <= 256 ? BL_REDTXT : EM_DARK, EM_DARK_SH, right + 2);
+}
+
 static void HomePanel(const CtrPokeTouchView *v)
 {
     static const char *const kName[3] = {CTR_TR("Repel", "Repelente", "Schutz", "Repousse"), CTR_TR("Super Repel", "Superrepel", "Superschutz", "Superepousse"),
@@ -2378,6 +2398,8 @@ static void HomePanel(const CtrPokeTouchView *v)
     else
         snprintf(text, sizeof(text), "%u", m);
     Em2Text(text, PN_X + 10, PN_Y + 128, EM_DARK, EM_DARK_SH, PN_X + PN_W - 10);
+    if (v->homeEggSteps)
+        HomePanelEgg(v->homeEggSteps);
 }
 
 static void HomeDraw(const CtrPokeTouchView *v)
@@ -2410,7 +2432,7 @@ static void HomeUpdate(const CtrPokeTouchView *old, const CtrPokeTouchView *v, C
             || memcmp(old->homeAchvValue, v->homeAchvValue, sizeof(v->homeAchvValue)) || old->homeNuzHere != v->homeNuzHere
             || old->homeNuzAreas != v->homeNuzAreas || old->homeNuzLost != v->homeNuzLost || old->homeNuzCap != v->homeNuzCap
             || old->homeNuzCapOn != v->homeNuzCapOn || old->homeTurbo != v->homeTurbo || old->homeMoney != v->homeMoney
-            || old->homeRepelSteps != v->homeRepelSteps || old->homeRepelKind != v->homeRepelKind
+            || old->homeRepelSteps != v->homeRepelSteps || old->homeRepelKind != v->homeRepelKind || old->homeEggSteps != v->homeEggSteps
             || memcmp(old->homeRepelHave, v->homeRepelHave, sizeof(v->homeRepelHave))) {
             HomeDraw(v);
             CtrDirty_Add(dirty, 0, 0, W, H);

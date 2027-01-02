@@ -506,6 +506,7 @@ typedef struct {
     uint8_t homeRepelKind;      /* PT_REPEL_*: which one it is */
     uint16_t homeRepelItem[3];  /* the three Repels' item numbers */
     uint16_t homeRepelHave[3];  /* and how many of each the Bag holds */
+    uint16_t homeEggSteps;      /* the panel's Egg line: steps until the Egg nearest to hatching in the party does (0: no Egg) */
     uint8_t options;            /* the OPTIONS screen fills the viewport (no GBA picture, no map) */
     uint8_t optPage;            /* 0-based page index in OPTIONS */
     uint8_t optPageCount;       /* total pages in OPTIONS */

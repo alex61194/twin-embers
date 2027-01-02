@@ -81,7 +81,7 @@
   },
   {
    "path": "3ds_port/Makefile",
-   "sha256": "110a078c936865730989827049919d006b5240843cef4e0b99d749daa91a86fb",
+   "sha256": "ccdb24acfcdef815d1dfdba87aeffa31b4e3d63cf473649095abcdb2c18ae485",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -653,7 +653,7 @@
   },
   {
    "path": "3ds_port/include/3ds_platform.h",
-   "sha256": "ee15f680df8aab85c434c45a9b7a8b2227e1cee726d01d566c2545a97ef615af",
+   "sha256": "49d58f84fe3f91cb3febb35d213069bc49b54c913a4e0f52a26a871a2a7bb585",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -667,7 +667,7 @@
   },
   {
    "path": "3ds_port/include/3ds_poketouch.h",
-   "sha256": "efd6161f29f7220ee73bd740d204c9e5d6a6ef86e66be6cf38633dc96cf639c8",
+   "sha256": "89d79724973ed28211f8599f681e0b2730b731b163f6e1466ce509388cab3249",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -770,7 +770,7 @@
   },
   {
    "path": "3ds_port/include/3ds_summary.h",
-   "sha256": "707d3c1e800ebb1602b2ba82c784cf1e1b84bd235be21d81efadde836d679f41",
+   "sha256": "9b00720df34b1ab35fd8e33a57ea12c1344c61a7bc1cb462615730fa9d818830",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1180,7 +1180,7 @@
   },
   {
    "path": "3ds_port/src/3ds_bottom.c",
-   "sha256": "07f5264e563938fe09a9e54a105e0a9064ccf0f42f7e415c1ae428adeefd4b8f",
+   "sha256": "5828679a82be42544b63edf63d5dfd4fa458fe71651936519686913fcae5ef7c",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1685,7 +1685,7 @@
   },
   {
    "path": "3ds_port/src/3ds_platform_min.c",
-   "sha256": "36bcef61a8864dc6f80cd0d33bcf03a76585a23e60699123b2bc109b25d40a41",
+   "sha256": "c036c5c9d8eb8fc20eae53329ff67a4265d04c5f56fef91f23fac398957d7762",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1700,7 +1700,7 @@
   },
   {
    "path": "3ds_port/src/3ds_poketouch.c",
-   "sha256": "c977ff3dd71f82e3b08a1dcb6fdec5e57d8ccf16f951bb00197e72888c8e62ab",
+   "sha256": "1589db061701a3b2194121714587e9c45d782262bfa57781ae60fe2cdb527dbb",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1807,7 +1807,7 @@
   },
   {
    "path": "3ds_port/src/3ds_summary_ui_impl.h",
-   "sha256": "4917f4f9edaccececefa1b38baf438d193b636b4f0713657ede4d9f90230a46c",
+   "sha256": "5b06f63287e365329b7e1672716d4034ec8dc61f0d6667c7a5359f0143242a6f",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -1974,7 +1974,7 @@
   },
   {
    "path": "3ds_port/src/main_game_full.c",
-   "sha256": "a982d2c96969dafd9509ce32059f9ef0786cc54ef535b400d443536a3264a195",
+   "sha256": "8a68f5343a17051887451d947b113bdb0dff907297effc06aa361d7f75e63a6d",
    "review_status": "reviewed",
    "credit": "alex61194; ZallaxDev and PokÃ©mon Emerald 3Ds Dual Screen contributors for inherited/adapted portions, as scoped in NOTICE.md",
    "license": "Owned port contributions MIT; inherited Zallax portions original MIT scope; external game/dependency rights excluded",
@@ -2090,7 +2090,7 @@
   },
   {
    "path": "3ds_port/tests/battle_ui_render_test.c",
-   "sha256": "ab3c0f77d2d36c3d43a9e091513f7636cbb15f61c5744e31780e77f5a3dd616d",
+   "sha256": "0a6be89e862a5e8ac5ec5c9528e750003edb3b29c8d4f7a9bf3f1a89a315864d",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -2428,7 +2428,7 @@
    "credit": "alex61194 with disclosed AI assistance",
    "license": "MIT for original port/test contributions; external game rights unchanged",
    "basis": "Original chrome rendering and synthetic fixtures; runtime pack assets remain external; geometry and viewport preserved",
-   "sha256": "04909870de9e9b92e0b5f48bcd2cc706b86a9fc0cf39df30666895518c75ca90"
+   "sha256": "28cfbe98d5a5e01f613737f04c40445aca335142a6301ac26cc2008cb4369016"
   },
   {
    "path": "3ds_port/tests/rex_test.c",
@@ -2666,7 +2666,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "83f1f03deeb028f93c532f84b735c5543d78e240beb3ffdb49d988e6a7ae7cd1",
+   "sha256": "c05f3db0f146e615bcd3a03245b0207a6190f1480d85c4e4a799252bd0aceeff",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -8905,7 +8905,7 @@
   },
   {
    "path": "3ds_port/src/3ds_ball_summary_impl.h",
-   "sha256": "eab3e53326fa35970bb663410c60429e2ab375a96f606c589f25685a2ae01e24",
+   "sha256": "70ae0ffe0d98f510a54b3b98636ada780466c7e389200127c703a1b260757955",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
@@ -9146,6 +9146,46 @@
   {
    "path": "tools/test_nature_change.py",
    "sha256": "1fba368bad4a2285ecdcd1de4f6c67e20c056248a30efad7090ae6bbe43314ae",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/include/3ds_crash_report.h",
+   "sha256": "22d4ab354705f954f13adf8f97535e732ce1644fd4304aa10ce305c2a3904714",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/include/3ds_mon_judge.h",
+   "sha256": "d335eb9b362d7b86a24ea6796353571362f0c69a2f93ea506a927762996b4538",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/tests/crash_report_test.c",
+   "sha256": "78fd41a47473b49e6c7a1d8df9bcbdcd061778fb762a7988207da93fa0fc5ad3",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "3ds_port/tests/mon_judge_test.c",
+   "sha256": "3edce26739237b28b50f449e9a313ce3e97955078e814a53546b4c80dbe8fba3",
+   "review_status": "reviewed",
+   "credit": "alex61194 (original distribution work with disclosed AI assistance)",
+   "license": "MIT only for original owned contributions; third-party rights unchanged",
+   "basis": "Reviewed text-only source/documentation; no ROM/game payloads or generated media; synthetic fixtures only"
+  },
+  {
+   "path": "patches/pokefirered/0440-summary-nature-and-egg-steps.json",
+   "sha256": "0b8fb3866464e2c3a7f2d2744027de1863aa49dfcbfba146b362af29c2075e79",
    "review_status": "reviewed",
    "credit": "alex61194 (original distribution work with disclosed AI assistance)",
    "license": "MIT only for original owned contributions; third-party rights unchanged",
