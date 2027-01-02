@@ -13,14 +13,61 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
   - *Pokédex*: the Pokémon standing on its ground, and Data, Area and Cry as tabs.
   - *Options*: pages with a name at the left instead of dots.
   - *YES / NO* and other questions: what is asked on a card, the answers under it.
+  - *Notebook*: HOME's statistics, achievements and Nuzlocke pages have the whole screen, with three tabs; touch an achievement to read what it asks for.
+  - *Jukebox*: two lists, music and cries, with the titles and the Pokémon's names; touch one to hear it.
+  - *Mystery Gift*: four cards with each gift's picture.
+  - *Save slots*: drawn as the rest of the game instead of lines of text. The data pack is now opened before the save, because that screen uses the game's font.
   - *Icons*: HOME's six keys, the running shoe and the battle menu's ball and shoe are redrawn larger (24 pixels instead of 16) and with smooth edges. The running shoes have a white tile with a flat switch, and the turbo's x1 to x4 and the X and Y of the shortcuts no longer touch the edge above. In battle the party's six balls are centred on their tray, and the lead's name, HP bar and numbers in their box.
 - **Changing screen closes and opens the Poké Ball**: the red half comes down to the band, the button flashes and the next screen opens, in about 0.3 seconds. What you touch meanwhile still counts. Checked on a computer; not yet played or measured on a console.
+
+### Added: jukebox, Center services and a nature mint
+
+- **Jukebox** (OPTIONS, its own page): every tune of the game and every cry. The map's tune comes back when OPTIONS is left.
+- **Center services** (Extras 1, off until chosen): in a Pokémon Center the party menu offers SERVICES: change a Pokémon's nature, learn an egg move, check its friendship. Recipe 0480.
+- **Nature mint** (Extras 1, off until chosen): in the Celadon Game Corner's prize room the party menu offers MINT: a new nature for 2000 coins. Recipe 0480.
+- The Extras texts in Spanish and French with an accented letter before a hex digit (líderes, difícil, spéciale, écrans) now compile whole.
+- Checked on a computer only; not compiled for the console and not played.
+
+### Added: the Extras pages of OPTIONS
+
+Two new OPTIONS pages, Extras 1 and Extras 2, hold ten switches. All are off until chosen, and none changes the save. None of this has been played in the game or run in an emulator; each entry says what was checked.
+
+- **Phys/Special:** the class of a move (Attack or Sp. Atk) follows the move, as in Gen 4, and not its type. The move cards say Physical or Special by the move too. Recipe 0420; checked on a computer only (`move_split_test`).
+- **Sort:** the Bag's Items and Poké Balls pockets are put in order each time the Bag opens (not in a battle), and three buttons on the lower screen's Bag (A-Z, game order, amount) sort them again at once (recipes 0426, 0428). In the PC, the plate under PARTY and CLOSE BOX is a SORT button when nothing is in hand: its screen sorts the open box by name, number, level or type (recipe 0429, `3ds_box_sort.c`). The buttons and the box sort have not been tried on a console or an emulator.
+- **Rematches:** a Pokémon Center heal makes ordinary trainers ready to fight again (not gym leaders, the Elite Four, the Champion, the rival, Giovanni, Team Rocket or the scientists). Recipe 0424.
+- **Hard mode:** trainers' Pokémon are two levels and a tenth higher, and BAG is closed in trainer battles. Recipe 0421.
+- **Statistics:** HOME's status panel gets a page with steps, battles, Pokémon caught, trainer battles, Pokémon Center visits and play time (tap the money block). Recipe 0425.
+- **Autosave:** saves about every five minutes and after a Pokémon Center heal, at the first moment the player stands free on the map, with the lower screen's own save. Recipe 0423.
+- **Screenshot:** L + R + SELECT writes both screens as one BMP to `sdmc:/3ds/twinembers/screenshots/`. The encoder was tested on a computer; reading the console's framebuffers was not.
+- **Catch chance:** the quick ball's pill shows the chance of a catch with that ball. Recipe 0422.
+- **Damage range:** the move card's note shows the estimated damage as a percent of the foe's HP, for single battles and moves with plain damage. Recipe 0422.
+- **Shiny Charm:** about 1 in 2731 instead of 1 in 8192. The SHINY ODDS cheat still wins when it is set.
+
+### Added: two more pages on HOME's status panel
+
+Built on the Extras branch (it reuses the statistics page and its counters). Tap the money block of HOME's panel to page through them; the last page goes back to the panel. Not played or run in an emulator: the game-side code (recipe 0470) was not compiled, the drawing was rendered on a computer with the game's own font (`poketouch_render_test`), and `achievements_test` checks the goals and the settings.
+
+- **Nuzlocke page** (only while NUZLOCKE is on): whether this area's catch is used, how many areas are used, the current level cap (when LEVEL CAPS is on), and a graveyard with the name and level of the last eight Pokémon lost. The graveyard keeps the last sixteen in the save's spare bytes next to the used-area bits; a new game clears it. Recipe 0470.
+- **Achievements** (with STATISTICS): eighteen goals on three pages (steps, battles, trainer battles, Pokémon caught, Pokédex seen and caught, badges, Pokémon Center visits, play time), each with how far the count is. Reached goals are kept in `settings.cfg` (`achv=`), not in the save, so they survive a new game. They share the STATISTICS switch; a switch of their own is easy to add.
+
+### Added
+
+- **Nature and IVs at a glance in the Summary**: on STATS the stat a nature raises is red and the one it lowers blue, with a small arrow beside the number (an Adamant Pokémon shows Attack up and Sp. atk down; neutral natures show nothing). In the IV / EV view a one-word verdict on the IVs' total (Decent, Good, Very good, Outstanding, the thresholds of Gen 4's judge) stands above the list, and an IV of 31 is gold (recipe 0440). Checked on a computer; not yet played.
+- **Egg steps on HOME**: the status panel shows a small Egg and how many steps the party's nearest Egg still needs to hatch, or "Hatching soon!" in its last 256 steps (recipe 0440). The game's own hatching scene is the notice when it happens. Checked on a computer; not yet played.
+- **An error report on the card**: when the game stops with an error screen, it saves `/3ds/twinembers/crash.txt` with the reason, the build and the last lines it logged (the errors, or every line with port.log on), and says so on the screen, so a tester can send one small file. It covers the errors the game reports itself (missing or mismatched pack, damaged save, fatal errors); a hard crash of the console is not caught. Checked on a computer; not yet played.
+
+### Added
+
+- **Save slots and restoring a backup copy from the game.** Hold L while launching (or, once you have two or more saves, just launch) to open a lower-screen list of five slots. A plays a slot, X copies it to a free slot (for example one per Nuzlocke run), Y puts the copy from the last start or the one before back in place. Slot 1 is the same `twinembers.sav` as before; the others are `twinembers-2.sav` to `twinembers-5.sav`, each with its own `.bak` copies. Nothing deletes a save: a restore keeps the save it replaces as `.before-restore-N`. File handling and the screen's logic are tested on a computer; the screen itself is not yet played on a console.
+
+### Added
+
+- **Mystery Gift over the internet**: OPTIONS, *Mystery gift* (QoL page) asks the relay for its gifts, a Pokémon or an item each, and hands over the ones you choose; each is taken once per save (a restart without saving offers it again). A Pokémon goes to the party, or to the PC when the party is full; key items are never given. A relay started with `--gifts gifts.json` offers them, with dates and a title per language (`docs/WL-RELAY-PROTOCOL.md`, *Mystery Gift*); the public relay as it runs now offers none. Checked on a computer (`tools/test_gifts.py` and the screen drawn on a computer); not built for the console or played.
 
 ### Fixed
 
 - **HOME's second line of text** at the bottom was cut by the edge of the screen.
-- **"+" and "°" on the lower screen** were blank: the gains of a level-up had no sign, and the French "N° ID" no mark.
-
+- **"+" and "°" on the lower screen** were blank: the gains of a level-up had no sign, and the French "N° ID" no mark. The French "â" was missing too ("dégâts").
 - **A damaged save no longer stops the game from starting.** If `twinembers.sav` is cut short or unreadable, the game now restores the copy it keeps from the previous start (`twinembers.sav.bak`, or `.bak.prev`), and keeps the damaged file as `twinembers.sav.bad`; before, it stopped with an error. Progress since that start is lost. Checked on a computer; not yet played.
 
 ## v0.8.0

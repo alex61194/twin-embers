@@ -51,6 +51,21 @@ int CtrOptions_Embers(void);        /* on unless OFF */
 int CtrOptions_EmbersLow(void);
 int CtrOptions_RepelAgain(void);    /* a Repel that wears off offers another (REPEL AGAIN) */
 int CtrOptions_Companion(void);     /* 0 none, 1 the first Pokemon follows, 2 the player is that Pokemon (COMPANION) */
+int CtrOptions_ExtraSplit(void);
+int CtrOptions_ExtraSort(void);
+int CtrOptions_ExtraRematch(void);
+int CtrOptions_ExtraHard(void);
+int CtrOptions_ExtraStats(void);
+int CtrOptions_ExtraAutosave(void);
+int CtrOptions_ExtraShot(void);
+int CtrOptions_ExtraCatchrate(void);
+int CtrOptions_ExtraDamage(void);
+int CtrOptions_ExtraCharm(void);
+int CtrOptions_ExtraServices(void);  /* CENTER SERVICES: the Party menu's SERVICES in a Pokemon Center */
+int CtrOptions_ExtraMint(void);      /* NATURE MINT: the Party menu's MINT in the Game Corner's prize room */
+int CtrOptions_IsJukebox(int row);   /* a row of the Jukebox page */
+void CtrOptions_Closed(void);        /* OPTIONS was left: the JUKEBOX's tune gives the map's back */
+unsigned CtrOptions_HardLevel(unsigned level);   /* a trainer's Pokemon level with HARD MODE: level + 2 + level / 10, at most 100; the level itself when it is off */
 int CtrOptions_FreeHm(void);         /* FREE HMS: an HM in the Bag works in the field (with its badge) with no Pokemon that knows the move */
 /* TRUCOS (the Cheats page): what the game code asks. Each is off until chosen. */
 int CtrOptions_SureCatch(void);          /* every ball catches */
@@ -106,5 +121,7 @@ int CtrOptions_PadOn(void);
 void CtrOptions_PadClose(void);
 void CtrOptions_PadTouch(int touchDown, int touchActive, int key);
 void CtrOptions_Activate(int row);
+/* Whether the MYSTERY GIFT row was stepped or tapped since the last ask (the bottom screen then opens 3ds_gift_screen.c). */
+int CtrOptions_GiftAsked(void);
 
 #endif

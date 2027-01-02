@@ -11,11 +11,24 @@
 #ifdef PT_WITH_OPTIONS
 #include "3ds_poketouch_options.h"
 #include "3ds_looks.h"
+#include "3ds_jukebox.h"
+#include "3ds_slots_screen.h"
 /* A stub game bridge for the real OPTIONS rows (a viewing aid, with -DPT_WITH_OPTIONS): the defaults, and three looks. */
 int CtrPokeTouch_OptionCount(int option) { static const int c[PT_OPT_GAME_COUNT] = {3, 2, 2, 2, 3, 10, 2}; return option >= 0 && option < PT_OPT_GAME_COUNT ? c[option] : 0; }
 static int sOptStub[PT_OPT_GAME_COUNT];
 int CtrPokeTouch_OptionGet(int option) { return option >= 0 && option < PT_OPT_GAME_COUNT ? sOptStub[option] : 0; }
 void CtrPokeTouch_OptionSet(int option, int value) { if (option >= 0 && option < PT_OPT_GAME_COUNT) sOptStub[option] = value; }
+void CtrJukebox_Play(int song) { (void)song; }
+void CtrJukebox_Restore(void) {}
+void CtrJukebox_Cry(int national) { (void)national; }
+static int sSurfChoiceStub = -1;
+int CtrSurf_Count(void) { return 0; }
+const char *CtrSurf_Id(int i) { (void)i; return NULL; }
+const char *CtrSurf_Name(int i) { (void)i; return NULL; }
+int CtrSurf_Chosen(void) { return sSurfChoiceStub; }
+void CtrSurf_Choose(int index) { sSurfChoiceStub = index; }
+const char *CtrSurf_Credit(int i) { (void)i; return NULL; }
+int CtrSurf_Picture(int i, uint8_t tiles[CTR_LOOK_WALK_BYTES], uint16_t palette[16]) { (void)i; (void)tiles; (void)palette; return 0; }
 static int sLookChoiceStub[3] = {-1, -1, -1};
 int CtrLooks_Count(void) { return 3; }
 const char *CtrLooks_Id(int i) { static const char *const k[3] = {"ash", "gary_kanto", "green"}; return i >= 0 && i < 3 ? k[i] : NULL; }
@@ -142,6 +155,8 @@ int CtrPokeTouch_MapCursorIcon(uint8_t *tiles, uint16_t *pal)
 }
 int CtrBottomParty_Icon(int slot, unsigned char *tiles, unsigned short *pal)
 { (void)slot; (void)tiles; (void)pal; return 0; }
+int CtrBottomParty_ShowcaseIcon(int card, unsigned char *tiles, unsigned short *pal)
+{ (void)card; (void)tiles; (void)pal; return 0; }
 
 unsigned CtrBottomSummary_IconSpecies(void) { return 0; }
 int CtrBottomSummary_Icon(unsigned char *tiles, unsigned short *pal)
@@ -489,6 +504,20 @@ int main(int argc, char **argv)
               update(&sh,&pt); if(dir) ppm(dir,"box_party_shiny"); update(&pt,&b2); }
             b2.box.pos=8; update(&old,&b2); b2.box.area=ST_AREA_TITLE; update(&old,&b2);
             b2.box.area=ST_AREA_BUTTONS; b2.box.pos=1; update(&old,&b2); b2.box.pos=0; b2.box.pressed=ST_HIT_BUTTON_PARTY; update(&old,&b2); b2.box.pressed=-1;
+            { CtrPokeTouchView so=b2; so.box.area=ST_AREA_BOX; so.box.pos=3; so.box.sortOn=1; so.box.sortMode=-1; update(&old,&so); if(dir) ppm(dir,"box_sort_button");
+              so.box.sortScreen=1; so.box.sortMode=2; update(&old,&so); if(dir) ppm(dir,"box_sort_screen");
+              if(getenv("PT_STYLE") && atoi(getenv("PT_STYLE"))==1) {   /* hit codes in the Poke Ball style (the frame is shifted by the layout) */
+                CtrPokeTouchRect dummy; (void)dummy;
+                int found[4]={0,0,0,0}, back=0, none=0;
+                for(int y=0;y<240;++y) { for(int x=0;x<320;++x) { int h=CtrPokeTouch_BoxHit(&so,x,y); if(h>=ST_HIT_SORT_MODE && h<ST_HIT_SORT_MODE+4) found[h-ST_HIT_SORT_MODE]++; else if(h==ST_HIT_SORT_BACK) back++; else if(h==ST_HIT_NONE) none++; else assert(0); } }
+                for(int i=0;i<4;++i) { assert(found[i]>500); }
+                assert(back>500 && none>0);
+                so.box.sortScreen=0; int sortPix=0;
+                for(int y=0;y<240;++y) { for(int x=0;x<320;++x) { if(CtrPokeTouch_BoxHit(&so,x,y)==ST_HIT_BUTTON_SORT) sortPix++; } }
+                assert(sortPix>1000); so.box.sortOn=0;
+                for(int y=0;y<240;++y) { for(int x=0;x<320;++x) { assert(CtrPokeTouch_BoxHit(&so,x,y)!=ST_HIT_BUTTON_SORT); } }
+              }
+            }
             b2.box.area=ST_AREA_PARTY; b2.box.pos=2; for(int i=0;i<6;++i) b2.box.party[i].species=1+i; update(&old,&b2); if(dir) ppm(dir,"box_party");
         {
             CtrPokeTouchView b3=s; CtrPokeTouchView o3; memset(&o3,0,sizeof(o3)); o3.selected=o3.pressed=PT_NONE;
@@ -515,6 +544,9 @@ int main(int argc, char **argv)
             { const CtrPokeTouchView base=b3; CtrPokeTouchView b4=b3; b4.bag.kind=PT_BAG_KIND_SHOP; strcpy(b4.bag.title,"BUY"); b4.bag.money=12400; b4.bag.use=PT_BAG_USE_FIELD; b4.bag.showOwned=1; b4.bag.owned=3;
               for(int i=0;i<PT_BAG_ROWS;++i) b4.bag.row[i].price=(uint16_t)(300+i*400);
               update(&b3,&b4); if(dir) ppm(dir,"bag_shop");
+              b4=base; b4.bag.sortOn=1; b4.bag.sortMode=2; update(&b3,&b4); if(dir) ppm(dir,"bag_sort");
+              if(getenv("PT_STYLE") && atoi(getenv("PT_STYLE"))==1) { assert(CtrPokeTouch_BagHit(&b4,20,159)==PT_BAG_HIT_SORT && CtrPokeTouch_BagHit(&b4,57,159)==PT_BAG_HIT_SORT+1 && CtrPokeTouch_BagHit(&b4,94,159)==PT_BAG_HIT_SORT+2);
+                b4.bag.sortOn=0; assert(CtrPokeTouch_BagHit(&b4,20,159)==-1); }
               b4=base; b4.bag.pocket=1; b4.bag.regX=b4.bag.row[1].item; b4.bag.cursor=2; update(&b3,&b4); if(dir) ppm(dir,"bag_keys");
               b4=base; b4.bag.state=PT_BAG_STATE_ACTIONS; b4.bag.menuCount=4; b4.bag.menuCursor=1; strcpy(b4.bag.menuName[0],"USE"); strcpy(b4.bag.menuName[1],"GIVE"); strcpy(b4.bag.menuName[2],"TOSS"); strcpy(b4.bag.menuName[3],"CANCEL");
               update(&b3,&b4); if(dir) ppm(dir,"bag_menu");
@@ -600,7 +632,65 @@ int main(int argc, char **argv)
                 assert(found);
             }
             assert(CtrPokeTouch_PadHit(0,0)==-1 && CtrPokeTouch_PadHit(319,239)==-1);
+        }
+        /* Mystery Gift over the rows: the wait, a list of five (two pages), a press, a message; each a redraw, every button where the hit test finds it. */
+        {
+            CtrPokeTouchView p=s;
+            CtrPokeTouchGift *g=&p.optGift;
+            static const char *const titles[4]={"Cinco Poke Balls","Pikachu variocolor","Caramelo raro","Charmander"};
+            int seen[32]={0};
+            g->on=1; g->pressed=-1; g->state=PT_GIFT_WAIT; strcpy(g->message[0],"Conectando con el servidor...");
+            strcpy(p.bar[0],"Regalo misterioso"); p.bar[1][0]=p.bar[2][0]=0;
+            update(&old,&p); if(dir) ppm(dir,"gift_wait");
+            g->state=PT_GIFT_LIST; g->count=4; g->sel=1; g->pages=2; g->canTake=1; g->taken[2]=1; g->pokemon[1]=g->pokemon[3]=1;
+            for(int i=0;i<4;++i) { static const uint16_t v[4]={4,25,68,4}; static const uint8_t n[4]={5,5,1,10}; strcpy(g->title[i],titles[i]); g->value[i]=v[i]; g->amount[i]=n[i]; g->shiny[i]=i==1; }
+            strcpy(p.bar[1],"Pok\xC3\xA9mon, Nv. 5, variocolor.");
+            update(&old,&p); if(dir) ppm(dir,"gift_list");
+            g->pressed=PT_GIFT_HIT_TAKE; update(&old,&p); if(dir) ppm(dir,"gift_list_pressed"); g->pressed=-1;
+            g->sel=2; g->canTake=0; update(&old,&p); if(dir) ppm(dir,"gift_list_taken");
+            for(int y=0;y<240;++y) for(int x=0;x<320;++x) { int h=CtrPokeTouch_GiftHit(g,x,y); if(h>=0) seen[h]=1; }
+            assert(seen[0] && seen[1] && seen[2] && seen[3] && !seen[PT_GIFT_HIT_TAKE] && seen[PT_GIFT_HIT_BACK] && seen[PT_GIFT_HIT_MORE] && !seen[PT_GIFT_HIT_OK]);
+            g->state=PT_GIFT_MESSAGE; strcpy(g->message[0],"\xC2\xA1Regalo recibido!"); strcpy(g->message[1],"Se ha unido a tu equipo."); strcpy(g->message[2],"\xC2\xA1Guarda la partida!");
+            update(&old,&p); if(dir) ppm(dir,"gift_message");
+            g->on=0; update(&old,&p);
             update(&old,&s);
+        }
+        if(sStyleBall) {
+            /* The Jukebox page's two lists: every title shown, both keys and the rail's two ends answer, and the last page of the cries. */
+            CtrPokeTouchView p=s;
+            CtrPokeTouchJuke *j=&p.optJuke;
+            for(int list=0;list<2;++list) for(int at=0;at<3;++at) {
+                int count=list?386:92, value=at==0?0:at==1?count/2:count-1, first=CtrPokeTouch_JukeFirst(value,count), row=-1, zone=0, seen[2]={0}, shown=0, low=count, high=-1;
+                char name[32];
+                assert(first>=0 && first+PT_JUKE_ROWS<=count && value>=first && value<first+PT_JUKE_ROWS);
+                j->on=1; j->list=(uint8_t)list; j->value=(int16_t)value; j->count=(int16_t)count; j->mon.species=(uint16_t)(list?25:0);
+                for(int i=0;i<PT_JUKE_ROWS;++i) snprintf(j->name[i],sizeof(j->name[i]),list?"%03d Pikachu":"Pueblo Paleta %d",first+i+1);
+                strcpy(p.bar[0],"Jukebox"); update(&old,&p); snprintf(name,sizeof(name),"juke_%d%d",list,at); if(dir) ppm(dir,name);
+                for(int y=0;y<240;++y) for(int x=0;x<320;++x) if(CtrPokeTouch_JukeHit(list,value,count,x,y,&row,&zone)==1) {
+                    if(zone==PT_OPT_ZONE_LABEL) { assert(row==0||row==1); seen[row]=1; continue; }
+                    int n=zone-PT_OPT_ZONE_SEG; assert(row==list && n>=0 && n<count);
+                    if(x<290) shown|=1<<(n-first); else { if(n<low) low=n; if(n>high) high=n; }
+                }
+                assert(seen[0]&&seen[1]&&shown==(1<<PT_JUKE_ROWS)-1&&low==0&&high==count-1);
+            }
+            update(&old,&s);
+        }
+        {   /* The save slots' screen, drawn before the game: the list, the copies, the question and a message, each key where its hit test says. */
+            CtrSlotsScreen sl; int seen[128]={0};
+            memset(&sl,0,sizeof(sl));
+            sl.slot[0]=(CtrSlotInfo){1,1,1,"Alex",42,17}; sl.slot[1]=(CtrSlotInfo){1,1,1,"Nuzlocke",3,5}; sl.slot[3]=(CtrSlotInfo){1,1,0,"",0,0}; sl.slot[4]=(CtrSlotInfo){1,0,0,"",0,0};
+            sl.copy[0]=(CtrSlotInfo){1,1,1,"Alex",41,2}; sl.cursor=1;
+            CtrPokeTouch_SlotsDraw(canvas,&sl); if(dir) ppm(dir,"slots_list");
+            for(int y=0;y<240;++y) for(int x=0;x<320;++x) { int h=CtrPokeTouch_SlotsHit(&sl,x,y); if(h>=0) seen[h]=1; }
+            for(int i=0;i<CTR_SLOT_COUNT;++i) assert(seen[PT_SLOTS_HIT_ROW+i]);
+            assert(seen[CTR_SLOTS_KEY_X]&&seen[CTR_SLOTS_KEY_Y]&&!seen[CTR_SLOTS_KEY_B]);
+            sl.cursor=0; sl.lastTap=1; sl.mode=CTR_SLOTS_MODE_COPIES; CtrPokeTouch_SlotsDraw(canvas,&sl); if(dir) ppm(dir,"slots_copies");
+            assert(CtrPokeTouch_SlotsHit(&sl,286,192)==CTR_SLOTS_KEY_B && CtrPokeTouch_SlotsHit(&sl,100,60)==PT_SLOTS_HIT_ROW);
+            sl.mode=CTR_SLOTS_MODE_ASK; CtrPokeTouch_SlotsDraw(canvas,&sl); if(dir) ppm(dir,"slots_ask");
+            assert(CtrPokeTouch_SlotsHit(&sl,108,136)==CTR_SLOTS_KEY_A && CtrPokeTouch_SlotsHit(&sl,212,136)==CTR_SLOTS_KEY_B && CtrPokeTouch_SlotsHit(&sl,20,20)==-1);
+            sl.mode=CTR_SLOTS_MODE_MESSAGE; strcpy(sl.message[0],"Partida copiada"); strcpy(sl.message[1],"Ahora tambi\xC3\xA9n en la ranura 3."); CtrPokeTouch_SlotsDraw(canvas,&sl); if(dir) ppm(dir,"slots_message");
+            assert(CtrPokeTouch_SlotsHit(&sl,20,20)==CTR_SLOTS_KEY_A);
+            CtrPokeTouch_Draw(canvas,&s); old=s;
         }
 #ifdef PT_WITH_OPTIONS
         /* The real OPTIONS pages (3ds_poketouch_options.c), for a look at the sections: each through the incremental path first. */
@@ -1072,11 +1162,30 @@ int main(int argc, char **argv)
           update(&old,&z); assert(CtrPokeTouch_HomeLayout());
           assert(CtrPokeTouch_HomeStatusHit(70,10) && CtrPokeTouch_HomeStatusHit(10,10)==(sStyleBall!=0) && !CtrPokeTouch_HomeStatusHit(190,10));   /* the Poke Ball plate takes BACK's place on HOME */
           z.homePanel=1; update(&old,&z); if(getenv("PT_PREVIEW_DIR")) ppm(getenv("PT_PREVIEW_DIR"),"home_panel");
+          /* An Egg in the party: its steps under the money, then "hatching soon", then no Egg (the line goes). */
+          z.homeEggSteps=1234; update(&old,&z); if(getenv("PT_PREVIEW_DIR")) ppm(getenv("PT_PREVIEW_DIR"),"home_panel_egg");
+          z.homeEggSteps=200; update(&old,&z); if(getenv("PT_PREVIEW_DIR")) ppm(getenv("PT_PREVIEW_DIR"),"home_panel_egg_soon");
+          z.homeEggSteps=0; update(&old,&z);
           assert(CtrPokeTouch_HomePanelHit(100,60)==PT_PANEL_NONE && CtrPokeTouch_HomePanelHit(20,120)==PT_PANEL_OUT);
           { int seen[7]={0}; for(int y=44;y<192;++y) for(int x=44;x<276;++x){ int t=CtrPokeTouch_HomePanelHit(x,y);
               if(t>=PT_PANEL_TURBO&&t<PT_PANEL_TURBO+4) { seen[t-PT_PANEL_TURBO]=1; }
               else if(t>=PT_PANEL_REPEL&&t<PT_PANEL_REPEL+3) { seen[4+t-PT_PANEL_REPEL]=1; } }
             for(int k=0;k<7;++k) assert(seen[k]); }
+          { /* the panel's other pages: statistics (1), the achievements (2-4) and Nuzlocke (5) */
+            static const uint32_t vals[CTR_ACHV_VALUES]={18432,241,37,19,6,2010,3,62,44};
+            z.homeStatsOn=1; z.homeStats=1; z.homeNuzOn=1; z.homeNuzCapOn=1; z.homeNuzAreas=17; z.homeNuzLost=11; z.homeNuzHere=1; z.homeNuzCap=29;
+            memcpy(z.homeAchvValue,vals,sizeof(vals)); z.homeAchvMask=CtrAchv_Reached(vals);
+            for(int k=0;k<6;++k) z.homeStat[k]=(unsigned)(k*1234+7);
+            for(int pg=PT_PAGE_STATS; pg<=PT_PAGE_NUZLOCKE; ++pg) { char nm[32];
+              if(pg==PT_PAGE_NUZLOCKE) { static const char *const names[PT_GRAVE_SHOWN]={"PIDGEY","Brocko","RATTATA","Sparky","CATERPIE","Nibbles","WEEDLE","Zubat"};
+                for(int g=0;g<PT_GRAVE_SHOWN;++g){ z.homeGrave[g].level=(uint8_t)(9+g*2); snprintf(z.homeGrave[g].name,sizeof(z.homeGrave[g].name),"%s",names[g]); } }
+              z.homePage=(uint8_t)pg; z.homeAchvSel=(uint8_t)(pg*3); update(&old,&z); snprintf(nm,sizeof nm,"home_page%d",pg);
+              assert(CtrPokeTouch_NotebookOn(&z)==(sStyleBall!=0));
+              if(sStyleBall) { int got[64]={0}; for(int y=0;y<240;++y) for(int x=0;x<320;++x) { int h=CtrPokeTouch_NotebookHit(&z,x,y); if(h>=0) got[h]=1; }
+                assert(got[PT_NB_BACK]&&got[PT_NB_TAB+PT_PAGE_STATS]&&got[PT_NB_TAB+PT_PAGE_ACHV]&&got[PT_NB_TAB+PT_PAGE_NUZLOCKE]);
+                for(int k=0;k<CTR_ACHV_COUNT;++k) assert(got[PT_NB_GOAL+k]==(pg>=PT_PAGE_ACHV&&pg<PT_PAGE_NUZLOCKE)); }
+              if(getenv("PT_PREVIEW_DIR")) ppm(getenv("PT_PREVIEW_DIR"),nm); }
+            z.homeStatsOn=0; z.homeStats=0; z.homePage=0; update(&old,&z); }
           z.homeTurbo=3; update(&old,&z);
           z.homeRepelSteps=87; z.homeRepelTotal=100; z.homeRepelKind=PT_REPEL_PLAIN; z.homeRepelHave[0]=3; update(&old,&z);
           z.homePanel=0; update(&old,&z); if(getenv("PT_PREVIEW_DIR")) ppm(getenv("PT_PREVIEW_DIR"),"home_repel");

@@ -3,6 +3,12 @@
  * field's Party and the battle's, in the Llama look (cream cards, FireRed's text windows, the open tab in flame, BACK slate). It only shows what FireRed's Summary reports;
  * every page, Pokemon and move cursor is FireRed's own (3ds_bottom.c walks them with FireRed's keys). */
 
+#include "3ds_mon_judge.h"
+
+#define S_UP UI_RGB(200, 40, 40)      /* the stat the nature raises, as the fourth generation's Summary draws it */
+#define S_DOWN UI_RGB(48, 80, 200)    /* and the one it lowers */
+#define S_PERFECT UI_RGB(208, 120, 8) /* an IV of 31 */
+
 static const CtrPokeTouchRect sSHeader = {3, 3, 314, 38};
 static const CtrPokeTouchRect sSPrev = {244, 6, 34, 32}, sSNext = {281, 6, 34, 32};
 static const CtrPokeTouchRect sSTab[SUI_TABS] = {{3, 45, 77, 24}, {82, 45, 77, 24}, {161, 45, 77, 24}, {240, 45, 77, 24}};
@@ -380,6 +386,14 @@ static void SIvEv(const CtrSummaryUiView *v)
     char text[8];
     int bw;
 
+    {
+        static const char *const sTier[4] = {CTR_TR("Decent", "Correcto", "Solide", "Correct"), CTR_TR("Good", "Bueno", "Gut", "Bon"),
+                                             CTR_TR("Very good", "Muy bueno", "Sehr gut", "Tr\xC3\xA8s bon"), CTR_TR("Outstanding", "Excelente", "Hervorragend", "Excellent")};
+        int tier = CtrJudge_IvTier(d->iv);
+
+        /* the verdict on the IVs' total, in the Bill's-judge manner (the top two tiers in colour: green, then gold) */
+        Em2Text(sTier[tier], 172, 84, tier == 3 ? S_PERFECT : tier == 2 ? UI_RGB(40, 140, 60) : S_LABEL, EM_DARK_SH, 250);
+    }
     UiTextRight("IV", 282, 96, S_LABEL, EM_DARK_SH, 1);
     UiTextRight("EV", 303, 96, S_LABEL, EM_DARK_SH, 1);
     for (int i = 0; i < 6; ++i) {
@@ -388,7 +402,7 @@ static void SIvEv(const CtrSummaryUiView *v)
         UiText(sShort[i], 172, y, S_INK, EM_DARK_SH, 1, 206);
         SMiniBar(208, y + 3, 52, d->iv[i], 31, 0);
         snprintf(text, sizeof(text), "%u", d->iv[i]);
-        UiTextRight(text, 282, y, S_INK, EM_DARK_SH, 1);
+        UiTextRight(text, 282, y, d->iv[i] >= 31 ? S_PERFECT : S_INK, EM_DARK_SH, 1);
         snprintf(text, sizeof(text), "%u", d->ev[i]);
         UiTextRight(text, 303, y, S_INK, EM_DARK_SH, 1);
     }
@@ -481,10 +495,19 @@ static void SStats(const CtrSummaryUiView *v)
     UiTextRight(hp, 148, 98, S_INK, EM_DARK_SH, 1);
     for (int i = 0; i < 5; ++i) {
         int y = 114 + 18 * i;
+        int up = !d->egg && CtrJudge_NatureRaised(d->natureId) == i, down = !d->egg && CtrJudge_NatureLowered(d->natureId) == i;
+        /* the stat the nature raises in red and the one it lowers in blue (with a small arrow, so that colour is not the only sign) */
+        int ink = up ? S_UP : down ? S_DOWN : S_INK;
 
-        Em2Text(sLabels[i], 17, y, S_LABEL, EM_DARK_SH, 76);
+        Em2Text(sLabels[i], 17, y, up ? S_UP : down ? S_DOWN : S_LABEL, EM_DARK_SH, 76);
         SMiniBar(78, y + 3, 46, SNumber(d->stats[i], 0), 180, 0);
-        UiTextRight(d->stats[i], 148, y, S_INK, EM_DARK_SH, 1);
+        UiTextRight(d->stats[i], 148, y, ink, EM_DARK_SH, 1);
+        if (up || down)
+            for (int k = 0; k < 3; ++k) {
+                int w = up ? 1 + 2 * k : 5 - 2 * k;     /* a 5 x 3 arrow beside the number, pointing up or down */
+
+                Fill(153 - w / 2, y + 4 + k, w, 1, ink);
+            }
     }
     if (!d->egg) {
         const CtrPokeTouchRect *sw = &sSIvSwitch;

@@ -7,6 +7,7 @@
 
 #include "3ds_poketouch_options.h"
 #include "3ds_looks.h"
+#include "3ds_jukebox.h"
 #include "3ds_settings.h"
 #include "3ds_wilds_core.h"
 #include "3ds_lang.h"
@@ -60,6 +61,18 @@ static const unsigned kShinyDenominator[] = {0, 4096, 1024, 256, 64, 16, 1};
 static int sPortEmbers = CTR_EMBERS_HIGH;
 
 static int TwoCount(void) { return 2; }
+static const char *const sGift[] = {CTR_TR("View", "Ver", "Ansehen", "Voir")};
+static int sGiftAsked;
+static int OneCount(void) { return 1; }
+static int GetGift(void) { return 0; }
+static void SetGift(int v) { (void)v; sGiftAsked = 1; }
+int CtrOptions_GiftAsked(void)
+{
+    int asked = sGiftAsked;
+
+    sGiftAsked = 0;
+    return asked;
+}
 /* TYPE MATCHUP, MOVE DETAILS, DAY/NIGHT and HOUR are kept in settings.cfg as the other port rows are: a player who turned them off or
  * fixed the hour must not find them back at their defaults on the next start. The values are the rows' own (0 is ON, as in the switches). */
 static int GetTypeMatchup(void) { return CtrSettings_TypeMatchup(); }
@@ -247,6 +260,75 @@ void CtrOptions_PadTouch(int touchDown, int touchActive, int key)
     sPad.key = -1;
 }
 
+static int GetExtraSPLIT(void) { return !CtrSettings_Extra(CTR_EXTRA_SPLIT); }
+static void SetExtraSPLIT(int v) { CtrSettings_SetExtra(CTR_EXTRA_SPLIT, !(v & 1)); }
+int CtrOptions_ExtraSplit(void) { return CtrSettings_Extra(CTR_EXTRA_SPLIT); }
+static int GetExtraSORT(void) { return !CtrSettings_Extra(CTR_EXTRA_SORT); }
+static void SetExtraSORT(int v) { CtrSettings_SetExtra(CTR_EXTRA_SORT, !(v & 1)); }
+int CtrOptions_ExtraSort(void) { return CtrSettings_Extra(CTR_EXTRA_SORT); }
+static int GetExtraREMATCH(void) { return !CtrSettings_Extra(CTR_EXTRA_REMATCH); }
+static void SetExtraREMATCH(int v) { CtrSettings_SetExtra(CTR_EXTRA_REMATCH, !(v & 1)); }
+int CtrOptions_ExtraRematch(void) { return CtrSettings_Extra(CTR_EXTRA_REMATCH); }
+static int GetExtraHARD(void) { return !CtrSettings_Extra(CTR_EXTRA_HARD); }
+static void SetExtraHARD(int v) { CtrSettings_SetExtra(CTR_EXTRA_HARD, !(v & 1)); }
+int CtrOptions_ExtraHard(void) { return CtrSettings_Extra(CTR_EXTRA_HARD); }
+static int GetExtraSTATS(void) { return !CtrSettings_Extra(CTR_EXTRA_STATS); }
+static void SetExtraSTATS(int v) { CtrSettings_SetExtra(CTR_EXTRA_STATS, !(v & 1)); }
+int CtrOptions_ExtraStats(void) { return CtrSettings_Extra(CTR_EXTRA_STATS); }
+static int GetExtraAUTOSAVE(void) { return !CtrSettings_Extra(CTR_EXTRA_AUTOSAVE); }
+static void SetExtraAUTOSAVE(int v) { CtrSettings_SetExtra(CTR_EXTRA_AUTOSAVE, !(v & 1)); }
+int CtrOptions_ExtraAutosave(void) { return CtrSettings_Extra(CTR_EXTRA_AUTOSAVE); }
+static int GetExtraSHOT(void) { return !CtrSettings_Extra(CTR_EXTRA_SHOT); }
+static void SetExtraSHOT(int v) { CtrSettings_SetExtra(CTR_EXTRA_SHOT, !(v & 1)); }
+int CtrOptions_ExtraShot(void) { return CtrSettings_Extra(CTR_EXTRA_SHOT); }
+static int GetExtraCATCHRATE(void) { return !CtrSettings_Extra(CTR_EXTRA_CATCHRATE); }
+static void SetExtraCATCHRATE(int v) { CtrSettings_SetExtra(CTR_EXTRA_CATCHRATE, !(v & 1)); }
+int CtrOptions_ExtraCatchrate(void) { return CtrSettings_Extra(CTR_EXTRA_CATCHRATE); }
+static int GetExtraDAMAGE(void) { return !CtrSettings_Extra(CTR_EXTRA_DAMAGE); }
+static void SetExtraDAMAGE(int v) { CtrSettings_SetExtra(CTR_EXTRA_DAMAGE, !(v & 1)); }
+int CtrOptions_ExtraDamage(void) { return CtrSettings_Extra(CTR_EXTRA_DAMAGE); }
+static int GetExtraCHARM(void) { return !CtrSettings_Extra(CTR_EXTRA_CHARM); }
+static void SetExtraCHARM(int v) { CtrSettings_SetExtra(CTR_EXTRA_CHARM, !(v & 1)); }
+int CtrOptions_ExtraCharm(void) { return CtrSettings_Extra(CTR_EXTRA_CHARM); }
+static int GetExtraSERVICES(void) { return !CtrSettings_Extra(CTR_EXTRA_SERVICES); }
+static void SetExtraSERVICES(int v) { CtrSettings_SetExtra(CTR_EXTRA_SERVICES, !(v & 1)); }
+int CtrOptions_ExtraServices(void) { return CtrSettings_Extra(CTR_EXTRA_SERVICES); }
+static int GetExtraMINT(void) { return !CtrSettings_Extra(CTR_EXTRA_MINT); }
+static void SetExtraMINT(int v) { CtrSettings_SetExtra(CTR_EXTRA_MINT, !(v & 1)); }
+int CtrOptions_ExtraMint(void) { return CtrSettings_Extra(CTR_EXTRA_MINT); }
+
+/* JUKEBOX (Extras): TUNE plays a tune of the game as the map music (OFF puts the game's own back) and CRY a cry of the National Pokedex.
+ * Neither is kept: the tune is put back when OPTIONS is left (CtrOptions_Closed), the cry is only played. */
+static int sTune, sCry;
+static int GetTune(void) { return sTune; }
+static int TuneCount(void) { return CtrJukebox_Count(); }
+static void SetTune(int v)
+{
+    if (v < 0 || v >= CtrJukebox_Count())
+        return;
+    sTune = v;
+    if (v == 0)
+        CtrJukebox_Restore();
+    else
+        CtrJukebox_Play(CtrJukebox_Song(v));
+}
+static int GetCry(void) { return sCry; }
+static int CryCount(void) { return CTR_JUKEBOX_CRIES; }
+static void SetCry(int v)
+{
+    if (v < 0 || v >= CTR_JUKEBOX_CRIES)
+        return;
+    sCry = v;
+    CtrJukebox_Cry(v + 1);
+}
+
+void CtrOptions_Closed(void)
+{
+    if (sTune != 0) {
+        sTune = 0;
+        CtrJukebox_Restore();
+    }
+}
 static int GetFreeHm(void) { return !CtrSettings_FreeHm(); }
 static void SetFreeHm(int v) { CtrSettings_SetFreeHm(!(v & 1)); }
 static int GetRandomlocke(void) { return !CtrSettings_Randomlocke(); }
@@ -327,7 +409,19 @@ int CtrOptions_NoEncounters(void) { return CtrSettings_Cheat(CTR_CHEAT_NOENC); }
 int CtrOptions_WalkThroughWalls(void) { return CtrSettings_Cheat(CTR_CHEAT_WALLS); }
 int CtrOptions_InfinitePp(void) { return CtrSettings_Cheat(CTR_CHEAT_PP); }
 int CtrOptions_AlwaysFlee(void) { return CtrSettings_Cheat(CTR_CHEAT_FLEE); }
-int CtrOptions_ShinyOdds(void) { return CtrSettings_Cheat(CTR_CHEAT_SHINY); }
+/* HARD MODE (Extras): a trainer's Pokemon are 2 levels and a tenth of their level higher (FireRed's own party data is kept), never past 100. */
+unsigned CtrOptions_HardLevel(unsigned level)
+{
+    unsigned hard = level + 2 + level / 10;
+
+    if (!CtrSettings_Extra(CTR_EXTRA_HARD) || level == 0)
+        return level;
+    return hard > 100 ? 100 : hard;
+}
+
+/* SHINY CHARM (Extras): three more tries at the game's own 1 in 8192, about 1 in 2731. The SHINY ODDS cheat, when it is set, wins: it is never worse. */
+#define CHARM_DENOMINATOR 2731u
+int CtrOptions_ShinyOdds(void) { return CtrSettings_Cheat(CTR_CHEAT_SHINY) ? CtrSettings_Cheat(CTR_CHEAT_SHINY) : CtrSettings_Extra(CTR_EXTRA_CHARM) ? 1 : 0; }
 
 unsigned CtrOptions_ScaleExp(unsigned exp)
 {
@@ -343,13 +437,16 @@ unsigned CtrOptions_ScaleExp(unsigned exp)
 uint32_t CtrOptions_ShinyPersonality(uint32_t personality, uint32_t otId, uint32_t roll)
 {
     int odds = CtrSettings_Cheat(CTR_CHEAT_SHINY);
+    uint32_t denominator = odds >= 1 && odds < (int)(sizeof(kShinyDenominator) / sizeof(kShinyDenominator[0])) ? kShinyDenominator[odds] : CHARM_DENOMINATOR;
     uint32_t ids = ((otId >> 16) ^ otId) & 0xFFFFu;
 
-    if (odds < 1 || odds >= (int)(sizeof(kShinyDenominator) / sizeof(kShinyDenominator[0])))
+    if (odds == 0 && !CtrSettings_Extra(CTR_EXTRA_CHARM))
+        return personality;
+    if (odds < 0 || odds >= (int)(sizeof(kShinyDenominator) / sizeof(kShinyDenominator[0])))
         return personality;
     if (((((personality >> 16) ^ personality) & 0xFFFFu) ^ ids) < 8)
         return personality;                         /* already shiny */
-    if ((roll >> 16) % kShinyDenominator[odds] != 0)
+    if ((roll >> 16) % denominator != 0)
         return personality;
     for (uint32_t n = 0; n < 0x10000u; ++n) {
         uint32_t high = ((roll & 0xFFFFu) + n) & 0xFFFFu;
@@ -451,6 +548,9 @@ static const CtrOptionRow sRows[] = {
      GetTmReuse, TwoCount, SetTmReuse},
     {CTR_TR("Free HMs", "MO libres", "VMs frei", "CS directes"), {CTR_TR("An HM in the Bag works", "Las MO de la Mochila", "Eine VM im Beutel wirkt", "Utiliser les CS du Sac"), CTR_TR("in the field, no move.", "sirven sin ense\xC3\xB1" "arlas.", "ohne sie zu lehren.", "sans capacit\xC3\xA9 apprise.")}, 0, sFps, NULL,
      GetFreeHm, TwoCount, SetFreeHm},
+    /* MYSTERY GIFT: not a setting, a door (3ds_gift_screen.c): stepping or tapping the row opens it. */
+    {CTR_TR("Mystery gift", "Regalo misterioso", "Geheimgeschenk", "Cadeau myst\xC3\xA8re"), {CTR_TR("Gifts from the relay:", "Regalos del servidor:", "Geschenke vom Relay:", "Cadeaux du serveur :"), CTR_TR("tap to see them.", "toca para verlos.", "zum Ansehen tippen.", "touchez pour voir.")}, 0, sGift, NULL,
+     GetGift, OneCount, SetGift},
     /* Nuzlocke: the mode and its optional rules (they count only while it is on). */
     {CTR_TR("Nuzlocke", "Nuzlocke", "Nuzlocke", "Nuzlocke"), {CTR_TR("One catch per area;", "Un salvaje por zona;", "Ein Fang pro Gebiet;", "Une capture par zone ;"), CTR_TR("fainted ones go free.", "los ca\xC3\xAD" "dos se liberan.", "Besiegte werden frei.", "Pok\xC3\xA9mon K.O. rel\xC3\xA2" "ch\xC3\xA9s.")}, 0, sFps, NULL,
      GetNuzlocke, TwoCount, SetNuzlocke},
@@ -483,21 +583,50 @@ static const CtrOptionRow sRows[] = {
      GetCheatPp, CheatPpCount, SetCheatPp},
     {CTR_TR("Always flee", "Huida segura", "Immer fliehen", "Fuite assur\xC3\xA9" "e"), {CTR_TR("Running away from a wild", "Huir de un Pok\xC3\xA9mon", "Die Flucht vor einem", "Fuir un sauvage"), CTR_TR("Pok\xC3\xA9mon always works.", "salvaje siempre sale.", "wilden Pok\xC3\xA9mon klappt.", "r\xC3\xA9ussit toujours.")}, 0, sFps, NULL,
      GetCheatFlee, CheatFleeCount, SetCheatFlee},
+    /* Extras: switches for features added to the game, each off until chosen. */
+    {CTR_TR("Phys/Special", "F\xC3\xADs/Especial", "Phys/Spez.", "Phys/Sp\xC3\xA9" "c."), {CTR_TR("Physical or special by", "Clase f\xC3\xADsica o especial", "Schadensklasse nach", "Physique ou sp\xC3\xA9" "ciale"), CTR_TR("move, as in Gen 4.", "por ataque, como en G4.", "Attacke, wie in Gen 4.", "par attaque, comme G4.")}, 0, sFps, NULL,
+     GetExtraSPLIT, TwoCount, SetExtraSPLIT},
+    {CTR_TR("Sort", "Ordenar", "Sortieren", "Trier"), {CTR_TR("The Bag's Items, Balls", "Objetos y Balls de la", "Items und B\xC3\xA4lle im", "Objets et Balls du Sac"), CTR_TR("in A to Z order.", "Mochila en orden A-Z.", "Beutel von A bis Z.", "en ordre A-Z.")}, 0, sFps, NULL,
+     GetExtraSORT, TwoCount, SetExtraSORT},
+    {CTR_TR("Rematches", "Revanchas", "Rematches", "Rev. combats"), {CTR_TR("Leaders and trainers can", "L\xC3\xAD" "deres y dem\xC3\xA1s se", "Arenaleiter und Trainer", "Ar\xC3\xA8nes et dresseurs"), CTR_TR("be fought again.", "pueden retar de nuevo.", "kann man erneut fordern.", "rejouables.")}, 0, sFps, NULL,
+     GetExtraREMATCH, TwoCount, SetExtraREMATCH},
+    {CTR_TR("Hard mode", "Modo dif\xC3\xAD" "cil", "Schwer-Modus", "Mode difficile"), {CTR_TR("Stronger trainers and no", "Rivales m\xC3\xA1s fuertes y", "St\xC3\xA4rkere Trainer, keine", "Dresseurs plus forts,"), CTR_TR("items in their battles.", "sin objetos en combate.", "Items im Trainerkampf.", "sans objets en combat.")}, 0, sFps, NULL,
+     GetExtraHARD, TwoCount, SetExtraHARD},
+    {CTR_TR("Statistics", "Estad\xC3\xADsticas", "Statistik", "Statistiques"), {CTR_TR("A statistics page in the", "Estad\xC3\xADsticas de juego", "Eine Statistikseite im", "Une page de statistiques"), CTR_TR("HOME panel (money).", "en el panel de HOME.", "HOME-Fenster (Geld).", "dans le panneau HOME.")}, 0, sFps, NULL,
+     GetExtraSTATS, TwoCount, SetExtraSTATS},
+    {CTR_TR("Center services", "Servicios Centro", "Center-Dienste", "Services Centre"), {CTR_TR("In a Pok\xC3\xA9mon Center, the", "En un Centro Pok\xC3\xA9mon, el", "Im Pok\xC3\xA9mon-Center im", "Au Centre Pok\xC3\xA9mon, le"), CTR_TR("Party menu: SERVICES.", "men\xC3\xBA Equipo: SERVICIOS.", "Team-Men\xC3\xBC: SERVICE.", "menu \xC3\x89quipe : SERVICES.")}, 0, sFps, NULL,
+     GetExtraSERVICES, TwoCount, SetExtraSERVICES},
+    {CTR_TR("Nature mint", "Menta", "Minze", "Menthe"), {CTR_TR("In the Casino prize", "En los premios del", "Beim Spielhallen-Preis:", "Au comptoir des lots :"), CTR_TR("room: MINT, for coins.", "Casino: MENTA por fichas.", "MINZE f\xC3\xBCr M\xC3\xBCnzen.", "MENTHE contre jetons.")}, 0, sFps, NULL,
+     GetExtraMINT, TwoCount, SetExtraMINT},
+    {CTR_TR("Autosave", "Autoguardado", "Autospeichern", "Sauvegarde auto"), {CTR_TR("Saves alone every few", "Guarda solo cada pocos", "Speichert alle paar", "Sauvegarde seule toutes"), CTR_TR("minutes and at a Center.", "minutos y en el Centro.", "Minuten und im Center.", "les minutes et au Centre.")}, 0, sFps, NULL,
+     GetExtraAUTOSAVE, TwoCount, SetExtraAUTOSAVE},
+    {CTR_TR("Screenshot", "Captura", "Screenshot", "Capture"), {CTR_TR("Save both screens to the", "Guarda las dos pantallas", "Beide Bildschirme auf die", "Enregistre les deux"), CTR_TR("SD card (L+R+SELECT).", "en la SD (L+R+SELECT).", "SD-Karte (L+R+SELECT).", "\xC3\xA9" "crans (L+R+SELECT).")}, 0, sFps, NULL,
+     GetExtraSHOT, TwoCount, SetExtraSHOT},
+    {CTR_TR("Catch chance", "Prob. captura", "Fangchance", "Chance capture"), {CTR_TR("Show the chance of a", "Muestra la probabilidad", "Zeigt die Fangchance", "Affiche la chance de"), CTR_TR("catch, on the ball.", "de captura en la bola.", "am Ball-Knopf.", "capture sur la Ball.")}, 0, sFps, NULL,
+     GetExtraCATCHRATE, TwoCount, SetExtraCATCHRATE},
+    {CTR_TR("Damage range", "Rango de da\xC3\xB1o", "Schadensbereich", "Plage de d\xC3\xA9g\xC3\xA2ts"), {CTR_TR("Estimated damage range", "Da\xC3\xB1o estimado en", "Gesch\xC3\xA4tzter Schaden auf", "D\xC3\xA9g\xC3\xA2ts estim\xC3\xA9s sur"), CTR_TR("on the move cards.", "las cartas de ataque.", "den Attackenkarten.", "les cartes de capacit\xC3\xA9.")}, 0, sFps, NULL,
+     GetExtraDAMAGE, TwoCount, SetExtraDAMAGE},
+    {CTR_TR("Shiny Charm", "Amuleto Iris", "Schillerpin", "Charme Chroma"), {CTR_TR("Better shiny odds, as the", "Mejor probabilidad shiny,", "Mehr Shinys, wie", "Plus de chromatiques,"), CTR_TR("charm of later games.", "como en juegos nuevos.", "in sp\xC3\xA4teren Spielen.", "comme aux jeux suivants.")}, 0, sFps, NULL,
+     GetExtraCHARM, TwoCount, SetExtraCHARM},
+    {CTR_TR("Jukebox tune", "Jukebox m\xC3\xBAsica", "Jukebox Musik", "Jukebox musique"), {CTR_TR("Listen to the music", "Escucha las m\xC3\xBAsicas", "Die Musik des Spiels", "\xC3\x89" "couter les musiques"), CTR_TR("of the game.", "del juego.", "anh\xC3\xB6ren.", "du jeu.")}, 0, NULL, NULL,
+     GetTune, TuneCount, SetTune},
+    {CTR_TR("Jukebox cry", "Jukebox grito", "Jukebox Schrei", "Jukebox cri"), {CTR_TR("Listen to a cry, by its", "Escucha un grito, por su", "Einen Schrei h\xC3\xB6ren, nach", "\xC3\x89" "couter un cri, par son"), CTR_TR("Pok\xC3\xA9" "dex number.", "n\xC3\xBAmero de Pok\xC3\xA9" "dex.", "Pok\xC3\xA9" "dex-Nummer.", "num\xC3\xA9ro de Pok\xC3\xA9" "dex.")}, 0, NULL, "No.",
+     GetCry, CryCount, SetCry},
 };
 
 #define ROWS ((int)(sizeof(sRows) / sizeof(sRows[0])))
 
 /* The pages: the first row of each, then the end. The looks page is short on purpose: the look preview is a card in the rows a page
  * does not use. Four sections hold them: Settings, Graphics (three pages: the screen, the looks, the wild Pokemon), QoL and Nuzlocke (two pages: the rules and the Randomlocke). */
-enum { PAGE1 = 0, PAGE2 = 7, PAGE3 = 12, PAGE4 = 16, PAGE5 = 19, PAGE6 = 25, PAGE7 = 30, PAGE8 = 33 };
-static const uint8_t sPageStart[] = {PAGE1, PAGE2, PAGE3, PAGE4, PAGE5, PAGE6, PAGE7, PAGE8, ROWS};
-static const uint8_t sPageSection[] = {0, 1, 1, 1, 2, 3, 3, 4};
+enum { PAGE1 = 0, PAGE2 = 7, PAGE3 = 12, PAGE4 = 16, PAGE5 = 19, PAGE6 = 26, PAGE7 = 31, PAGE8 = 34, PAGE9 = 41, PAGE10 = 48, PAGE11 = 53 };
+static const uint8_t sPageStart[] = {PAGE1, PAGE2, PAGE3, PAGE4, PAGE5, PAGE6, PAGE7, PAGE8, PAGE9, PAGE10, PAGE11, ROWS};
+static const uint8_t sPageSection[] = {0, 1, 1, 1, 2, 3, 3, 4, 5, 5, 5};
 #define PAGES ((int)(sizeof(sPageStart) / sizeof(sPageStart[0])) - 1)
-#define SECTIONS 5
-_Static_assert(PAGE8 < ROWS, "the last page has rows");
+#define SECTIONS 6
+_Static_assert(PAGE11 < ROWS, "the last page has rows");
 _Static_assert(sizeof(sPageSection) == PAGES, "a section for each page");
 _Static_assert(PAGE2 - PAGE1 <= PT_OPT_MAX && PAGE3 - PAGE2 <= PT_OPT_MAX && PAGE4 - PAGE3 <= PT_OPT_MAX && PAGE5 - PAGE4 <= PT_OPT_MAX
-               && PAGE6 - PAGE5 <= PT_OPT_MAX && PAGE7 - PAGE6 <= PT_OPT_MAX && PAGE8 - PAGE7 <= PT_OPT_MAX && ROWS - PAGE8 <= PT_OPT_MAX,
+               && PAGE6 - PAGE5 <= PT_OPT_MAX && PAGE7 - PAGE6 <= PT_OPT_MAX && PAGE8 - PAGE7 <= PT_OPT_MAX && PAGE9 - PAGE8 <= PT_OPT_MAX && PAGE10 - PAGE9 <= PT_OPT_MAX && PAGE11 - PAGE10 <= PT_OPT_MAX && ROWS - PAGE11 <= PT_OPT_MAX,
                "a page holds up to PT_OPT_MAX rows");
 
 int CtrOptions_PageCount(void) { return PAGES; }
@@ -507,7 +636,8 @@ const char *CtrOptions_PageName(int page)
     /* A page's own short name (it has to fit the PAGE button's 64 px): the looks page is a page of the Graphics section, and says so with its dot. */
     static const char *const names[] = {CTR_TR("Settings", "Ajustes", "Optionen", "R\xC3\xA9glages"), CTR_TR("Graphics", "Gr\xC3\xA1" "ficos", "Grafik", "Graphismes"),
                                         CTR_TR("Looks", "Aspectos", "Looks", "Apparences"), CTR_TR("Wilds", "Salvajes", "Wilde", "Sauvages"), CTR_TR("QoL", "QoL", "QoL", "Confort"),
-                                        CTR_TR("Nuzlocke", "Nuzlocke", "Nuzlocke", "Nuzlocke"), CTR_TR("Random", "Azar", "Zufall", "Al\xC3\xA9" "atoire"), CTR_TR("Cheats", "Trucos", "Cheats", "Triches")};
+                                        CTR_TR("Nuzlocke", "Nuzlocke", "Nuzlocke", "Nuzlocke"), CTR_TR("Random", "Azar", "Zufall", "Al\xC3\xA9" "atoire"), CTR_TR("Cheats", "Trucos", "Cheats", "Triches"),
+                                        CTR_TR("Extras 1", "Extras 1", "Extras 1", "Extras 1"), CTR_TR("Extras 2", "Extras 2", "Extras 2", "Extras 2"), CTR_TR("Jukebox", "Jukebox", "Jukebox", "Jukebox")};
 
     _Static_assert(sizeof(names) / sizeof(names[0]) == PAGES, "one name for each page");
     return page >= 0 && page < PAGES ? names[page] : "";
@@ -553,6 +683,11 @@ int CtrOptions_PageBase(int page)
 int CtrOptions_PageRows(int page)
 {
     return page < 0 || page >= PAGES ? 0 : sPageStart[page + 1] - sPageStart[page];
+}
+
+int CtrOptions_IsJukebox(int row)
+{
+    return row >= 0 && row < ROWS && (sRows[row].get == GetTune || sRows[row].get == GetCry);
 }
 
 int CtrOptions_RowCount(void)
@@ -635,6 +770,13 @@ void CtrOptions_ValueText(int row, char *out, int size)
     value = CtrOptions_Get(row);
     if (value < 0 || value >= CtrOptions_Count(row))
         snprintf(out, (size_t)size, "?");
+    else if (r->get == GetTune)
+    {
+        if (value == 0)
+            snprintf(out, (size_t)size, "%s", CTR_TR("OFF", "NO", "AUS", "OFF"));
+        else
+            snprintf(out, (size_t)size, "%d/%d", value, CtrJukebox_Count() - 1);
+    }
     else if (r->names != NULL)
         snprintf(out, (size_t)size, "%s", r->names[value]);
     else
@@ -749,6 +891,9 @@ void CtrOptions_Fill(CtrPokeTouchView *v, int selected)
     snprintf(v->bar[0], PT_BAR_LEN, "%s", sRows[selected].label);
     snprintf(v->bar[1], PT_BAR_LEN, "%s", sRows[selected].description[0]);
     snprintf(v->bar[2], PT_BAR_LEN, "%s", sRows[selected].description[1]);
+    /* JUKEBOX tune: the bar says which tune is playing, in the second line. */
+    if (sRows[selected].get == GetTune && sTune > 0)
+        snprintf(v->bar[1], PT_BAR_LEN, "%s", CtrJukebox_Title(sTune));
     /* ONLINE ROOM in a private room: the note says its code, and that a tap on the row changes it. */
     if (sRows[selected].get == GetRoomKind && CtrSettings_PrivateRoom()) {
         const char *code = CtrSettings_RoomCode();
@@ -760,6 +905,22 @@ void CtrOptions_Fill(CtrPokeTouchView *v, int selected)
     if (sRows[selected].get == GetRoomKind && !CtrSettings_PrivateRoom() && CtrSettings_RoomCodeDropped()) {
         snprintf(v->bar[1], PT_BAR_LEN, "%s", CTR_TR("Old code removed: now PUBLIC.", "C\xC3\xB3" "digo viejo quitado: P\xC3\x9A" "BLICA.", "Alter Code entfernt: \xC3\x96" "FFENTLICH.", "Code retir\xC3\xA9 : PUBLIC."));
         snprintf(v->bar[2], PT_BAR_LEN, "%s", CTR_TR("Pick PRIVATE for a new code.", "Elige PRIVADA: c\xC3\xB3" "digo nuevo.", "PRIVAT w\xC3\xA4" "hlen: neuer Code.", "Choisissez PRIV\xC3\x89."));
+    }
+    memset(&v->optJuke, 0, sizeof(v->optJuke));
+    if (CtrOptions_IsJukebox(selected)) {                /* its page is drawn as the two lists; 3ds_bottom.c puts the Pokemon's names in */
+        CtrPokeTouchJuke *j = &v->optJuke;
+
+        j->on = 1;
+        j->list = sRows[selected].get == GetCry;
+        j->value = (int16_t)CtrOptions_Get(selected);
+        j->count = (int16_t)CtrOptions_Count(selected);
+        for (int i = 0; i < PT_JUKE_ROWS && !j->list; ++i) {
+            int n = CtrPokeTouch_JukeFirst(j->value, j->count) + i;
+            const char *title = n ? CtrJukebox_Title(n) : CTR_TR("The map's music", "La del mapa", "Kartenmusik", "Celle de la carte");
+
+            snprintf(j->name[i], sizeof(j->name[i]), "%s", title ? title : "");
+        }
+        snprintf(v->bar[0], PT_BAR_LEN, "%s", CTR_TR("Jukebox", "Jukebox", "Jukebox", "Jukebox"));
     }
     memset(&v->optPad, 0, sizeof(v->optPad));
     if (sPad.on) {
@@ -777,6 +938,8 @@ void CtrOptions_Fill(CtrPokeTouchView *v, int selected)
 /* A tap on a row's label (it only selects it): ONLINE ROOM in a private room opens the keypad for a new code. */
 void CtrOptions_Activate(int row)
 {
+    if (row >= 0 && row < ROWS && sRows[row].get == GetGift)
+        sGiftAsked = 1;
     if (row >= 0 && row < ROWS && sRows[row].get == GetRoomKind && CtrSettings_PrivateRoom())
         PadOpen();
 }

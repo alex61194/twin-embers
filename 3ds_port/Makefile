@@ -90,7 +90,7 @@ verify: all verify-host verify-game-core build/gpu_regs_probe.o build/main_game_
 	$(DEVKITARM)/bin/arm-none-eabi-readelf -h $(TARGET).elf | grep -q 'Machine:.*ARM'
 	@test -s $(TARGET).3dsx
 
-verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_alias_test.exe build/input_test.exe build/bios_test.exe build/bios_semantics_test.exe build/bios_math_test.exe build/dma_test.exe build/flash_test.exe build/rex_test.exe build/obj_window_test.exe build/map_edge_test.exe build/poketouch_options_test.exe build/forwarder_test.exe build/type_chart_test.exe build/text_case_test.exe build/dirty_rect_test.exe build/leafgreen_test.exe build/night_wild_test.exe build/audio_cadence_test.exe build/audio_catchup_test.exe build/vram_track_test.exe build/fast_forward_test.exe build/settings_test.exe build/settings_reload_test.exe build/looks_test.exe build/wl_test.exe build/wl_crypto_test.exe build/wl_uds_test.exe build/wl_glue_test.exe build/palette_fade_test.exe build/day_night_test.exe build/street_lamps_test.exe build/data_error_text_test.exe build/cgb_audio_test.exe build/cgb_blep_test.exe build/audio_mix_test.exe build/battle_gen4_test.exe build/battle_hud_test.exe build/shake_pointer_test.exe build/wilds_core_test.exe build/wilds_settings_test.exe build/party_grid_test.exe build/follower_trail_test.exe build/follower_mood_test.exe build/bag_pockets_test.exe
+verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_alias_test.exe build/input_test.exe build/bios_test.exe build/bios_semantics_test.exe build/bios_math_test.exe build/dma_test.exe build/flash_test.exe build/rex_test.exe build/obj_window_test.exe build/map_edge_test.exe build/poketouch_options_test.exe build/forwarder_test.exe build/type_chart_test.exe build/text_case_test.exe build/dirty_rect_test.exe build/leafgreen_test.exe build/night_wild_test.exe build/move_split_test.exe build/box_sort_test.exe build/achievements_test.exe build/screenshot_test.exe build/audio_cadence_test.exe build/audio_catchup_test.exe build/vram_track_test.exe build/fast_forward_test.exe build/settings_test.exe build/settings_reload_test.exe build/looks_test.exe build/wl_test.exe build/wl_crypto_test.exe build/wl_uds_test.exe build/wl_glue_test.exe build/palette_fade_test.exe build/day_night_test.exe build/street_lamps_test.exe build/data_error_text_test.exe build/cgb_audio_test.exe build/cgb_blep_test.exe build/audio_mix_test.exe build/battle_gen4_test.exe build/battle_hud_test.exe build/shake_pointer_test.exe build/wilds_core_test.exe build/wilds_settings_test.exe build/party_grid_test.exe build/follower_trail_test.exe build/follower_mood_test.exe build/bag_pockets_test.exe build/mon_judge_test.exe build/crash_report_test.exe build/slots_test.exe build/slots_screen_test.exe
 	./build/gba_shadow_test.exe
 	./build/video_decode_test.exe
 	./build/gba_alias_test.exe
@@ -100,12 +100,16 @@ verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_ali
 	./build/bios_math_test.exe
 	./build/dma_test.exe
 	./build/flash_test.exe
+	./build/slots_test.exe
+	./build/slots_screen_test.exe
 	./build/rex_test.exe
 	./build/obj_window_test.exe
 	./build/map_edge_test.exe
 	./build/poketouch_options_test.exe
 	./build/forwarder_test.exe
 	./build/type_chart_test.exe
+	./build/mon_judge_test.exe
+	./build/crash_report_test.exe
 	./build/text_case_test.exe
 	./build/dirty_rect_test.exe
 	./build/leafgreen_test.exe
@@ -119,6 +123,10 @@ verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_ali
 	./build/follower_mood_test.exe
 	./build/bag_pockets_test.exe
 	./build/night_wild_test.exe
+	./build/move_split_test.exe
+	./build/box_sort_test.exe
+	./build/achievements_test.exe
+	./build/screenshot_test.exe
 	./build/audio_cadence_test.exe
 	./build/audio_catchup_test.exe
 	./build/vram_track_test.exe
@@ -197,6 +205,11 @@ build/3ds_touch_text.o: include/3ds_touch_text.h
 # Night encounters (wild_encounter.c); the map constants are generated with the game sources.
 # The turbo and auto-run that are chosen, kept on the SD card (3ds_game_bridge.c, ctr_poketouch.c).
 GAME_PLATFORM_OBJS += build/3ds_settings.o
+# Save slots: the files, the screen's logic (both tested on a PC) and its loop on the lower screen (3ds_poketouch.c draws it).
+GAME_PLATFORM_OBJS += build/3ds_slots.o build/3ds_slots_screen.o build/3ds_slots_ui.o
+build/3ds_slots.o: include/3ds_slots.h
+build/3ds_slots_screen.o: include/3ds_slots_screen.h include/3ds_slots.h
+build/3ds_slots_ui.o: include/3ds_slots_ui.h include/3ds_slots_screen.h
 build/3ds_settings.o: include/3ds_settings.h
 # Visible wild Pokemon: the rules (the game's glue is in event_object_movement.c and wild_encounter.c).
 GAME_PLATFORM_OBJS += build/3ds_wilds_core.o
@@ -204,7 +217,26 @@ build/3ds_wilds_core.o: include/3ds_wilds_core.h
 GAME_PLATFORM_OBJS += build/3ds_night_wild.o
 build/3ds_night_wild.o: CFLAGS += -iquote ../include
 build/3ds_night_wild.o: include/3ds_night_wild.h build/game_sources.stamp
+# PHYSICAL/SPECIAL SPLIT (an Extras switch): the move's class for the damage and the move cards.
+GAME_PLATFORM_OBJS += build/3ds_screenshot.o
+build/3ds_screenshot.o: include/3ds_screenshot.h
+GAME_PLATFORM_OBJS += build/3ds_box_sort.o
+build/3ds_box_sort.o: CFLAGS += -iquote ../include
+build/3ds_box_sort.o: include/3ds_box_sort.h build/game_sources.stamp
+GAME_PLATFORM_OBJS += build/3ds_move_split.o
+build/3ds_move_split.o: CFLAGS += -iquote ../include
+build/3ds_move_split.o: include/3ds_move_split.h include/3ds_settings.h build/game_sources.stamp
+GAME_PLATFORM_OBJS += build/3ds_jukebox.o
+build/3ds_jukebox.o: include/3ds_jukebox.h
 GAME_PLATFORM_OBJS += build/3ds_bottom.o build/3ds_bottom_screen.o build/3ds_poketouch.o build/3ds_poketouch_options.o
+# Mystery Gift (OPTIONS): the list's reader and ledger, its screen, the request to the relay, and handing a gift to the game.
+GAME_PLATFORM_OBJS += build/3ds_gifts.o build/3ds_gift_screen.o build/3ds_gift_net.o build/3ds_gifts_game.o
+build/3ds_gifts.o: include/3ds_gifts.h
+build/3ds_gift_screen.o: include/3ds_gifts.h include/3ds_gift_screen.h include/3ds_poketouch.h include/3ds_lang.h
+build/3ds_gift_net.o: include/3ds_gift_screen.h include/3ds_wl_inet.h include/3ds_wl_glue.h
+build/3ds_gifts_game.o: src/3ds_gifts_game.c include/3ds_gift_screen.h include/3ds_gifts.h build/game_sources.stamp ../include/gba/defines.h
+	@mkdir -p build
+	$(CC) $(ARCH) -O2 -std=gnu11 -DPLATFORM_3DS -DMODERN=1 -DFIRERED -DENGLISH -DREVISION=0 -I$(CTRULIB)/include -iquote include -iquote ../include -iquote ../include/constants -iquote .. -c $< -o $@
 # The alternative player looks the pack has, and the player's choice among them (OPTIONS).
 GAME_PLATFORM_OBJS += build/3ds_looks.o
 build/3ds_looks.o: include/3ds_looks.h include/3ds_data.h include/3ds_settings.h include/3ds_battle_gen4.h
@@ -469,6 +501,15 @@ build/flash_test.exe: tests/flash_test.c src/3ds_flash.c include/3ds_flash.h
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -DPLATFORM_3DS -DMODERN=1 -DFIRERED -DENGLISH -DREVISION=0 -iquote include -iquote ../include -iquote .. tests/flash_test.c src/3ds_flash.c -o $@
 
+build/slots_test.exe: tests/slots_test.c tests/slots_fixture.h src/3ds_slots.c include/3ds_slots.h
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/slots_test.c src/3ds_slots.c -o $@
+
+build/slots_screen_test.exe: tests/slots_screen_test.c tests/slots_fixture.h src/3ds_slots_screen.c src/3ds_slots.c include/3ds_slots_screen.h include/3ds_slots.h include/3ds_lang.h
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/slots_screen_test.c src/3ds_slots_screen.c src/3ds_slots.c -o $@
+	./build/slots_screen_test.exe >/dev/null && gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_LANG_ES=1 -Iinclude tests/slots_screen_test.c src/3ds_slots_screen.c src/3ds_slots.c -o build/slots_screen_test_es.exe && ./build/slots_screen_test_es.exe >/dev/null && gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_LANG_DE=1 -Iinclude tests/slots_screen_test.c src/3ds_slots_screen.c src/3ds_slots.c -o build/slots_screen_test_de.exe && ./build/slots_screen_test_de.exe >/dev/null && gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_LANG_FR=1 -Iinclude tests/slots_screen_test.c src/3ds_slots_screen.c src/3ds_slots.c -o build/slots_screen_test_fr.exe && ./build/slots_screen_test_fr.exe >/dev/null
+
 build/wl_test.exe: tests/wl_test.c src/3ds_wl_net.c src/3ds_wl_rfu.c include/3ds_wl.h
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/wl_test.c src/3ds_wl_net.c src/3ds_wl_rfu.c -o $@
@@ -521,6 +562,14 @@ build/type_chart_test.exe: tests/type_chart_test.c include/3ds_type_chart.h
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/type_chart_test.c -o $@
 
+build/mon_judge_test.exe: tests/mon_judge_test.c include/3ds_mon_judge.h
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/mon_judge_test.c -o $@
+
+build/crash_report_test.exe: tests/crash_report_test.c include/3ds_crash_report.h
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/crash_report_test.c -o $@
+
 build/battle_gen4_test.exe: tests/battle_gen4_test.c src/3ds_battle_gen4.c include/3ds_battle_gen4.h include/3ds_shiny_icon_map.h include/3ds_data.h include/3ds_log.h include/3ds_video.h
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/battle_gen4_test.c src/3ds_battle_gen4.c -o $@
@@ -565,9 +614,25 @@ build/night_wild_test.exe: tests/night_wild_test.c src/3ds_night_wild.c include/
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_HOST_TEST -Iinclude -iquote ../include tests/night_wild_test.c src/3ds_night_wild.c -o $@
 
-build/poketouch_options_test.exe: tests/poketouch_options_test.c src/3ds_poketouch_options.c src/3ds_settings.c include/3ds_poketouch_options.h include/3ds_poketouch.h include/3ds_settings.h
+build/screenshot_test.exe: tests/screenshot_test.c src/3ds_screenshot.c include/3ds_screenshot.h
 	@mkdir -p build
-	gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_SETTINGS_PATH='"build/poketouch_options_test.cfg"' -Iinclude tests/poketouch_options_test.c src/3ds_poketouch_options.c src/3ds_settings.c -o $@
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/screenshot_test.c src/3ds_screenshot.c -o $@
+
+build/achievements_test.exe: tests/achievements_test.c src/3ds_settings.c include/3ds_achievements.h include/3ds_settings.h include/3ds_wilds_core.h
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_SETTINGS_PATH='"build/achievements_test.cfg"' -Iinclude tests/achievements_test.c src/3ds_settings.c -o $@
+
+build/box_sort_test.exe: tests/box_sort_test.c src/3ds_box_sort.c include/3ds_box_sort.h
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/box_sort_test.c src/3ds_box_sort.c -o $@
+
+build/move_split_test.exe: tests/move_split_test.c src/3ds_move_split.c src/3ds_settings.c include/3ds_move_split.h build/game_sources.stamp
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_SETTINGS_PATH='"build/move_split_test.cfg"' -Iinclude -iquote ../include tests/move_split_test.c src/3ds_move_split.c src/3ds_settings.c -o $@
+
+build/poketouch_options_test.exe: tests/poketouch_options_test.c src/3ds_poketouch_options.c src/3ds_settings.c src/3ds_jukebox.c include/3ds_jukebox.h include/3ds_poketouch_options.h include/3ds_poketouch.h include/3ds_settings.h
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_SETTINGS_PATH='"build/poketouch_options_test.cfg"' -Iinclude tests/poketouch_options_test.c src/3ds_poketouch_options.c src/3ds_settings.c src/3ds_jukebox.c -o $@
 
 build/rex_test.exe: tests/rex_test.c src/3ds_rex_core.c src/3ds_pak.c include/3ds_rex.h include/3ds_pak.h
 	@mkdir -p build
@@ -820,7 +885,7 @@ $(GAME_DATA_OBJS) $(GAME_M4A_OBJS) $(GAME_SOUND_OBJS): ../asm/macros/music_voice
 
 build/3ds_video.o: include/3ds_fast_cells.h include/3ds_vram_track.h include/3ds_tile_decode.h src/3ds_intro_fallback.h src/3ds_intro_layers_impl.h src/3ds_intro_title_impl.h include/3ds_intro_native.h src/3ds_field_trail_impl.h src/3ds_line_brightness_impl.h src/3ds_obj_window_impl.h include/3ds_street_lamps.h src/3ds_street_lamps_impl.h
 build/3ds_fast_cells.o: include/3ds_fast_cells.h
-build/3ds_poketouch.o: include/poketouch_assets.h include/3ds_poketouch.h
+build/3ds_poketouch.o: include/poketouch_assets.h include/3ds_poketouch.h src/3ds_gift_draw_impl.h include/3ds_slots_screen.h include/3ds_slots.h include/3ds_achievements.h $(wildcard src/3ds_ball_*_impl.h)
 build/3ds_bottom.o: include/3ds_storage_touch.h include/3ds_storage_bridge.h
 build/game/pokemon_storage_system_tasks.o build/game/pokemon_storage_system_menu.o build/game/pokemon_storage_system_data.o build/game/naming_screen.o: include/3ds_storage_bridge.h
 

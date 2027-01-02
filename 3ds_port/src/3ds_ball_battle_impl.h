@@ -211,8 +211,11 @@ static void BrMoveNote(const CtrBattleView *v)
         return;
     if (m->stab)
         right -= BrTag(right, BF_NOTE_Y - 2, "STAB", BL_REDTXT, 1) + 7;
-    if (m->effectChance) {
-        snprintf(chance, sizeof(chance), "%s %u%%", CTR_TR("Effect", "Efecto", "Effekt", "Effet"), m->effectChance);
+    if (m->effectChance || m->dmgHigh) {
+        if (m->dmgHigh)                                 /* DAMAGE RANGE: of the foe's HP, then the effect's chance */
+            snprintf(chance, sizeof(chance), m->effectChance ? "%u-%u%% + %u%%" : "%u-%u%%", m->dmgLow, m->dmgHigh, m->effectChance);
+        else
+            snprintf(chance, sizeof(chance), "%s %u%%", CTR_TR("Effect", "Efecto", "Effekt", "Effet"), m->effectChance);
         UiTextRight(chance, right, BF_NOTE_Y, BF_DIM, BL_WHITE, 1);
         right -= UiTextWidth(chance, 1) + 8;
     }
@@ -221,7 +224,7 @@ static void BrMoveNote(const CtrBattleView *v)
     /* With move details off there is no description, so the note names the category. */
     BfNoteBody(m->desc[0] ? m->desc
                : !m->power[0] || m->power[0] == '-' ? CTR_TR("Status move", "Movimiento de estado", "Statusattacke", "Statut")
-               : m->type < 10 ? CTR_TR("Physical move", "Ataque f\xC3\xADsico", "Physischer Angriff", "Capacit\xC3\xA9 physique")
+               : !m->special ? CTR_TR("Physical move", "Ataque f\xC3\xADsico", "Physischer Angriff", "Capacit\xC3\xA9 physique")
                : CTR_TR("Special move", "Ataque especial", "Spezialangriff", "Capacit\xC3\xA9 sp\xC3\xA9" "ciale"), BF_NOTE_Y + 15, BF_NOTE_W);
 }
 

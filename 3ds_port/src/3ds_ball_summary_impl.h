@@ -279,6 +279,16 @@ static void BsHexagon(const int value[6])
         Fill(x[i] - 1, y[i] - 1, 3, 3, BL_REDTXT);
 }
 
+/* The nature's mark beside a number, so that colour is not the only sign: a 5 x 3 arrow up in red or down in blue. */
+static void BsNatureMark(int cx, int y, int up)
+{
+    for (int n = 0; n < 3; ++n) {
+        int w = up ? 1 + 2 * n : 5 - 2 * n;
+
+        Fill(cx - w / 2, y + n, w, 1, up ? S_UP : S_DOWN);
+    }
+}
+
 static void BsStats(const CtrSummaryUiView *v)
 {
     /* Around the hexagon, clockwise from the top: HP, Attack, Defense, Speed, Sp. Def, Sp. Atk; `from` is each one's place among the Summary's
@@ -305,28 +315,46 @@ static void BsStats(const CtrSummaryUiView *v)
     }
     BsHexagon(value);
     for (int i = 0; i < 6; i += 3) {
-        int y = i ? 153 : 46;
+        int y = i ? 153 : 46, stat = from[i] - 1, left, right;
+        int up = stat >= 0 && !d->egg && CtrJudge_NatureRaised(d->natureId) == stat, down = stat >= 0 && !d->egg && CtrJudge_NatureLowered(d->natureId) == stat;
 
         snprintf(line, sizeof(line), "%.20s  %.10s", name[i], text[i]);
-        UiText(name[i], BS_HEX_X - UiTextWidth(line, 1) / 2, y, BM_DIM, BM_CARD_FACE, 1, 300);
-        UiTextRight(text[i], BS_HEX_X - UiTextWidth(line, 1) / 2 + UiTextWidth(line, 1), y, BM_INK, BM_CARD_FACE, 1);
+        left = BS_HEX_X - UiTextWidth(line, 1) / 2;
+        right = left + UiTextWidth(line, 1);
+        UiText(name[i], left, y, up ? S_UP : down ? S_DOWN : BM_DIM, BM_CARD_FACE, 1, 300);
+        UiTextRight(text[i], right, y, v->ivView && d->iv[from[i]] >= 31 ? S_PERFECT : up ? S_UP : down ? S_DOWN : BM_INK, BM_CARD_FACE, 1);
+        if (up || down)
+            BsNatureMark(right + 6, y + 4, up);
     }
     for (int i = 0; i < 4; ++i) {
         static const uint8_t corner[4] = {1, 2, 4, 5};
         int k = corner[i], top = k == 1 || k == 5 ? 68 : 112;
 
+        int stat = from[k] - 1, up = !d->egg && CtrJudge_NatureRaised(d->natureId) == stat, down = !d->egg && CtrJudge_NatureLowered(d->natureId) == stat;
+        uint16_t label = up ? S_UP : down ? S_DOWN : BM_DIM, ink = v->ivView && d->iv[from[k]] >= 31 ? S_PERFECT : up ? S_UP : down ? S_DOWN : BM_INK;
+        int tw = UiTextWidth(text[k], 1), ax = i < 2 ? 308 - tw - 7 : 126 + tw + 6;
+
         if (i < 2) {
-            UiTextRight(name[k], 308, top, BM_DIM, BM_CARD_FACE, 1);
-            UiTextRight(text[k], 308, top + 12, BM_INK, BM_CARD_FACE, 1);
+            UiTextRight(name[k], 308, top, label, BM_CARD_FACE, 1);
+            UiTextRight(text[k], 308, top + 12, ink, BM_CARD_FACE, 1);
         } else {
-            UiText(name[k], 126, top, BM_DIM, BM_CARD_FACE, 1, 190);
-            UiText(text[k], 126, top + 12, BM_INK, BM_CARD_FACE, 1, 190);
+            UiText(name[k], 126, top, label, BM_CARD_FACE, 1, 190);
+            UiText(text[k], 126, top + 12, ink, BM_CARD_FACE, 1, 190);
         }
+        if (up || down)
+            BsNatureMark(ax, top + 16, up);
     }
     UiRoundFill(sBsView.x, sBsView.y, sBsView.w, sBsView.h, 4, held ? BM_PILL_EDGE : BM_CARD_EDGE);
     snprintf(fit, sizeof(fit), "%s", v->ivView ? CTR_TR("Stats", "Stats", "Status", "Stats") : "IV / EV");
     SmallText(fit, sBsView.x + (sBsView.w - SmallWidth(fit)) / 2, sBsView.y + 1, EM_WHITE, held ? BM_PILL_EDGE : BM_CARD_EDGE, sBsView.x + sBsView.w);
-    SmallText(d->nature, 308 - SmallWidth(d->nature), sBsView.y + 1, BL_REDTXT, BM_CARD_FACE, 310);
+    if (v->ivView && !d->egg) {                         /* the verdict on the IVs' total, in the judge's words */
+        static const char *const tier[4] = {CTR_TR("Decent", "Correcto", "Solide", "Correct"), CTR_TR("Good", "Bueno", "Gut", "Bon"),
+                                            CTR_TR("Very good", "Muy bueno", "Sehr gut", "Tr\xC3\xA8s bon"), CTR_TR("Outstanding", "Excelente", "Hervorragend", "Excellent")};
+        int t = CtrJudge_IvTier(d->iv);
+
+        SmallText(tier[t], 308 - SmallWidth(tier[t]), sBsView.y + 1, t == 3 ? S_PERFECT : t == 2 ? UI_RGB(40, 140, 60) : BM_DIM, BM_CARD_FACE, 310);
+    } else
+        SmallText(d->nature, 308 - SmallWidth(d->nature), sBsView.y + 1, BL_REDTXT, BM_CARD_FACE, 310);
 }
 
 /* The four moves, each on its type's colour; in the details the one FireRed's cursor is on has the white edge and the cursor, the others are a shade

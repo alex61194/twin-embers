@@ -308,6 +308,45 @@ in Vermilion City offers the two islands once he takes the Rainbow Pass, as in F
 
 Checked: `tools/test_event_tickets.py` (the recipe's own code). NEEDS VALIDATION in the game (a save past the League, the ferry, both islands).
 
+## Extras (OPTIONS, two pages)
+
+Twelve switches, each off until chosen and kept as `extraN=1` in `settings.cfg` (`CtrSettings_Extra`, ids in `3ds_settings.h`). Nothing changes the save.
+
+| Switch | What it does | Where |
+|---|---|---|
+| Phys/Special | `CtrMoveSplit_IsPhysical` decides a move's class for damage, Hustle's accuracy and Counter/Mirror Coat; Hidden Power and Weather Ball keep their type's class | recipe 0420, `3ds_move_split.c` |
+| Hard mode | trainer levels +2 and a tenth (`CtrOptions_HardLevel`); the action menu refuses BAG in trainer battles (`CtrBattle_BagBlocked`) | recipe 0421 |
+| Catch chance | `CtrBattle_CatchPercent` works the game's own odds for the shown ball: no wild Pokemon, no number | recipe 0422 |
+| Damage range | `CtrBattle_MoveDamage`: `CalculateBaseDamage`, the same-type bonus and the type chart, rolls 85 to 100; not for double battles, multi-hit moves or moves with fixed or variable damage | recipe 0422 |
+| Autosave | five minutes of frames, or a heal; waits until the player is free (no script, no Quest Log, no link, a starter, not a new game over another file) and then runs `CtrSave_Run` | recipe 0423 |
+| Rematches | a Pokemon Center heal clears the trainer flags of the ordinary classes; the Party menu's HEAL does not | recipe 0424 |
+| Screenshot | L + R + SELECT; `3ds_screenshot.c` | port only |
+| Shiny Charm | `CtrOptions_ShinyPersonality` with 1 in 2731 when the cheat is at Normal | port only |
+| Center services | in a Pokemon Center's ground floor the party menu offers SERVICES: NATURE (free), EGG MOVES (the relearner's screen with the family's egg moves) and FRIENDSHIP (the number) | recipe 0480 |
+| Nature mint | in the Celadon Game Corner's prize room the party menu offers MINT: a new nature for 2000 coins | recipe 0480 |
+
+Sort (recipe 0426, `CtrBag_SortByName`, run by `GoToBagMenu`) sorts the Items and Poke Balls pockets by name, case-blind, each time the Bag opens outside a battle, in the order last chosen; three small buttons right of the lower screen's Bag rail (`FBBallSort`, A-Z / No. / x9) sort again at once through `CtrBag_AskSort`, taken by `Task_BagMenu_HandleInput` (recipe 0428), which builds the list again on the new order. The PC's SORT (recipe 0429, `CtrBox_Sort`; order in `3ds_box_sort.c`, tested by `box_sort_test`) is the plate under PARTY and CLOSE BOX when nothing is in hand; its screen sorts the open box by name, number, level or type. `CtrBox_Sort` copies the thirty places, checks the order is a permutation, and after refilling checks a sum over every byte of every Pokemon and the count (and puts the box back if anything differs). Neither was tried in a build. Statistics (recipe 0425, `CtrSave_Stat`) is a second page of HOME's panel, opened by the money block: the lower screen's code is `HomeStatsPage`. The panel has more pages after it (`3ds_bottom_home_panel_impl.h`, `sHomeStats` is the page, `PT_PAGE_*`): the achievements (`3ds_achievements.h`: a table of eighteen goals, each a counter and a threshold; `HomeAchvPage`; the reached bits are `achv=` in `settings.cfg`, only ever added) and Nuzlocke's (recipe 0470, `HomeNuzlockePage`). Nuzlocke's page reads the used-area bits and a graveyard kept in SaveBlock2's spare filler after them: bytes 32-33 the count lost, byte 34 the next slot, then sixteen entries of species, level and nickname (`CtrNuzlocke_Bury`, called where `CtrNuzlockeReleaseFainted` releases a Pokémon; `CtrSave_Nuz`, `CtrSave_Grave`). Neither page was tried in a build.
+
+Checked: `move_split_test.c`, `screenshot_test.c`, `poketouch_options_test.c`, `settings_test.c`; the recipes apply on top of the others (`tools/bootstrap.py`). Not compiled for the console, not played.
+NEEDS VALIDATION in the game: a physical Bite and a special Swift; a Pokemon Center heal and a rematch; five minutes of play; the screenshot file; the pill of the ball in a wild battle.
+
+### Jukebox (Extras 2)
+
+Not switches: *Jukebox tune* plays any of the game's 91 tunes (the bar names it; OFF, or leaving OPTIONS, puts the map's tune back) and
+*Jukebox cry* plays the cry of a National Pokedex number. Neither is kept.
+
+### Center services and nature mint
+
+A Pokemon's nature is its personality modulo 25, so a new nature is a new personality: the same low byte (gender and ability), the same
+shininess and an Unown's letter, with the four encrypted parts put back in the new order (`tools/test_nature_change.py`). Spinda's spots
+and the branch a Wurmple will take follow the new personality. A shiny Unown may have no such personality and is told so. Where SERVICES or
+MINT shows, the party menu lists three field moves at most, and may leave out REMEMBER and HEAL: the list holds eight. The mint is not an
+item in the prize counter's list: the counter is the game's own script, which the port cannot change.
+
+Checked on a computer (`poketouch_options_test`, `test_nature_change.py`, `test_jukebox_titles.py`, a syntax pass of the patched game files). Not
+compiled for the console, not played. NEEDS VALIDATION in the game: a tune and a cry from OPTIONS and the map's tune afterwards; SERVICES in a
+Center (a nature, an egg move, the friendship); MINT in the prize room (coins taken, the Summary's new nature).
+
 ## Not added, and why
 
 - ZL/ZR for the turbo: the port removed it on purpose (`3ds_fast_forward.h`).

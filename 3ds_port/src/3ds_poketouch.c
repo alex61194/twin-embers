@@ -23,6 +23,8 @@
 
 #include "3ds_poketouch.h"
 #include "3ds_save_card.h"
+#include "3ds_achievements.h"
+#include "3ds_slots_screen.h"
 #include "3ds_bottom.h"
 #include "3ds_data.h"
 #include "poketouch_assets.h"
@@ -259,7 +261,7 @@ static unsigned LatinCode(unsigned char lead, unsigned char next)
         /* U+00C8 È É Ê Ë Ì Í Î Ï */ 0x05, 0x06, 0x07, 0x08, 0x09, 0x5a, 0x0b, 0x0c,
         /* U+00D0 Ð Ñ Ò Ó Ô Õ Ö × */ 0, 0x14, 0x0d, 0x0e, 0x0f, 0, 0xf2, 0,
         /* U+00D8 Ø Ù Ú Û Ü Ý Þ ß */ 0, 0x11, 0x12, 0x13, 0xf3, 0, 0, 0x15,
-        /* U+00E0 à á â ã ä å æ ç */ 0x16, 0x17, 0, 0, 0xf4, 0, 0, 0x19,
+        /* U+00E0 à á â ã ä å æ ç */ 0x16, 0x17, 0x68, 0, 0xf4, 0, 0, 0x19,
         /* U+00E8 è é ê ë ì í î ï */ 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x6f, 0x20, 0x21,
         /* U+00F0 ð ñ ò ó ô õ ö ÷ */ 0, 0x29, 0x22, 0x23, 0x24, 0, 0xf5, 0,
         /* U+00F8 ø ù ú û ü ý þ ÿ */ 0, 0x26, 0x27, 0x28, 0xf6, 0, 0, 0,
@@ -1053,6 +1055,8 @@ static uint16_t OptPageColor(int page)
         return UI_RGB(168, 112, 208);
     if (page == 4)
         return EM2_PAGE_E;
+    if (page == 5)
+        return UI_RGB(48, 176, 184);
     return UI_RGB(216, 90, 80);
 }
 
@@ -1396,23 +1400,23 @@ static void Back(const CtrPokeTouchView *v)
  * the page is in: Settings blue, Graphics green, QoL purple, Nuzlocke red, Cheats gold. More than six dots are packed 8 px apart to fit the button. */
 static int OptDotCount(const CtrPokeTouchView *v)
 {
-    return v->optPageCount > 8 ? 8 : (v->optPageCount > 0 ? v->optPageCount : v->optSectionCount);
+    return v->optPageCount > 10 ? 10 : (v->optPageCount > 0 ? v->optPageCount : v->optSectionCount);
 }
 
 static uint16_t OptDotColour(const CtrPokeTouchView *v, int dot)
 {
-    static const uint16_t sections[] = {EM2_PAGE_A, EM2_PAGE_B, EM2_PAGE_C, EM2_PAGE_D, EM2_PAGE_E};
+    static const uint16_t sections[] = {EM2_PAGE_A, EM2_PAGE_B, EM2_PAGE_C, EM2_PAGE_D, EM2_PAGE_E, UI_RGB(48, 176, 184)};
 
     if (v->optPageCount > 0)
-        return sections[v->optDotSection[dot] < 5 ? v->optDotSection[dot] : 3];
-    return sections[dot < 5 ? dot : 3];                     /* no page list: one dot for each section, in order */
+        return sections[v->optDotSection[dot] < 6 ? v->optDotSection[dot] : 3];
+    return sections[dot < 6 ? dot : 3];                     /* no page list: one dot for each section, in order */
 }
 
 /* PAGE: switches between OPTIONS pages (PAGE 2/4) right above BACK: a dot for each page in that page's colour, the shown one larger with a ring. */
 static void OptPageButton(const CtrPokeTouchView *v)
 {
     const CtrPokeTouchRect *r = &gCtrPokeTouchOptPage;
-    int dots = OptDotCount(v), step = dots > 6 ? 8 : 10;
+    int dots = OptDotCount(v), step = dots > 8 ? 6 : dots > 6 ? 8 : 10;
     int fy, x0;
     char label[40];
 
@@ -1770,6 +1774,7 @@ static int BallBagActive(const CtrPokeTouchView *v)
 static void BallBagScreen(const CtrPokeTouchView *v);
 static void BallChoiceScreen(const CtrPokeTouchView *v);
 static void BallOptionsScreen(const CtrPokeTouchView *v);
+static void BallGiftScreen(const CtrPokeTouchView *v);
 
 /* The Poke Ball OPTIONS (its rows of a page, the PAGE header, under the look rows the look's preview, and the keypad of the private room's code in
  * place of the rows) take the whole lower screen. */
@@ -2175,9 +2180,172 @@ int CtrPokeTouch_HomePanelHit(int x, int y)
         if (x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h)
             return PT_PANEL_REPEL + k;
     }
+    if (x >= PN_X && y >= PN_Y + 108 && x < PN_X + PN_W && y < PN_Y + PN_H)
+        return PT_PANEL_STATS;                  /* the money block: the statistics page, when that is on (the game decides) */
     if (x >= PN_X && y >= PN_Y && x < PN_X + PN_W && y < PN_Y + PN_H)
         return PT_PANEL_NONE;               /* on the panel, on nothing */
     return PT_PANEL_OUT;
+}
+
+/* STATISTICS (Extras): the panel's second page, six of the game's own counters. */
+static void HomeStatsPage(const CtrPokeTouchView *v)
+{
+    static const char *const kLabel[6] = {CTR_TR("Steps", "Pasos", "Schritte", "Pas"), CTR_TR("Battles", "Combates", "K\xC3\xA4mpfe", "Combats"),
+                                          CTR_TR("Pok\xC3\xA9mon caught", "Pok\xC3\xA9mon capturados", "Gefangene Pok\xC3\xA9mon", "Pok\xC3\xA9mon captur\xC3\xA9s"),
+                                          CTR_TR("Trainer battles", "Combates de entrenador", "Trainerk\xC3\xA4mpfe", "Combats de dresseur"),
+                                          CTR_TR("Pok\xC3\xA9mon Center visits", "Visitas al Centro Pok\xC3\xA9mon", "Pok\xC3\xA9mon-Center-Besuche", "Visites au Centre Pok\xC3\xA9mon"),
+                                          CTR_TR("Play time", "Tiempo de juego", "Spielzeit", "Temps de jeu")};
+    char text[24];
+
+    LlWindow(PN_X, PN_Y, PN_W, PN_H);
+    SmallText(CTR_TR("Statistics", "Estad\xC3\xADsticas", "Statistik", "Statistiques"), PN_X + 10, PN_Y + 2, EM_DIM, EM_DARK_SH, PN_X + PN_W);
+    for (int i = 0; i < 6; ++i) {
+        unsigned n = v->homeStat[i];
+        int y = PN_Y + 18 + i * 21;
+
+        Fill(PN_X + 8, y + 19, PN_W - 16, 1, UI_RGB(214, 206, 190));
+        SmallText(kLabel[i], PN_X + 10, y + 4, EM_DIM, EM_DARK_SH, PN_X + PN_W - 70);
+        if (i == 5)
+            snprintf(text, sizeof(text), "%u:%02u", n / 60, n % 60);
+        else if (n >= 1000000)
+            snprintf(text, sizeof(text), "%u.%03u.%03u", n / 1000000, n / 1000 % 1000, n % 1000);
+        else if (n >= 1000)
+            snprintf(text, sizeof(text), "%u.%03u", n / 1000, n % 1000);
+        else
+            snprintf(text, sizeof(text), "%u", n);
+        Em2Text(text, PN_X + PN_W - 10 - UiTextWidth(text, 1), y + 2, EM_DARK, EM_DARK_SH, PN_X + PN_W - 8);
+    }
+}
+
+/* ACHIEVEMENTS: the names, in the order of kCtrAchv (3ds_achievements.h). */
+static const char *const kAchvName[CTR_ACHV_COUNT] = {
+    CTR_TR("Walker", "Caminante", "Wanderer", "Marcheur"),
+    CTR_TR("Marathon", "Marat\xC3\xB3n", "Marathon", "Marathon"),
+    CTR_TR("Fighter", "Luchador", "K\xC3\xA4mpfer", "Combattant"),
+    CTR_TR("Veteran", "Veterano", "Veteran", "V\xC3\xA9t\xC3\xA9ran"),
+    CTR_TR("Challenger", "Retador", "Herausforderer", "Challenger"),
+    CTR_TR("Ace trainer", "Entrenador as", "Ass-Trainer", "Dresseur d'\xC3\xA9lite"),
+    CTR_TR("Collector", "Coleccionista", "Sammler", "Collectionneur"),
+    CTR_TR("Catcher", "Cazador", "F\xC3\xA4nger", "Chasseur"),
+    CTR_TR("Master catcher", "Gran cazador", "Meisterf\xC3\xA4nger", "Grand chasseur"),
+    CTR_TR("Explorer", "Explorador", "Entdecker", "Explorateur"),
+    CTR_TR("Naturalist", "Naturalista", "Naturforscher", "Naturaliste"),
+    CTR_TR("Full Pok\xC3\xA9" "dex", "Pok\xC3\xA9" "dex completa", "Pok\xC3\xA9" "dex komplett", "Pok\xC3\xA9" "dex complet"),
+    CTR_TR("First badge", "Primera medalla", "Erster Orden", "Premier badge"),
+    CTR_TR("Halfway there", "A medio camino", "Halbzeit", "\xC3\x80 mi-chemin"),
+    CTR_TR("All badges", "Todas las medallas", "Alle Orden", "Tous les badges"),
+    CTR_TR("Regular", "Cliente habitual", "Stammgast", "Habitu\xC3\xA9"),
+    CTR_TR("10 hours", "10 horas", "10 Stunden", "10 heures"),
+    CTR_TR("50 hours", "50 horas", "50 Stunden", "50 heures")};
+
+/* 1234567 as 1.234.567, as the statistics write it. */
+static void CountText(char *out, size_t size, unsigned n)
+{
+    if (n >= 1000000)
+        snprintf(out, size, "%u.%03u.%03u", n / 1000000, n / 1000 % 1000, n % 1000);
+    else if (n >= 1000)
+        snprintf(out, size, "%u.%03u", n / 1000, n % 1000);
+    else
+        snprintf(out, size, "%u", n);
+}
+
+/* ACHIEVEMENTS (with STATISTICS): six goals to a page, three pages; a goal reached says so, the others show how far the number is. */
+static void HomeAchvPage(const CtrPokeTouchView *v)
+{
+    char text[32], have[16], goal[16];
+    int first = (v->homePage - PT_PAGE_ACHV) * CTR_ACHV_PER_PAGE;
+
+    LlWindow(PN_X, PN_Y, PN_W, PN_H);
+    SmallText(CTR_TR("Achievements", "Logros", "Erfolge", "Succ\xC3\xA8s"), PN_X + 10, PN_Y + 2, EM_DIM, EM_DARK_SH, PN_X + PN_W);
+    snprintf(text, sizeof(text), "%d/%d  \xC2\xB7  %d/3", CtrAchv_Count(v->homeAchvMask), CTR_ACHV_COUNT, v->homePage - PT_PAGE_ACHV + 1);
+    SmallText(text, PN_X + PN_W - 10 - UiTextWidth(text, 1), PN_Y + 2, EM_DIM, EM_DARK_SH, PN_X + PN_W - 2);
+    for (int i = 0; i < CTR_ACHV_PER_PAGE && first + i < CTR_ACHV_COUNT; ++i) {
+        int id = first + i, y = PN_Y + 18 + i * 21, done = (int)(v->homeAchvMask >> id & 1u);
+        unsigned value = v->homeAchvValue[kCtrAchv[id].value], target = kCtrAchv[id].goal;
+        int lit = (int)((PN_W - 16) * (value < target ? value : target) / target);
+
+        Fill(PN_X + 8, y + 19, PN_W - 16, 1, UI_RGB(214, 206, 190));
+        Fill(PN_X + 8, y + 19, lit, 1, done ? UI_RGB(72, 152, 72) : UI_RGB(216, 88, 48));
+        SmallText(kAchvName[id], PN_X + 10, y + 4, EM_DARK, EM_DARK_SH, PN_X + PN_W - 86);
+        if (done) {
+            SmallText(CTR_TR("Done", "Hecho", "Fertig", "Fait"), PN_X + PN_W - 10 - UiTextWidth(CTR_TR("Done", "Hecho", "Fertig", "Fait"), 1), y + 4,
+                      EM_DARK, EM_DARK_SH, PN_X + PN_W - 2);
+            continue;
+        }
+        if (kCtrAchv[id].value == CTR_ACHV_MINUTES) {
+            snprintf(have, sizeof(have), "%u", value / 60);
+            snprintf(goal, sizeof(goal), "%u h", target / 60);
+        } else {
+            CountText(have, sizeof(have), value);
+            CountText(goal, sizeof(goal), target);
+        }
+        snprintf(text, sizeof(text), "%s/%s", have, goal);
+        SmallText(text, PN_X + PN_W - 10 - UiTextWidth(text, 1), y + 4, EM_DIM, EM_DARK_SH, PN_X + PN_W - 2);
+    }
+}
+
+/* NUZLOCKE (the rules' own page): this area, the areas used, the level cap and the graveyard of the last Pokemon lost. */
+static void HomeNuzlockePage(const CtrPokeTouchView *v)
+{
+    char text[32];
+    const char *value;
+    int y = PN_Y + 18;
+
+    LlWindow(PN_X, PN_Y, PN_W, PN_H);
+    SmallText("Nuzlocke", PN_X + 10, PN_Y + 2, EM_DIM, EM_DARK_SH, PN_X + PN_W);
+    for (int i = 0; i < 3; ++i, y += 16) {
+        const char *label = i == 0 ? CTR_TR("This area", "Esta zona", "Dieses Gebiet", "Cette zone")
+                          : i == 1 ? CTR_TR("Areas used", "Zonas gastadas", "Gebiete genutzt", "Zones utilis\xC3\xA9" "es")
+                                   : CTR_TR("Level cap", "Tope de nivel", "Level-Limit", "Niveau maximum");
+
+        if (i == 0)
+            value = v->homeNuzHere ? CTR_TR("Catch used", "Captura usada", "Fang genutzt", "Capture utilis\xC3\xA9" "e")
+                                   : CTR_TR("Catch free", "Captura libre", "Fang frei", "Capture libre");
+        else if (i == 1) {
+            snprintf(text, sizeof(text), "%u", (unsigned)v->homeNuzAreas);
+            value = text;
+        } else if (v->homeNuzCapOn) {
+            snprintf(text, sizeof(text), "Lv. %u", (unsigned)v->homeNuzCap);
+            value = text;
+        } else
+            value = CTR_TR("Off", "No", "Aus", "Non");
+        Fill(PN_X + 8, y + 15, PN_W - 16, 1, UI_RGB(214, 206, 190));
+        SmallText(label, PN_X + 10, y + 2, EM_DIM, EM_DARK_SH, PN_X + PN_W - 90);
+        SmallText(value, PN_X + PN_W - 10 - UiTextWidth(value, 1), y + 2, EM_DARK, EM_DARK_SH, PN_X + PN_W - 2);
+    }
+    snprintf(text, sizeof(text), "%s (%u)", CTR_TR("Fallen", "Ca\xC3\xAD" "dos", "Gefallene", "Tomb\xC3\xA9s"), (unsigned)v->homeNuzLost);
+    SmallText(text, PN_X + 10, y + 3, EM_DIM, EM_DARK_SH, PN_X + PN_W);
+    if (v->homeGrave[0].level == 0) {
+        SmallText(CTR_TR("None yet", "Ninguno a\xC3\xBAn", "Noch keine", "Aucun pour l'instant"), PN_X + 10, y + 18, EM_DARK, EM_DARK_SH, PN_X + PN_W - 8);
+        return;
+    }
+    for (int i = 0; i < PT_GRAVE_SHOWN && v->homeGrave[i].level; ++i) {
+        int cx = PN_X + 10 + (i & 1) * 112, cy = y + 18 + (i >> 1) * 14;
+
+        SmallText(v->homeGrave[i].name, cx, cy, EM_DARK, EM_DARK_SH, cx + 72);
+        snprintf(text, sizeof(text), "Lv.%u", (unsigned)v->homeGrave[i].level);
+        SmallText(text, cx + 104 - UiTextWidth(text, 1), cy, EM_DIM, EM_DARK_SH, cx + 106);
+    }
+}
+
+/* The panel's Egg line, at the right of the money: a small Egg and the steps until the nearest one of the party hatches, or that it is about
+ * to (256 steps or fewer, one more cycle). The game's own hatching scene is the notice when it happens. */
+static void HomePanelEgg(unsigned steps)
+{
+    char text[32];
+    int right = PN_X + PN_W - 10, ex, tw;
+
+    if (steps <= 256)
+        snprintf(text, sizeof(text), "%s", CTR_TR("Hatching soon!", "\xC2\xA1Va a eclosionar!", "Schl\xC3\xBCpft gleich!", "Va \xC3\xA9" "clore !"));
+    else
+        snprintf(text, sizeof(text), CTR_TR("%u steps", "%u pasos", "%u Schritte", "%u pas"), steps);
+    tw = SmallWidth(text);
+    ex = right - tw - 13;
+    UiRoundFill(ex, PN_Y + 128, 9, 12, 4, UI_RGB(232, 222, 200));       /* an Egg: cream with two spots */
+    UiRoundFill(ex + 1, PN_Y + 129, 7, 10, 3, UI_RGB(250, 246, 232));
+    Fill(ex + 2, PN_Y + 132, 2, 2, UI_RGB(120, 190, 120));
+    Fill(ex + 5, PN_Y + 135, 2, 2, UI_RGB(120, 190, 120));
+    SmallText(text, right - tw, PN_Y + 130, steps <= 256 ? BL_REDTXT : EM_DARK, EM_DARK_SH, right + 2);
 }
 
 static void HomePanel(const CtrPokeTouchView *v)
@@ -2193,6 +2361,15 @@ static void HomePanel(const CtrPokeTouchView *v)
         for (int x = PT_HOME_X; x < PT_HOME_X + PT_VIEW_W; ++x)
             if (x < PN_X - 3 || x >= PN_X + PN_W + 3 || y < PN_Y - 3 || y >= PN_Y + PN_H + 3)
                 Px(x, y, UiMix(sCanvas[(size_t)x * H + (H - 1 - (size_t)y)], UI_RGB(10, 6, 20), 3));
+    if (v->homeStats) {
+        if (v->homePage == PT_PAGE_NUZLOCKE)
+            HomeNuzlockePage(v);
+        else if (v->homePage >= PT_PAGE_ACHV)
+            HomeAchvPage(v);
+        else
+            HomeStatsPage(v);
+        return;
+    }
     LlWindow(PN_X, PN_Y, PN_W, PN_H);
     SmallText(CTR_TR("Turbo", "Turbo", "Turbo", "Turbo"), PN_X + 10, PN_Y + 2, EM_DIM, EM_DARK_SH, PN_X + PN_W);
     for (int k = 0; k < 4; ++k) {
@@ -2226,6 +2403,11 @@ static void HomePanel(const CtrPokeTouchView *v)
     }
     Fill(PN_X + 8, PN_Y + 112, PN_W - 16, 1, UI_RGB(214, 206, 190));
     SmallText(CTR_TR("Money", "Dinero", "Geld", "Argent"), PN_X + 10, PN_Y + 112, EM_DIM, EM_DARK_SH, PN_X + PN_W);
+    if (v->homeStatsOn) {
+        const char *more = v->homeStatsOn == 2 ? "Nuzlocke >" : CTR_TR("Statistics >", "Estad\xC3\xADsticas >", "Statistik >", "Statistiques >");
+
+        SmallText(more, PN_X + PN_W - 10 - UiTextWidth(more, 1), PN_Y + 112, EM_DIM, EM_DARK_SH, PN_X + PN_W - 2);
+    }
     if (m >= 1000000)
         snprintf(text, sizeof(text), "%u.%03u.%03u", m / 1000000, m / 1000 % 1000, m % 1000);
     else if (m >= 1000)
@@ -2233,11 +2415,20 @@ static void HomePanel(const CtrPokeTouchView *v)
     else
         snprintf(text, sizeof(text), "%u", m);
     Em2Text(text, PN_X + 10, PN_Y + 128, EM_DARK, EM_DARK_SH, PN_X + PN_W - 10);
+    if (v->homeEggSteps)
+        HomePanelEgg(v->homeEggSteps);
 }
+
+static void BallNotebook(const CtrPokeTouchView *v);    /* 3ds_ball_notebook_impl.h */
 
 static void HomeDraw(const CtrPokeTouchView *v)
 {
     SetLayout(1);
+    if (sStyleBall && v->homePanel && v->homeStats) {
+        sHomeWide = 1;
+        BallNotebook(v);                                /* the panel's other pages have the whole screen */
+        return;
+    }
     Frame();
     sHomeWide = sStyleBall;
     if (sHomeWide)
@@ -2259,8 +2450,13 @@ static void HomeUpdate(const CtrPokeTouchView *old, const CtrPokeTouchView *v, C
 {
     if (old->homePanel || v->homePanel) {
         /* The panel is over the map: it opens, closes or changes with a full redraw; nothing under it is kept up to date meanwhile. */
-        if (old->homePanel != v->homePanel || old->homeTurbo != v->homeTurbo || old->homeMoney != v->homeMoney
-            || old->homeRepelSteps != v->homeRepelSteps || old->homeRepelKind != v->homeRepelKind
+        if (old->homePanel != v->homePanel || old->homeStats != v->homeStats || old->homeStatsOn != v->homeStatsOn
+            || memcmp(old->homeStat, v->homeStat, sizeof(v->homeStat)) || old->homePage != v->homePage
+            || memcmp(old->homeGrave, v->homeGrave, sizeof(v->homeGrave)) || old->homeAchvMask != v->homeAchvMask || old->homeAchvSel != v->homeAchvSel
+            || memcmp(old->homeAchvValue, v->homeAchvValue, sizeof(v->homeAchvValue)) || old->homeNuzHere != v->homeNuzHere
+            || old->homeNuzAreas != v->homeNuzAreas || old->homeNuzLost != v->homeNuzLost || old->homeNuzCap != v->homeNuzCap
+            || old->homeNuzCapOn != v->homeNuzCapOn || old->homeTurbo != v->homeTurbo || old->homeMoney != v->homeMoney
+            || old->homeRepelSteps != v->homeRepelSteps || old->homeRepelKind != v->homeRepelKind || old->homeEggSteps != v->homeEggSteps
             || memcmp(old->homeRepelHave, v->homeRepelHave, sizeof(v->homeRepelHave))) {
             HomeDraw(v);
             CtrDirty_Add(dirty, 0, 0, W, H);
@@ -2418,7 +2614,7 @@ bool CtrPokeTouch_HitBack(int x, int y)
 static void OptPageTop(const CtrPokeTouchView *v)
 {
     const CtrPokeTouchRect *r = &sHomeStatus;
-    int dots = OptDotCount(v), step = dots > 6 ? 8 : 10;
+    int dots = OptDotCount(v), step = dots > 8 ? 6 : dots > 6 ? 8 : 10;
     int fy, x0;
 
     Em2CardShadow(r->x, r->y, r->w, r->h);
@@ -3083,11 +3279,15 @@ void CtrPokeTouch_Embers(uint16_t *canvas, int on, int low, int pictureShown, Ct
 #include "3ds_field_choice_impl.h"
 #include "3ds_field_naming_impl.h"
 #include "3ds_ball_options_impl.h"
+#include "3ds_ball_jukebox_impl.h"
+#include "3ds_gift_draw_impl.h"
 #include "3ds_ball_menus_impl.h"
 #include "3ds_ball_dex_impl.h"
 #include "3ds_ball_learn_impl.h"
 #include "3ds_ball_naming_impl.h"
 #include "3ds_ball_pieces_impl.h"
+#include "3ds_ball_notebook_impl.h"
+#include "3ds_ball_slots_impl.h"
 #include "3ds_field_box_impl.h"
 #include "3ds_field_trade_impl.h"
 #include "3ds_field_chat_impl.h"

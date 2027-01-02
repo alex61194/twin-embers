@@ -48,6 +48,7 @@ can go into the build instead.
 
 ## Looking after it
 
+- **Mystery Gifts**: start the relay with `--gifts /path/gifts.json` to hand out a Pokemon or an item to every player who asks (OPTIONS, Online page, *Mystery gift*). The file's format and what the console accepts are in [WL-RELAY-PROTOCOL.md](WL-RELAY-PROTOCOL.md), *Mystery Gift*; it is read once at start, so restart the service after editing it (a mistake in the file stops the relay with the reason). A relay without `--gifts` works as before and the console says it has no gifts.
 - `journalctl -u twinembers-relay -f` shows a line per console joining or leaving (rooms by their hashed name, no addresses).
 - `sudo python3 install.py 47311` again installs a newer `wl_relay.py`.
 - Limits (arguments in the service file): 256 rooms, 1024 connections, 8 connections per address, 16 consoles per room; a

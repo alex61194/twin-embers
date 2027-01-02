@@ -33,6 +33,8 @@
 #define WL_INET_PRIVATE_PREFIX "twinembers-private-"
 #define WL_INET_PRIVATE_DIGITS 16
 
+#define WL_INET_GIFTS_BYTES 1024    /* at most what a GIFT_LIST body may hold (8 gifts of 48 bytes and a count) */
+
 enum { WL_INET_EVENT_JOINED = 1, WL_INET_EVENT_LEFT = 2 };
 enum { WL_INET_REJECT_NONE = 0, WL_INET_REJECT_HELLO = 1, WL_INET_REJECT_VERSION = 2, WL_INET_REJECT_FULL = 3,
        WL_INET_REJECT_BUILD = 4, WL_INET_REJECT_RELAY_FULL = 5 };
@@ -61,6 +63,9 @@ typedef struct WlInet {
     uint8_t inHead, inCount;
     int trail[12][2], trailLen;    /* the steps of the last connection (code, value): 10 key made, 11 lookup, 12 socket, 13 connect error, 14 select,
                                        15 socket error, 16 hello sent (bytes left * 1000 + closed), 18 closed (error) */
+    uint8_t gifts[WL_INET_GIFTS_BYTES];   /* the body of the relay's last GIFT_LIST (docs/WL-RELAY-PROTOCOL.md, Mystery Gift) */
+    uint16_t giftsLen;
+    bool giftsReady;                /* a GIFT_LIST came and has not been taken */
     int failStep, failErrno;        /* why the last WlInet_Connect failed: 1 name lookup, 2 connect, 3 wait for the connection, 4 refused,
                                        5 no welcome in time, 6 the relay refused (failErrno: its reason), 7 closed before the welcome,
                                        8 given up because WlInet_Abort asked */
@@ -92,6 +97,11 @@ void WlInet_Pump(WlInet *net);
 bool WlInet_PopEvent(WlInet *net, int *kind, uint16_t *node);
 bool WlInet_Connected(const WlInet *net);
 void WlInet_Close(WlInet *net);
+/* Mystery Gift: ask the relay for the gifts it offers (language 0 to 3: English, Spanish, German, French, for their titles). False when the
+ * request could not be queued. The answer comes through WlInet_Pump; WlInet_TakeGifts hands over the GIFT_LIST body once (its length, or 0 when
+ * nothing has come). A relay that does not know gifts never answers: the caller gives up after its own wait. */
+bool WlInet_RequestGifts(WlInet *net, uint8_t language);
+uint16_t WlInet_TakeGifts(WlInet *net, uint8_t *out, uint16_t size);
 /* The WlBackend over this connection, for WlNet_Init. */
 WlBackend WlInet_Backend(WlInet *net);
 

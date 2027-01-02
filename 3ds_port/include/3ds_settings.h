@@ -109,6 +109,29 @@ enum { CTR_CHEAT_CATCH, CTR_CHEAT_SHINY, CTR_CHEAT_NOENC, CTR_CHEAT_WALLS, CTR_C
 int CtrSettings_Cheat(int id);
 void CtrSettings_SetCheat(int id, int value);       /* the value is clamped to what the cheat has (CtrSettings_CheatMax) */
 int CtrSettings_CheatMax(int id);
+/* ACHIEVEMENTS (HOME's panel, with the statistics): the ones unlocked, a bit each (see 3ds_achievements.h). They belong to the console's
+ * settings, not to a save: a new game keeps them. Unlocking only adds bits. */
+unsigned CtrSettings_Achievements(void);
+void CtrSettings_UnlockAchievements(unsigned mask);
+
+/* EXTRAS (the two Extras pages of OPTIONS): twelve switches, each off until chosen and kept as extraN=1. The features behind them live in the
+ * game patches; a switch that is on with no feature yet behind it does nothing. */
+enum { CTR_EXTRA_SPLIT,          /* physical/special by move, as Gen 4 (not by type, as Gen 3) */
+       CTR_EXTRA_SORT,           /* SORT buttons in the Bag and the PC boxes */
+       CTR_EXTRA_REMATCH,        /* gym leaders and trainers can be fought again (a Vs. Seeker-like item) */
+       CTR_EXTRA_HARD,           /* hard mode: stronger trainers, no items in trainer battles */
+       CTR_EXTRA_STATS,          /* play statistics (steps, battles, catches, time) */
+       CTR_EXTRA_AUTOSAVE,       /* save by itself every few minutes and at a Pokemon Center */
+       CTR_EXTRA_SHOT,           /* a screenshot of both screens to the SD card */
+       CTR_EXTRA_CATCHRATE,      /* the chance of a catch on the ball button */
+       CTR_EXTRA_DAMAGE,         /* the estimated damage range on the move cards */
+       CTR_EXTRA_CHARM,          /* a Shiny Charm: better shiny odds */
+       CTR_EXTRA_SERVICES,       /* a Pokemon Center's services in the Party menu: nature, egg moves, happiness */
+       CTR_EXTRA_MINT,           /* a nature mint from the Celadon Game Corner's prize room, for coins */
+       CTR_EXTRA_COUNT };
+int CtrSettings_Extra(int id);
+void CtrSettings_SetExtra(int id, int on);
+
 /* The look chosen for Red (slot 0), Leaf (1) and the rival Blue (2): the name of a folder of the pack's graphics/gen4/look/ (the
  * Builder's --alt-looks), "" for none: the picture that was there before. Only [a-z0-9_] and 15 characters are kept. */
 enum { CTR_LOOK_RED, CTR_LOOK_LEAF, CTR_LOOK_BLUE, CTR_LOOK_SURF, CTR_LOOK_SLOTS };   /* SURF: the Pokemon to surf on, a folder of graphics/gen4/surfmon */

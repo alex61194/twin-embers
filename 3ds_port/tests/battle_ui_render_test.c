@@ -860,7 +860,7 @@ int main(int argc, char **argv)
         names(sv.data.exp, 12, "125000"); names(sv.data.nextExp, 12, "4200");
         names(sv.data.ability, 16, "BLAZE"); names(sv.data.abilityDesc, 64, "Powers up FIRE moves in a pinch.");
         names(sv.data.memo, 256, "Hatched at Pallet Town. Met at Lv5.");
-        names(sv.data.nature, 12, "ADAMANT"); sv.data.ribbons = 2;
+        names(sv.data.nature, 12, "ADAMANT"); sv.data.natureId = 3; sv.data.ribbons = 2;
         for (k = 0; k < 4; ++k) {
             static const char *const mv[4] = {"FLAMETHROWER", "WING ATTACK", "DRAGON CLAW", "SLASH"};
             static const char *const mt[4] = {"FIRE", "FLYING", "DRAGON", "NORMAL"};
