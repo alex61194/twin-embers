@@ -90,7 +90,7 @@ verify: all verify-host verify-game-core build/gpu_regs_probe.o build/main_game_
 	$(DEVKITARM)/bin/arm-none-eabi-readelf -h $(TARGET).elf | grep -q 'Machine:.*ARM'
 	@test -s $(TARGET).3dsx
 
-verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_alias_test.exe build/input_test.exe build/bios_test.exe build/bios_semantics_test.exe build/bios_math_test.exe build/dma_test.exe build/flash_test.exe build/rex_test.exe build/obj_window_test.exe build/map_edge_test.exe build/poketouch_options_test.exe build/forwarder_test.exe build/type_chart_test.exe build/text_case_test.exe build/dirty_rect_test.exe build/leafgreen_test.exe build/night_wild_test.exe build/move_split_test.exe build/box_sort_test.exe build/achievements_test.exe build/screenshot_test.exe build/audio_cadence_test.exe build/audio_catchup_test.exe build/vram_track_test.exe build/fast_forward_test.exe build/settings_test.exe build/settings_reload_test.exe build/looks_test.exe build/wl_test.exe build/wl_crypto_test.exe build/wl_uds_test.exe build/wl_glue_test.exe build/palette_fade_test.exe build/day_night_test.exe build/street_lamps_test.exe build/data_error_text_test.exe build/cgb_audio_test.exe build/cgb_blep_test.exe build/audio_mix_test.exe build/battle_gen4_test.exe build/battle_hud_test.exe build/shake_pointer_test.exe build/wilds_core_test.exe build/wilds_settings_test.exe build/party_grid_test.exe build/follower_trail_test.exe build/follower_mood_test.exe build/bag_pockets_test.exe build/mon_judge_test.exe build/crash_report_test.exe build/slots_test.exe build/slots_screen_test.exe
+verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_alias_test.exe build/input_test.exe build/bios_test.exe build/bios_semantics_test.exe build/bios_math_test.exe build/dma_test.exe build/flash_test.exe build/rex_test.exe build/obj_window_test.exe build/map_edge_test.exe build/poketouch_options_test.exe build/forwarder_test.exe build/type_chart_test.exe build/text_case_test.exe build/dirty_rect_test.exe build/leafgreen_test.exe build/night_wild_test.exe build/move_split_test.exe build/box_sort_test.exe build/achievements_test.exe build/screenshot_test.exe build/audio_cadence_test.exe build/audio_catchup_test.exe build/vram_track_test.exe build/fast_forward_test.exe build/settings_test.exe build/settings_reload_test.exe build/looks_test.exe build/wl_test.exe build/wl_crypto_test.exe build/wl_uds_test.exe build/wl_glue_test.exe build/palette_fade_test.exe build/day_night_test.exe build/street_lamps_test.exe build/data_error_text_test.exe build/cgb_audio_test.exe build/cgb_blep_test.exe build/audio_mix_test.exe build/battle_gen4_test.exe build/battle_hud_test.exe build/shake_pointer_test.exe build/wilds_core_test.exe build/wilds_settings_test.exe build/party_grid_test.exe build/follower_trail_test.exe build/follower_mood_test.exe build/bag_pockets_test.exe build/mon_judge_test.exe build/crash_report_test.exe build/pad_focus_test.exe build/slots_test.exe build/slots_screen_test.exe
 	./build/gba_shadow_test.exe
 	./build/video_decode_test.exe
 	./build/gba_alias_test.exe
@@ -100,6 +100,7 @@ verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_ali
 	./build/bios_math_test.exe
 	./build/dma_test.exe
 	./build/flash_test.exe
+	./build/pad_focus_test.exe
 	./build/slots_test.exe
 	./build/slots_screen_test.exe
 	./build/rex_test.exe
@@ -228,7 +229,7 @@ build/3ds_move_split.o: CFLAGS += -iquote ../include
 build/3ds_move_split.o: include/3ds_move_split.h include/3ds_settings.h build/game_sources.stamp
 GAME_PLATFORM_OBJS += build/3ds_jukebox.o
 build/3ds_jukebox.o: include/3ds_jukebox.h
-GAME_PLATFORM_OBJS += build/3ds_bottom.o build/3ds_bottom_screen.o build/3ds_poketouch.o build/3ds_poketouch_options.o
+GAME_PLATFORM_OBJS += build/3ds_bottom.o build/3ds_bottom_screen.o build/3ds_poketouch.o build/3ds_poketouch_options.o build/3ds_pad_focus.o
 # Mystery Gift (OPTIONS): the list's reader and ledger, its screen, the request to the relay, and handing a gift to the game.
 GAME_PLATFORM_OBJS += build/3ds_gifts.o build/3ds_gift_screen.o build/3ds_gift_net.o build/3ds_gifts_game.o
 build/3ds_gifts.o: include/3ds_gifts.h
@@ -630,6 +631,10 @@ build/move_split_test.exe: tests/move_split_test.c src/3ds_move_split.c src/3ds_
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_SETTINGS_PATH='"build/move_split_test.cfg"' -Iinclude -iquote ../include tests/move_split_test.c src/3ds_move_split.c src/3ds_settings.c -o $@
 
+build/pad_focus_test.exe: tests/pad_focus_test.c src/3ds_pad_focus.c include/3ds_pad_focus.h
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/pad_focus_test.c src/3ds_pad_focus.c -o $@
+
 build/poketouch_options_test.exe: tests/poketouch_options_test.c src/3ds_poketouch_options.c src/3ds_settings.c src/3ds_jukebox.c include/3ds_jukebox.h include/3ds_poketouch_options.h include/3ds_poketouch.h include/3ds_settings.h
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -DCTR_SETTINGS_PATH='"build/poketouch_options_test.cfg"' -Iinclude tests/poketouch_options_test.c src/3ds_poketouch_options.c src/3ds_settings.c src/3ds_jukebox.c -o $@
@@ -885,6 +890,8 @@ $(GAME_DATA_OBJS) $(GAME_M4A_OBJS) $(GAME_SOUND_OBJS): ../asm/macros/music_voice
 
 build/3ds_video.o: include/3ds_fast_cells.h include/3ds_vram_track.h include/3ds_tile_decode.h src/3ds_intro_fallback.h src/3ds_intro_layers_impl.h src/3ds_intro_title_impl.h include/3ds_intro_native.h src/3ds_field_trail_impl.h src/3ds_line_brightness_impl.h src/3ds_obj_window_impl.h include/3ds_street_lamps.h src/3ds_street_lamps_impl.h
 build/3ds_fast_cells.o: include/3ds_fast_cells.h
+build/3ds_bottom.o: src/3ds_bottom_pad_impl.h include/3ds_pad_focus.h
+build/3ds_pad_focus.o: include/3ds_pad_focus.h
 build/3ds_poketouch.o: include/poketouch_assets.h include/3ds_poketouch.h src/3ds_gift_draw_impl.h include/3ds_slots_screen.h include/3ds_slots.h include/3ds_achievements.h $(wildcard src/3ds_ball_*_impl.h)
 build/3ds_bottom.o: include/3ds_storage_touch.h include/3ds_storage_bridge.h
 build/game/pokemon_storage_system_tasks.o build/game/pokemon_storage_system_menu.o build/game/pokemon_storage_system_data.o build/game/naming_screen.o: include/3ds_storage_bridge.h

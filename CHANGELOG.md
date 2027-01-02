@@ -4,6 +4,15 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 
 ## Unreleased
 
+### Added: everything by D-pad or by touch
+
+- **SELECT hands the D-pad to the lower screen** and gives it back. While it is there the character does not walk: the D-pad moves a cursor over HOME's keys, the status plate and the map, A acts and B steps back. X still uses the registered item.
+- **The map**: A on it, then the D-pad goes from place to place, A flies there once you can, L and R zoom. FLY chosen in the party opens it this way by itself.
+- **OPTIONS**: UP and DOWN choose a row, LEFT and RIGHT change it, L and R turn the pages, B goes back. The jukebox, the room code keypad, Mystery Gift, the notebook and the status panel work the same way.
+- **SORT**: SELECT changes the Bag's order; START opens the PC box's sort screen.
+- **By touch**: a tap on the map goes on through a message in the field, and a tap on the lower screen works as A on the title screens and the intro.
+- Checked on a computer only; not built for a console and not played.
+
 ### Changed
 
 - **The lower screen, redesigned**: every screen is now the same Poké Ball. The red half holds the content, the black band crosses it, the white half has a title and a two-line note, and the ball's round button is the only way out. One cursor, a small Poké Ball, marks what the D-pad is on. The screens that change most:

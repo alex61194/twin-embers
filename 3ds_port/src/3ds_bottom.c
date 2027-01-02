@@ -44,6 +44,7 @@
 #include "3ds_log.h"
 #include "3ds_summary.h"
 #include "3ds_poketouch.h"
+#include "3ds_pad_focus.h"
 #include "3ds_text_case_views.h"
 #include "3ds_poketouch_options.h"
 #include "3ds_achievements.h"
@@ -717,6 +718,9 @@ static struct {
 static int BackVisible(int mode);
 static int BackEnabled(int mode);
 static int FieldEnabled(int id);
+static uint16_t PadFilterKeys(uint16_t held);
+static const CtrInput *PadInput(int mode, const CtrInput *in);
+static void PadSnapshot(CtrPokeTouchView *t, int mode);
 
 /* Plan + injected keys. */
 static Plan sPlan;
@@ -1516,6 +1520,15 @@ static struct {
  * A field button, a battle, START or another screen gives it up, and the Pokemon chosen. */
 static int sFlyPick;
 extern void CtrPartyMenu_ClearFlyChoice(void);
+
+/* The D-pad on the lower screen (3ds_bottom_pad_impl.h). */
+static struct {
+    int on, map, ctx, code, count, mode;
+    int touch, x, y;            /* the touch A makes: frames left, where */
+    int free, locked, lockedFrames, repeat, age;
+    uint16_t swallow;
+    CtrPokeTouchRect rect;
+} sPad;
 
 void CtrBottom_BeginFlyPick(void)
 {
@@ -3985,8 +3998,12 @@ static void ProcessPokeTouch(const CtrInput *in)
         }
         sHome.down = 0;
         if (!sHome.dragging && sHome.lastX - sHome.downX <= MAP_TAP_SLOP && sHome.downX - sHome.lastX <= MAP_TAP_SLOP
-            && sHome.lastY - sHome.downY <= MAP_TAP_SLOP && sHome.downY - sHome.lastY <= MAP_TAP_SLOP)
-            HomeTap(sHome.downX, sHome.downY);
+            && sHome.lastY - sHome.downY <= MAP_TAP_SLOP && sHome.downY - sHome.lastY <= MAP_TAP_SLOP) {
+            if (sPad.lockedFrames > 8)
+                sRouteKey = K_A;        /* a script has the field (a message waits): the tap is its A */
+            else
+                HomeTap(sHome.downX, sHome.downY);
+        }
         sHome.dragging = 0;
         return;
     }
@@ -4172,6 +4189,7 @@ static struct {
 
 uint16_t CtrBottom_FilterGameKeys(uint16_t held)
 {
+    held = PadFilterKeys(held);
     /* Also in the router's busy frames: a held direction must not cancel its plan nor leak the pocket order. */
     if (CurrentMode() == MODE_BAG && CtrBottomBag_InBattle()
         && (CtrBottomBag_State() == BAG_LIST || sBatBag.pocketTarget >= 0))
@@ -4203,6 +4221,13 @@ uint16_t CtrBottom_FilterGameKeys(uint16_t held)
 
         held &= ~(K_LEFT | K_RIGHT | K_UP | K_DOWN);
         held |= (side & K_LEFT ? K_UP : 0) | (side & K_RIGHT ? K_DOWN : 0);
+    }
+    /* START is SORT's in a box that offers it, and nothing at all while its screen is up: the buttons are the port's. */
+    if (CurrentMode() == MODE_STORAGE_BOX && sHaveShown && sShown.mode == MODE_STORAGE_BOX && sShown.touch.box.on) {
+        if (sBoxSortOpen)
+            return 0;
+        if (sShown.touch.box.sortOn)
+            held &= ~K_START;
     }
     /* This field Bag has no SELECT move mode: FireRed's reorder would run unseen and deaf to touch. */
     if (CurrentMode() == MODE_BAG && FieldBagNative())
@@ -4366,6 +4391,8 @@ static void ProcessFieldBagTouch(const FieldList *f, const CtrInput *in)
         else if (state == BAG_LIST && sBagPlan.kind == BAGPLAN_NONE)
             BagPlanStart(list, BAGPLAN_PRESS, 0, 0, pocket < sFieldBag.pocketTarget ? K_RIGHT : K_LEFT);
     }
+    if ((CtrInput_Get()->physicalDown & CTR_KEY_SELECT) && ready && state == BAG_LIST && sShown.touch.bag.sortOn)
+        CtrBag_AskSort((sShown.touch.bag.sortMode + 1) % 3);     /* SORT (Extras) on SELECT: name, number, amount */
     if (in->touchActive && ready)
         hit = CtrPokeTouch_BagHit(&sShown.touch, (int)in->touchX, (int)in->touchY);
     if ((in->held & 0x3ffu) || !ready) {
@@ -5049,6 +5076,8 @@ static void ProcessNameTouch(const CtrInput *in)
 /* Touch of a storage screen never calls any Pokemon mutation function. Every
  * operation (including RELEASE, DEPOSIT and item changes) remains owned by
  * FireRed's task/controller; a touch yields only one real D-pad/A/B key. */
+#include "3ds_bottom_pad_impl.h"     /* the D-pad on the lower screen */
+
 static uint16_t StoreDirKey(int dir)
 {
     switch (dir) {
@@ -5137,8 +5166,10 @@ static void StoreBeginTouch(int mode, int hit)
 }
 static void ProcessStorageTouch(int mode, const CtrInput *in)
 {
-    if (sBoxSortOpen && (in->down & 0x3ffu))   /* a button of the console: the box is in charge again */
+    if (sBoxSortOpen && (in->down & K_B))
         sBoxSortOpen = 0;
+    else if (!sBoxSortOpen && (in->down & K_START) && sHaveShown && sShown.mode == mode && sShown.touch.box.on && sShown.touch.box.sortOn)
+        sBoxSortOpen = 1;       /* START: SORT (the box's own title is UP from the top row) */
     int gx = 0, gy = 0;
     int on = in->touchActive && CtrPokeTouch_ViewportToGba(
                         (int)in->touchX, (int)in->touchY, &gx, &gy);
@@ -5253,7 +5284,7 @@ static void RunStoragePlan(int mode)
 
 static int ProcessTouch(int mode)
 {
-    const CtrInput *in = CtrInput_Get();
+    const CtrInput *in = PadInput(mode, CtrInput_Get());
 
     /* A screen's touch state belongs to that screen. One left by a screen that closed in the middle of a touch (a physical B) would act on
      * the next: the Bag opening by itself on the pocket a tab had asked for, a half-made drag in the Pokedex. */
@@ -5408,6 +5439,10 @@ static int ProcessTouch(int mode)
             return ProcessSummaryGbaTouch(in);
         return HIT_NONE;
     }
+    /* No screen of the port's (the title, the intro): a tap is A. */
+    if (mode == MODE_OFF && in->touchDown && !sSession.active && sPendingScreen == PT_NONE && !SaveActive()
+        && !CtrBottom_IsFieldTransition() && !CtrBottomParty_UsesTopPresentation() && !(in->held & 0x3ffu))
+        sRouteKey = K_A;
     ProcessRouteTouch(mode, in);
     ProcessBack(mode, in);
     if (mode == MODE_CARD) {
@@ -5802,7 +5837,7 @@ void CtrBottom_Frame(void)
     }
     UpdateStorageOwner(mode);
     if (sFlyPick && (mode == MODE_BATTLE || NativeActive() || CtrPokeTouch_StartMenuOpen()
-                     || (mode == MODE_FIELD && (CtrInput_Get()->down & 0x3ffu)))) {
+                     || (mode == MODE_FIELD && !sPad.on && (CtrInput_Get()->down & 0x3ffu & ~(unsigned)K_SELECT)))) {
         sFlyPick = 0;                   /* the Party's FLY given up */
         CtrPartyMenu_ClearFlyChoice();
     }
@@ -5974,6 +6009,8 @@ void CtrBottom_Frame(void)
     sIdleFrames = state.mode == MODE_OFF && !sSession.active ? (sIdleFrames < IDLE_LOGO_FRAMES ? sIdleFrames + 1
                                                                                                  : sIdleFrames) : 0;
     state.idleLogo = (unsigned char)(sIdleFrames >= IDLE_LOGO_FRAMES);
+    if (!nav && !state.battleUi)
+        PadSnapshot(&state.touch, state.mode);
     ProfSpan(&sProf.frameSnapshot, profT);
     /* Party's and the Bag's viewport is drawn by the GPU, sampling the GBA
      * picture: the bottom screen goes through it while one is shown. */

@@ -2981,7 +2981,7 @@ static int MenuBandChanged(const CtrPokeTouchView *a, const CtrPokeTouchView *b)
     return 0;
 }
 
-void CtrPokeTouch_Draw(uint16_t *canvas, const CtrPokeTouchView *v)
+static void DrawView(uint16_t *canvas, const CtrPokeTouchView *v)
 {
     sCanvas = canvas;
     sKeepBg = 0;
@@ -3047,7 +3047,7 @@ static void MapRestoreRect(const CtrPokeTouchRect *r, CtrDirtyList *dirty)
     Mark(dirty, &c);
 }
 
-void CtrPokeTouch_Update(uint16_t *canvas, const CtrPokeTouchView *old, const CtrPokeTouchView *v, CtrDirtyList *dirty)
+static void UpdateView(uint16_t *canvas, const CtrPokeTouchView *old, const CtrPokeTouchView *v, CtrDirtyList *dirty)
 {
     int oldHasPage = old->options && !old->viewport && old->optPageCount > 1;
     int newHasPage = v->options && !v->viewport && v->optPageCount > 1;
@@ -3055,7 +3055,7 @@ void CtrPokeTouch_Update(uint16_t *canvas, const CtrPokeTouchView *old, const Ct
     sCanvas = canvas;
     sBallFull = BallFullView(v);
     if (BallFullView(old) && !sBallFull) {              /* out of a whole-screen view: nothing of it is kept, the screen is drawn again */
-        CtrPokeTouch_Draw(canvas, v);
+        DrawView(canvas, v);
         CtrDirty_Add(dirty, 0, 0, W, H);
         return;
     }
@@ -3086,7 +3086,7 @@ void CtrPokeTouch_Update(uint16_t *canvas, const CtrPokeTouchView *old, const Ct
     }
     if (IsHome(old) != IsHome(v) || sLayoutHome != IsHome(v)) {
         /* Into or out of HOME's layout (the one on the screen, whatever the old view says): everything moves, the whole screen is drawn again. */
-        CtrPokeTouch_Draw(canvas, v);
+        DrawView(canvas, v);
         CtrDirty_Add(dirty, 0, 0, W, H);
         return;
     }
@@ -3293,3 +3293,43 @@ void CtrPokeTouch_Embers(uint16_t *canvas, int on, int low, int pictureShown, Ct
 #include "3ds_field_chat_impl.h"
 #include "3ds_field_easychat_impl.h"
 #include "3ds_save_card_impl.h"
+
+/* The D-pad's cursor (3ds_bottom_pad_impl.h): a white ring with a red edge round the target, and the Poke Ball at its corner. */
+static void PadRing(const CtrPokeTouchView *v)
+{
+    const CtrPokeTouchRect *r = &v->padRect;
+    int x0, y0, x1, y1;
+
+    if (!v->padOn)
+        return;
+    x0 = r->x - 2 < 0 ? 0 : r->x - 2;
+    y0 = r->y - 2 < 0 ? 0 : r->y - 2;
+    x1 = r->x + r->w + 2 > W ? W : r->x + r->w + 2;
+    y1 = r->y + r->h + 2 > H ? H : r->y + r->h + 2;
+    for (int k = 0; k < 3; ++k) {
+        uint16_t c = k == 1 ? EM_WHITE : BL_BAND;
+
+        Fill(x0 + k, y0 + k, x1 - x0 - 2 * k, 1, c);
+        Fill(x0 + k, y1 - 1 - k, x1 - x0 - 2 * k, 1, c);
+        Fill(x0 + k, y0 + k, 1, y1 - y0 - 2 * k, c);
+        Fill(x1 - 1 - k, y0 + k, 1, y1 - y0 - 2 * k, c);
+    }
+    BfCursor(x0 > W - 11 ? W - 11 : x0, y0 > H - 11 ? H - 11 : y0);
+}
+
+void CtrPokeTouch_Draw(uint16_t *canvas, const CtrPokeTouchView *v)
+{
+    DrawView(canvas, v);
+    PadRing(v);
+}
+
+void CtrPokeTouch_Update(uint16_t *canvas, const CtrPokeTouchView *old, const CtrPokeTouchView *v, CtrDirtyList *dirty)
+{
+    if (old->padOn != v->padOn || (v->padOn && memcmp(&old->padRect, &v->padRect, sizeof(v->padRect)))) {
+        CtrPokeTouch_Draw(canvas, v);               /* the cursor moved: what it covered comes back */
+        CtrDirty_Add(dirty, 0, 0, W, H);
+        return;
+    }
+    UpdateView(canvas, old, v, dirty);
+    PadRing(v);                                     /* over whatever was redrawn under it */
+}
