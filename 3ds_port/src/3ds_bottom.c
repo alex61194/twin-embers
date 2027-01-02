@@ -210,6 +210,7 @@ extern int CtrBottomRepel_Steps(void);
 extern int CtrBottomRepel_Kind(void);
 extern int CtrBottomRepel_Length(int kind);
 extern int CtrBottomRepel_Use(int kind);
+extern int CtrBottomEgg_Steps(void);            /* daycare.c (recipe 0440): steps until the nearest Egg of the party hatches, 0 with none */
 extern void CtrGameBridge_SetTurbo(unsigned turbo);   /* 3ds_game_bridge.c: a speed chosen on HOME's panel */
 static int sHomePanel;                          /* HOME's status panel is open over the map */
 extern int CtrBottomWild_Zone(uint16_t *species, uint8_t *flags, uint8_t *how, int max);   /* wild_encounter.c (recipe 0269) */
@@ -1655,6 +1656,7 @@ static void HomeMapState(Snapshot *s)
     s->touch.homePanel = (uint8_t)(sHomePanel != 0);
     for (int k = 0; k < 3; ++k)
         s->touch.homeRepelHave[k] = (uint16_t)(sHomePanel ? CtrBottomRepel_Have(k) : 0);
+    s->touch.homeEggSteps = (uint16_t)(sHomePanel ? CtrBottomEgg_Steps() : 0);
     s->touch.mapGroup = (uint8_t)(sHome.view - 1);
     s->touch.mapVersion = (uint8_t)version;
     s->touch.mapOpen = (uint8_t)open;

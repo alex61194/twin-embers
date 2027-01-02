@@ -9,6 +9,7 @@
 #include "3ds_platform.h"
 #include "3ds_perf.h"
 #include "3ds_data_error_text.h"
+#include "3ds_crash_report.h"
 
 uint64_t CtrPerf_PlatformClock(void) { return svcGetSystemTick(); }
 
@@ -256,11 +257,28 @@ bool CtrLog_Enabled(void)
     return sLogMode != LOG_OFF;
 }
 
+/* The last lines the game logged, kept in RAM for the crash report (crash.txt): every line while port.log is on, only the errors when
+ * it is off (so a game that plays normally pays nothing for it). */
+static CtrCrashRing sCrashRing;
+static LightLock sCrashLock;
+static char sBuildLabel[48];
+
+void CtrPlatform_SetBuildLabel(const char *label)
+{
+    snprintf(sBuildLabel, sizeof(sBuildLabel), "%s", label ? label : "");
+}
+
+static void CrashKeep(const char *line)
+{
+    LightLock_Lock(&sCrashLock);
+    CtrCrash_Push(&sCrashRing, line);
+    LightLock_Unlock(&sCrashLock);
+}
+
 void CtrLog_Write(CtrLogCategory category, const char *format, ...)
 {
-    (void)category;
     if (sLogMode == LOG_UNINIT) LogInit();
-    if (sLogMode == LOG_OFF) return;
+    if (sLogMode == LOG_OFF && category != CTR_LOG_ERROR) return;
     char stack[512];
     char *line = stack;
     va_list args;
@@ -283,6 +301,13 @@ void CtrLog_Write(CtrLogCategory category, const char *format, ...)
     }
     length += prefix;
     line[length++] = '\n';
+    line[length] = 0;
+    CrashKeep(line);
+    if (sLogMode == LOG_OFF)
+    {
+        if (line != stack) free(line);
+        return;
+    }
     if (sLogMode != LOG_ASYNC)
     {
         LogAppend(line, (size_t)length);
@@ -313,14 +338,40 @@ static void PrintErrorRow(void *ctx, const char *text, size_t length)
 /* The error screen: the bottom console taken back from the lower-screen UI (consoleInit
  * resets its format and buffering), the message word-wrapped, and the game held there
  * until A, so the reason is read instead of the app closing on its own. */
+/* sdmc:/3ds/twinembers/crash.txt: what the screen says, the build and the last log lines (3ds_crash_report.h). Best effort: a card
+ * that cannot be written leaves the screen as it was. True when the file is on the card. */
+static bool WriteCrashReport(const char *heading, const char *title, const char *detail)
+{
+    static char text[4096];
+    size_t length, written;
+    FILE *file;
+
+    (void)CtrLog_Enabled();             /* settles the session clock the uptime is read against */
+    LightLock_Lock(&sCrashLock);
+    length = CtrCrash_Format(text, sizeof(text), sBuildLabel, heading, title, detail, &sCrashRing,
+                             (unsigned long)(CtrPlatform_Milliseconds() - sLogStartMs));
+    LightLock_Unlock(&sCrashLock);
+    mkdir("sdmc:/3ds", 0777);
+    mkdir("sdmc:/3ds/twinembers", 0777);
+    file = fopen("sdmc:/3ds/twinembers/crash.txt", "wb");
+    if (file == NULL)
+        return false;
+    written = fwrite(text, 1, length, file);
+    return fclose(file) == 0 && written == length;
+}
+
 void CtrPlatform_ShowError(const char *heading, const char *title, const char *detail)
 {
+    bool saved = WriteCrashReport(heading, title, detail);
+
     consoleInit(GFX_BOTTOM, NULL);
     printf("\x1b[2J");
     CtrError_WrapText(heading, PrintErrorRow, NULL);
     CtrError_WrapText(title, PrintErrorRow, NULL);
     if (detail != NULL)
         CtrError_WrapText(detail, PrintErrorRow, NULL);
+    if (saved)
+        CtrError_WrapText("Report saved: /3ds/twinembers/crash.txt\nSend that file when you report this.", PrintErrorRow, NULL);
     CtrError_WrapText("Press A to exit.", PrintErrorRow, NULL);
     while (aptMainLoop())
     {

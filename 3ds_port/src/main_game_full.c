@@ -225,6 +225,7 @@ int main(void)
         CtrPlatform_Fatal("FireRed compositor init failed");
     BindVideo();
     CtrVideo_SetBuildLabel(CTR_BUILD_LABEL);
+    CtrPlatform_SetBuildLabel(CTR_BUILD_LABEL);
     CtrLog_Write(CTR_LOG_VIDEO, "video initialized");
     /* Bottom UI takes the bottom screen after boot logs; console stays as
      * fallback when bottom is disabled or fails. First FIELD redraw overwrites
