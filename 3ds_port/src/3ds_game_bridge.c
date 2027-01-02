@@ -1089,7 +1089,7 @@ void VBlankIntrWait(void)
         CtrPlatform_ShowError("twinembers save error",
                               "The game could not be written to the SD card, so the last save may be incomplete.",
                               "Check the card (write-protect switch, free space) before playing again. "
-                              "twinembers.sav.bak in /3ds/twinembers/ holds the save from the last start.");
+                              "The .bak file beside your save in /3ds/twinembers/ holds the save from the last start.");
     /* GBA scanline order per frame: VCount match at line 150 advances the
      * m4a PCM ring (m4aSoundVSync), then VBlank at line 160 mixes the fresh
      * slice (SoundMain). Dispatching only VBlank left pcmDmaCounter stuck. */
