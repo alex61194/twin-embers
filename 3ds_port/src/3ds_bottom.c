@@ -46,6 +46,7 @@
 #include "3ds_poketouch.h"
 #include "3ds_text_case_views.h"
 #include "3ds_poketouch_options.h"
+#include "3ds_achievements.h"
 #include "3ds_ui_strings.h"
 #include "3ds_perf.h"
 #include "3ds_lang.h"
@@ -115,6 +116,12 @@ extern int CtrBattle_CanRun(void);
 extern int CtrBattle_BagBlocked(void);
 extern unsigned CtrBattle_CatchPercent(unsigned item);
 extern unsigned CtrSave_Stat(int which);
+extern unsigned CtrSave_Nuz(int which);          /* battle_setup.c (recipe 0470): areas used, Pokemon lost, this area used, the level cap */
+extern unsigned CtrSave_Grave(int index, unsigned *level, uint8_t *name);
+extern unsigned CtrSave_DexSeen(void);
+extern unsigned CtrSave_BadgeCount(void);
+extern unsigned CtrSave_DexCaught(void);
+extern void CtrText_CopyFireRed(const uint8_t *src, char *out, unsigned size);
 extern int CtrBattle_MoveDamage(unsigned move, unsigned *low, unsigned *high);
 extern int CtrBattle_MoveCursor(void);
 extern int CtrBattle_TargetCursor(void);
@@ -299,6 +306,8 @@ extern unsigned CtrSave_PlayHours(void);
 extern unsigned CtrSave_PlayMinutes(void);
 extern unsigned CtrSave_Money(void);
 extern unsigned CtrSettings_Turbo(void);
+extern unsigned CtrSettings_Achievements(void);                 /* 3ds_settings.c */
+extern void CtrSettings_UnlockAchievements(unsigned mask);
 extern unsigned CtrNightWild_Second(void);
 extern int CtrField_TryOpenCard(void);
 extern int CtrBottomCard_IsOpen(void);
@@ -1652,6 +1661,8 @@ static void PlateFill(CtrPokeTouchView *t)
         t->homeRepelItem[k] = (uint16_t)CtrBottomRepel_Item(k);
 }
 
+#include "3ds_bottom_home_panel_impl.h"   /* HOME's panel pages: statistics, achievements, Nuzlocke (recipe 0470) */
+
 static void HomeMapState(Snapshot *s)
 {
     const char *const sRegions[PT_MAP_COUNT] = {BOTTOM_TR(44), BOTTOM_TR(45), BOTTOM_TR(46), BOTTOM_TR(47)};
@@ -1676,10 +1687,7 @@ static void HomeMapState(Snapshot *s)
     SafariFill(&s->touch);
     PlateFill(&s->touch);
     s->touch.homePanel = (uint8_t)(sHomePanel != 0);
-    s->touch.homeStatsOn = (uint8_t)(CtrOptions_ExtraStats() != 0);
-    s->touch.homeStats = (uint8_t)(sHomePanel && sHomeStats && s->touch.homeStatsOn);
-    for (int k = 0; k < 6; ++k)
-        s->touch.homeStat[k] = s->touch.homeStats ? CtrSave_Stat(k) : 0;
+    HomePanelPages(&s->touch);
     for (int k = 0; k < 3; ++k)
         s->touch.homeRepelHave[k] = (uint16_t)(sHomePanel ? CtrBottomRepel_Have(k) : 0);
     s->touch.mapGroup = (uint8_t)(sHome.view - 1);
@@ -3921,9 +3929,9 @@ static void ProcessPokeTouch(const CtrInput *in)
                 if (sHomeStats) {
                     if (hit == PT_PANEL_OUT)
                         sHomePanel = 0;
-                    sHomeStats = 0;             /* a tap on the statistics page goes back to the panel */
-                } else if (hit == PT_PANEL_STATS && CtrOptions_ExtraStats())
-                    sHomeStats = 1;
+                    sHomeStats = hit == PT_PANEL_OUT ? 0 : HomePageNext(sHomeStats);   /* a tap on a page shows the next, the last goes back to the panel */
+                } else if (hit == PT_PANEL_STATS && HomePageNext(0))
+                    sHomeStats = HomePageNext(0);
                 else if (hit >= PT_PANEL_TURBO && hit < PT_PANEL_TURBO + 4)
                     CtrGameBridge_SetTurbo(hit == PT_PANEL_TURBO ? 0u : (unsigned)(hit - PT_PANEL_TURBO) + 1u);
                 else if (hit >= PT_PANEL_REPEL && hit < PT_PANEL_REPEL + 3 && CtrPokeTouch_Enabled(PT_BAG))

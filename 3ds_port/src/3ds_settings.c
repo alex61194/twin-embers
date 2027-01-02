@@ -40,6 +40,7 @@ static int sHour = 24;      /* HOUR: FIXED's half hour, 24 is 12:00 (hour=) */
 static int sTypeMatchup;    /* TYPE MATCHUP: 0 shown, 1 hidden (typematchup=) */
 static int sTextInstant;    /* TEXT SPEED: 1 Instant, while the save says FAST (textinstant=) */
 static int sMoveDetails;    /* MOVE DETAILS: 0 shown, 1 hidden (movedetails=) */
+static unsigned sAchv;                   /* ACHIEVEMENTS: the unlocked ones, a bit each (achv=, in hex) */
 static int sExtra[CTR_EXTRA_COUNT];      /* EXTRAS: extraN= */
 static int sCheat[CTR_CHEAT_COUNT];      /* TRUCOS: cheatN= */
 static const uint8_t kCheatMax[CTR_CHEAT_COUNT] = {1, 6, 1, 1, 3, 1, 1};
@@ -190,6 +191,8 @@ static void Load(void)
             sTextInstant = value != 0;
         else if (sscanf(line, "movedetails=%u", &value) == 1)
             sMoveDetails = value != 0;
+        else if (sscanf(line, "achv=%x", &value) == 1)
+            sAchv = value;
         else if (strncmp(line, "extra", 5) == 0 && line[5] >= '0' && line[5] < '0' + CTR_EXTRA_COUNT && sscanf(line + 6, "=%u", &value) == 1)
             sExtra[line[5] - '0'] = value != 0;
         else if (strncmp(line, "cheat", 5) == 0 && line[5] >= '0' && line[5] < '0' + CTR_CHEAT_COUNT && sscanf(line + 6, "=%u", &value) == 1)
@@ -300,6 +303,8 @@ static void Format(char *text, size_t size)
         length += snprintf(text + length, size - (size_t)length, "textinstant=1\n");
     if (sMoveDetails && length > 0 && (size_t)length < size)
         length += snprintf(text + length, size - (size_t)length, "movedetails=1\n");
+    if (sAchv && length > 0 && (size_t)length < size)
+        length += snprintf(text + length, size - (size_t)length, "achv=%x\n", sAchv);
     for (int i = 0; i < CTR_EXTRA_COUNT; ++i)
         if (sExtra[i] && length > 0 && (size_t)length < size)
             length += snprintf(text + length, size - (size_t)length, "extra%d=1\n", i);
@@ -536,6 +541,21 @@ void CtrSettings_SetExtra(int id, int on)
     if (id < 0 || id >= CTR_EXTRA_COUNT || on == sExtra[id])
         return;
     sExtra[id] = on;
+    Save();
+}
+
+unsigned CtrSettings_Achievements(void)
+{
+    Load();
+    return sAchv;
+}
+
+void CtrSettings_UnlockAchievements(unsigned mask)
+{
+    Load();
+    if ((sAchv | mask) == sAchv)
+        return;
+    sAchv |= mask;
     Save();
 }
 
