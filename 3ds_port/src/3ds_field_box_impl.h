@@ -24,6 +24,17 @@ static const CtrPokeTouchRect sFXAsk = {12, 56, 160, 82};
 static const CtrPokeTouchRect sFXChoosePrev = {22, 86, 30, 32}, sFXChooseNext = {132, 86, 30, 32};
 static const CtrPokeTouchRect sFXChooseName = {56, 86, 72, 32};
 static const CtrPokeTouchRect sFXMarkCard = {12, 46, 160, 110};
+static CtrPokeTouchRect FXSortMode(int i)              /* SORT's four orders, in a row under the title */
+{
+    CtrPokeTouchRect r = {(int16_t)(4 + 61 * i), 32, 56, 26};
+    return r;
+}
+static CtrPokeTouchRect FXSortCell(int pos)
+{
+    CtrPokeTouchRect r = {(int16_t)(4 + 40 * (pos % 6)), (int16_t)(62 + 15 * (pos / 6)), 38, 13};
+    return r;
+}
+static const CtrPokeTouchRect sFXSortTitle = {4, 4, 240, 24}, sFXSortBack = {184, 136, 60, 28};
 static const CtrPokeTouchRect sFXMarkOk = {20, 118, 70, 30}, sFXMarkCancel = {94, 118, 70, 30};
 
 /* The marking card's four marks, in a row under the Pokemon's icon. */
@@ -72,6 +83,14 @@ int CtrPokeTouch_BoxHit(const CtrPokeTouchView *v, int x, int y)
     y -= BxShiftY();
     if (!b->on)
         return ST_HIT_NONE;
+    if (b->sortScreen && b->state == PT_BOX_STATE_BOX) {    /* SORT's own screen: its four orders and BACK */
+        for (int i = 0; i < 4; ++i) {
+            CtrPokeTouchRect r = FXSortMode(i);
+            if (UiIn(&r, x, y))
+                return ST_HIT_SORT_MODE + i;
+        }
+        return UiIn(&sFXSortBack, x, y) ? ST_HIT_SORT_BACK : ST_HIT_NONE;
+    }
     switch (b->state) {
     case PT_BOX_STATE_MESSAGE:
         return y < 168 && x < 248 ? PT_BOX_HIT_MESSAGE : ST_HIT_NONE;
@@ -120,6 +139,8 @@ int CtrPokeTouch_BoxHit(const CtrPokeTouchView *v, int x, int y)
         return ST_HIT_BUTTON_PARTY;
     if (UiIn(&sFXClose, x, y))
         return ST_HIT_BUTTON_CLOSE;
+    if (b->sortOn && UiIn(&sFXHand, x, y))
+        return ST_HIT_BUTTON_SORT;
     for (int i = 0; i < PT_BOX_SLOTS; ++i) {
         CtrPokeTouchRect r = FXCell(i);
         if (UiIn(&r, x, y))
@@ -313,6 +334,10 @@ static void FXSide(const CtrPokeTouchBox *b)
                buttons && b->pos == 0);
     BxLlButton(&sFXClose, LlPick(buttons && b->pos == 1, &kEmSlate), CtrUiText(UIS_BOX_CLOSE), b->pressed == ST_HIT_BUTTON_CLOSE,
                buttons && b->pos == 1);
+    if (b->sortOn && !b->holding && !(b->items && b->handItem)) {   /* nothing in hand: the plate is SORT's button */
+        BxLlButton(h, LlPick(0, &kEmGold), CtrUiText(UIS_SORT), b->pressed == ST_HIT_BUTTON_SORT, 0);
+        return;
+    }
     /* The Pokemon in hand, on a sunk plate; MOVE ITEMS: the item in hand. */
     if (sStyleBall)
         BmCard(h->x, h->y, h->w, h->h);
@@ -466,6 +491,31 @@ static void FXMarks(const CtrPokeTouchBox *b)
     }
 }
 
+/* SORT's screen: the box's name and SORT, the four orders (the last one used lit), the thirty places as they are now, a line on what it does,
+ * and BACK. A tap on an order sorts the box at once; the places show the result. */
+static void FXSortScreen(const CtrPokeTouchBox *b)
+{
+    static const int label[4] = {UIS_SORT_NAME, UIS_SORT_NUMBER, UIS_SORT_LEVEL, UIS_SORT_TYPE};
+    char name[32], title[64];
+    CtrPokeTouchRect note = {4, 0, 176, 13};
+
+    FNText(b->boxName, (int)sizeof(b->boxName), name, (int)sizeof(name));
+    snprintf(title, sizeof(title), "%s  -  %s", name, CtrUiText(UIS_SORT));
+    FXButton(&sFXSortTitle, title, &kEmCream, 0);
+    for (int i = 0; i < 4; ++i) {
+        CtrPokeTouchRect r = FXSortMode(i);
+
+        BxLlButton(&r, LlPick(b->sortMode == i, &kEmCream), CtrUiText(label[i]), b->pressed == ST_HIT_SORT_MODE + i, b->sortMode == i);
+    }
+    for (int i = 0; i < PT_BOX_SLOTS; ++i) {
+        CtrPokeTouchRect r = FXSortCell(i);
+
+        UiRoundFill(r.x, r.y, r.w, r.h, 4, b->slot[i].species ? UI_RGB(236, 220, 216) : (sStyleBall ? UI_RGB(244, 238, 238) : UI_RGB(52, 14, 14)));
+    }
+    UiTextCentered(CtrUiText(UIS_SORT_BOX_NOTE), &note, 143, sStyleBall ? EM_WHITE : UI_RGB(240, 200, 170), sStyleBall ? BL_DEEP : UI_RGB(30, 8, 8), 1);
+    BxLlButton(&sFXSortBack, &kEmCream, CtrUiText(UIS_SORT_BACK), b->pressed == ST_HIT_SORT_BACK, 0);
+}
+
 static void FBoxFrame(const CtrPokeTouchView *v)
 {
     const CtrPokeTouchBox *b = &v->box;
@@ -473,6 +523,11 @@ static void FBoxFrame(const CtrPokeTouchView *v)
     EmSurface();
     if (!sBallFull)
         TsBgRect(PT_VIEW_X - 4, PT_VIEW_Y - 4, PT_VIEW_W + 8, PT_VIEW_H + 8);
+    if (b->sortScreen && b->state == PT_BOX_STATE_BOX) {
+        FXSortScreen(b);
+        sUiS = &sUiNavy;
+        return;
+    }
     FXTitle(b);
     FXGrid(b);
     FXSide(b);

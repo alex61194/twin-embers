@@ -90,7 +90,7 @@ verify: all verify-host verify-game-core build/gpu_regs_probe.o build/main_game_
 	$(DEVKITARM)/bin/arm-none-eabi-readelf -h $(TARGET).elf | grep -q 'Machine:.*ARM'
 	@test -s $(TARGET).3dsx
 
-verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_alias_test.exe build/input_test.exe build/bios_test.exe build/bios_semantics_test.exe build/bios_math_test.exe build/dma_test.exe build/flash_test.exe build/rex_test.exe build/obj_window_test.exe build/map_edge_test.exe build/poketouch_options_test.exe build/forwarder_test.exe build/type_chart_test.exe build/text_case_test.exe build/dirty_rect_test.exe build/leafgreen_test.exe build/night_wild_test.exe build/move_split_test.exe build/screenshot_test.exe build/audio_cadence_test.exe build/audio_catchup_test.exe build/vram_track_test.exe build/fast_forward_test.exe build/settings_test.exe build/settings_reload_test.exe build/looks_test.exe build/wl_test.exe build/wl_crypto_test.exe build/wl_uds_test.exe build/wl_glue_test.exe build/palette_fade_test.exe build/day_night_test.exe build/street_lamps_test.exe build/data_error_text_test.exe build/cgb_audio_test.exe build/cgb_blep_test.exe build/audio_mix_test.exe build/battle_gen4_test.exe build/battle_hud_test.exe build/shake_pointer_test.exe build/wilds_core_test.exe build/wilds_settings_test.exe build/party_grid_test.exe build/follower_trail_test.exe build/follower_mood_test.exe build/bag_pockets_test.exe
+verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_alias_test.exe build/input_test.exe build/bios_test.exe build/bios_semantics_test.exe build/bios_math_test.exe build/dma_test.exe build/flash_test.exe build/rex_test.exe build/obj_window_test.exe build/map_edge_test.exe build/poketouch_options_test.exe build/forwarder_test.exe build/type_chart_test.exe build/text_case_test.exe build/dirty_rect_test.exe build/leafgreen_test.exe build/night_wild_test.exe build/move_split_test.exe build/box_sort_test.exe build/screenshot_test.exe build/audio_cadence_test.exe build/audio_catchup_test.exe build/vram_track_test.exe build/fast_forward_test.exe build/settings_test.exe build/settings_reload_test.exe build/looks_test.exe build/wl_test.exe build/wl_crypto_test.exe build/wl_uds_test.exe build/wl_glue_test.exe build/palette_fade_test.exe build/day_night_test.exe build/street_lamps_test.exe build/data_error_text_test.exe build/cgb_audio_test.exe build/cgb_blep_test.exe build/audio_mix_test.exe build/battle_gen4_test.exe build/battle_hud_test.exe build/shake_pointer_test.exe build/wilds_core_test.exe build/wilds_settings_test.exe build/party_grid_test.exe build/follower_trail_test.exe build/follower_mood_test.exe build/bag_pockets_test.exe
 	./build/gba_shadow_test.exe
 	./build/video_decode_test.exe
 	./build/gba_alias_test.exe
@@ -120,6 +120,7 @@ verify-host: build/gba_shadow_test.exe build/video_decode_test.exe build/gba_ali
 	./build/bag_pockets_test.exe
 	./build/night_wild_test.exe
 	./build/move_split_test.exe
+	./build/box_sort_test.exe
 	./build/screenshot_test.exe
 	./build/audio_cadence_test.exe
 	./build/audio_catchup_test.exe
@@ -209,6 +210,9 @@ build/3ds_night_wild.o: include/3ds_night_wild.h build/game_sources.stamp
 # PHYSICAL/SPECIAL SPLIT (an Extras switch): the move's class for the damage and the move cards.
 GAME_PLATFORM_OBJS += build/3ds_screenshot.o
 build/3ds_screenshot.o: include/3ds_screenshot.h
+GAME_PLATFORM_OBJS += build/3ds_box_sort.o
+build/3ds_box_sort.o: CFLAGS += -iquote ../include
+build/3ds_box_sort.o: include/3ds_box_sort.h build/game_sources.stamp
 GAME_PLATFORM_OBJS += build/3ds_move_split.o
 build/3ds_move_split.o: CFLAGS += -iquote ../include
 build/3ds_move_split.o: include/3ds_move_split.h include/3ds_settings.h build/game_sources.stamp
@@ -576,6 +580,10 @@ build/night_wild_test.exe: tests/night_wild_test.c src/3ds_night_wild.c include/
 build/screenshot_test.exe: tests/screenshot_test.c src/3ds_screenshot.c include/3ds_screenshot.h
 	@mkdir -p build
 	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/screenshot_test.c src/3ds_screenshot.c -o $@
+
+build/box_sort_test.exe: tests/box_sort_test.c src/3ds_box_sort.c include/3ds_box_sort.h
+	@mkdir -p build
+	gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinclude tests/box_sort_test.c src/3ds_box_sort.c -o $@
 
 build/move_split_test.exe: tests/move_split_test.c src/3ds_move_split.c src/3ds_settings.c include/3ds_move_split.h build/game_sources.stamp
 	@mkdir -p build

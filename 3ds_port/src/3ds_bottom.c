@@ -1287,15 +1287,27 @@ static void FieldNameFill(CtrPokeTouchView *v, int pressed)
 
 /* A PC box, drawn here while FireRed's box is in a state the port draws (MOVE ITEMS too; not carrying several or
  * marking one). While it does not take a key the picture last shown stays. */
+/* SORT for the PC's boxes (Extras): its screen is open, and the order last asked for (-1: none yet). Drawn over the box by BoxSnapshot. */
+static int sBoxSortOpen, sBoxSortMode = -1;
+extern int CtrBottomStorage_CanSort(void);
+extern void CtrBox_AskSort(int mode);
+
 static void BoxSnapshot(Snapshot *s)
 {
     CtrPokeTouchBox *b = &s->touch.box;
 
+    if (!CtrBottomStorage_BoxOpen())
+        sBoxSortOpen = 0;
     if (!CtrBottomStorage_BoxFill(b))
         return;
     if (b->state == PT_BOX_STATE_BUSY && sHaveShown && sShown.mode == MODE_STORAGE_BOX && sShown.touch.box.on)
         *b = sShown.touch.box;
     b->pressed = (int16_t)(sStoreTouch.active && sStoreTouch.inside ? sStoreTouch.hit : -1);
+    b->sortOn = (uint8_t)(b->state == PT_BOX_STATE_BOX && !b->items && CtrBottomStorage_CanSort() != 0);   /* SORT (Extras) */
+    if (!b->sortOn)
+        sBoxSortOpen = 0;
+    b->sortScreen = (uint8_t)sBoxSortOpen;
+    b->sortMode = (int8_t)sBoxSortMode;
     s->touch.viewport = 0;
 }
 
@@ -5100,6 +5112,18 @@ static int StoreHit(int mode, int gx, int gy)
 static void StoreBeginTouch(int mode, int hit)
 {
     StorePlanClear();
+    if (mode == MODE_STORAGE_BOX && hit == ST_HIT_BUTTON_SORT) {         /* SORT (Extras): its screen opens, nothing is sent to the box */
+        sBoxSortOpen = 1;
+        return;
+    }
+    if (mode == MODE_STORAGE_BOX && sBoxSortOpen) {
+        if (hit >= ST_HIT_SORT_MODE && hit < ST_HIT_SORT_MODE + 4) {
+            sBoxSortMode = hit - ST_HIT_SORT_MODE;
+            CtrBox_AskSort(sBoxSortMode);
+        } else if (hit == ST_HIT_SORT_BACK)
+            sBoxSortOpen = 0;
+        return;
+    }
     if (hit == PT_BOX_HIT_MESSAGE) {
         sRouteKey = K_A;                /* the box's message waits for A */
         return;
@@ -5142,6 +5166,8 @@ static void StoreBeginTouch(int mode, int hit)
 }
 static void ProcessStorageTouch(int mode, const CtrInput *in)
 {
+    if (sBoxSortOpen && (in->down & 0x3ffu))   /* a button of the console: the box is in charge again */
+        sBoxSortOpen = 0;
     int gx = 0, gy = 0;
     int on = in->touchActive && CtrPokeTouch_ViewportToGba(
                         (int)in->touchX, (int)in->touchY, &gx, &gy);

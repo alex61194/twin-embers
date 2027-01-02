@@ -392,6 +392,9 @@ typedef struct {
     int16_t pressed;                /* the hit code under a held touch, or -1 */
     /* MOVE ITEMS: the items the Pokemon hold (a tag on each), the item in hand, and the one under the cursor with
      * its name and description for the note. */
+    uint8_t sortOn;                 /* SORT (Extras): the button is offered on the plate of the hand */
+    uint8_t sortScreen;             /* the sort screen is shown instead of the box */
+    int8_t sortMode;                /* the order last used (0 name, 1 number, 2 level, 3 type), -1 none yet */
     uint8_t items;
     uint16_t slotItem[PT_BOX_SLOTS];
     uint16_t partyItem[6];

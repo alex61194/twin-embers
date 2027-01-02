@@ -9,7 +9,7 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 Two new OPTIONS pages, Extras 1 and Extras 2, hold ten switches. All are off until chosen, and none changes the save. None of this has been played in the game or run in an emulator; each entry says what was checked.
 
 - **Phys/Special:** the class of a move (Attack or Sp. Atk) follows the move, as in Gen 4, and not its type. The move cards say Physical or Special by the move too. Recipe 0420; checked on a computer only (`move_split_test`).
-- **Sort:** the Bag's Items and Poké Balls pockets are put in A to Z order each time the Bag opens (not in a battle). Recipe 0426. The PC boxes are not sorted: no sorting buttons were built.
+- **Sort:** the Bag's Items and Poké Balls pockets are put in order each time the Bag opens (not in a battle), and three buttons on the lower screen's Bag (A-Z, game order, amount) sort them again at once (recipes 0426, 0428). In the PC, the plate under PARTY and CLOSE BOX is a SORT button when nothing is in hand: its screen sorts the open box by name, number, level or type (recipe 0429, `3ds_box_sort.c`). The buttons and the box sort have not been tried on a console or an emulator.
 - **Rematches:** a Pokémon Center heal makes ordinary trainers ready to fight again (not gym leaders, the Elite Four, the Champion, the rival, Giovanni, Team Rocket or the scientists). Recipe 0424.
 - **Hard mode:** trainers' Pokémon are two levels and a tenth higher, and BAG is closed in trainer battles. Recipe 0421.
 - **Statistics:** HOME's status panel gets a page with steps, battles, Pokémon caught, trainer battles, Pokémon Center visits and play time (tap the money block). Recipe 0425.
