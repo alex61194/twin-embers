@@ -489,6 +489,20 @@ int main(int argc, char **argv)
               update(&sh,&pt); if(dir) ppm(dir,"box_party_shiny"); update(&pt,&b2); }
             b2.box.pos=8; update(&old,&b2); b2.box.area=ST_AREA_TITLE; update(&old,&b2);
             b2.box.area=ST_AREA_BUTTONS; b2.box.pos=1; update(&old,&b2); b2.box.pos=0; b2.box.pressed=ST_HIT_BUTTON_PARTY; update(&old,&b2); b2.box.pressed=-1;
+            { CtrPokeTouchView so=b2; so.box.area=ST_AREA_BOX; so.box.pos=3; so.box.sortOn=1; so.box.sortMode=-1; update(&old,&so); if(dir) ppm(dir,"box_sort_button");
+              so.box.sortScreen=1; so.box.sortMode=2; update(&old,&so); if(dir) ppm(dir,"box_sort_screen");
+              if(getenv("PT_STYLE") && atoi(getenv("PT_STYLE"))==1) {   /* hit codes in the Poke Ball style (the frame is shifted by the layout) */
+                CtrPokeTouchRect dummy; (void)dummy;
+                int found[4]={0,0,0,0}, back=0, none=0;
+                for(int y=0;y<240;++y) { for(int x=0;x<320;++x) { int h=CtrPokeTouch_BoxHit(&so,x,y); if(h>=ST_HIT_SORT_MODE && h<ST_HIT_SORT_MODE+4) found[h-ST_HIT_SORT_MODE]++; else if(h==ST_HIT_SORT_BACK) back++; else if(h==ST_HIT_NONE) none++; else assert(0); } }
+                for(int i=0;i<4;++i) { assert(found[i]>500); }
+                assert(back>500 && none>0);
+                so.box.sortScreen=0; int sortPix=0;
+                for(int y=0;y<240;++y) { for(int x=0;x<320;++x) { if(CtrPokeTouch_BoxHit(&so,x,y)==ST_HIT_BUTTON_SORT) sortPix++; } }
+                assert(sortPix>1000); so.box.sortOn=0;
+                for(int y=0;y<240;++y) { for(int x=0;x<320;++x) { assert(CtrPokeTouch_BoxHit(&so,x,y)!=ST_HIT_BUTTON_SORT); } }
+              }
+            }
             b2.box.area=ST_AREA_PARTY; b2.box.pos=2; for(int i=0;i<6;++i) b2.box.party[i].species=1+i; update(&old,&b2); if(dir) ppm(dir,"box_party");
         {
             CtrPokeTouchView b3=s; CtrPokeTouchView o3; memset(&o3,0,sizeof(o3)); o3.selected=o3.pressed=PT_NONE;
@@ -515,6 +529,9 @@ int main(int argc, char **argv)
             { const CtrPokeTouchView base=b3; CtrPokeTouchView b4=b3; b4.bag.kind=PT_BAG_KIND_SHOP; strcpy(b4.bag.title,"BUY"); b4.bag.money=12400; b4.bag.use=PT_BAG_USE_FIELD; b4.bag.showOwned=1; b4.bag.owned=3;
               for(int i=0;i<PT_BAG_ROWS;++i) b4.bag.row[i].price=(uint16_t)(300+i*400);
               update(&b3,&b4); if(dir) ppm(dir,"bag_shop");
+              b4=base; b4.bag.sortOn=1; b4.bag.sortMode=2; update(&b3,&b4); if(dir) ppm(dir,"bag_sort");
+              if(getenv("PT_STYLE") && atoi(getenv("PT_STYLE"))==1) { assert(CtrPokeTouch_BagHit(&b4,284+15,34+16)==PT_BAG_HIT_SORT && CtrPokeTouch_BagHit(&b4,284+15,70+16)==PT_BAG_HIT_SORT+1 && CtrPokeTouch_BagHit(&b4,284+15,106+16)==PT_BAG_HIT_SORT+2);
+                b4.bag.sortOn=0; assert(CtrPokeTouch_BagHit(&b4,284+15,34+16)==-1); }
               b4=base; b4.bag.pocket=1; b4.bag.regX=b4.bag.row[1].item; b4.bag.cursor=2; update(&b3,&b4); if(dir) ppm(dir,"bag_keys");
               b4=base; b4.bag.state=PT_BAG_STATE_ACTIONS; b4.bag.menuCount=4; b4.bag.menuCursor=1; strcpy(b4.bag.menuName[0],"USE"); strcpy(b4.bag.menuName[1],"GIVE"); strcpy(b4.bag.menuName[2],"TOSS"); strcpy(b4.bag.menuName[3],"CANCEL");
               update(&b3,&b4); if(dir) ppm(dir,"bag_menu");

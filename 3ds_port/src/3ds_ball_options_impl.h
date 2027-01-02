@@ -94,13 +94,13 @@ static void BallLookPanel(const CtrPokeTouchView *v)
 static void BallOptionsScreen(const CtrPokeTouchView *v)
 {
     char body[2 * PT_BAR_LEN + 2];                                      /* both note lines: the second one finishes the sentence */
-    int dots = v->optPageCount > 8 ? 8 : v->optPageCount;      /* eight pages now: the title keeps its 200 px, the dots start at 216 */
+    int dots = v->optPageCount > 10 ? 10 : v->optPageCount;    /* ten pages now: the title keeps its 170 px, the dots start at 192 */
 
     snprintf(body, sizeof(body), "%s%s%s", v->bar[1], v->bar[1][0] && v->bar[2][0] ? " " : "", v->bar[2]);
     sBallExitR = (CtrPokeTouchRect){240, 162, 74, 38};
     EmSurface();
     TsBallGround(BO_BAND_Y);
-    UiText(v->optPageName, 14, 10, v->optPagePressed ? BL_PINK : EM_WHITE, BL_DEEP, 1, 200);
+    UiText(v->optPageName, 14, 10, v->optPagePressed ? BL_PINK : EM_WHITE, BL_DEEP, 1, 170);
     for (int d = 0; d < dots; ++d)
         UiRoundFill(312 - (dots - d) * 12, 13, 7, 7, 3, d == v->optPage ? EM_WHITE : BL_HAIR);
     Fill(8, 30, 304, 1, BL_HAIR);
