@@ -8,6 +8,8 @@
 #include "main.h"
 #include "intro.h"
 #include "m4a.h"
+#include "sound.h"
+#include "pokemon.h"
 #include "scanline_effect.h"
 #include "sprite.h"
 #include "dma3.h"
@@ -30,6 +32,7 @@
 #include "3ds_flash.h"
 #include "3ds_log.h"
 #include "3ds_poketouch_options.h"
+#include "3ds_jukebox.h"
 #include "3ds_screenshot.h"
 #include "3ds_platform.h"
 #include "3ds_video.h"
@@ -1159,4 +1162,43 @@ void CtrWilds_Log(const char *line)
 int CtrWilds_LogOn(void)
 {
     return CtrLog_Enabled();
+}
+
+/* JUKEBOX (3ds_jukebox.h, OPTIONS, Extras). A tune is started as the map music: the music state machine (sound.c, MapMusicMain) plays it, and the
+ * map's own tune is put back from the number remembered when the first tune was chosen; the field takes its tune back by itself at the next
+ * map anyway. A cry is the game's own, played at the centre. */
+static u16 sJukeBefore;
+static u8 sJukeOn;
+
+void CtrJukebox_Play(int song)
+{
+    if (song <= 0 || song > 0xFFFE)
+        return;
+    if (!sJukeOn) {
+        sJukeBefore = GetCurrentMapMusic();
+        sJukeOn = 1;
+    }
+    PlayNewMapMusic((u16)song);
+}
+
+void CtrJukebox_Restore(void)
+{
+    if (!sJukeOn)
+        return;
+    sJukeOn = 0;
+    if (sJukeBefore != 0)
+        PlayNewMapMusic(sJukeBefore);
+    else
+        StopMapMusic();
+}
+
+void CtrJukebox_Cry(int national)
+{
+    u16 species;
+
+    if (national < 1 || national > CTR_JUKEBOX_CRIES)
+        return;
+    species = NationalPokedexNumToSpecies((u16)national);
+    if (species != SPECIES_NONE)
+        PlayCry_Normal(species, 0);
 }
