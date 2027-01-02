@@ -19,25 +19,24 @@ static const CtrPokeTouchRect sFBTitle = {4, 4, 240, 24};
 #define FB_DEPTH 2
 
 /* ---- Poke Ball: the Bag, the TM Case, the Berry Pouch, a mart and the item PC on the whole lower screen (320 x 240) ----
- * Words for the pockets on top; five plain rows, the chosen one a white pill; a thread for the rail; a dark band at y 160 with the exit piece on it;
- * under the band, white: the item's note. The popups (menu, question, quantity, message) keep their own rectangles, drawn over the dimmed
- * screen on the canvas moved by (BL_POP_X, BL_POP_Y). The touch codes are the Bag's own. */
-#define BL_BAND_Y 160
+ * At the left the pockets as three keys with the game's own pictures, the open one's name and the player's bag, open at that pocket, with the chosen
+ * item over its corner (a case, a mart and the item PC have their own picture there); at the right six rows, the chosen one a white pill with the
+ * cursor, and a thin rail (a slider); under the band the item's note; the button goes back. The popups (menu, question, quantity, message) keep their
+ * own rectangles, drawn over the dimmed screen on the canvas moved by (BL_POP_X, BL_POP_Y). The touch codes are the Bag's own. */
 #define BL_POP_X 36
-#define BL_POP_Y 20
+#define BL_POP_Y 6
+#define FB_CLASSIC_ROWS 5                               /* what the earlier layout (FBRow) has room for */
 static CtrPokeTouchRect BLTab(int i)
 {
-    CtrPokeTouchRect r = {(int16_t)(8 + 102 * i), 4, 100, 26};
+    CtrPokeTouchRect r = {(int16_t)(6 + 37 * i), 6, 35, 30};
     return r;
 }
 static CtrPokeTouchRect BLRow(int i)
 {
-    CtrPokeTouchRect r = {8, (int16_t)(34 + 25 * i), 232, 24};
+    CtrPokeTouchRect r = {124, (int16_t)(5 + 27 * i), 178, 25};
     return r;
 }
-static const CtrPokeTouchRect sBLTitle = {8, 4, 304, 26};
-static const CtrPokeTouchRect sBLUp = {244, 34, 36, 24}, sBLRail = {244, 58, 36, 64}, sBLDown = {244, 122, 36, 22};
-static const CtrPokeTouchRect sBLExit = {238, 146, 76, 38};
+static const CtrPokeTouchRect sBLRail = {302, 5, 18, 162};
 
 static CtrPokeTouchRect FBRow(int i)
 {
@@ -78,16 +77,10 @@ static int FBBallListHit(const CtrPokeTouchBag *b, int x, int y)
         if (UiIn(&r, x, y))
             return PT_BAG_HIT_TAB + i;
     }
-    if (UiIn(&sBLExit, x, y))
-        return PT_BAG_HIT_QTY_CANCEL;                   /* the exit piece: B, as CLOSE BAG's row did */
-    if (b->count + 1 > PT_BAG_ROWS) {
-        if (UiIn(&sBLUp, x, y))
-            return b->first > 0 ? PT_BAG_HIT_UP : -1;
-        if (UiIn(&sBLDown, x, y))
-            return b->first + PT_BAG_ROWS <= b->count ? PT_BAG_HIT_DOWN : -1;
-        if (UiIn(&sBLRail, x, y))
-            return PT_BAG_HIT_RAIL;
-    }
+    if (UiIn(&sBfExit, x, y))
+        return PT_BAG_HIT_QTY_CANCEL;                   /* the round button: B, as CLOSE BAG's row did */
+    if (b->count + 1 > PT_BAG_ROWS && UiIn(&sBLRail, x, y))
+        return PT_BAG_HIT_RAIL;
     for (int i = 0; i < PT_BAG_ROWS; ++i) {
         CtrPokeTouchRect r = BLRow(i);
 
@@ -137,7 +130,7 @@ int CtrPokeTouch_BagHit(const CtrPokeTouchView *v, int x, int y)
             if (UiIn(&sFBRail, x, y))
                 return PT_BAG_HIT_RAIL;
         }
-        for (int i = 0; i < PT_BAG_ROWS; ++i) {
+        for (int i = 0; i < FB_CLASSIC_ROWS; ++i) {
             CtrPokeTouchRect r = FBRow(i);
             if (b->first + i <= b->count && UiIn(&r, x, y))
                 return PT_BAG_HIT_ROW + i;
@@ -353,7 +346,7 @@ static void FBList(const CtrPokeTouchBag *b)
 {
     FBTabs(b);
     for (int pass = 0; pass < 2; ++pass)                /* the chosen row last: its ring lies in the gaps its neighbours' cards leave */
-        for (int i = 0; i < PT_BAG_ROWS; ++i)
+        for (int i = 0; i < FB_CLASSIC_ROWS; ++i)
             if ((pass == 1) == (b->first + i == b->cursor))
                 FBRowDraw(b, i);
     if (b->count + 1 > PT_BAG_ROWS)
@@ -446,111 +439,118 @@ static void FBMessage(const CtrPokeTouchBag *b)
 static int FBSelectedCount(const CtrPokeTouchBag *b);
 static void FBTag(int *right, int base, int nameW, int room, int y, const char *text, uint16_t top, uint16_t bottom, uint16_t type);
 
-/* Poke Ball: the pockets are words, the open one white and underlined; a case or a mart shows its title and, at a mart, the money in plain text. */
-static void FBBallTabs(const CtrPokeTouchBag *b)
+/* The player's bag (graphics/interface/bag_male or bag_female, 64x64) open at the pocket: its frames are closed, BALLS, ITEMS, KEY ITEMS. */
+static void FBBallBagPicture(int pocket, int female, int x, int y)
 {
-    if (b->kind != PT_BAG_KIND_BAG) {
-        UiText(b->title, sBLTitle.x + 8, sBLTitle.y + 9, EM_WHITE, BL_DEEP, 1, sBLTitle.x + sBLTitle.w - 80);
-        if (b->kind == PT_BAG_KIND_SHOP) {
-            char money[16];
+    static uint8_t px[64 * 64];
+    static uint16_t pal[16];
+    static int have = -1, ok;
+    int frame = pocket == 0 ? 2 : pocket == 1 ? 3 : 1, key = female * 4 + frame;
 
-            snprintf(money, sizeof(money), "\xc2\xa5%u", (unsigned)b->money);
-            UiText(money, sBLTitle.x + sBLTitle.w - 8 - UiTextWidth(money, 1), sBLTitle.y + 9, BL_PINK, BL_DEEP, 1, sBLTitle.x + sBLTitle.w);
+    if (have != key) {
+        static uint8_t tiles[64 * 256 / 2];
+        uint8_t colours[32];
+        uint32_t len = 0;
+        uint8_t *packed = CtrData_Load(female ? "graphics/interface/bag_female.4bpp.lz" : "graphics/interface/bag_male.4bpp.lz", &len);
+        int n = 0;
+
+        have = key;
+        if (packed) {
+            n = PokeTouch_Lz77(packed, len, tiles, sizeof(tiles));
+            free(packed);
         }
-        Fill(sBLTitle.x, sBLTitle.y + sBLTitle.h, sBLTitle.w, 1, BL_HAIR);
-        return;
+        ok = n >= (frame + 1) * 64 * 64 / 2 && PokeTouch_LoadLz("graphics/interface/bag.gbapal.lz", colours, sizeof(colours)) == 32;
+        for (int i = 0; ok && i < 16; ++i)
+            pal[i] = GbaColor((unsigned)colours[i * 2] | (unsigned)colours[i * 2 + 1] << 8);
+        for (int v = 0; ok && v < 64; ++v)
+            for (int u = 0; u < 64; ++u)
+                px[v * 64 + u] = (uint8_t)((tiles[(frame * 64 + v / 8 * 8 + u / 8) * 32 + v % 8 * 4 + u % 8 / 2] >> (u & 1) * 4) & 15);
     }
-    for (int i = 0; i < 3; ++i) {
-        CtrPokeTouchRect r = BLTab(i);
-        const char *label = CtrUiText(sFBTabLabel[i]);
-        int on = b->pocket == i, tw = UiTextWidth(label, 1), x = r.x + (r.w - tw) / 2;
-
-        if (!FBTabsTappable(b) && !on)                  /* the item PC's Bag: only the pocket it is locked in, so no word looks tappable */
-            continue;
-        UiText(label, x, r.y + 8, on ? EM_WHITE : BL_PINK, BL_DEEP, 1, r.x + r.w);
-        if (on)
-            UiRoundFill(x, r.y + r.h - 3, tw, 3, 1, EM_WHITE);
-    }
-    Fill(8, 30, 304, 1, BL_HAIR);
+    if (ok)
+        UiImage(px, pal, 64, 64, 64, x, y, 1, 1);
 }
 
-/* Poke Ball: a row is its icon (on a white disc), name and count or price in plain text; the chosen one a white pill with a red dot. The row
- * after the last item (CLOSE) is the exit piece on the band. */
+/* Poke Ball, the left of the Bag: the pockets (the item PC's Bag cannot change them: only the one it is locked in), or a case's name, and the picture. */
+static void FBBallSide(const CtrPokeTouchBag *b, int female)
+{
+    static const uint16_t icon[3] = {13, 360, 4};       /* FireRed's items for the three pockets: a Potion, the Bicycle, a Poke Ball */
+    const char *name = b->kind == PT_BAG_KIND_BAG ? CtrUiText(sFBTabLabel[b->pocket < 3 ? b->pocket : 0]) : b->title;
+    int bag = b->kind == PT_BAG_KIND_BAG;
+    char fit[40];
+
+    for (int i = 0; i < 3 && bag; ++i) {
+        CtrPokeTouchRect r = BLTab(i);
+
+        if (!FBTabsTappable(b) && b->pocket != i)
+            continue;
+        BfPill(r.x, r.y, r.w, r.h, b->pocket == i, b->pressed == PT_BAG_HIT_TAB + i);
+        BItemDraw(icon[i], r.x + (r.w - 24) / 2, r.y + 3, 1);
+    }
+    Em2Fit(name, 114, fit, sizeof(fit));
+    UiText(fit, 61 - UiTextWidth(fit, 1) / 2, bag ? 43 : 12, EM_WHITE, BL_DEEP, 1, 120);
+    if (b->kind == PT_BAG_KIND_SHOP) {
+        char money[16];
+        int w;
+
+        snprintf(money, sizeof(money), "\xc2\xa5%u", (unsigned)b->money);
+        w = UiTextWidth(money, 1) + 18;
+        BfPill(61 - w / 2, 28, w, 19, 1, 0);
+        UiText(money, 61 - w / 2 + 9, 33, BL_REDTXT, BL_WHITE, 1, 118);
+    }
+    BfPlate(61, 104, 46, BF_CREAM);
+    if (bag)
+        FBBallBagPicture(b->pocket, female, 29, 70);
+    else if (b->titleItem || b->selItem)
+        BItemDraw(b->titleItem ? b->titleItem : b->selItem, 37, 80, 2);
+    if (b->selItem && (bag || b->titleItem)) {
+        BfDisc(98, 143, 17, BM_CARD_EDGE);
+        BfDisc(98, 143, 15, EM_WHITE);
+        BItemDraw(b->selItem, 86, 131, 1);
+    }
+}
+
+/* Poke Ball: a row is its icon on a dark disc (a cream one when chosen), name and count or price; the chosen one a white pill with the cursor. The row
+ * after the last item (CLOSE) is the round button. */
 static void FBBallRow(const CtrPokeTouchBag *b, int i)
 {
     CtrPokeTouchRect r = BLRow(i);
-    int index = b->first + i, selected = index == b->cursor, nameX, nameRight = r.x + r.w - 10;
-    char text[12];
+    int index = b->first + i, selected = index == b->cursor, held = b->pressed == PT_BAG_HIT_ROW + i, nameX = r.x + (selected ? 46 : 34), nameRight = r.x + r.w - 9;
+    uint16_t face = BfPillFace(selected, held), ink = selected ? BL_REDTXT : EM_WHITE, dim = selected ? BL_REDTXT : BL_PINK;
+    char text[12], fit[40];
 
     if (index >= b->count)
         return;
+    BfPill(r.x, r.y, r.w, r.h, selected, held);
+    BfDisc(r.x + 17, r.y + 12, 11, selected ? BF_CREAM : BF_PILL_DARK);
+    BItemDraw(b->row[i].item, r.x + 5, r.y, 1);
     if (selected)
-        UiRoundFill(r.x, r.y, r.w, r.h, 11, BL_WHITE);
-    else if (i)
-        Fill(r.x + 8, r.y - 1, r.w - 16, 1, BL_HAIR);
-    if (!selected)
-        TsDisc(r.x + 16, r.y + 12, 11, BL_WHITE);
-    BItemDraw(b->row[i].item, r.x + 4, r.y - 1, 1);
-    if (selected) {
-        TsDisc(r.x + 34, r.y + 12, 3, BL_REDTXT);
-        nameX = r.x + 44;
-    } else
-        nameX = r.x + 34;
+        BfCursor(r.x + 32, r.y + 7);
     if (b->kind == PT_BAG_KIND_SHOP) {
         snprintf(text, sizeof(text), "\xc2\xa5%u", (unsigned)b->row[i].price);
-        UiText(text, nameRight - UiTextWidth(text, 1), r.y + 8, selected ? BL_REDTXT : EM_WHITE, selected ? BL_WHITE : BL_DEEP, 1, nameRight + 2);
-        nameRight -= UiTextWidth(text, 1) + 10;
+        UiText(text, nameRight - UiTextWidth(text, 1), r.y + 8, dim, face, 1, nameRight + 2);
+        nameRight -= UiTextWidth(text, 1) + 6;
     } else if (b->kind == PT_BAG_KIND_BAG && b->pocket == 1 && b->row[i].item && (b->row[i].item == b->regX || b->row[i].item == b->regY)) {
         const char *key = b->row[i].item == b->regX ? "X" : "Y";
 
-        TsDisc(nameRight - 6, r.y + 12, 8, selected ? BL_REDTXT : BL_WHITE);
-        UiText(key, nameRight - 6 - UiTextWidth(key, 1) / 2, r.y + 8, selected ? BL_WHITE : BL_REDTXT, selected ? BL_REDTXT : BL_WHITE, 1, nameRight + 4);
-        nameRight -= 20;
+        BfDisc(nameRight - 5, r.y + 12, 8, selected ? BL_REDTXT : BL_WHITE);
+        UiText(key, nameRight - 5 - UiTextWidth(key, 1) / 2, r.y + 8, selected ? BL_WHITE : BL_REDTXT, selected ? BL_REDTXT : BL_WHITE, 1, nameRight + 4);
+        nameRight -= 18;
     } else if (b->kind != PT_BAG_KIND_BAG ? b->row[i].qty != 0 : b->pocket != 1) {
         snprintf(text, sizeof(text), "x%u", b->row[i].qty > 999 ? 999 : b->row[i].qty);
-        UiText(text, nameRight - UiTextWidth(text, 1), r.y + 8, selected ? UI_RGB(150, 140, 140) : BL_PINK, selected ? BL_WHITE : BL_DEEP, 1, nameRight + 2);
-        nameRight -= UiTextWidth(text, 1) + 10;
+        UiText(text, nameRight - UiTextWidth(text, 1), r.y + 8, dim, face, 1, nameRight + 2);
+        nameRight -= UiTextWidth(text, 1) + 6;
     }
-    UiText(b->row[i].name, nameX, r.y + 8, selected ? BL_REDTXT : EM_WHITE, selected ? BL_WHITE : BL_DEEP, 1, nameRight);
-}
-
-/* Poke Ball: the rail is a thread with a white thumb; the two arrows (their zones above) are small triangles at its ends. */
-static void FBBallRail(const CtrPokeTouchBag *b)
-{
-    int total = b->count + 1, range = total - PT_BAG_ROWS, railY = sBLRail.y, railH = sBLRail.h, thumbH = railH * PT_BAG_ROWS / total, thumbY, cx = sBLRail.x + sBLRail.w / 2;
-    int upOn = b->first > 0, downOn = b->first + PT_BAG_ROWS <= b->count;
-
-    if (thumbH < 14)
-        thumbH = 14;
-    thumbY = range > 0 ? (railH - thumbH) * (b->first < range ? b->first : range) / range : 0;
-    UiRoundFill(cx - 1, railY, 3, railH, 1, BL_DEEP);
-    UiRoundFill(cx - 1, railY + thumbY, 3, thumbH, 1, EM_WHITE);
-    for (int k = 0; k < 6; ++k) {
-        UiRoundFill(cx - k, sBLUp.y + 4 + k, 2 * k + 1, 1, 0, upOn ? EM_WHITE : BL_HAIR);
-        UiRoundFill(cx - (5 - k), sBLDown.y + 14 + k, 2 * (5 - k) + 1, 1, 0, downOn ? EM_WHITE : BL_HAIR);
-    }
-}
-
-/* Poke Ball: the exit piece, straddling the band; white with a dark outline, the one with the cursor on it ringed in red when the Bag's cursor is on CLOSE. */
-static void FBBallExit(const CtrPokeTouchBag *b)
-{
-    const char *label = CTR_TR("EXIT", "SALIR", "ZUR\xC3\x9C" "CK", "SORTIR");     /* short: the piece is 76 px wide */
-    int on = b->cursor >= b->count && b->state == PT_BAG_STATE_LIST, tw = UiTextWidth(label, 1);
-
-    UiRoundFill(sBLExit.x, sBLExit.y, sBLExit.w, sBLExit.h, 5, BL_BAND);
-    UiRoundFill(sBLExit.x + 3, sBLExit.y + 3, sBLExit.w - 6, sBLExit.h - 6, 4, on ? BL_REDTXT : BL_WHITE);
-    if (tw > sBLExit.w - 10)
-        tw = sBLExit.w - 10;
-    UiText(label, sBLExit.x + (sBLExit.w - tw) / 2, sBLExit.y + (sBLExit.h - UI_TEXT_H) / 2, on ? EM_WHITE : BL_BAND, on ? BL_REDTXT : BL_WHITE, 1, sBLExit.x + sBLExit.w - 4);
+    Em2Fit(b->row[i].name, nameRight - nameX, fit, sizeof(fit));
+    UiText(fit, nameX, r.y + 8, ink, face, 1, nameRight + 2);
 }
 
 /* The note on the white under the band: the item, its tags (type, owned, money, count) and its description. */
 static void FBBallNote(const CtrPokeTouchBag *b)
 {
-    int left = 14, ty = BL_BAND_Y + 14;
+    int left = 14, ty = BF_NOTE_Y;
 
     if (b->selItem) {
-        int base = 226, right = base, room = 200, nameW = UiTextWidth(b->selName, 1), count = FBSelectedCount(b), before;
+        int base = 252, right = base, room = 238, nameW = UiTextWidth(b->selName, 1), count = FBSelectedCount(b), before;
         char tag[32];
 
         if (b->moveType >= 0)
@@ -573,28 +573,27 @@ static void FBBallNote(const CtrPokeTouchBag *b)
             FBTag(&right, base, nameW, room, ty, tag, LL_RIB_TOP, LL_RIB_BOT, 0);
         }
         UiText(b->selName, left, ty, BL_BAND, BL_WHITE, 1, right);
-        MenuWrap(b->selDesc, left, ty + 20, 212, 3, 12, UI_RGB(132, 128, 130), BL_WHITE);
+        BfNoteBody(b->selDesc, ty + 15, BF_NOTE_W);
     } else
         UiText(b->kind != PT_BAG_KIND_BAG ? b->closeName : CtrUiText(b->count ? UIS_BAG_CLOSE : UIS_BAG_EMPTY), left, ty, UI_RGB(132, 128, 130), BL_WHITE, 1, 226);
 }
 
-/* The whole Poke Ball Bag: the red ground and the white under the band, the words, rows and thread, the exit piece, the note, and over the
+/* The whole Poke Ball Bag: the frame, the pockets and the bag, the rows and their rail, the note, and over the
  * dimmed screen whatever the Bag has open (its popups are centred by moving the canvas). */
 static void BallBagScreen(const CtrPokeTouchView *v)
 {
     const CtrPokeTouchBag *b = &v->bag;
     uint16_t *base = sCanvas;
 
-    sBallExitR = sBLExit;
-    EmSurface();
-    TsBallGround(BL_BAND_Y);
-    FBBallTabs(b);
+    BfGround(2, 0);
+    if (b->state == PT_BAG_STATE_LIST && (b->cursor >= b->count || b->pressed == PT_BAG_HIT_QTY_CANCEL))
+        BfButton(BF_EXIT_X, BF_EXIT_Y, BF_EXIT_R, b->pressed == PT_BAG_HIT_QTY_CANCEL, b->cursor >= b->count ? 2 : 1, 0);
+    FBBallSide(b, v->playerFemale);
     for (int i = 0; i < PT_BAG_ROWS; ++i)
         FBBallRow(b, i);
     if (b->count + 1 > PT_BAG_ROWS)
-        FBBallRail(b);
+        BfRail(sBLRail.x + 5, sBLRail.y + 1, sBLRail.h - 2, b->first, PT_BAG_ROWS, b->count + 1);
     FBBallNote(b);
-    FBBallExit(b);
     if (b->state == PT_BAG_STATE_ACTIONS || b->state == PT_BAG_STATE_YESNO || b->state == PT_BAG_STATE_QUANTITY || b->state == PT_BAG_STATE_MESSAGE) {
         CtrPokeTouchRect dim = {0, 0, W, H};
 

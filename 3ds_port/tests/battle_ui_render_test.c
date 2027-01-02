@@ -519,10 +519,17 @@ int main(int argc, char **argv)
     v.move[3].present = 0;
     settle(&old, &v); old = v; put(out, "03_moves"); hits(&v);
 #ifndef BATTLE_UI_BEFORE
+    if (sStyleBall) {
+        /* Poke Ball: cards of 152 x 66 at x 6 and 162, y 32 and 101; the button of the ball is the way back. */
+        assert(CtrBattleUi_Hit(&v, 80, 60) == 0 && CtrBattleUi_Hit(&v, 240, 60) == 1 && CtrBattleUi_Hit(&v, 80, 130) == 2);
+        assert(CtrBattleUi_Hit(&v, 240, 130) == -1 && CtrBattleUi_Hit(&v, 160, 60) == -1 && CtrBattleUi_Hit(&v, 100, 200) == -1);
+        assert(CtrBattleUi_Hit(&v, 286, 192) == BUI_CANCEL && CtrBattleUi_Hit(&v, 286, 230) == -1);
+    } else {
     /* Llama: the move cards are 150 x 53 at x 8 and 162, y 36 and 93; CANCEL is the tall slate button right of the text window (an empty slot answers nothing). */
     assert(CtrBattleUi_Hit(&v, 8 + 75, 36 + 25) == 0 && CtrBattleUi_Hit(&v, 162 + 75, 36 + 25) == 1 && CtrBattleUi_Hit(&v, 8 + 75, 93 + 25) == 2);
     assert(CtrBattleUi_Hit(&v, 162 + 75, 93 + 25) == -1 && CtrBattleUi_Hit(&v, 159, 60) == -1 && CtrBattleUi_Hit(&v, 100, 200) == -1);
     assert(CtrBattleUi_Hit(&v, 240 + 36, 154 + 40) == BUI_CANCEL && CtrBattleUi_Hit(&v, 240 + 36, 154 + 77) == BUI_CANCEL && CtrBattleUi_Hit(&v, 240 + 36, 153) == -1);
+    }
 #endif
 #ifndef BATTLE_UI_BEFORE
     if (getenv("BATTLE_UI_MATCHUPS")) {
@@ -542,32 +549,34 @@ int main(int argc, char **argv)
         w.showCursor = 0;
         settle(&old, &w); old = w; put(out, "03b_move_matchups");
         for (k = 0; k < 4; ++k) {
-            const CtrPokeTouchRect *r = &sBCard[k];
+            const CtrPokeTouchRect card = sStyleBall ? BrCard(k) : sBCard[k], *r = &card;
+            const int y0 = sStyleBall ? 26 : 34, x0 = sStyleBall ? 62 : 13, x1 = sStyleBall ? 144 : 86;
             int found = 0;
 
-            for (int y = r->y + 34; y < r->y + 47; ++y)
-                for (int x = r->x + 13; x < r->x + 86; ++x)
+            for (int y = r->y + y0; y < r->y + y0 + 13; ++y)
+                for (int x = r->x + x0; x < r->x + x1; ++x)
                     found += at(x, y) == fill[k];
             assert(found >= 12);           /* the mark is there, in the colour of its meaning */
             for (int c = 0; c < 4; ++c)
                 if (c != k) {
                     int other = 0;
 
-                    for (int y = r->y + 34; y < r->y + 47; ++y)
-                        for (int x = r->x + 13; x < r->x + 86; ++x)
+                    for (int y = r->y + y0; y < r->y + y0 + 13; ++y)
+                        for (int x = r->x + x0; x < r->x + x1; ++x)
                             other += at(x, y) == fill[c];
                     assert(other == 0);    /* and in no other */
                 }
         }
         /* A neutral hit draws nothing: the row of the first card has none of its colour any more. */
         {
-            const CtrPokeTouchRect *r = &sBCard[0];
+            const CtrPokeTouchRect card = sStyleBall ? BrCard(0) : sBCard[0], *r = &card;
+            const int y0 = sStyleBall ? 26 : 34, x0 = sStyleBall ? 62 : 13, x1 = sStyleBall ? 144 : 86;
             int left = 0;
 
             w.move[0].matchup = CTR_FX_NONE;
             settle(&old, &w); old = w;
-            for (int y = r->y + 34; y < r->y + 47; ++y)
-                for (int x = r->x + 13; x < r->x + 86; ++x)
+            for (int y = r->y + y0; y < r->y + y0 + 13; ++y)
+                for (int x = r->x + x0; x < r->x + x1; ++x)
                     left += at(x, y) == fill[0];
             assert(left == 0);
         }
@@ -678,8 +687,13 @@ int main(int argc, char **argv)
     v.target[1].present = 0;
     settle(&old, &v); old = v; put(out, "05_targets"); hits(&v);
 #ifndef BATTLE_UI_BEFORE
+    if (sStyleBall) {
+        assert(CtrBattleUi_Hit(&v, 80, 60) == 0 && CtrBattleUi_Hit(&v, 240, 60) == -1);
+        assert(CtrBattleUi_Hit(&v, 80, 130) == 2 && CtrBattleUi_Hit(&v, 240, 130) == 3 && CtrBattleUi_Hit(&v, 286, 192) == BUI_CANCEL);
+    } else {
     assert(CtrBattleUi_Hit(&v, 8 + 75, 36 + 25) == 0 && CtrBattleUi_Hit(&v, 162 + 75, 36 + 25) == -1);
     assert(CtrBattleUi_Hit(&v, 8 + 75, 93 + 25) == 2 && CtrBattleUi_Hit(&v, 162 + 75, 93 + 25) == 3 && CtrBattleUi_Hit(&v, 240 + 36, 154 + 40) == BUI_CANCEL);
+    }
 #endif
     v.pressed = 0; settle(&old, &v); old = v; v.pressed = -1; settle(&old, &v); old = v;
 
@@ -702,9 +716,14 @@ int main(int argc, char **argv)
     settle(&old, &v); old = v; put(out, "07_bag"); hits(&v);
     /* The scroll rail is a slider: the arrows are their own buttons, the rail between them takes a press anywhere on it, and its target
      * runs from the first item at the top to the last at the bottom, never going back. */
+    if (sStyleBall) {
+        assert(CtrBattleUi_Hit(&v, 310, 20) == BUI_BAG_RAIL && CtrBattleUi_Hit(&v, 310, 150) == BUI_BAG_RAIL && CtrBattleUi_Hit(&v, 286, 192) == BUI_BAG_CANCEL);
+        assert(CtrBattleUi_Hit(&v, 200, 15) == BUI_BAG_ROW && CtrBattleUi_Hit(&v, 200, 150) == BUI_BAG_ROW + 4 && CtrBattleUi_Hit(&v, 220, 195) == BUI_BAG_ROW + 1);   /* USE: the chosen row */
+    } else {
     assert(CtrBattleUi_Hit(&v, 180, 165) == BUI_BAG_DOWN);
     assert(CtrBattleUi_Hit(&v, 180, 40) == -1);                       /* the up arrow with nothing above */
     assert(CtrBattleUi_Hit(&v, 180, 80) == BUI_BAG_RAIL && CtrBattleUi_Hit(&v, 180, 140) == BUI_BAG_RAIL);
+    }
     {
         int last = -1;
 
@@ -714,15 +733,15 @@ int main(int argc, char **argv)
             assert(t >= last && t >= 0 && t <= v.bag.count - 1);
             last = t;
         }
-        assert(CtrBattleUi_BagRailTarget(&v.bag, 40) == 0 && CtrBattleUi_BagRailTarget(&v.bag, 170) == v.bag.count - 1);
+        assert(CtrBattleUi_BagRailTarget(&v.bag, sStyleBall ? 10 : 40) == 0 && CtrBattleUi_BagRailTarget(&v.bag, 170) == v.bag.count - 1);
     }
     v.pressed = BUI_BAG_ROW + 2; settle(&old, &v); old = v; v.pressed = -1; settle(&old, &v); old = v;
     /* The Berry Pouch in the Bag: BERRIES beside the title, which takes the whole width without it. */
     v.bag.berries = 365; settle(&old, &v); old = v;
-    assert(CtrBattleUi_Hit(&v, 260, 16) == BUI_BAG_BERRIES);
+    assert(CtrBattleUi_Hit(&v, sStyleBall ? 60 : 260, 16) == BUI_BAG_BERRIES);
     v.pressed = BUI_BAG_BERRIES; settle(&old, &v); old = v; put(out, "08_bag_berries_pressed"); v.pressed = -1; settle(&old, &v); old = v;
     v.bag.berries = 0; settle(&old, &v); old = v;
-    assert(CtrBattleUi_Hit(&v, 260, 16) == -1);
+    assert(CtrBattleUi_Hit(&v, sStyleBall ? 60 : 260, 16) == -1);
     v.bag.menuCount = 2; v.bag.menuCursor = 0; names(v.bag.menuName[0], 12, "USE"); names(v.bag.menuName[1], 12, "CANCEL");
     settle(&old, &v); old = v; put(out, "09_bag_menu"); hits(&v);
     v.bag.menuCount = 0; names(v.bag.message, sizeof(v.bag.message), "The POKeMON's HP was restored by 50 points.");
@@ -758,7 +777,7 @@ int main(int argc, char **argv)
             for (int x = 0; x < W; ++x)
                 if (TsGet(x, y) == GOLD && !plain[y * W + x]) {
                     if (y < 59 && x >= 162 + 52) ++after;
-                    else if (y >= 59 && y < 112 && x < 8 + 48) ++corner;
+                    else if (y >= 59 && y < 112 && x < 8 + 48 + (sStyleBall ? 4 : 0)) ++corner;
                     else ++elsewhere;
                 }
         assert(after == 23 && corner == 23 && elsewhere == 0);
@@ -766,11 +785,19 @@ int main(int argc, char **argv)
     }
 #endif
 #ifndef BATTLE_UI_BEFORE
+    if (sStyleBall) {
+        /* Poke Ball: cards of 152 x 52 at x 6 and 162, y 5, 60 and 115. */
+        assert(CtrBattleUi_Hit(&v, 80, 30) == BUI_PTY_SLOT && CtrBattleUi_Hit(&v, 240, 30) == BUI_PTY_SLOT + 1);
+        assert(CtrBattleUi_Hit(&v, 240, 85) == BUI_PTY_SLOT + 3 && CtrBattleUi_Hit(&v, 80, 140) == BUI_PTY_SLOT + 4);
+        assert(CtrBattleUi_Hit(&v, 80, 58) == -1 && CtrBattleUi_Hit(&v, 160, 30) == -1 && CtrBattleUi_Hit(&v, 100, 200) == -1);
+        assert(CtrBattleUi_Hit(&v, 286, 192) == BUI_PTY_CANCEL && CtrBattleUi_Hit(&v, 286, 230) == -1);
+    } else {
     /* Llama: the six cards are 150 x 51 at x 8 and 162, y 6, 59 and 112, two px apart down the columns; the text window answers nothing. */
     assert(CtrBattleUi_Hit(&v, 8 + 75, 6 + 25) == BUI_PTY_SLOT && CtrBattleUi_Hit(&v, 162 + 75, 6 + 25) == BUI_PTY_SLOT + 1);
     assert(CtrBattleUi_Hit(&v, 162 + 75, 59 + 25) == BUI_PTY_SLOT + 3 && CtrBattleUi_Hit(&v, 8 + 75, 112 + 25) == BUI_PTY_SLOT + 4);
     assert(CtrBattleUi_Hit(&v, 8 + 75, 57 + 1) == -1 && CtrBattleUi_Hit(&v, 160, 30) == -1 && CtrBattleUi_Hit(&v, 100, 200) == -1);
     assert(CtrBattleUi_Hit(&v, 240 + 36, 170 + 30) == BUI_PTY_CANCEL && CtrBattleUi_Hit(&v, 240 + 36, 169) == -1);
+    }
 #endif
     v.pressed = BUI_PTY_SLOT + 1; settle(&old, &v); old = v; v.pressed = -1; settle(&old, &v); old = v;
     v.pressed = BUI_PTY_CANCEL; settle(&old, &v); old = v; put(out, "12_party_cancel_pressed"); v.pressed = -1; settle(&old, &v); old = v;
@@ -800,7 +827,7 @@ int main(int argc, char **argv)
     settle(&old, &v); old = v; put(out, "15c_party_multi");
     v.pty.button = 1; settle(&old, &v); old = v;
     v.pressed = BUI_PTY_CONFIRM; settle(&old, &v); old = v; v.pressed = BUI_PTY_CANCEL; settle(&old, &v); old = v; v.pressed = -1; settle(&old, &v); old = v;
-    assert(CtrBattleUi_Hit(&v, 270, 185) == BUI_PTY_CONFIRM && CtrBattleUi_Hit(&v, 270, 220) == BUI_PTY_CANCEL);
+    assert(CtrBattleUi_Hit(&v, sStyleBall ? 210 : 270, sStyleBall ? 195 : 185) == BUI_PTY_CONFIRM && CtrBattleUi_Hit(&v, 280, sStyleBall ? 195 : 220) == BUI_PTY_CANCEL);
     /* A multi battle's two teams before it starts: six cards, nothing to touch, the note over the place of the buttons. */
     v.pty.mode = BUI_PTY_SHOWCASE; v.pty.button = -1; v.pty.cursor = -1; memset(v.pty.entry, 0, sizeof(v.pty.entry));
     for (k = 0; k < 6; ++k) { v.pty.present[k] = 1; v.pty.level[k] = (uint8_t)(50 + k); v.pty.maxHp[k] = 100; v.pty.hp[k] = (uint16_t)(100 - 17 * k); }
@@ -867,10 +894,10 @@ int main(int argc, char **argv)
             memcpy(sv.data.iv, iv, sizeof(iv)); memcpy(sv.data.ev, ev, sizeof(ev));
             sv.data.hpType = 10; sv.data.hpPower = 70; names(sv.data.hpTypeName, sizeof(sv.data.hpTypeName), "FIRE");
             settle_summary(&so, &sv); so = sv; put(out, "21_summary_iv_ev"); summary_hits(&sv);
-            assert(CtrSummaryUi_Hit(&sv, 285, 85) == SUI_HIT_IVTOGGLE);
+            assert(CtrSummaryUi_Hit(&sv, sStyleBall ? 148 : 285, sStyleBall ? 44 : 85) == SUI_HIT_IVTOGGLE);
             sv.pressed = SUI_HIT_IVTOGGLE; settle_summary(&so, &sv); so = sv;
             sv.pressed = -1; sv.ivView = 0; settle_summary(&so, &sv); so = sv;
-            assert(CtrSummaryUi_Hit(&sv, 285, 85) == SUI_HIT_IVTOGGLE);
+            assert(CtrSummaryUi_Hit(&sv, sStyleBall ? 148 : 285, sStyleBall ? 44 : 85) == SUI_HIT_IVTOGGLE);
             sv.data.page = SUI_PAGE_SKILLS; names(sv.data.exp, 12, "128000"); names(sv.data.nextExp, 12, "4651");   /* Medium Fast, level 50: 125000 -> 132651, 42% */
             settle_summary(&so, &sv); so = sv; put(out, "21b_summary_exp");
             names(sv.data.level, 8, "5"); names(sv.data.exp, 12, "135"); names(sv.data.nextExp, 12, "10");   /* Medium Fast: 125 -> 216 */
@@ -879,7 +906,7 @@ int main(int argc, char **argv)
             settle_summary(&so, &sv); so = sv; put(out, "21c_summary_exp_100");
             names(sv.data.level, 8, "50"); names(sv.data.exp, 12, "125000"); names(sv.data.nextExp, 12, "4200");
             sv.data.page = SUI_PAGE_MOVES; settle_summary(&so, &sv); so = sv;
-            assert(CtrSummaryUi_Hit(&sv, 285, 85) != SUI_HIT_IVTOGGLE);
+            assert(CtrSummaryUi_Hit(&sv, sStyleBall ? 148 : 285, sStyleBall ? 44 : 85) != SUI_HIT_IVTOGGLE);
         }
         sv.loading = 1; settle_summary(&so, &sv);
     }

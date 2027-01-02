@@ -703,6 +703,8 @@ void CtrOptions_Fill(CtrPokeTouchView *v, int selected)
     v->optPageCount = (uint8_t)PAGES;
     for (int i = 0; i < PAGES && i < (int)sizeof(v->optDotSection); ++i)
         v->optDotSection[i] = sPageSection[i];
+    for (int i = 0; i < PT_OPT_TABS; ++i)
+        snprintf(v->optTab[i], sizeof(v->optTab[i]), "%.13s", CtrOptions_PageName(i));
     {
         v->optSection = (uint8_t)CtrOptions_SectionOf(page);
         v->optSectionCount = SECTIONS;

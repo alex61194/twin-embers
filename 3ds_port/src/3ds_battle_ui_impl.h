@@ -133,8 +133,17 @@ static int BBagSelRow(const CtrBattleBag *b)
     return i >= 0 && i < BUI_BAG_ROWS && b->row[i].item ? i : -1;
 }
 
+/* The Poke Ball style's own moves, targets, Party and Bag (3ds_ball_battle_impl.h). */
+static int BrOwns(int state);
+static int BrHit(const CtrBattleView *v, int x, int y);
+static int BrBagRailTarget(const CtrBattleBag *b, int y);
+static void BrDraw(const CtrBattleView *v);
+static void BrUpdate(uint16_t *canvas, const CtrBattleView *old, const CtrBattleView *v, CtrDirtyList *dirty);
+
 int CtrBattleUi_Hit(const CtrBattleView *v, int x, int y)
 {
+    if (BrOwns(v->state))
+        return BrHit(v, x, y);
     if (v->state == BUI_ACTION) {
         for (int i = 0; i < 4; ++i)
             if (BIn(BActRect(v, i), x, y))
@@ -1579,6 +1588,8 @@ int CtrBattleUi_BagRailTarget(const CtrBattleBag *b, int y)
 {
     int railY = sBUpArrow.y + 22, railH = sBDownArrow.y + sBDownArrow.h - 22 - railY, left = b->count - BUI_BAG_ROWS, thumbH, first, t;
 
+    if (sStyleBall)
+        return BrBagRailTarget(b, y);
     if (left <= 0)
         return -1;
     thumbH = railH * BUI_BAG_ROWS / b->count;
@@ -1720,7 +1731,9 @@ void CtrBattleUi_Draw(uint16_t *canvas, const CtrBattleView *v)
     sCanvas = canvas;
     EmSurface();
     sFlatPieces = 1;
-    if (v->state == BUI_PARTY)
+    if (BrOwns(v->state))
+        BrDraw(v);
+    else if (v->state == BUI_PARTY)
         BParty(v);
     else if (v->state == BUI_BAG)
         BBag(v);
@@ -1792,7 +1805,9 @@ void CtrBattleUi_Update(uint16_t *canvas, const CtrBattleView *old, const CtrBat
     EmSurface();
     sFlatPieces = 1;
     CtrDirty_Clear(dirty);
-    if (v->state == BUI_PARTY || old->state == BUI_PARTY) {
+    if (BrOwns(v->state))
+        BrUpdate(canvas, old, v, dirty);
+    else if (v->state == BUI_PARTY || old->state == BUI_PARTY) {
         /* The Party: a move of the selection or a press redraws its cards, anything else all of it. */
         CtrBattleView still = *old;
 

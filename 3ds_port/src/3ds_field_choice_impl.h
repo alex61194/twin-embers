@@ -33,25 +33,31 @@ static CtrPokeTouchRect FChRow(const CtrPokeTouchChoice *c, int i)
 }
 
 /* ---- Poke Ball: a choice of the field (YES/NO, a multichoice, a grid) on the whole lower screen ----
- * Its rows are pills in the red above the band (the chosen one white with a red dot); the question is the note on the white; the exit piece on the
- * band is the menu's own B (HitBack). A YES/NO is two tall pills. */
+ * Its rows are pills on the red above the band (the chosen one white with the cursor); the button on the band is the menu's own B (HitBack). Two rows
+ * (YES/NO above all) have the question over them on a white card, with the ball of the message at its left; more rows have it in the note. They stay one
+ * under the other, as FireRed's UP and DOWN walk them. */
+static int FBallChAsk(const CtrPokeTouchChoice *c)
+{
+    return c->count == 2 && FChColumns(c) == 1 && c->prompt[0];
+}
+
 static CtrPokeTouchRect FBallChRowOf(const CtrPokeTouchChoice *c, int i, int small)
 {
-    int cols = FChColumns(c), rows = (c->count + cols - 1) / cols, gap = 8, areaTop = 8, areaH = 132, areaW = small ? 312 : 296;
+    int cols = FChColumns(c), rows = (c->count + cols - 1) / cols, gap = 6, ask = FBallChAsk(c), areaTop = ask ? 92 : 6, areaH = ask ? 76 : 162, areaW = small ? 312 : 300;
     int h = rows ? (areaH - (rows - 1) * gap) / rows : 0, w, x0, y0;
 
-    if (h > 54)
-        h = 54;
-    w = cols == 1 ? 248 : (areaW - (cols - 1) * gap) / cols;
+    if (h > 46)
+        h = 46;
+    w = cols == 1 ? 280 : (areaW - (cols - 1) * gap) / cols;
     x0 = (320 - (cols * w + (cols - 1) * gap)) / 2;
     y0 = areaTop + (areaH - (rows * h + (rows - 1) * gap)) / 2;
     CtrPokeTouchRect r = {(int16_t)(x0 + (i % cols) * (w + gap)), (int16_t)(y0 + (i / cols) * (h + gap)), (int16_t)w, (int16_t)h};
     return r;
 }
 
-/* A label too wide for its pill beside the red dot (a prize and its price, in two columns): the rows of that menu are a little wider and in the
+/* A label too wide for its pill beside the cursor (a prize and its price, in two columns): the rows of that menu are a little wider and in the
  * small font, the one FireRed has its prices in. */
-#define FBCH_TEXT_X 21                                  /* the first letter of a row at the least: after the dot */
+#define FBCH_TEXT_X 20                                  /* the first letter of a row at the least: after the cursor */
 static int FBallChSmall(const CtrPokeTouchChoice *c)
 {
     int room = FBallChRowOf(c, 0, 0).w - 2 * FBCH_TEXT_X;
@@ -70,35 +76,37 @@ static CtrPokeTouchRect FBallChRow(const CtrPokeTouchChoice *c, int i)
 static void BallChoiceScreen(const CtrPokeTouchView *v)
 {
     const CtrPokeTouchChoice *c = &v->choice;
-    int small = FBallChSmall(c);
+    int small = FBallChSmall(c), ask = FBallChAsk(c);
 
-    sBallExitR = (CtrPokeTouchRect){238, 146, 76, 38};
-    EmSurface();
-    TsBallGround(160);
+    BfGround(2, v->backPressed);
+    if (ask) {
+        int lines = BfLines(c->prompt, 200);
+
+        lines = lines > 4 ? 4 : lines;
+        BmCard(20, 8, 280, 78);
+        BfPlate(58, 47, 27, BF_CREAM);
+        BItemDraw(4, 46, 35, 1);                        /* FireRed's Poke Ball */
+        Em2Wrap(c->prompt, 94, 47 - (15 * lines - 5) / 2, 200, 4, 15, BM_INK, BM_CARD_FACE);
+    }
     for (int i = 0; i < c->count && i < PT_CHOICE_MAX; ++i) {
         CtrPokeTouchRect r = FBallChRowOf(c, i, small);
         int on = c->cursor == i, press = c->pressed == PT_CHOICE_HIT_ROW + i, tw = small ? SmallWidth(c->label[i]) : UiTextWidth(c->label[i], 1);
         int tx = r.x + (r.w - tw) / 2 > r.x + FBCH_TEXT_X ? r.x + (r.w - tw) / 2 : r.x + FBCH_TEXT_X;
-        uint16_t bg = on ? BL_WHITE : press ? UI_RGB(222, 70, 66) : UI_RGB(196, 34, 38);
+        uint16_t ink = on ? BL_REDTXT : EM_WHITE, face = BfPillFace(on, press);
 
-        UiRoundFill(r.x, r.y, r.w, r.h, 5, bg);
+        BfPill(r.x, r.y, r.w, r.h, on, press);
         if (on)
-            TsDisc(r.x + 14, r.y + r.h / 2, 4, BL_REDTXT);
+            BfCursor(r.x + 7, r.y + r.h / 2 - 5);
         if (small)
-            SmallText(c->label[i], tx, r.y + (r.h - 8) / 2 - 3, on ? BL_REDTXT : EM_WHITE, on ? BL_WHITE : BL_DEEP, r.x + r.w - 6);
+            SmallText(c->label[i], tx, r.y + (r.h - 8) / 2 - 3, ink, face, r.x + r.w - 4);
         else
-            UiText(c->label[i], tx, r.y + (r.h - UI_TEXT_H) / 2, on ? BL_REDTXT : EM_WHITE, on ? BL_WHITE : BL_DEEP, 1, r.x + r.w - 6);
+            UiText(c->label[i], tx, r.y + (r.h - UI_TEXT_H) / 2, ink, face, 1, r.x + r.w - 4);
     }
-    {
-        static const CtrPokeTouchRect exitR = {238, 146, 76, 38};
-        const char *label = CTR_TR("BACK", "VOLVER", "ZUR\xC3\x9C" "CK", "RETOUR");
-        int tw = UiTextWidth(label, 1);
-
-        UiRoundFill(exitR.x, exitR.y, exitR.w, exitR.h, 5, BL_BAND);
-        UiRoundFill(exitR.x + 3, exitR.y + 3, exitR.w - 6, exitR.h - 6, 4, v->backPressed ? UI_RGB(222, 218, 218) : BL_WHITE);
-        UiText(label, exitR.x + (exitR.w - tw) / 2, exitR.y + (exitR.h - UI_TEXT_H) / 2, BL_BAND, BL_WHITE, 1, exitR.x + exitR.w - 4);
-    }
-    MenuWrap(c->prompt, 14, 176, 216, 4, 14, BL_BAND, BL_WHITE);
+    if (ask)
+        BfNote(CTR_TR("Choose an answer", "Elige una respuesta", "W\xC3\xA4hle eine Antwort", "Choisissez une r\xC3\xA9ponse"),
+               CTR_TR("Tap it, or use the D-pad and A.", "T\xC3\xB3" "cala, o usa la cruceta y A.", "Tippe sie an oder nutze Kreuz und A.", "Touchez-la ou la croix + A."));
+    else
+        BfNote(NULL, c->prompt);
     sUiS = &sUiNavy;
 }
 

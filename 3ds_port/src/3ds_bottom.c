@@ -1795,6 +1795,7 @@ static void BattleCommon(CtrBattleView *v)
     memset(v, 0, sizeof(*v));
     v->pressed = (int16_t)(sBat.down && sBat.inside ? sBat.btn : -1);
     v->cursor = -1;
+    v->playerFemale = (uint8_t)(CtrPokeTouch_PlayerFemale() != 0);
     for (int i = 0; i < 6; ++i) {
         if (CtrBottomParty_SlotEmpty(i))
             v->party[i] = 0;
@@ -2537,6 +2538,8 @@ static void PresentRevealed(const CtrDirtyList *dirty)
     sReveal.band = (sReveal.r.y1 - sReveal.r.y0 + REVEAL_BANDS - 1) / REVEAL_BANDS;
     RevealStep();
 }
+
+#include "3ds_bottom_shutter_impl.h"
 
 static void Render(const Snapshot *s)
 {
@@ -5892,6 +5895,7 @@ void CtrBottom_Frame(void)
         /* Between two screens of one session: what was shown stays (see SessionBridge). */
         CtrVideo_HoldBottom(true);
         RevealFlush();
+        ShutterStep();
         ProfFrameEnd(NULL);
         return;
     }
@@ -5900,12 +5904,14 @@ void CtrBottom_Frame(void)
     if (nav && !NavPressedShown()) {
         CtrVideo_HoldBottom(true);
         RevealFlush();
+        ShutterStep();
         ProfFrameEnd(NULL);
         return;
     }
     CtrVideo_HoldBottom(sRouteHold != 0);
     if (sRouteHold) {
         RevealFlush();
+        ShutterStep();
         return;
     }
     /* The callbacks that load the field (a warp, the return from a menu or a
@@ -5968,6 +5974,8 @@ void CtrBottom_Frame(void)
                         && state.battle.state != BUI_IDLE;
 
         RevealFlush();
+        if (sHaveShown)
+            ShutterBegin(&sShown, &state);
         /* PokeTouch to PokeTouch (a press, a state, the bar): only the
          * elements that changed are redrawn and only their rectangles presented. */
         if (!sForceRedraw && sHaveShown && state.mode == sShown.mode && state.mode != MODE_OFF
@@ -5986,7 +5994,9 @@ void CtrBottom_Frame(void)
             ProfSpan(&sProf.frameUi, profT);
             sShown = state;
             profT = ProfNow();
-            if (screenChange)
+            if (ShutterStep())
+                ;                       /* the ball is over it */
+            else if (screenChange)
                 PresentRevealed(&dirty);
             else
                 Present(&dirty);
@@ -6001,7 +6011,8 @@ void CtrBottom_Frame(void)
         Render(&sShown);
         ProfSpan(&sProf.frameUi, profT);
         profT = ProfNow();
-        PresentRect(0, 0, CTR_BOTTOM_WIDTH, CTR_BOTTOM_HEIGHT);
+        if (!ShutterStep())
+            PresentRect(0, 0, CTR_BOTTOM_WIDTH, CTR_BOTTOM_HEIGHT);
         ProfSpan(&sProf.framePresent, profT);
         {
             CtrDirtyList full;
@@ -6017,7 +6028,8 @@ void CtrBottom_Frame(void)
 
         CtrDirty_Clear(&dirty);
         EmbersStep(&sShown, &dirty);
-        Present(&dirty);
+        if (!ShutterStep())
+            Present(&dirty);
     }
     RevealStep();
     ProfFrameEnd(NULL);

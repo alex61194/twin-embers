@@ -11,7 +11,7 @@ static const CtrPokeTouchRect sSFooter = {3, 213, 230, 24};
 static const CtrPokeTouchRect sSBack = {236, 213, 81, 24};
 /* The switch in the corner of STATS' right card: EXP and the ability, or the IVs, EVs and Hidden Power. */
 static const CtrPokeTouchRect sSIvSwitch = {252, 79, 58, 14};   /* Llama: the ribbon grew 10 px to the left so that "IV / EV" fits whole */
-static const char *const sSTabLabel[SUI_TABS] = {CTR_TR("Info", "Info", "Info", "Infos"), CTR_TR("Stats", "Stats", "Status", "Stats"), CTR_TR("Moves", "Ataques", "Attacken", "Capacit\xC3\xA9s"), CTR_TR("Trainer", "Entren.", "Trainer", "Dresseur")};
+static const char *const sSTabLabel[SUI_TABS] = {CTR_TR("Info", "Info", "Info", "Infos"), CTR_TR("Stats", "Stats", "Status", "Stats"), CTR_TR("Moves", "Ataques", "Attacken", "Capac."), CTR_TR("Trainer", "Entren.", "Trainer", "Dresseur")};
 
 /* The moves page's cards (2x2) and the details' rows (four moves, then CANCEL) and panel. */
 static CtrPokeTouchRect SCard(int i)
@@ -47,10 +47,14 @@ static int SSwitchEnabled(const CtrSummaryUiView *v)
     return !v->loading && v->data.page != SUI_PAGE_MOVES_INFO;
 }
 
+static int BsHit(const CtrSummaryUiView *v, int x, int y);   /* 3ds_ball_summary_impl.h */
+
 int CtrSummaryUi_Hit(const CtrSummaryUiView *v, int x, int y)
 {
     const CtrSummaryView *d = &v->data;
 
+    if (sStyleBall)
+        return BsHit(v, x, y);
     if (v->loading)
         return UiIn(&sSBack, x, y) ? SUI_HIT_BACK : -1;
     if (UiIn(&sSBack, x, y))
@@ -661,16 +665,23 @@ static void SFooter(const CtrSummaryUiView *v)
     UiText(CTR_TR("Back", "Atr\xC3\xA1s", "Zur\xC3\xBC" "ck", "Retour"), x + 12, fy + (sSBack.h - 2 - UI_TEXT_H) / 2, EmInkOn(&kEmSlate), EmInkShOn(&kEmSlate), 1, sSBack.x + sSBack.w);
 }
 
+static void BsDraw(const CtrSummaryUiView *v);
+static void BsUpdate(const CtrSummaryUiView *old, const CtrSummaryUiView *v, CtrDirtyList *dirty);
+
 void CtrSummaryUi_Draw(uint16_t *canvas, const CtrSummaryUiView *v)
 {
     sCanvas = canvas;
     EmSurface();
     sFlatPieces = 1;
-    TsBackdrop();                       /* the embers, as PokeTouch's */
-    SHeader(v);
-    STabs(v);
-    SBody(v);
-    SFooter(v);
+    if (sStyleBall)
+        BsDraw(v);
+    else {
+        TsBackdrop();                   /* the embers, as PokeTouch's */
+        SHeader(v);
+        STabs(v);
+        SBody(v);
+        SFooter(v);
+    }
     sFlatPieces = 0;
     sUiS = &sUiNavy;
 }
@@ -716,6 +727,12 @@ void CtrSummaryUi_Update(uint16_t *canvas, const CtrSummaryUiView *old, const Ct
     EmSurface();
     sFlatPieces = 1;
     CtrDirty_Clear(dirty);
+    if (sStyleBall) {
+        BsUpdate(old, v, dirty);
+        sFlatPieces = 0;
+        sUiS = &sUiNavy;
+        return;
+    }
     if (SHeaderChanged(old, v)) {
         SHeader(v);
         CtrDirty_Add(dirty, sSHeader.x, sSHeader.y, sSHeader.x + sSHeader.w, sSHeader.y + sSHeader.h);

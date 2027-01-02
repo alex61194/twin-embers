@@ -57,7 +57,7 @@ static void BlSidePanel(unsigned species, const char *nickname, const char *leve
     const char *value[3] = {pp, power, accuracy};
 
     BmCard(s->x, s->y, s->w, s->h);
-    TsDisc(s->x + s->w / 2, s->y + 36, 31, UI_RGB(244, 238, 238));
+    BfDisc(s->x + s->w / 2, s->y + 36, 32, BF_CREAM);
     FDPicDraw(species, s->x + (s->w - 64) / 2, s->y + 4, 0);
     if (level[0]) {
         int w = UiTextWidth(level, 1) + 14;
@@ -88,10 +88,10 @@ static void BlMoveRow(int i, const char *name, int type, const char *typeName, i
     uint16_t face = chosen ? (pressed ? BM_PRESSED : BL_WHITE) : pressed ? BM_CARD_EDGE : kind ? BL_BAND : BM_PILL;
     int bw = 0, tx = r.x + (chosen ? 20 : 12);
 
-    UiRoundFill(r.x, r.y, r.w, r.h, 8, chosen ? BM_CARD_EDGE : BM_PILL_EDGE);
-    UiRoundFill(r.x + 2, r.y + 2, r.w - 4, r.h - 4, 6, face);
+    UiRoundFill(r.x, r.y, r.w, r.h, 5, chosen ? BM_CARD_EDGE : BM_PILL_EDGE);
+    UiRoundFill(r.x + 2, r.y + 2, r.w - 4, r.h - 4, 4, face);
     if (chosen)
-        LlArrow(r.x + 9, r.y + (r.h - 10) / 2, 6, 10, kind == 2 ? 2 : 3, BL_REDTXT);
+        BfCursor(r.x + 6, r.y + r.h / 2 - 5);
     else if (kind == 2)
         LlArrow(r.x + 10, r.y + (r.h - 10) / 2, 6, 10, 2, EM_WHITE);
     if (kind == 2)
@@ -117,7 +117,7 @@ static void BallLearnScreen(const CtrPokeTouchView *v)
     const CtrPokeTouchLearn *l = &v->learn;
     int c = l->cursor >= 0 && l->cursor < PT_LEARN_ROWS ? l->cursor : 0, have = l->row[c].move != 0;
 
-    BmFrame(l->question, have ? l->row[c].name : "", have ? l->desc : "", CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK", "RETOUR"), v->backPressed, v->backEnabled);
+    BmFrame(l->question, have ? l->row[c].name : "", have ? l->desc : "", 1, v->backPressed, v->backEnabled);
     BlSidePanel(l->species, l->nickname, l->level, have, l->row[c].pp, l->row[c].power, l->row[c].accuracy);
     for (int i = 0; i < PT_LEARN_ROWS; ++i)
         if (l->row[i].move)
@@ -145,10 +145,9 @@ static void BallRelearnScreen(const CtrPokeTouchView *v)
     const CtrPokeTouchRelearn *l = &v->relearn;
     int c = FRCursorRow(l), have = c >= 0 && l->row[c].move != 0;
     CtrPokeTouchRect ground = {0, 0, 320, BO_BAND_Y};
-    const char *back = CTR_TR("BACK", "ATR\xC3\x81S", "ZUR\xC3\x9C" "CK", "RETOUR");
 
     BmFrame(l->panel == PT_RL_PANEL_BLANK ? "" : l->question, have ? l->row[c].name : "", have ? l->desc : "",
-            back, v->backPressed, v->backEnabled);
+            1, v->backPressed, v->backEnabled);
     if (l->panel == PT_RL_PANEL_BLANK) {                /* being set up: the ground, nothing of FireRed's */
         sUiS = &sUiNavy;
         return;
@@ -166,7 +165,7 @@ static void BallRelearnScreen(const CtrPokeTouchView *v)
     }
     if (l->panel == PT_RL_PANEL_YESNO || l->panel == PT_RL_PANEL_MESSAGE) {
         UiDim(&ground);
-        BmExit(back, v->backPressed, v->backEnabled);   /* it stands on the band, half out of what dims: whole again */
+        BfExit(v->backPressed, v->backEnabled);         /* it stands on the band, half out of what dims: whole again */
         if (l->panel == PT_RL_PANEL_YESNO) {
             CtrPokeTouchRect ask = BlAsk(l), yes = BlButton(l, 0), no = BlButton(l, 1);
 

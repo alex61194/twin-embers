@@ -4,7 +4,21 @@ Twin Embers is a port of Pokémon FireRed (pret/pokefirered) to the Nintendo 3DS
 
 ## Unreleased
 
+### Changed
+
+- **The lower screen, redesigned**: every screen is now the same Poké Ball. The red half holds the content, the black band crosses it, the white half has a title and a two-line note, and the ball's round button is the only way out. One cursor, a small Poké Ball, marks what the D-pad is on. The screens that change most:
+  - *Bag*: the game's own bag next to six items instead of five, and a key with an icon for each pocket.
+  - *Party* and *moves* in battle: bigger cards in two columns, each move in the colour of its type with its power and PP.
+  - *Summary*: a large picture on every page and the stats as a hexagon, with a switch to the IVs and EVs.
+  - *Pokédex*: the Pokémon standing on its ground, and Data, Area and Cry as tabs.
+  - *Options*: pages with a name at the left instead of dots.
+  - *YES / NO* and other questions: what is asked on a card, the answers under it.
+- **Changing screen closes and opens the Poké Ball**: the red half comes down to the band, the button flashes and the next screen opens, in about 0.3 seconds. What you touch meanwhile still counts. Checked on a computer; not yet played or measured on a console.
+
 ### Fixed
+
+- **HOME's second line of text** at the bottom was cut by the edge of the screen.
+- **"+" and "°" on the lower screen** were blank: the gains of a level-up had no sign, and the French "N° ID" no mark.
 
 - **A damaged save no longer stops the game from starting.** If `twinembers.sav` is cut short or unreadable, the game now restores the copy it keeps from the previous start (`twinembers.sav.bak`, or `.bak.prev`), and keeps the damaged file as `twinembers.sav.bad`; before, it stopped with an error. Progress since that start is lost. Checked on a computer; not yet played.
 

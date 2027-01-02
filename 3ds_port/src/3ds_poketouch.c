@@ -270,6 +270,7 @@ static unsigned LatinCode(unsigned char lead, unsigned char next)
     switch (next) {   /* lead 0xc2 */
         case 0xa1: return 0x52;   /* ¡ */
         case 0xa5: return 0xb7;   /* ¥ */
+        case 0xb0: return 0x2a;   /* ° as º: the font has no other */
         case 0xaa: return 0x2b;   /* ª */
         case 0xba: return 0x2a;   /* º */
         case 0xbf: return 0x51;   /* ¿ */
@@ -297,7 +298,7 @@ static unsigned GlyphCode(const char **s)
         case ',': code=0xb8; break; case '/': code=0xba; break;
         case ':': code=0xf0; break; case '(': code=0x5c; break;
         case ')': code=0x5d; break; case '%': code=0x5b; break;
-        case '=': code=0x35; break; case ';': code=0x36; break;   /* BUTTON MODE's "L=A", the NUZLOCKE note */
+        case '+': code=0x2e; break; case '=': code=0x35; break; case ';': code=0x36; break;   /* BUTTON MODE's "L=A", the NUZLOCKE note */
         case '\'': code=0xb4; break; case '"': code=0xb2; break;   /* FireRed's closing quotes: KING'S ROCK, 2'00" */
         default: break;
     }
@@ -978,17 +979,41 @@ static CtrPokeTouchRect OptRect(int row)
     return r;
 }
 
+/* The Poke Ball OPTIONS (3ds_ball_options_impl.h): the tabs at the left, the card with the rows, and in a row the box of its value. */
+#define BO_TAB_X 6
+#define BO_TAB_W 72
+#define BO_CARD_X 78
+#define BO_CARD_Y 6
+#define BO_CARD_W 236
+#define BO_CARD_H 162
+#define BO_ROW_X 82
+#define BO_ROW_Y 10
+#define BO_ROW_STEP 22
+#define BO_ROW_W 228
+#define BO_VAL_X 196
+#define BO_VAL_W 114
+
+static int BallOptTabCount(int pages)
+{
+    return pages > PT_OPT_TABS ? PT_OPT_TABS : pages;
+}
+
+static int BallOptTabStep(int count)
+{
+    return count > 8 ? (BO_CARD_H + 1) / count : 20;
+}
+
 bool CtrPokeTouch_OptionHit(int x, int y, int rows, int *row, int *zone)
 {
     int boxX = OPT_X + OPT_W - OPT_BOX_W;
 
-    if (sBallFull) {                                    /* Poke Ball: rows 20 apart from (8, 34), the value in the right half */
-        int r = (y - 34) / 20;
+    if (sBallFull) {                                    /* Poke Ball: the rows of the card, the value at their right end */
+        int r = (y - BO_ROW_Y) / BO_ROW_STEP;
 
-        if (x < 8 || x >= 232 || y < 34 || r >= rows || r >= PT_OPT_MAX || (y - 34) % 20 >= 19)
+        if (x < BO_ROW_X || x >= BO_ROW_X + BO_ROW_W || y < BO_ROW_Y || r >= rows || r >= PT_OPT_MAX || (y - BO_ROW_Y) % BO_ROW_STEP >= BO_ROW_STEP - 1)
             return false;
         *row = r;
-        *zone = x < 128 ? PT_OPT_ZONE_LABEL : x < 180 ? PT_OPT_ZONE_PREV : PT_OPT_ZONE_NEXT;
+        *zone = x < BO_VAL_X ? PT_OPT_ZONE_LABEL : x < BO_VAL_X + BO_VAL_W / 2 ? PT_OPT_ZONE_PREV : PT_OPT_ZONE_NEXT;
         return true;
     }
 
@@ -1008,11 +1033,11 @@ bool CtrPokeTouch_OptionHit(int x, int y, int rows, int *row, int *zone)
 
 int CtrPokeTouch_OptionSegment(int x, int count)
 {
-    int at = sBallFull ? x - 128 : x - OPT_SEG_X(OPT_X + OPT_W - OPT_BOX_W), k;
+    int at = sBallFull ? x - BO_VAL_X : x - OPT_SEG_X(OPT_X + OPT_W - OPT_BOX_W), k;
 
     if (count <= 0)
         return 0;
-    k = at < 0 ? 0 : at * count / (sBallFull ? 104 : OPT_SEG_W);
+    k = at < 0 ? 0 : at * count / (sBallFull ? BO_VAL_W : OPT_SEG_W);
     return k >= count ? count - 1 : k;
 }
 
@@ -2082,8 +2107,9 @@ static void HomeNote(const CtrPokeTouchView *v)
         }
     }
     if (line) {
-        Em2Text(v->bar[0], HN_X + 12, HN_Y + 5 + dy + (sStyleBall ? 2 : 0), EM_DARK, EM_DARK_SH, titleRight);
-        SmallText(line, HN_X + 12, HN_Y + 17 + dy + (sStyleBall ? 2 : 0), EM_DIM, EM_DARK_SH, titleRight);
+        Em2Text(v->bar[0], HN_X + 12, HN_Y + 5 + dy + (sStyleBall ? 1 : 0), EM_DARK, EM_DARK_SH, titleRight);
+        SmallText(line, HN_X + 12, HN_Y + 17 + dy - (sStyleBall ? 2 : 0),   /* its last row is 237: the screen ends at 239 */
+                  EM_DIM, EM_DARK_SH, titleRight);
     } else if (v->bar[0][0]) {
         /* the name alone: in the middle of the note (the Poke Ball one starts under its 4 px band) */
         Em2Text(v->bar[0], HN_X + 12, sStyleBall ? HN_Y + 8 + (H - HN_Y - 8 - UI_TEXT_H) / 2 : HN_Y + (HN_H - UI_TEXT_H) / 2, EM_DARK, EM_DARK_SH, titleRight);
@@ -2396,7 +2422,7 @@ static void OptPageTop(const CtrPokeTouchView *v)
 
 bool CtrPokeTouch_HitOptPage(int x, int y)
 {
-    static const CtrPokeTouchRect ballPage = {8, 4, 304, 26};
+    static const CtrPokeTouchRect ballPage = {0, BO_CARD_Y, BO_CARD_X, BO_CARD_H};
     const CtrPokeTouchRect *r = sBallFull ? &ballPage : sLayoutHome ? &sHomeStatus : &gCtrPokeTouchOptPage;
 
     return x >= r->x && y >= r->y && x < r->x + r->w && y < r->y + r->h;
@@ -2404,17 +2430,12 @@ bool CtrPokeTouch_HitOptPage(int x, int y)
 
 int CtrPokeTouch_OptPageDot(int x, int y, int pageCount)
 {
-    int dots = pageCount > 8 ? 8 : pageCount;          /* as many as BallOptionsScreen draws (up to eight pages) */
+    int count = BallOptTabCount(pageCount), tab;        /* as many as BallOptTabs draws */
 
-    if (!sBallFull || y < 4 || y >= 30)
+    if (!sBallFull || x < 0 || x >= BO_CARD_X || y < BO_CARD_Y || count < 1)
         return -1;
-    for (int d = 0; d < dots; ++d) {
-        int left = 312 - (dots - d) * 12 - 2;           /* the dot is 7 px at 312 - (dots - d) * 12 (BallOptionsScreen): 2 px of air each side, 12 in all */
-
-        if (x >= left && x < left + 12)
-            return d;
-    }
-    return -1;
+    tab = (y - BO_CARD_Y) / BallOptTabStep(count);
+    return tab < count ? tab : -1;
 }
 
 #define MN_X PT_HOME_X
@@ -3032,9 +3053,13 @@ void CtrPokeTouch_Embers(uint16_t *canvas, int on, int low, int pictureShown, Ct
     EmbersStep(canvas, on, low, pictureShown ? (sLayoutHome ? &homeMap : &picture) : NULL, dirty);
 }
 
+#include "3ds_ball_frame_impl.h"
+#include "3ds_ball_shutter_impl.h"
 #include "3ds_battle_ui_impl.h"
 #include "3ds_summary_ui_impl.h"
 #include "3ds_field_bag_impl.h"
+#include "3ds_ball_battle_impl.h"
+#include "3ds_ball_summary_impl.h"
 #include "3ds_field_dex_impl.h"
 #include "3ds_field_card_impl.h"
 #include "3ds_field_learn_impl.h"
@@ -3044,6 +3069,7 @@ void CtrPokeTouch_Embers(uint16_t *canvas, int on, int low, int pictureShown, Ct
 #include "3ds_field_naming_impl.h"
 #include "3ds_ball_options_impl.h"
 #include "3ds_ball_menus_impl.h"
+#include "3ds_ball_dex_impl.h"
 #include "3ds_ball_learn_impl.h"
 #include "3ds_ball_naming_impl.h"
 #include "3ds_ball_pieces_impl.h"

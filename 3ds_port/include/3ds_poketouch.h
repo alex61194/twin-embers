@@ -71,6 +71,7 @@ int CtrPokeTouch_HomeZoomHit(int x, int y);                            /* +1: th
  * OFF / LOW / HIGH) shows all its values side by side instead, the chosen one lit: a touch on one
  * picks it (zone PT_OPT_ZONE_SEG + its index). */
 #define PT_OPT_MAX 7
+#define PT_OPT_TABS 12        /* the pages with a tab of their own */
 #define PT_OPT_LABEL_LEN 32   /* les libelles francais ne tiennent pas en 16 (Vitesse du texte) */
 #define PT_OPT_VALUE_LEN 12
 #define PT_OPT_SEGS 3
@@ -118,7 +119,7 @@ enum { PT_SAVE_NONE, PT_SAVE_FIRST, PT_SAVE_SECOND };  /* the button: YES or OK,
  * as tabs, the rows of the list it shows (items, then CLOSE BAG), the item's description in the note, and over the
  * list the menu, the quantity box, the question or the message it has open. Everything is the Bag's own state.
  * The TM Case and the Berry Pouch it opens are drawn the same way, with their title in place of the pockets. */
-#define PT_BAG_ROWS 5
+#define PT_BAG_ROWS 6
 #define PT_BAG_MENU_MAX 6
 enum { PT_BAG_KIND_BAG = 0, PT_BAG_KIND_TMCASE, PT_BAG_KIND_POUCH, PT_BAG_KIND_SHOP,   /* SHOP: a mart's BUY list */
        PT_BAG_KIND_ITEMPC };                                                          /* ITEMPC: the PC's WITHDRAW ITEM */
@@ -490,6 +491,7 @@ typedef struct {
     uint8_t optSection, optSectionCount;   /* the section the page is in (Settings, Graphics, QoL, Nuzlocke, Cheats) and how many there are */
     uint8_t optDotSection[8];              /* the section of each page (up to 8), for the colours of the PAGE button's dots */
     char optPageName[20];       /* the section's name, "Graphics 1/2" when it has two pages, for the PAGE button */
+    char optTab[PT_OPT_TABS][14];   /* every page's name, for its tab */
     uint8_t optPagePressed;     /* the PAGE button is under a held touch */
     uint8_t optCount;           /* its rows on the current page */
     uint8_t optSelected;        /* the row the bar describes (within the current page) */
@@ -630,6 +632,12 @@ void CtrPokeTouch_Update(uint16_t *canvas, const CtrPokeTouchView *old, const Ct
  * Summary): drawn only where the backdrop shows and, with `pictureShown`, off the GBA picture; with `on` false they
  * are only taken away. What changed is added to `dirty`. */
 void CtrPokeTouch_Embers(uint16_t *canvas, int on, int low, int pictureShown, CtrDirtyList *dirty);
+/* The Poke Ball style's change of screen: the ball closes over one picture and opens on another (step 0 to ShutterSteps - 1, the last one the new
+ * picture as it is); and which whole screen a view is, as it is done only between two different ones. */
+enum { PT_KIND_NONE = 0, PT_KIND_HOME, PT_KIND_OPTIONS, PT_KIND_SAVE, PT_KIND_CARD, PT_KIND_DEX, PT_KIND_BOX, PT_KIND_BAG, PT_KIND_PARTY, PT_KIND_SUMMARY, PT_KIND_BATTLE };
+int CtrPokeTouch_ScreenKind(const CtrPokeTouchView *view);
+int CtrPokeTouch_ShutterSteps(void);
+void CtrPokeTouch_Shutter(uint16_t *out, const uint16_t *from, const uint16_t *to, int step, int fromButton, int toButton);
 /* The lower screen's style (OPTIONS > STYLE): 0 Embers, 1 Poke Ball: the palettes and the backdrop of the pieces every view shares change; the caller redraws. */
 void CtrPokeTouch_SetStyle(int style);
 int CtrPokeTouch_Style(void);
@@ -771,6 +779,7 @@ typedef struct {
     uint16_t ballItem, ballQty;
     uint8_t runBlocked;             /* BUI_ACTION: fleeing is impossible now (a trainer, a trapping ability or move): RUN is grey and takes no tap */
     char ballName[BUI_ITEM_LEN];
+    uint8_t playerFemale;           /* Leaf's bag in the battle Bag */
     CtrBattleMove move[4];
     CtrBattleBag bag;
     CtrBattleParty pty;
